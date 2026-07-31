@@ -68,7 +68,7 @@ Phase 4B backend tests additionally cover:
 - canonical shared-wall deduplication plus zero/tiny/reversed/overlap/near-parallel/gap/junction diagnostics;
 - opening code retention, null-by-default dimensions, parent-wall ranking, adjacency reconciliation, and required-opening blocking;
 - strict unknown/non-finite rejection, explicit statuses, immutable review overlays, required-candidate safety, opening bounds, and guarded promotion;
-- human room-placement completeness, quarter-turn dimension orientation, overlap blocking, reviewed wall generation, and reviewed preview/promotion parity;
+- human room-placement completeness, editable footprint dimensions, incomplete-room tracing, deterministic missing-space IDs, quarter-turn dimension orientation, overlap blocking, reviewed wall generation, wall-relative structural-opening bounds, and reviewed preview/promotion parity;
 - Golden benchmark isolation, translation-invariant placement, independent metrics, API success/failure contracts, and stable deterministic output.
 
 Phase 4B frontend tests preserve all existing geometry tests and exercise proposal summaries, provenance/status presentation helpers, safe preview filtering, separate review construction, stable JSON ordering, source-image calibration math, exact feet/inches conversion, architectural fraction formatting, clamped drag placement, quarter-turn footprint sizing, deterministic room-placement decisions, reviewed preview parsing, and regression immutability of Sample/Golden. Browser automation is intentionally excluded; the full manual workflow is documented in `PHASE_4B_RECONSTRUCTION.md`.

@@ -150,12 +150,7 @@ export function ProposalReviewPanel({
   const needsSpatialReview = useMemo(
     () =>
       proposal !== null &&
-      proposal.coordinateSystem.originAnchorRoomId === null &&
-      proposal.rooms.some(
-        (room) =>
-          room.dimensions.sideAMm.value !== null &&
-          room.dimensions.sideBMm.value !== null,
-      ),
+      proposal.coordinateSystem.originAnchorRoomId === null,
     [proposal],
   );
 
