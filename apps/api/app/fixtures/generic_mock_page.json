@@ -1,0 +1,28 @@
+{
+  "drawing": {
+    "title": null,
+    "orientationEvidence": null,
+    "scaleAnnotations": [],
+    "confidence": 0.0,
+    "uncertaintyReasons": ["Deterministic generic mock does not inspect image content."]
+  },
+  "units": {
+    "detectedUnit": "unknown",
+    "confidence": 0.0,
+    "sourceEvidenceDescription": "No unit evidence emitted by the generic mock.",
+    "alternativeCandidates": [],
+    "uncertaintyReasons": ["Mock response contains no source-specific evidence."]
+  },
+  "rooms": [],
+  "dimensions": [],
+  "openings": [],
+  "adjacencyCandidates": [],
+  "annotations": [],
+  "warnings": [
+    {
+      "code": "GENERIC_MOCK_RESPONSE",
+      "message": "Mock mode validates the pipeline but does not interpret this source.",
+      "pageIndex": 0
+    }
+  ]
+}

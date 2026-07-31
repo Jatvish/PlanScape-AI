@@ -1,0 +1,1429 @@
+  SCHOOL OF COMPUTER ENGINEERING
+     COMPUTER SCIENCE & ENGINEERING
+
+
+
+
+Development and Feature Engineering in the
+     Analytics Module of a CRM SaaS
+
+
+             Biweekly Report
+
+                 Submitted by
+
+    YECHURI VENKATA SIVA SAI JATVISH
+               220905246
+
+
+
+             Under the guidance of
+
+
+             Dr. Ramakrishna M
+
+
+
+
+    SCHOOL OF COMPUTER ENGINEERING
+                                          ABSTRACT
+This diary records a four-month industry internship in the Analytics module of an AI-native CRM SaaS
+platform at SuperAGI. The work included onboarding to Ubuntu and the company monorepo;
+understanding Go-based backend services and dashboard/chart execution; fixing production issues in
+SQL generation, grouped filters, chart transformations, and dashboard execution; and building
+automated API regression coverage with Postman and Newman. ClickHouse was used for analytical
+query execution, PostgreSQL for metadata, and gRPC and REST for service communication.
+Automation work began around the twentieth working day and expanded across dashboards, charts,
+SQL validation, filters, pivot tables, funnel charts, and regression scenarios. The internship concluded
+with all planned deliverables completed, more than 100 fixes and enhancements merged, and over
+6,400 automated tests covering the planned Analytics scope.
+
+                                        OBJECTIVES
+Understand the Analytics architecture, repository structure, development workflow, and multi-workspace
+data flow.
+Contribute focused backend features and production fixes in Go for SQL generation, filters, dashboards,
+and chart transformations.
+Improve correctness and regression protection for dynamic queries and analytics response
+transformations.
+Build and extend reusable Postman/Newman API automation for all planned Analytics endpoint groups.
+Complete deliverables through local validation, code review, regression execution, documentation, and
+handover.
+                                          Project Details
+Student Details
+Student Name             Yechuri Venkata Siva Sai Jatvish
+
+Register Number          220905246
+                                                                     Section / Roll
+                                                                     No
+Email Address                                                        Phone No (M)
+
+Project Details
+                         Development and Feature Engineering in the Analytics Module of a CRM SaaS
+   Project Title
+Project Duration         4 months (19-01-2026 to 19-05-2026)         Start Date                      19-01-2026
+
+
+
+Organization Details
+Organization        SuperAGI
+Name
+Full postal address 643, 80 Feet Road, 4th Block, Koramangala, Bengaluru, Karnataka 560034
+with pin code
+Website address          https://web.superagi.com
+
+
+
+Supervisor Details
+Supervisor Name Mr. Parth Pathak
+Designation              SDE-2, Engineering Department
+
+Full contact
+address with pin         SuperAGI, 643, 80 Feet Road, 4th Block, Koramangala, Bengaluru, Karnataka 560034
+code
+Email address                                                         Phone No (M)
+
+Internal Guide Details
+Faculty Name        Dr. Ramakrishna M, Associate Professor
+
+Full contact
+address with pin         School of Computer Engineering, Manipal Institute of Technology, Manipal, Karnataka 576104
+code
+Email address
+                                                    Week No. 1
+   Sl.
+                                                   Details of work carried out                                Comments
+  No.          Date
+
+
+                          Completed onboarding and reviewed the company product, engineering workflow,
+    1        19-01-2026                                                                                       Completed
+                          and access policies; installed Ubuntu and created the required workspaces.
+
+
+
+
+                          Cloned the company monorepo; installed required libraries and dependencies;
+    2        20-01-2026                                                                                       Completed
+                          configured environment variables and local development tools.
+
+
+
+
+                          Was assigned to the Analytics pod and learned its ownership of dashboards,
+    3        21-01-2026                                                                                       Completed
+                          charts, filters, SQL generation, and analytics execution.
+
+
+
+
+                          Walked through the Go codebase and traced handler, business-logic, repository,
+    4        22-01-2026                                                                                       Completed
+                          ClickHouse, PostgreSQL, REST, and gRPC layers.
+
+
+
+
+                          Built and ran the relevant services locally, performed smoke checks, and selected
+    5        23-01-2026                                                                                       Completed
+                          the first small task/bug fix.
+
+
+
+
+    6        24-01-2026   Weekly off - Saturday.                                                              Weekly off
+
+
+
+
+    7        25-01-2026   Weekly off - Sunday.                                                                Weekly off
+
+
+
+Summary of the work done in the week:
+Completed onboarding, Ubuntu/workspace setup, company-repository setup, Analytics pod orientation, and the first local
+smoke checks.
+
+
+
+
+Challenges faced during the work:
+Coordinating system dependencies and understanding an unfamiliar multi-service codebase.
+References:
+Company repository README and onboarding notes; Ubuntu and Go documentation.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                           Signature of the guide
+                                                     Week No. 2
+   Sl.
+                                                    Details of work carried out                                Comments
+  No.           Date
+
+
+    1        26-01-2026    Public holiday - Republic Day.                                                     Public holiday
+
+
+
+
+                           Reproduced a small Analytics issue using API requests, logs, and the local
+    2        27-01-2026                                                                                         Completed
+                           workspace configuration.
+
+
+
+
+                           Implemented a low-risk Go validation and error-handling fix for the reproduced
+    3        28-01-2026                                                                                         Completed
+                           issue.
+
+
+
+
+                           Added local checks and tested the change against representative success and
+    4        29-01-2026                                                                                         Completed
+                           failure cases.
+
+
+
+
+                           Raised the pull request, addressed review feedback, and verified the merged fix
+    5        30-01-2026                                                                                         Completed
+                           in the shared environment.
+
+
+
+
+    6        31-01-2026    Weekly off - Saturday.                                                               Weekly off
+
+
+
+
+    7        01-02-2026    Weekly off - Sunday.                                                                 Weekly off
+
+
+
+Summary of the work done in the week:
+Completed the first small Analytics bug fix through reproduction, implementation, testing, review, and merge verification.
+
+
+
+
+Challenges faced during the work:
+Tracing the correct layer for a fix while learning team conventions and review expectations.
+References:
+Go documentation; internal coding and pull-request guidelines.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                Signature of the guide
+                                                    Week No. 3
+   Sl.
+                                                   Details of work carried out                             Comments
+  No.          Date
+
+
+                          Studied the dynamic SQL generator and how workspace-specific chart
+    1        02-02-2026                                                                                      Completed
+                          configurations are translated into ClickHouse queries.
+
+
+
+
+                          Traced grouped-filter parsing and the construction of AND/OR conditions across
+    2        03-02-2026                                                                                      Completed
+                          nested filter groups.
+
+
+
+
+                          Fixed an edge case in filter handling and SQL validation without changing
+    3        04-02-2026                                                                                      Completed
+                          unrelated query paths.
+
+
+
+
+                          Validated generated queries and results against representative workspace
+    4        05-02-2026                                                                                      Completed
+                          schemas in ClickHouse.
+
+
+
+
+                          Completed regression checks, documented the change, and submitted it for code
+    5        06-02-2026                                                                                      Completed
+                          review.
+
+
+
+
+    6        07-02-2026   Weekly off - Saturday.                                                             Weekly off
+
+
+
+
+    7        08-02-2026   Weekly off - Sunday.                                                               Weekly off
+
+
+
+Summary of the work done in the week:
+Studied dynamic SQL generation and grouped filters, then delivered and regression-tested a focused filter/SQL correction.
+
+
+
+
+Challenges faced during the work:
+Validating query correctness across workspaces with different schemas and configurations.
+References:
+ClickHouse documentation; internal Analytics SQL-generation notes.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                 Signature of the guide
+                                                    Week No. 4
+   Sl.
+                                                   Details of work carried out                                 Comments
+  No.          Date
+
+
+                          Investigated a chart data-transformation issue and compared the backend
+    1        09-02-2026                                                                                        Completed
+                          response with the expected frontend structure.
+
+
+
+
+                          Studied dashboard creation, configuration loading, update, and execution flows in
+    2        10-02-2026                                                                                        Completed
+                          the Analytics service.
+
+
+
+
+                          Learned how PostgreSQL metadata and gRPC schema resolution support
+    3        11-02-2026                                                                                        Completed
+                          workspace-specific analytics requests.
+
+
+
+
+                          Implemented and locally tested a small dashboard/chart bug fix, including relevant
+    4        12-02-2026                                                                                        Completed
+                          regression cases.
+
+
+
+
+                          Reviewed open regression gaps and prepared the first API-automation scope for
+    5        13-02-2026                                                                                        Completed
+                          the Analytics pod.
+
+
+
+
+    6        14-02-2026   Weekly off - Saturday.                                                               Weekly off
+
+
+
+
+    7        15-02-2026   Weekly off - Sunday (Maha Shivaratri fell on Sunday).                                Weekly off
+
+
+
+Summary of the work done in the week:
+Worked on chart/dashboard flows, PostgreSQL metadata, gRPC schema resolution, and a small production fix; scoped
+automation work.
+
+
+
+
+Challenges faced during the work:
+Following data across several backend layers and distinguishing transformation defects from configuration issues.
+References:
+PostgreSQL and gRPC documentation; internal dashboard/chart flow notes.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                      Signature of the guide
+                                                    Week No. 5
+   Sl.
+                                                   Details of work carried out                               Comments
+  No.          Date
+
+
+                          Started API automation around the twentieth working day; configured Postman
+    1        16-02-2026                                                                                      Completed
+                          and Newman and reviewed the existing Analytics collection.
+
+
+
+
+                          Created reusable environment variables for base URLs, authentication,
+    2        17-02-2026                                                                                      Completed
+                          workspace identifiers, and dynamically generated resource IDs.
+
+
+
+
+                          Added dashboard endpoint requests and assertions for status codes, JSON
+    3        18-02-2026                                                                                      Completed
+                          structure, and required response fields.
+
+
+
+
+                          Implemented pre-request scripts and data chaining for dependent API calls in the
+    4        19-02-2026                                                                                      Completed
+                          collection.
+
+
+
+
+                          Ran the initial Newman smoke suite, analysed failures, and corrected
+    5        20-02-2026                                                                                      Completed
+                          environment and assertion issues.
+
+
+
+
+    6        21-02-2026   Weekly off - Saturday.                                                             Weekly off
+
+
+
+
+    7        22-02-2026   Weekly off - Sunday.                                                               Weekly off
+
+
+
+Summary of the work done in the week:
+Started Postman/Newman automation around working day 20 and built the reusable environment and initial dashboard
+checks.
+
+
+
+
+Challenges faced during the work:
+Managing authentication, workspace-specific identifiers, and chained resource creation without hard-coded test data.
+References:
+Postman Learning Center; Newman documentation; internal API specifications.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                          Signature of the guide
+                                                    Week No. 6
+   Sl.
+                                                   Details of work carried out                               Comments
+  No.          Date
+
+
+    1        23-02-2026   Automated chart creation and configuration flows with reusable request payloads.   Completed
+
+
+
+
+                          Added chart-execution assertions for common chart types and response-schema
+    2        24-02-2026                                                                                      Completed
+                          validation.
+
+
+
+
+                          Parameterized test inputs to cover different dimensions, measures, and
+    3        25-02-2026                                                                                      Completed
+                          workspace configurations.
+
+
+
+
+                          Reproduced and fixed a backend issue uncovered by an automated chart
+    4        26-02-2026                                                                                      Completed
+                          scenario.
+
+
+
+
+                          Ran the chart regression folder in Newman and addressed code-review and test-
+    5        27-02-2026                                                                                      Completed
+                          review feedback.
+
+
+
+
+    6        28-02-2026   Weekly off - Saturday.                                                             Weekly off
+
+
+
+
+    7        01-03-2026   Weekly off - Sunday.                                                               Weekly off
+
+
+
+Summary of the work done in the week:
+Expanded automation to chart creation, configuration, execution, parameterized inputs, and regression execution.
+
+
+
+
+Challenges faced during the work:
+Handling different response structures across chart types while keeping assertions reusable.
+References:
+Postman scripting documentation; Analytics chart API specifications.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                   Signature of the guide
+                                                   Week No. 7
+   Sl.
+                                                  Details of work carried out                                Comments
+  No.          Date
+
+
+                         Automated SQL-generation and validation endpoint flows for representative
+    1       02-03-2026                                                                                       Completed
+                         analytics configurations.
+
+
+
+
+                         Added assertions for generated query structure, aggregation clauses, and
+    2       03-03-2026                                                                                       Completed
+                         expected validation responses.
+
+
+
+
+                         Expanded grouped-filter coverage for nested AND/OR combinations and multiple
+    3       04-03-2026                                                                                       Completed
+                         operators.
+
+
+
+
+                         Added date-filter, invalid-operator, missing-field, and other negative validation
+    4       05-03-2026                                                                                       Completed
+                         cases.
+
+
+
+
+                         Cleaned the Postman folder structure and documented how to execute the
+    5       06-03-2026                                                                                       Completed
+                         SQL/filter tests with Newman.
+
+
+
+
+    6       07-03-2026   Weekly off - Saturday.                                                              Weekly off
+
+
+
+
+    7       08-03-2026   Weekly off - Sunday.                                                                Weekly off
+
+
+
+Summary of the work done in the week:
+Automated SQL validation, grouped filters, operator/date cases, and negative scenarios; organized Newman execution.
+
+
+
+
+Challenges faced during the work:
+Testing generated SQL reliably without making assertions too dependent on one workspace schema.
+References:
+ClickHouse SQL reference; Postman test-script documentation.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                Signature of the guide
+                                                   Week No. 8
+   Sl.
+                                                  Details of work carried out                          Comments
+  No.          Date
+
+
+    1       09-03-2026   Automated dashboard update, configuration retrieval, and deletion flows.      Completed
+
+
+
+
+                         Added multi-chart dashboard-execution scenarios and validated combined
+    2       10-03-2026                                                                                 Completed
+                         response structures.
+
+
+
+
+                         Covered empty-data, missing-configuration, and error-response behaviour for
+    3       11-03-2026                                                                                 Completed
+                         dashboard APIs.
+
+
+
+
+                         Reproduced and fixed a dashboard execution issue discovered during chained
+    4       12-03-2026                                                                                 Completed
+                         automation runs.
+
+
+
+
+                         Completed a full dashboard-folder regression run and submitted the related
+    5       13-03-2026                                                                                 Completed
+                         changes for review.
+
+
+
+
+    6       14-03-2026   Weekly off - Saturday.                                                        Weekly off
+
+
+
+
+    7       15-03-2026   Weekly off - Sunday.                                                          Weekly off
+
+
+
+Summary of the work done in the week:
+Completed dashboard CRUD/execution regression flows and fixed an issue discovered through chained automation.
+
+
+
+
+Challenges faced during the work:
+Maintaining state and cleanup across dependent dashboard and chart requests.
+References:
+REST API practices; Postman collection-runner documentation; internal API specs.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                               Signature of the guide
+                                                   Week No. 9
+   Sl.
+                                                 Details of work carried out                                Comments
+  No.          Date
+
+
+                          Analysed pivot-table API flow and the backend transformation of dynamic rows
+    1       16-03-2026                                                                                       Completed
+                          and columns.
+
+
+
+
+                          Added pivot-table automation for row/column configuration and normalized result
+    2       17-03-2026                                                                                       Completed
+                          structures.
+
+
+
+
+                          Implemented assertions for dynamic headers, values, empty cells, and response
+    3       18-03-2026                                                                                       Completed
+                          consistency.
+
+
+
+
+    4       19-03-2026    Public holiday - Ugadi Festival.                                                  Public holiday
+
+
+
+
+                          Started funnel-chart automation with reusable stage configuration and ordering
+    5       20-03-2026                                                                                       Completed
+                          checks.
+
+
+
+
+    6       21-03-2026    Public holiday - Khutub-E-Ramzan (also weekly off).                               Public holiday
+
+
+
+
+    7       22-03-2026    Weekly off - Sunday.                                                               Weekly off
+
+
+
+Summary of the work done in the week:
+Added pivot-table coverage and began funnel-chart automation while working around a holiday-shortened week.
+
+
+
+
+Challenges faced during the work:
+Validating dynamic two-dimensional outputs and stage configurations with variable response shapes.
+References:
+Postman assertion documentation; internal pivot and funnel specifications.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                         Signature of the guide
+                                                    Week No. 10
+   Sl.
+                                                    Details of work carried out                                Comments
+  No.           Date
+
+
+                           Added funnel stage-output assertions and validated stage ordering across
+    1        23-03-2026                                                                                        Completed
+                           representative configurations.
+
+
+
+
+    2        24-03-2026    Extended regression coverage for legacy filters and grouped-filter compatibility.   Completed
+
+
+
+
+                           Added calculated-field and window-function SQL scenarios to the validation
+    3        25-03-2026                                                                                        Completed
+                           collection.
+
+
+
+
+                           Expanded negative tests for malformed payloads, missing configuration, and
+    4        26-03-2026                                                                                        Completed
+                           expected error handling.
+
+
+
+
+                           Ran the combined Newman regression suite and corrected unstable assertions
+    5        27-03-2026                                                                                        Completed
+                           and stale test data.
+
+
+
+
+    6        28-03-2026    Weekly off - Saturday.                                                              Weekly off
+
+
+
+
+    7        29-03-2026    Weekly off - Sunday.                                                                Weekly off
+
+
+
+Summary of the work done in the week:
+Expanded funnel, filter, calculated-field, window-function, and negative regression coverage.
+
+
+
+
+Challenges faced during the work:
+Separating real backend regressions from stale data and brittle assertions in a large collection.
+References:
+Newman CLI documentation; ClickHouse window-function reference.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                Signature of the guide
+                                                   Week No. 11
+   Sl.
+                                                   Details of work carried out                          Comments
+  No.          Date
+
+
+                          Reviewed automation coverage against the planned Analytics deliverables and
+    1        30-03-2026                                                                                  Completed
+                          identified remaining endpoint gaps.
+
+
+
+
+    2        31-03-2026   Public holiday - Mahaveera Jayanthi.                                          Public holiday
+
+
+
+
+                          Expanded dashboard and chart regression scenarios for previously fixed
+    3        01-04-2026                                                                                  Completed
+                          production issues.
+
+
+
+
+                          Corrected failing tests caused by outdated assumptions and verified whether
+    4        02-04-2026                                                                                  Completed
+                          failures represented test or backend defects.
+
+
+
+
+    5        03-04-2026   Public holiday - Good Friday.                                                 Public holiday
+
+
+
+
+    6        04-04-2026   Weekly off - Saturday.                                                         Weekly off
+
+
+
+
+    7        05-04-2026   Weekly off - Sunday.                                                           Weekly off
+
+
+
+Summary of the work done in the week:
+Audited remaining coverage gaps and strengthened regression scenarios for previously fixed issues.
+
+
+
+
+Challenges faced during the work:
+Completing meaningful work in a short week with two public holidays and limited execution windows.
+References:
+Automation coverage checklist; internal defect and regression records.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                     Signature of the guide
+                                                   Week No. 12
+   Sl.
+                                                   Details of work carried out                               Comments
+  No.          Date
+
+
+                          Reproduced a production issue involving grouped-filter condition ordering in
+    1        06-04-2026                                                                                      Completed
+                          generated SQL.
+
+
+
+
+                          Implemented a focused Go fix to preserve logical grouping and operator
+    2        07-04-2026                                                                                      Completed
+                          precedence.
+
+
+
+
+                          Validated the corrected query and result set in ClickHouse across representative
+    3        08-04-2026                                                                                      Completed
+                          configurations.
+
+
+
+
+                          Added regression tests that reproduce the original grouped-filter failure and
+    4        09-04-2026                                                                                      Completed
+                          protect the fix.
+
+
+
+
+                          Addressed review feedback, reran the affected Newman folders, and verified the
+    5        10-04-2026                                                                                      Completed
+                          merged change.
+
+
+
+
+    6        11-04-2026   Weekly off - Saturday.                                                             Weekly off
+
+
+
+
+    7        12-04-2026   Weekly off - Sunday.                                                               Weekly off
+
+
+
+Summary of the work done in the week:
+Reproduced and fixed grouped-filter operator-precedence behaviour and protected it with regression tests.
+
+
+
+
+Challenges faced during the work:
+Preserving logical grouping in generated SQL while avoiding unrelated query changes.
+References:
+Go testing documentation; ClickHouse logical-operator reference.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                Signature of the guide
+                                                   Week No. 13
+   Sl.
+                                                   Details of work carried out                               Comments
+  No.          Date
+
+
+                          Investigated pivot-table transformation edge cases involving dynamic columns
+    1       13-04-2026                                                                                        Completed
+                          and missing values.
+
+
+
+
+    2       14-04-2026    Public holiday - Dr. B. R. Ambedkar Jayanthi.                                      Public holiday
+
+
+
+
+    3       15-04-2026    Implemented a focused fix for normalized pivot-table row and column output.         Completed
+
+
+
+
+    4       16-04-2026    Expanded pivot-table automation to cover the corrected transformation behaviour.    Completed
+
+
+
+
+    5       17-04-2026    Ran pivot and chart regressions, resolved failures, and completed code review.      Completed
+
+
+
+
+    6       18-04-2026    Weekly off - Saturday.                                                              Weekly off
+
+
+
+
+    7       19-04-2026    Weekly off - Sunday.                                                                Weekly off
+
+
+
+Summary of the work done in the week:
+Corrected pivot-table normalization edge cases and expanded the related automation suite.
+
+
+
+
+Challenges faced during the work:
+Handling dynamic columns, missing values, and consistent response formatting.
+References:
+Go documentation; Postman response-validation documentation.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                Signature of the guide
+                                                   Week No. 14
+   Sl.
+                                                   Details of work carried out                                Comments
+  No.          Date
+
+
+    1       20-04-2026    Public holiday - Basava Jayanthi / Akshaya Tritiya.                                 Public holiday
+
+
+
+
+    2       21-04-2026    Traced funnel-chart query generation and stage-by-stage aggregation behaviour.       Completed
+
+
+
+
+                          Implemented a correction for stage-specific SQL construction and result
+    3       22-04-2026                                                                                         Completed
+                          aggregation.
+
+
+
+
+                          Added automation for funnel stage configuration, ordering, and stage-level output
+    4       23-04-2026                                                                                         Completed
+                          values.
+
+
+
+
+                          Completed the funnel regression suite and verified the fix against representative
+    5       24-04-2026                                                                                         Completed
+                          workspaces.
+
+
+
+
+    6       25-04-2026    Weekly off - Saturday.                                                               Weekly off
+
+
+
+
+    7       26-04-2026    Weekly off - Sunday.                                                                 Weekly off
+
+
+
+Summary of the work done in the week:
+Corrected funnel stage query/aggregation behaviour and added stage-level regression coverage.
+
+
+
+
+Challenges faced during the work:
+Building accurate stage-specific SQL while maintaining ordering and workspace scoping.
+References:
+ClickHouse aggregation documentation; internal funnel API specification.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                       Signature of the guide
+                                                   Week No. 15
+   Sl.
+                                                   Details of work carried out                             Comments
+  No.          Date
+
+
+                          Added dashboard execution stability cases covering larger configurations and
+    1        27-04-2026                                                                                     Completed
+                          repeated runs.
+
+
+
+
+                          Strengthened API assertions for both successful responses and expected
+    2        28-04-2026                                                                                     Completed
+                          validation errors.
+
+
+
+
+                          Reviewed endpoint coverage and closed remaining gaps across dashboards,
+    3        29-04-2026                                                                                     Completed
+                          charts, SQL, and filters.
+
+
+
+
+                          Executed the combined Newman suite and triaged cross-folder failures caused by
+    4        30-04-2026                                                                                     Completed
+                          shared state or test data.
+
+
+
+
+    5        01-05-2026   Public holiday - May Day.                                                        Public holiday
+
+
+
+
+    6        02-05-2026   Weekly off - Saturday.                                                            Weekly off
+
+
+
+
+    7        03-05-2026   Weekly off - Sunday.                                                              Weekly off
+
+
+
+Summary of the work done in the week:
+Improved dashboard stability tests, strengthened API assertions, and closed remaining endpoint coverage gaps.
+
+
+
+
+Challenges faced during the work:
+Triaging failures caused by shared state when running several folders together.
+References:
+Newman collection-run documentation; internal regression checklist.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                  Signature of the guide
+                                                   Week No. 16
+   Sl.
+                                                   Details of work carried out                              Comments
+  No.          Date
+
+
+                          Executed the full Analytics Postman collection through Newman and recorded the
+    1        04-05-2026                                                                                       Completed
+                          remaining failures.
+
+
+
+
+                          Improved environment portability by removing hard-coded values and
+    2        05-05-2026                                                                                       Completed
+                          consolidating reusable variables.
+
+
+
+
+                          Corrected stale-data and dynamic-ID issues in chained tests across
+    3        06-05-2026                                                                                       Completed
+                          environments.
+
+
+
+
+                          Reran the suite repeatedly and stabilized flaky assertions and setup
+    4        07-05-2026                                                                                       Completed
+                          dependencies.
+
+
+
+
+                          Documented the regression procedure, environment requirements, and failure-
+    5        08-05-2026                                                                                       Completed
+                          review workflow.
+
+
+
+
+    6        09-05-2026   Weekly off - Saturday.                                                              Weekly off
+
+
+
+
+    7        10-05-2026   Weekly off - Sunday.                                                                Weekly off
+
+
+
+Summary of the work done in the week:
+Stabilized the full Analytics regression suite, improved environment portability, and documented execution procedures.
+
+
+
+
+Challenges faced during the work:
+Reducing flaky failures caused by data dependencies, dynamic IDs, and environment differences.
+References:
+Newman CLI and reporter documentation; internal environment setup notes.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                       Signature of the guide
+                                                   Week No. 17
+   Sl.
+                                                   Details of work carried out                              Comments
+  No.          Date
+
+
+                          Reviewed all 24 planned internship deliverables and confirmed completion
+    1        11-05-2026                                                                                      Completed
+                          evidence for each item.
+
+
+
+
+                          Completed remaining small production fixes and feature-improvement tasks in the
+    2        12-05-2026                                                                                      Completed
+                          Analytics module.
+
+
+
+
+                          Closed code-review feedback and verified that final changes were merged and
+    3        13-05-2026                                                                                      Completed
+                          regression-tested.
+
+
+
+
+                          Confirmed the completed planned automation scope and the final suite of more
+    4        14-05-2026                                                                                      Completed
+                          than 6,400 API tests.
+
+
+
+
+                          Prepared technical handover notes and final-report evidence for backend fixes,
+    5        15-05-2026                                                                                      Completed
+                          automation, and results.
+
+
+
+
+    6        16-05-2026   Weekly off - Saturday.                                                             Weekly off
+
+
+
+
+    7        17-05-2026   Weekly off - Sunday.                                                               Weekly off
+
+
+
+Summary of the work done in the week:
+Completed planned deliverables, final fixes, reviews, coverage confirmation, and technical handover preparation.
+
+
+
+
+Challenges faced during the work:
+Reconciling code, test, and documentation evidence across all completed deliverables.
+References:
+Git and Jenkins documentation; final deliverable tracker; internal review records.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                                 Signature of the guide
+                                                 Week No. 18
+   Sl.
+                                                 Details of work carried out                             Comments
+  No.           Date
+
+
+                           Performed the final end-to-end Newman regression run, reviewed results, and
+    1        18-05-2026                                                                                      Completed
+                           completed collection/documentation cleanup.
+
+
+
+
+                           Completed the internship handover, summarized deliverables and known test-
+    2        19-05-2026                                                                                      Completed
+                           data dependencies, and closed the four-month engagement.
+
+
+
+
+    3        20-05-2026    Not applicable - internship completed on 19-05-2026.                                N/A
+
+
+
+
+    4        21-05-2026    Not applicable - internship completed on 19-05-2026.                                N/A
+
+
+
+
+    5        22-05-2026    Not applicable - internship completed on 19-05-2026.                                N/A
+
+
+
+
+    6        23-05-2026    Not applicable - internship completed on 19-05-2026.                                N/A
+
+
+
+
+    7        24-05-2026    Not applicable - internship completed on 19-05-2026.                                N/A
+
+
+
+Summary of the work done in the week:
+Completed the final regression run, documentation cleanup, handover, and internship closure on 19-05-2026.
+
+
+
+
+Challenges faced during the work:
+Finalizing reproducible handover material while omitting confidential implementation details.
+References:
+Final project report; internal handover notes; Newman run results.
+
+
+
+
+Remarks:
+Completed work recorded for the week; pending guide verification.
+
+
+
+
+Suggestions by the guide:
+
+
+
+
+Signature of Student                                                 Signature of the guide
+

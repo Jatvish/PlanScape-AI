@@ -1,0 +1,215 @@
+# PlanScape AI — Architecture
+
+## High-Level Pipeline
+
+```text
+Upload PNG/JPG/PDF
+        |
+        v
+Plan Ingestion + PDF Rasterization
+        |
+        v
+Conservative PDFium/Pillow Preprocessing
+        |
+        v
+Per-page Vision Interpretation
+        |
+        v
+ArchitecturalEvidence JSON + Uncertainty
+        |
+        v
+Evidence Validation / Visible-Evidence Benchmark
+        |
+        |  Phase 4A ends here
+        v
+Deterministic Evidence Reconciliation
+        |
+        v
+ReconstructionProposal 1.0 + Diagnostics + Provenance
+        |
+        v
+Separate Human Review Overlay
+        |
+        v
+Guarded Promotion (zero blockers + explicit acceptance)
+        |
+        v
+New Normalized FloorPlan Candidate + Manifest
+        |
+        v
+FloorPlan Schema Validation
+        |
+        v
+Geometry Validation / Diagnostics
+        |
+        v
+Deterministic Geometry Engine
+        |
+        v
+React Three Fiber Scene
+        |
+        +--> Debug / Overview Mode
+        |
+        +--> First-Person Walkthrough + Physics
+```
+
+## Recommended Stack
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Three.js
+- `@react-three/fiber`
+- `@react-three/drei`
+- `@react-three/rapier`
+- Zod for client-side runtime validation where useful
+
+### Backend
+- Python 3.12+
+- FastAPI
+- Pydantic
+- Pillow
+- PDFium through `pypdfium2` for in-process ordered multi-page rasterization
+- OpenAI API for vision interpretation and structured output
+
+### Testing
+- Vitest for TypeScript units
+- React Testing Library only for UI behavior that benefits from DOM tests
+- Pytest for backend/schema/validation tests
+- Geometry math tested outside the React rendering tree where possible
+
+## Suggested Repository Layout
+
+```text
+planscape-ai/
+  AGENTS.md
+  PROJECT_SPEC.md
+  ARCHITECTURE.md
+  FLOOR_PLAN_SCHEMA.md
+  IMPLEMENTATION_PLAN.md
+  TESTING_STRATEGY.md
+  README.md
+  CODEX_FIRST_PROMPT.txt
+
+  apps/
+    web/
+      src/
+        app/
+        components/
+        scene/
+        controls/
+        debug/
+        domain/
+        fixtures/
+        geometry/
+        validation/
+    api/
+      app/
+        api/
+        domain/
+        ingestion/
+        preprocessing/
+        interpretation/
+        validation/
+        services/
+      tests/
+
+  packages/
+    # Optional later if shared generated schema/types justify a package.
+```
+
+Do not force a monorepo tool unless it provides clear value. A simple npm workspace is acceptable if needed.
+
+## Domain Boundaries
+
+### Ingestion
+Accepts source files. Produces normalized page images and metadata. It knows nothing about Three.js.
+
+### Preprocessing
+Phase 4A performs reliable EXIF orientation normalization, RGB/PNG normalization, and aspect-preserving downscaling only when required. It records original and processed dimensions and retains original representations in request memory. Thresholding, cropping, deskewing, and contrast changes are deferred until an evidence-backed need justifies them.
+
+### Interpretation
+Uses vision/model reasoning to produce strict source-visible `ArchitecturalEvidence` plus confidence, evidence basis, and uncertainty metadata. Phase 4A never produces final global coordinates, walls, room polygons, parent-wall assignments, or a normalized `FloorPlan`.
+
+### Schema Validation
+Pydantic validates the versioned evidence boundary, ranges, enums, per-page IDs, and page-local references. A separate strict `ReconstructionProposal 1.0` boundary carries unresolved/alternative values, explicit spatial constraints, diagnostics, and field provenance; it is deliberately not the final `FloorPlan` schema. `ReconstructionReview 1.0` is a separate overlay. Guarded promotion validates the effective reviewed values and creates a new `FloorPlan` candidate plus manifest without mutating evidence, proposal, Sample, or Golden.
+
+### Reconstruction and Review
+Phase 4B reconstruction is deterministic Python code. It reconciles explicit metric units, normalizes identities conservatively, retains repeated generic labels as distinct candidates, reconciles unordered dimension pairs, and selects an anchor by confidence, evidence availability, area, adjacency degree, and image centrality. It uses normalized image regions only with documented room-dimension scale constraints; raw pixels are never claimed to be globally exact millimetres.
+
+Placed Phase 4B rooms are rectangles. Every dimension and placement field has independent provenance. Explicit constraints represent dimensions, adjacency/opening relationships, relative ordering, and non-overlap. Ambiguous adjacent rooms receive deterministic alternatives; unsupported rooms and circulation candidates remain unresolved.
+
+Canonical walls derive from room boundaries. One shared physical span is emitted once, exterior remainders are segmented around it, and estimated wall defaults are marked rather than presented as source evidence. Opening candidates retain code/kind and associated-room evidence, rank parent walls deterministically, and leave numeric fields null unless evidence or human review supplies them. The reconciler does not import or load the Golden reconstruction benchmark.
+
+The review service applies decisions ephemerally for validation and promotion. Acceptance, candidate rejection, numeric override, alternative selection, unresolved marking, and estimate acceptance are modeled decisions. When imported evidence has dimensions but no defensible global placement, the local spatial-review UI lets a human calibrate a blueprint image with one known distance and record axis-aligned room `xMm`, `yMm`, and `rotationDegrees` overrides. The source image stays in the browser; only review decisions cross the API boundary. The backend validates completeness, allowed rotations, overlap, and derived walls before preview or promotion. The original proposal is never edited. Required entities cannot be silently rejected to force promotion.
+
+### Geometry Validation
+Checks domain constraints: zero-length walls, malformed polygons, disconnected references, overlapping openings, opening offsets, impossible dimensions, and similar issues.
+
+### Geometry Engine
+Pure or near-pure TypeScript functions transform validated domain objects into render-ready geometric parameters. React components consume those outputs. Geometry should not depend on AI responses.
+
+Structural wall apertures use one pure geometry-boundary descriptor for `door`, `window`, and `vent`. Normalized domain collections remain distinct for semantics, while the segmenter combines them, validates global identifiers and wall references, sorts by wall offset and ID, and derives deterministic full-height side, lower-sill, and upper-header boxes. No CSG is used. Phase 3A rejects all horizontal opening overlap on one wall, including vertically disjoint overlap.
+
+`segmentFloorPlanWalls` is the only structural subtraction boundary. Its `wallLayout.solids` array is passed unchanged to both visible wall meshes and fixed Rapier cuboid colliders. Doorway transforms are a door-only subset used for floor thresholds; windows and vents never create thresholds.
+
+Phase 3B adds a separate pure presentation derivation after structural segmentation:
+
+```text
+accepted opening transforms -> architectural assembly descriptors -> visual meshes only
+explicit exposed-edge inventory -> safety descriptor -> visual rails + fixed Rapier boundary collider
+```
+
+Window frames/glazing, vent grilles, static hinged leaves, and static sliding panels never alter `wallLayout.solids` and receive no independent colliders. The four Golden safety barriers are the sole Phase 3B collision addition; each follows one explicitly classified exposed edge and is derived from the same descriptor as its visible railing. Access-bearing and building-connected edges are excluded before descriptor generation.
+
+### Renderer
+Displays geometry, materials, cameras, lights, debug layers, and UI. A safe Phase 4B preview adapter creates an overview-only `FloorPlan` subset from finite resolved entities. For a human spatial review, the backend derives the preview and promoted candidate from the same effective review decisions and wall generator, preventing preview/promotion geometry drift. Rectangular `roomAdditions` and wall-relative `openingAdditions` remain explicit review data rather than extracted evidence. Accepted openings enter the canonical FloorPlan arrays, which guarantees renderer/collider parity through the existing shared wall segmentation. Only the promoted candidate enters the normal plan selector. Candidate first-person mode requires at least one validated structural door and a runtime spatial spawn that passes floor containment and wall-clearance validation. Exterior-edge and railing semantics remain outside this rectangular review boundary.
+
+### Physics / Walkthrough
+Controls player capsule/body, gravity, collision, spawn location, mouse look, and movement.
+
+## Coordinate System
+Define and document this once in code.
+
+Recommended:
+- Floor-plan point `[x, y]` is measured in millimetres.
+- `x` maps to Three.js world X.
+- floor-plan `y` maps to Three.js world Z.
+- elevation maps to Three.js world Y.
+- 1000 mm maps to 1 world unit.
+
+Wall segment from `(x1, y1)` to `(x2, y2)`:
+- midpoint determines world position
+- Euclidean segment length determines wall length
+- wall height and thickness convert from mm to metres
+- `atan2(dy, dx)` determines Y-axis rotation with a documented base-box orientation
+
+## AI Integration Principle
+Use a vision-capable OpenAI model with schema-constrained structured output. The model returns architectural evidence and uncertainty, not authoritative geometry. Never execute arbitrary model-generated code.
+
+Phase 4A calls the Responses API through one `VisionProvider` adapter. Each page is extracted independently into `PageEvidencePayload`; deterministic code namespaces IDs, retains uncertain duplicates as separate records, selects the highest-confidence unit candidate, and emits merge warnings. The OpenAI adapter uses image input, Pydantic structured parsing, environment-provided credentials, and `store=False`. The deterministic mock adapter is the default for tests and local offline work.
+
+The extraction prompt distinguishes `VISIBLE_TEXT`, `VISIBLE_SYMBOL`, and `VISIBLE_GEOMETRY` from `INFERRED_RELATIONSHIP`. It explicitly forbids global coordinates, walls, room polygons, normalized `FloorPlan` output, and dimensions inferred from schedule codes. Unknown or ambiguous evidence is valid output.
+
+Use a staged strategy later:
+1. detect plan-level metadata and scale evidence
+2. identify rooms and dimension annotations
+3. identify wall centerlines/boundaries
+4. identify doors/windows/openings
+5. reconcile relationships and references
+6. validate and request targeted correction/re-extraction for invalid regions
+
+One-shot extraction may be implemented as an MVP experiment, but the architecture must not assume it is always reliable.
+
+## Manual evidence branch
+
+The primary concierge branch joins the pipeline at the same validated evidence boundary as automated providers:
+
+`Customer plan -> operator-rendered page images -> separate AI chat -> SimpleArchitecturalEvidence JSON -> strict simple validation -> deterministic canonical mapper -> unchanged ArchitecturalEvidence 1.0 validation -> existing evidence review -> existing ReconstructionProposal/Review -> promoted FloorPlan candidate`
+
+`SimpleArchitecturalEvidence` is an external observation contract. It has source/unit observations, raw room labels and printed dimensions, door/sliding-door/window/vent observations, label-based adjacency candidates, annotations, and warnings. It intentionally has no canonical IDs, confidence, page indices/regions, evidence basis, normalization, duplicate tracking, provider metadata, merge strategy, or timestamps.
+
+The mapper generates stable order-based IDs, assigns documented conservative confidence defaults, sets `manual_json` provenance, fills canonical empty/null fields, and creates one explicitly marked placeholder source page because `ArchitecturalEvidence 1.0` requires page metadata. Exact room-label references are resolved only when unique; missing or repeated labels produce warnings and are never guessed. A narrow deterministic parser may convert explicit feet/inches strings into numeric source-unit values while preserving the raw text; it supports Unicode/ASCII primes, `x`/`X`/`×`, and visible quarter/half/three-quarter-inch fractions. The mapper never estimates scale, placement, or geometry. Mapping is deterministic except for its recorded import timestamp.
+
+The compact 40–80 line operator prompt describes the simple field names and includes one concise shape example. It does not export a Pydantic or JSON Schema. The exact raw string, original/normalized/canonical SHA-256 values, applied lexical-repair identifiers, mapped canonical evidence, and import metadata remain separate from later proposal and review objects. **Import Internal ArchitecturalEvidence (Advanced)** preserves the former direct canonical boundary. Mock, OpenAI, Gemini, and local Qwen retain their existing provider architecture and automated extraction route.

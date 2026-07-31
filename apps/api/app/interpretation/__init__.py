@@ -1,0 +1,1 @@
+"""Architectural evidence extraction orchestration."""

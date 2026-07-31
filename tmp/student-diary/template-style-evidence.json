@@ -1,0 +1,160 @@
+{
+  "input": "C:\\Users\\jatvi\\Downloads\\STUDENT PROJECT DIARY-UG_ 2026.docx",
+  "fonts_by_char_count": {
+    "Arial": 1265
+  },
+  "direct_run_formatting_runs": 324,
+  "direct_paragraph_formatting_paragraphs": 166,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 2,
+      "text": "SCHOOL OF COMPUTER ENGINEERING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 3,
+      "text": " Branch Name",
+      "style": "Normal"
+    },
+    {
+      "para_index": 7,
+      "text": "TITLE",
+      "style": "Normal"
+    },
+    {
+      "para_index": 13,
+      "text": "NAME OF THE STUDENT",
+      "style": "Normal"
+    },
+    {
+      "para_index": 14,
+      "text": "REG NO",
+      "style": "Normal"
+    },
+    {
+      "para_index": 21,
+      "text": "GUIDE NAME",
+      "style": "Normal"
+    },
+    {
+      "para_index": 25,
+      "text": "SCHOOL OF COMPUTER ENGINEERING ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 36,
+      "text": "ABSTRACT",
+      "style": "Normal"
+    },
+    {
+      "para_index": 44,
+      "text": "OBJECTIVES",
+      "style": "Normal"
+    },
+    {
+      "para_index": 62,
+      "text": "Project Details",
+      "style": "Normal"
+    },
+    {
+      "para_index": 86,
+      "text": "Student Name\u00a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 121,
+      "text": "Project Title\u00a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 161,
+      "text": "Organization Name\u00a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 202,
+      "text": "Supervisor Name\u00a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 244,
+      "text": "Faculty Name\u00a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 267,
+      "text": "Date",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 268,
+      "text": "Details of work carried out",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 269,
+      "text": "Comments",
+      "style": "Table Paragraph"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "SCHOOL OF COMPUTER ENGINEERING",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": " Branch Name",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "text": "TITLE",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 2,
+        "run_text": "SCHOOL OF COMPUTER ENGINEERING",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": " ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Branch Name",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "run_text": "TITLE",
+        "style": "Normal"
+      },
+      {
+        "para_index": 9,
+        "run_text": "Biweekly",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

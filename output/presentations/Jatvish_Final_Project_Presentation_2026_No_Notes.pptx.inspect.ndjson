@@ -1,0 +1,333 @@
+{"kind":"deck","id":"pr/2rfiiy","name":"Deck"}
+{"kind":"layout","layoutId":"dceb536c-a2fb-46a7-bfe5-c55af9b1e1a0","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"e52a41e1-d0d7-415b-acd3-0d8ff55adebd","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/jqy5c0","slide":1,"title":"Development and Feature Engineering in the","textShapes":11}
+{"kind":"shape","id":"sh/q5krq10b","slide":1,"name":"title-shadow","bbox":[66,95,828,78]}
+{"kind":"shape","id":"sh/dsbalgzm","slide":1,"name":"title-surface","bbox":[62,87,828,78]}
+{"kind":"textbox","id":"sh/c729sbih","slide":1,"name":"project-title","text":"Development and Feature Engineering in the\nAnalytics Module of a CRM SaaS","textPreview":"Development and Feature Engineering in the | Analytics Module of a CRM SaaS","textChars":73,"textLines":2,"bbox":[82,93,788,63]}
+{"kind":"textbox","id":"sh/zudsn6hs","slide":1,"name":"presentation-type","text":"Project Work / Practice School Final Presentation","textPreview":"Project Work / Practice School Final Presentation","textChars":49,"textLines":1,"bbox":[150,181,660,34]}
+{"kind":"textbox","id":"sh/ytkru107","slide":1,"name":"student-name","text":"Yechuri Venkata Siva Sai Jatvish","textPreview":"Yechuri Venkata Siva Sai Jatvish","textChars":32,"textLines":1,"bbox":[270,235,420,30]}
+{"kind":"textbox","id":"sh/lwvapgzy","slide":1,"name":"registration","text":"Registration Number: 220905246","textPreview":"Registration Number: 220905246","textChars":30,"textLines":1,"bbox":[295,268,370,28]}
+{"kind":"textbox","id":"sh/0vm9wbid","slide":1,"name":"branch","text":"Computer Science & Engineering","textPreview":"Computer Science & Engineering","textChars":30,"textLines":1,"bbox":[295,299,370,28]}
+{"kind":"textbox","id":"sh/fy98bm1o","slide":1,"name":"guidance-label","text":"Under the guidance of","textPreview":"Under the guidance of","textChars":21,"textLines":1,"bbox":[330,360,300,30]}
+{"kind":"textbox","id":"sh/ex0rih03","slide":1,"name":"internal-guide","text":"Internal Guide\nDr. Ramakrishna M\nAssociate Professor\nSchool of Computer Engineering\nMIT Manipal","textPreview":"Internal Guide | Dr. Ramakrishna M | Associate Professor | School of Computer Engineering | MIT Manipal","textChars":95,"textLines":5,"bbox":[70,414,330,112]}
+{"kind":"textbox","id":"sh/836tkbed","slide":1,"name":"external-guide","text":"External Guide\nRohith Boppey\nSDE-2, Engineering Department\nSuperAGI\nKoramangala, Bengaluru","textPreview":"External Guide | Rohith Boppey | SDE-2, Engineering Department | SuperAGI | Koramangala, Bengaluru","textChars":90,"textLines":5,"bbox":[560,414,330,112]}
+{"kind":"textbox","id":"sh/94fadgvy","slide":1,"name":"date","text":"July 2026","textPreview":"July 2026","textChars":9,"textLines":1,"bbox":[360,565,240,28]}
+{"kind":"shape","id":"sh/m14bi1w7","slide":1,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/n2dsb6ds","slide":1,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/w76tobe9","slide":1,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/x8fuhgvu","slide":1,"name":"footer-page","text":"1 / 16","textPreview":"1 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"image","id":"im/h4vmdcnu","slide":1,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/jqy5c0","slide":1,"text":""}
+{"kind":"slide","id":"sl/osdqhw","slide":2,"title":"Presentation Outline","textShapes":19}
+{"kind":"shape","id":"sh/6pk36dsz","slide":2,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/tsv21sbq","slide":2,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/srml8na5","slide":2,"name":"slide-title","text":"Presentation Outline","textPreview":"Presentation Outline","textChars":20,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/jmtkvyto","slide":2,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/ilk32ts3","slide":2,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/5ob2x8be","slide":2,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/4n2l43at","slide":2,"name":"footer-page","text":"2 / 16","textPreview":"2 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/ux03ytcr","slide":2,"name":"number-1","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[100,133,29,29]}
+{"kind":"textbox","id":"sh/4ni5o3y1","slide":2,"name":"numbered-item-1","text":"Introduction\n","textPreview":"Introduction |","textChars":13,"textLines":2,"bbox":[138,130,302,64]}
+{"kind":"textbox","id":"sh/5ormh8fm","slide":2,"name":"number-2","text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[100,233,29,29]}
+{"kind":"textbox","id":"sh/il0nmdgv","slide":2,"name":"numbered-item-2","text":"Literature Survey / Background Theory\n","textPreview":"Literature Survey / Background Theory |","textChars":38,"textLines":2,"bbox":[138,230,302,64]}
+{"kind":"textbox","id":"sh/jm94fyxg","slide":2,"name":"number-3","text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[100,333,29,29]}
+{"kind":"textbox","id":"sh/wji5k3yp","slide":2,"name":"numbered-item-3","text":"Problem Definition\n","textPreview":"Problem Definition |","textChars":19,"textLines":2,"bbox":[138,330,302,64]}
+{"kind":"textbox","id":"sh/hkrmd8fa","slide":2,"name":"number-4","text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[100,433,29,29]}
+{"kind":"textbox","id":"sh/uxg3itgz","slide":2,"name":"numbered-item-4","text":"Objectives\n","textPreview":"Objectives |","textChars":11,"textLines":2,"bbox":[138,430,302,64]}
+{"kind":"textbox","id":"sh/vip4byx4","slide":2,"name":"number-5","text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[520,133,29,29]}
+{"kind":"textbox","id":"sh/gf25wny9","slide":2,"name":"numbered-item-5","text":"Methodology\n","textPreview":"Methodology |","textChars":12,"textLines":2,"bbox":[558,130,302,64]}
+{"kind":"textbox","id":"sh/1gbmpsfu","slide":2,"name":"number-6","text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[520,233,29,29]}
+{"kind":"textbox","id":"sh/pcrm9s7y","slide":2,"name":"numbered-item-6","text":"Result Analysis\n","textPreview":"Result Analysis |","textChars":16,"textLines":2,"bbox":[558,230,302,64]}
+{"kind":"textbox","id":"sh/oby50nqd","slide":2,"name":"number-7","text":"7","textPreview":"7","textChars":1,"textLines":1,"bbox":[520,333,29,29]}
+{"kind":"textbox","id":"sh/nap47ips","slide":2,"name":"numbered-item-7","text":"Conclusion & Future Scope\n","textPreview":"Conclusion & Future Scope |","textChars":26,"textLines":2,"bbox":[558,330,302,64]}
+{"kind":"textbox","id":"sh/29gnyd87","slide":2,"name":"number-8","text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[520,433,29,29]}
+{"kind":"textbox","id":"sh/187m5s7m","slide":2,"name":"numbered-item-8","text":"References\n","textPreview":"References |","textChars":11,"textLines":2,"bbox":[558,430,302,64]}
+{"kind":"image","id":"im/qxcvypgj","slide":2,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/osdqhw","slide":2,"text":""}
+{"kind":"slide","id":"sl/ava1yh","slide":3,"title":"Introduction","textShapes":3}
+{"kind":"shape","id":"sh/ep03yloj","slide":3,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/1sbm907a","slide":3,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/0ril0v6p","slide":3,"name":"slide-title","text":"Introduction","textPreview":"Introduction","textChars":12,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/nut4ba50","slide":3,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/mtk325ov","slide":3,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/9wbmd0n6","slide":3,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/8v254f6l","slide":3,"name":"footer-page","text":"3 / 16","textPreview":"3 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"image","id":"im/a1wj2dov","slide":3,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/ava1yh","slide":3,"text":""}
+{"kind":"slide","id":"sl/rnu8oe","slide":4,"title":"Introduction","textShapes":6}
+{"kind":"shape","id":"sh/5gnqpofq","slide":4,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/idc7utgz","slide":4,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/3el8nyxk","slide":4,"name":"slide-title","text":"Introduction","textPreview":"Introduction","textChars":12,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/gbupsjyt","slide":4,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/hc36lofe","slide":4,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/u9c7q9g3","slide":4,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/valojexo","slide":4,"name":"footer-page","text":"4 / 16","textPreview":"4 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/t8j6h4fi","slide":4,"name":"intro-thesis","text":"Analytics turns CRM activity into decisions—without requiring users to write SQL.","textPreview":"Analytics turns CRM activity into decisions—without requiring users to write SQL.","textChars":81,"textLines":1,"bbox":[58,92,844,42]}
+{"kind":"textbox","id":"sh/xc7ut432","slide":4,"name":"intro-bullets","text":"Business context: CRM platforms contain sales, marketing, and customer-support data that users need to explore through charts and dashboards.\nProduct context: SuperAGI provides an AI-native CRM with analytics embedded inside the same workspace.\nMy role: I worked in the Analytics team on Go backend services, production fixes, and automated API regression testing.","textPreview":"Business context: CRM platforms contain sales, marketing, and customer-support data that users need to explore through charts and dashboa...","textChars":364,"textLines":3,"bbox":[62,164,360,335]}
+{"kind":"shape","id":"sh/wbetkzmh","slide":4,"name":"analytics-ui-frame","bbox":[445,147,456,336]}
+{"kind":"shape","id":"sh/a9wbip4b","slide":4,"name":"intro-outcome-line","bbox":[62,535,760,2]}
+{"kind":"textbox","id":"sh/98napk3q","slide":4,"name":"intro-outcome","text":"Four-month outcome: a more stable Analytics Module with stronger backend flows and repeatable regression validation.","textPreview":"Four-month outcome: a more stable Analytics Module with stronger backend flows and repeatable regression validation.","textChars":116,"textLines":1,"bbox":[62,549,760,58]}
+{"kind":"image","id":"im/x07u14re","slide":4,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"image","id":"im/ofylkret","slide":4,"name":"","geometry":"roundRect","alt":"Analytics chart builder in the SuperAGI CRM","bbox":[448,150,450,330]}
+{"kind":"notes","id":"nt/rnu8oe","slide":4,"text":""}
+{"kind":"slide","id":"sl/chw0s6","slide":5,"title":"Literature Survey / Background Theory","textShapes":16}
+{"kind":"shape","id":"sh/dcjax4nu","slide":5,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/q98b294j","slide":5,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/ba1sve54","slide":5,"name":"slide-title","text":"Literature Survey / Background Theory","textPreview":"Literature Survey / Background Theory","textChars":37,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/o7qt0zmd","slide":5,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/p8zat4ny","slide":5,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/2l8byp47","slide":5,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/36hsru5s","slide":5,"name":"footer-page","text":"5 / 16","textPreview":"5 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/1kzapknm","slide":5,"name":"background-thesis","text":"The module depends on several technologies, each solving a different layer of the analytics problem.","textPreview":"The module depends on several technologies, each solving a different layer of the analytics problem.","textChars":100,"textLines":1,"bbox":[58,88,842,42]}
+{"kind":"shape","id":"sh/do3m18j6","slide":5,"name":"background-accent-0","bbox":[70,154,5,112]}
+{"kind":"textbox","id":"sh/cnu5s3il","slide":5,"name":"background-head-0","text":"Dynamic SQL","textPreview":"Dynamic SQL","textChars":11,"textLines":1,"bbox":[88,154,380,30]}
+{"kind":"textbox","id":"sh/rml4zy10","slide":5,"name":"background-body-0","text":"Builds workspace-specific queries from chart configuration, filters, dimensions, and measures.","textPreview":"Builds workspace-specific queries from chart configuration, filters, dimensions, and measures.","textChars":94,"textLines":1,"bbox":[88,189,370,68]}
+{"kind":"shape","id":"sh/qlcnqt0v","slide":5,"name":"background-accent-1","bbox":[500,154,5,112]}
+{"kind":"textbox","id":"sh/pk3mx8ja","slide":5,"name":"background-head-1","text":"ClickHouse","textPreview":"ClickHouse","textChars":10,"textLines":1,"bbox":[518,154,380,30]}
+{"kind":"textbox","id":"sh/4ju5o3ip","slide":5,"name":"background-body-1","text":"Executes analytical aggregations efficiently using a column-oriented OLAP design.","textPreview":"Executes analytical aggregations efficiently using a column-oriented OLAP design.","textChars":81,"textLines":1,"bbox":[518,189,370,68]}
+{"kind":"shape","id":"sh/3i14vy14","slide":5,"name":"background-accent-2","bbox":[70,300,5,112]}
+{"kind":"textbox","id":"sh/2hs3mt0j","slide":5,"name":"background-head-2","text":"Go Services","textPreview":"Go Services","textChars":11,"textLines":1,"bbox":[88,300,380,30]}
+{"kind":"textbox","id":"sh/hwjmtojy","slide":5,"name":"background-body-2","text":"Implements controllers, business logic, repositories, validation, and transformation flows.","textPreview":"Implements controllers, business logic, repositories, validation, and transformation flows.","textChars":91,"textLines":1,"bbox":[88,335,370,68]}
+{"kind":"shape","id":"sh/gvalkjid","slide":5,"name":"background-accent-3","bbox":[500,300,5,112]}
+{"kind":"textbox","id":"sh/sbydwnul","slide":5,"name":"background-head-3","text":"PostgreSQL + gRPC","textPreview":"PostgreSQL + gRPC","textChars":17,"textLines":1,"bbox":[518,300,380,30]}
+{"kind":"textbox","id":"sh/tc7epsv6","slide":5,"name":"background-body-3","text":"Stores metadata and resolves workspace-specific CRM object schemas across services.","textPreview":"Stores metadata and resolves workspace-specific CRM object schemas across services.","textChars":83,"textLines":1,"bbox":[518,335,370,68]}
+{"kind":"shape","id":"sh/69wvudcf","slide":5,"name":"background-accent-4","bbox":[70,446,5,112]}
+{"kind":"textbox","id":"sh/7apwnid0","slide":5,"name":"background-head-4","text":"REST APIs","textPreview":"REST APIs","textChars":9,"textLines":1,"bbox":[88,446,380,30]}
+{"kind":"textbox","id":"sh/kneds3up","slide":5,"name":"background-body-4","text":"Connects dashboards and chart builders in the frontend to backend execution flows.","textPreview":"Connects dashboards and chart builders in the frontend to backend execution flows.","textChars":82,"textLines":1,"bbox":[88,481,370,68]}
+{"kind":"shape","id":"sh/58nel8vu","slide":5,"name":"background-accent-5","bbox":[500,446,5,112]}
+{"kind":"textbox","id":"sh/ilwvqdcj","slide":5,"name":"background-head-5","text":"Postman + Newman","textPreview":"Postman + Newman","textChars":16,"textLines":1,"bbox":[518,446,380,30]}
+{"kind":"textbox","id":"sh/jm5wjyd4","slide":5,"name":"background-body-5","text":"Provides repeatable API assertions and command-line regression execution.","textPreview":"Provides repeatable API assertions and command-line regression execution.","textChars":73,"textLines":1,"bbox":[518,481,370,68]}
+{"kind":"image","id":"im/d8f69gzm","slide":5,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/chw0s6","slide":5,"text":""}
+{"kind":"slide","id":"sl/rbdj3x","slide":6,"title":"Problem Definition","textShapes":11}
+{"kind":"shape","id":"sh/10fyxo3e","slide":6,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/edofm9kn","slide":6,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/zexgvel8","slide":6,"name":"slide-title","text":"Problem Definition","textPreview":"Problem Definition","textChars":18,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/o36hsj2p","slide":6,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/94fy1o3a","slide":6,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/m1ofqtkz","slide":6,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/n2xgzylk","slide":6,"name":"footer-page","text":"6 / 16","textPreview":"6 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/p8vyp436","slide":6,"name":"problem-thesis","text":"Two risks dominated the project: silently incorrect analytics and insufficient regression protection.","textPreview":"Two risks dominated the project: silently incorrect analytics and insufficient regression protection.","textChars":101,"textLines":1,"bbox":[58,90,842,44]}
+{"kind":"shape","id":"sh/9sfmtk3i","slide":6,"name":"problem-left","bbox":[62,166,397,335]}
+{"kind":"shape","id":"sh/87m5kfmx","slide":6,"name":"problem-right","bbox":[500,166,397,335]}
+{"kind":"textbox","id":"sh/n6d4ralc","slide":6,"name":"problem-one-num","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[82,185,70,45]}
+{"kind":"textbox","id":"sh/m54ni54r","slide":6,"name":"problem-one-title","text":"Dynamic SQL correctness","textPreview":"Dynamic SQL correctness","textChars":23,"textLines":1,"bbox":[154,191,270,35]}
+{"kind":"textbox","id":"sh/xwfmxk3e","slide":6,"name":"problem-one-body","text":"Schema variation: every customer workspace can define different objects and fields.\nConfiguration-driven queries: filters, aggregation, grouping, calculated fields, and chart type all change the SQL.\nSilent failure mode: a query may execute successfully but still return incorrect chart values.","textPreview":"Schema variation: every customer workspace can define different objects and fields. | Configuration-driven queries: filters, aggregation,...","textChars":294,"textLines":3,"bbox":[84,250,350,220]}
+{"kind":"textbox","id":"sh/wv65ofmt","slide":6,"name":"problem-two-num","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[520,185,70,45]}
+{"kind":"textbox","id":"sh/vux4vulo","slide":6,"name":"problem-two-title","text":"Regression coverage gap","textPreview":"Regression coverage gap","textChars":23,"textLines":1,"bbox":[592,191,270,35]}
+{"kind":"textbox","id":"sh/atonmp43","slide":6,"name":"problem-two-body","text":"Rapid change: frequent feature and bug-fix work can affect connected dashboard, chart, filter, and SQL flows.\nManual testing cost: checking combinations by hand is slow and inconsistent.\nNeed: a reusable automated suite that validates success, failure, structure, values, and regressions.","textPreview":"Rapid change: frequent feature and bug-fix work can affect connected dashboard, chart, filter, and SQL flows. | Manual testing cost: chec...","textChars":288,"textLines":3,"bbox":[522,250,350,220]}
+{"kind":"textbox","id":"sh/50z6143q","slide":6,"name":"problem-consequence","text":"Engineering response: improve the backend and build automation alongside it.","textPreview":"Engineering response: improve the backend and build automation alongside it.","textChars":76,"textLines":1,"bbox":[130,544,700,52]}
+{"kind":"image","id":"im/lsjmlkvy","slide":6,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/rbdj3x","slide":6,"text":""}
+{"kind":"slide","id":"sl/34tsu7","slide":7,"title":"Objectives","textShapes":16}
+{"kind":"shape","id":"sh/cvqdsbel","slide":7,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/buhwz6x0","slide":7,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/at8vq1wf","slide":7,"name":"slide-title","text":"Objectives","textPreview":"Objectives","textChars":10,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/pszexwfu","slide":7,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/or6dobe9","slide":7,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/n6xwv6xo","slide":7,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/25ovm1wj","slide":7,"name":"footer-page","text":"7 / 16","textPreview":"7 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/g36dkred","slide":7,"name":"objective-primary","text":"Primary objective: stabilize and extend the Analytics Module while completing automated validation of its planned API scope.","textPreview":"Primary objective: stabilize and extend the Analytics Module while completing automated validation of its planned API scope.","textChars":124,"textLines":1,"bbox":[65,91,830,56]}
+{"kind":"textbox","id":"sh/q9wf6t8b","slide":7,"name":"number-1","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[70,177,29,29]}
+{"kind":"textbox","id":"sh/ra5gfe9w","slide":7,"name":"numbered-item-1","text":"Understand the architecture\nTrace dashboard, chart, SQL, filter, repository, and service flows.","textPreview":"Understand the architecture | Trace dashboard, chart, SQL, filter, repository, and service flows.","textChars":95,"textLines":2,"bbox":[108,174,352,64]}
+{"kind":"textbox","id":"sh/sbyx8jqh","slide":7,"name":"number-2","text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[500,177,29,29]}
+{"kind":"textbox","id":"sh/dc7yhor2","slide":7,"name":"numbered-item-2","text":"Enhance SQL generation\nSupport grouped filters, calculated fields, funnels, and chart-specific queries.","textPreview":"Enhance SQL generation | Support grouped filters, calculated fields, funnels, and chart-specific queries.","textChars":103,"textLines":2,"bbox":[538,174,352,64]}
+{"kind":"textbox","id":"sh/ilwf298f","slide":7,"name":"number-3","text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[70,309,29,29]}
+{"kind":"textbox","id":"sh/3m5wbe9k","slide":7,"name":"numbered-item-3","text":"Improve result transformation\nCorrect pivot, funnel, series, and dynamic-header response logic.","textPreview":"Improve result transformation | Correct pivot, funnel, series, and dynamic-header response logic.","textChars":95,"textLines":2,"bbox":[108,306,352,64]}
+{"kind":"textbox","id":"sh/4nex4jq5","slide":7,"name":"number-4","text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[500,309,29,29]}
+{"kind":"textbox","id":"sh/5onedorq","slide":7,"name":"numbered-item-4","text":"Stabilize dashboards\nImprove configuration, execution, filtering, and multi-chart response flows.","textPreview":"Stabilize dashboards | Improve configuration, execution, filtering, and multi-chart response flows.","textChars":97,"textLines":2,"bbox":[538,306,352,64]}
+{"kind":"textbox","id":"sh/uhcfy983","slide":7,"name":"number-5","text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[70,441,29,29]}
+{"kind":"textbox","id":"sh/vilw7u9o","slide":7,"name":"numbered-item-5","text":"Complete API automation\nCover all key Analytics endpoint groups through Postman and Newman.","textPreview":"Complete API automation | Cover all key Analytics endpoint groups through Postman and Newman.","textChars":91,"textLines":2,"bbox":[108,438,352,64]}
+{"kind":"textbox","id":"sh/zahkj6l4","slide":7,"name":"number-6","text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[500,441,29,29]}
+{"kind":"textbox","id":"sh/y983q1kj","slide":7,"name":"numbered-item-6","text":"Deliver through review\nValidate locally, address code review, run regression, and document results.","textPreview":"Deliver through review | Validate locally, address code review, run regression, and document results.","textChars":99,"textLines":2,"bbox":[538,438,352,64]}
+{"kind":"image","id":"im/8ripgfut","slide":7,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/34tsu7","slide":7,"text":""}
+{"kind":"slide","id":"sl/6lsjdn","slide":8,"title":"Methodology — Analytics Execution Pipeline","textShapes":21}
+{"kind":"shape","id":"sh/t0f2hczi","slide":8,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/6d43mx07","slide":8,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/7exkf2hs","slide":8,"name":"slide-title","text":"Methodology — Analytics Execution Pipeline","textPreview":"Methodology — Analytics Execution Pipeline","textChars":42,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/kbmlk7i1","slide":8,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/lcv2dszm","slide":8,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/y94jix0v","slide":8,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/jadkb2hg","slide":8,"name":"footer-page","text":"8 / 16","textPreview":"8 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/58zmpwzq","slide":8,"name":"pipeline-thesis","text":"A chart request crosses multiple validation, schema, query, execution, and transformation stages.","textPreview":"A chart request crosses multiple validation, schema, query, execution, and transformation stages.","textChars":97,"textLines":1,"bbox":[60,89,840,44]}
+{"kind":"shape","id":"sh/tg76xora","slide":8,"name":"top-arrow-0","bbox":[257,223,36,26]}
+{"kind":"shape","id":"sh/sfepojap","slide":8,"name":"top-arrow-1","bbox":[472,223,36,26]}
+{"kind":"shape","id":"sh/7e5ove94","slide":8,"name":"top-arrow-2","bbox":[687,223,36,26]}
+{"kind":"shape","id":"sh/6dwnm9sj","slide":8,"name":"bottom-arrow-0","bbox":[257,430,36,26]}
+{"kind":"shape","id":"sh/5cn6t4ry","slide":8,"name":"bottom-arrow-1","bbox":[472,430,36,26]}
+{"kind":"shape","id":"sh/kbe5kzad","slide":8,"name":"bottom-arrow-2","bbox":[687,430,36,26]}
+{"kind":"shape","id":"sh/ja5oru9s","slide":8,"name":"pipeline-node-0","bbox":[56,180,176,108]}
+{"kind":"textbox","id":"sh/i9wnipsn","slide":8,"name":"pipeline-number-0","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[64,188,35,24]}
+{"kind":"textbox","id":"sh/p8r658ri","slide":8,"name":"pipeline-label-0","text":"Receive chart /\ndashboard configuration","textPreview":"Receive chart / | dashboard configuration","textChars":39,"textLines":2,"bbox":[68,217,152,58]}
+{"kind":"shape","id":"sh/47ypw3ax","slide":8,"name":"pipeline-node-1","bbox":[271,180,176,108]}
+{"kind":"textbox","id":"sh/ob69s7yt","slide":8,"name":"pipeline-number-1","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[279,188,35,24]}
+{"kind":"textbox","id":"sh/pczq1cze","slide":8,"name":"pipeline-label-1","text":"Validate payload and\nworkspace context","textPreview":"Validate payload and | workspace context","textChars":38,"textLines":2,"bbox":[283,217,152,58]}
+{"kind":"shape","id":"sh/29orqxg3","slide":8,"name":"pipeline-node-2","bbox":[486,180,176,108]}
+{"kind":"textbox","id":"sh/nax8z2h8","slide":8,"name":"pipeline-number-2","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[494,188,35,24]}
+{"kind":"textbox","id":"sh/0n69onyx","slide":8,"name":"pipeline-label-2","text":"Resolve schema and\nfield metadata","textPreview":"Resolve schema and | field metadata","textChars":33,"textLines":2,"bbox":[498,217,152,58]}
+{"kind":"shape","id":"sh/1ofqxszi","slide":8,"name":"pipeline-node-3","bbox":[701,180,176,108]}
+{"kind":"textbox","id":"sh/elormx0r","slide":8,"name":"pipeline-number-3","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[709,188,35,24]}
+{"kind":"textbox","id":"sh/fmx8v2hc","slide":8,"name":"pipeline-label-3","text":"Build filters, grouping,\nand aggregations","textPreview":"Build filters, grouping, | and aggregations","textChars":41,"textLines":2,"bbox":[713,217,152,58]}
+{"kind":"shape","id":"sh/sjmpknil","slide":8,"name":"pipeline-node-4","bbox":[56,387,176,108]}
+{"kind":"textbox","id":"sh/dkfqtsz6","slide":8,"name":"pipeline-number-4","text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[64,395,35,24]}
+{"kind":"textbox","id":"sh/veds3i18","slide":8,"name":"pipeline-label-4","text":"Generate\nClickHouse SQL","textPreview":"Generate | ClickHouse SQL","textChars":23,"textLines":2,"bbox":[68,424,152,58]}
+{"kind":"shape","id":"sh/ud4rudkn","slide":8,"name":"pipeline-node-5","bbox":[271,387,176,108]}
+{"kind":"textbox","id":"sh/hgva5sje","slide":8,"name":"pipeline-number-5","text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[279,395,35,24]}
+{"kind":"textbox","id":"sh/gfm9wn2t","slide":8,"name":"pipeline-label-5","text":"Execute query and\nfetch result set","textPreview":"Execute query and | fetch result set","textChars":34,"textLines":2,"bbox":[283,424,152,58]}
+{"kind":"shape","id":"sh/3ids7i14","slide":8,"name":"pipeline-node-6","bbox":[486,387,176,108]}
+{"kind":"textbox","id":"sh/ih4rydkj","slide":8,"name":"pipeline-number-6","text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[494,395,35,24]}
+{"kind":"textbox","id":"sh/5kva9sja","slide":8,"name":"pipeline-label-6","text":"Transform into a\nchart-specific response","textPreview":"Transform into a | chart-specific response","textChars":40,"textLines":2,"bbox":[498,424,152,58]}
+{"kind":"shape","id":"sh/4jm90n2p","slide":8,"name":"pipeline-node-7","bbox":[701,387,176,108]}
+{"kind":"textbox","id":"sh/rmxsb21g","slide":8,"name":"pipeline-number-7","text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[709,395,35,24]}
+{"kind":"textbox","id":"sh/qlor2xkv","slide":8,"name":"pipeline-label-7","text":"Return result\nto the frontend","textPreview":"Return result | to the frontend","textChars":29,"textLines":2,"bbox":[713,424,152,58]}
+{"kind":"textbox","id":"sh/a1w3u5w3","slide":8,"name":"pipeline-risk","text":"Highest-risk stages: schema resolution, dynamic SQL generation, and chart transformation.","textPreview":"Highest-risk stages: schema resolution, dynamic SQL generation, and chart transformation.","textChars":89,"textLines":1,"bbox":[130,553,700,46]}
+{"kind":"image","id":"im/ls3218fi","slide":8,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/6lsjdn","slide":8,"text":""}
+{"kind":"slide","id":"sl/fvoabg","slide":9,"title":"Methodology — Development and Test Automation","textShapes":9}
+{"kind":"shape","id":"sh/bq10ruhc","slide":9,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/wra1kzyx","slide":9,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/xsjit4zi","slide":9,"name":"slide-title","text":"Methodology — Development and Test Automation","textPreview":"Methodology — Development and Test Automation","textChars":45,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/m18jepgv","slide":9,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/nm10nah0","slide":9,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/ona1gfyl","slide":9,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/9ojipkz6","slide":9,"name":"footer-page","text":"9 / 16","textPreview":"9 / 16","textChars":6,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/7il0zehk","slide":9,"name":"workflow-thesis","text":"Every change followed an iterative engineering cycle, with regression execution built into validation.","textPreview":"Every change followed an iterative engineering cycle, with regression execution built into validation.","textChars":102,"textLines":1,"bbox":[62,90,836,45]}
+{"kind":"textbox","id":"sh/jmpgru9o","slide":9,"name":"engineering-lane","text":"Engineering workflow","textPreview":"Engineering workflow","textChars":20,"textLines":1,"bbox":[74,158,350,32]}
+{"kind":"textbox","id":"sh/i1gfyps3","slide":9,"name":"engineering-steps","text":"Clarify ticket and acceptance criteria\nReproduce issue or trace the feature flow\nImplement focused Go changes\nValidate locally and inspect generated SQL\nRaise PR, address review, and merge","textPreview":"Clarify ticket and acceptance criteria | Reproduce issue or trace the feature flow | Implement focused Go changes | Validate locally and ...","textChars":188,"textLines":5,"bbox":[76,205,360,305]}
+{"kind":"textbox","id":"sh/5o7yt4ru","slide":9,"name":"automation-lane","text":"Automation workflow","textPreview":"Automation workflow","textChars":19,"textLines":1,"bbox":[516,158,350,32]}
+{"kind":"textbox","id":"sh/4nyx0za9","slide":9,"name":"automation-steps","text":"Group APIs into Postman folders\nUse reusable environment variables and dynamic IDs\nAdd JavaScript assertions for status, schema, values, and errors\nRun folders and the full suite with Newman\nClassify each failure as test data, assertion, environment, or backend defect","textPreview":"Group APIs into Postman folders | Use reusable environment variables and dynamic IDs | Add JavaScript assertions for status, schema, valu...","textChars":268,"textLines":5,"bbox":[518,205,360,305]}
+{"kind":"shape","id":"sh/rq9gvu90","slide":9,"name":"workflow-divider","bbox":[480,155,2,385]}
+{"kind":"textbox","id":"sh/6p0f2psf","slide":9,"name":"workflow-loop","text":"The test suite was both a validation tool and a defect-discovery mechanism.","textPreview":"The test suite was both a validation tool and a defect-discovery mechanism.","textChars":75,"textLines":1,"bbox":[160,560,640,45]}
+{"kind":"image","id":"im/zudk3up8","slide":9,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/fvoabg","slide":9,"text":""}
+{"kind":"slide","id":"sl/nuv9l3","slide":10,"title":"Work Delivered — Backend Features and Fixes","textShapes":13}
+{"kind":"shape","id":"sh/lsj6tw36","slide":10,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/yp87yhkv","slide":10,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/zqhorml0","slide":10,"name":"slide-title","text":"Work Delivered — Backend Features and Fixes","textPreview":"Work Delivered — Backend Features and Fixes","textChars":43,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/8vap4r2x","slide":10,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/twjqxw3i","slide":10,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/mts721kr","slide":10,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/7u1ovmlc","slide":10,"name":"footer-page","text":"10 / 16","textPreview":"10 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/p0z6lc3y","slide":10,"name":"work-thesis","text":"The final contribution covered the main backend paths that determine whether analytics results are correct and usable.","textPreview":"The final contribution covered the main backend paths that determine whether analytics results are correct and usable.","textChars":118,"textLines":1,"bbox":[58,89,844,48]}
+{"kind":"shape","id":"sh/5obuxg7e","slide":10,"name":"work-item-0","bbox":[70,164,390,144]}
+{"kind":"textbox","id":"sh/kn2d4b6t","slide":10,"name":"work-item-title-0","text":"SQL generation","textPreview":"SQL generation","textChars":14,"textLines":1,"bbox":[88,180,350,28]}
+{"kind":"textbox","id":"sh/j2tcv6p8","slide":10,"name":"work-item-body-0","text":"Grouped filters, operator precedence, validation paths, window functions, funnel queries, and calculated fields.","textPreview":"Grouped filters, operator precedence, validation paths, window functions, funnel queries, and calculated fields.","textChars":112,"textLines":1,"bbox":[88,218,350,76]}
+{"kind":"shape","id":"sh/i1kv21on","slide":10,"name":"work-item-1","bbox":[500,164,390,144]}
+{"kind":"textbox","id":"sh/tsvu1g7a","slide":10,"name":"work-item-title-1","text":"Chart transformation","textPreview":"Chart transformation","textChars":20,"textLines":1,"bbox":[518,180,350,28]}
+{"kind":"textbox","id":"sh/srmd8b65","slide":10,"name":"work-item-body-1","text":"Date and time consistency, dynamic headers, missing values, series output, pivot tables, and funnels.","textPreview":"Date and time consistency, dynamic headers, missing values, series output, pivot tables, and funnels.","textChars":101,"textLines":1,"bbox":[518,218,350,76]}
+{"kind":"shape","id":"sh/7qdcz6pk","slide":10,"name":"work-item-2","bbox":[70,340,390,144]}
+{"kind":"textbox","id":"sh/6p4v6loz","slide":10,"name":"work-item-title-2","text":"Dashboard execution","textPreview":"Dashboard execution","textChars":19,"textLines":1,"bbox":[88,356,350,28]}
+{"kind":"textbox","id":"sh/hwfe507m","slide":10,"name":"work-item-body-2","text":"Creation, configuration, update, multi-chart execution, filtering, and response assembly.","textPreview":"Creation, configuration, update, multi-chart execution, filtering, and response assembly.","textChars":89,"textLines":1,"bbox":[88,394,350,76]}
+{"kind":"shape","id":"sh/gvmdcv61","slide":10,"name":"work-item-3","bbox":[500,340,390,144]}
+{"kind":"textbox","id":"sh/0zux8zed","slide":10,"name":"work-item-title-3","text":"Production stabilization","textPreview":"Production stabilization","textChars":24,"textLines":1,"bbox":[518,356,350,28]}
+{"kind":"textbox","id":"sh/10ny14fi","slide":10,"name":"work-item-body-3","text":"Focused bug reproduction, safe fixes, review feedback, regression checks, and shared-environment verification.","textPreview":"Focused bug reproduction, safe fixes, review feedback, regression checks, and shared-environment verification.","textChars":110,"textLines":1,"bbox":[518,394,350,76]}
+{"kind":"textbox","id":"sh/excf6pw7","slide":10,"name":"calculated-field-example","text":"Calculated-field example: expected revenue = deal amount × win probability","textPreview":"Calculated-field example: expected revenue = deal amount × win probability","textChars":74,"textLines":1,"bbox":[126,545,708,47]}
+{"kind":"image","id":"im/hozexkbi","slide":10,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/nuv9l3","slide":10,"text":""}
+{"kind":"slide","id":"sl/at8luv","slide":11,"title":"Case Study — Automation Revealed a Silent Defect","textShapes":7}
+{"kind":"shape","id":"sh/w3u9snu9","slide":11,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/v2l8jido","slide":11,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/a1crqdc3","slide":11,"name":"slide-title","text":"Case Study — Automation Revealed a Silent Defect","textPreview":"Case Study — Automation Revealed a Silent Defect","textChars":48,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/5snapsvq","slide":11,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/kre9wnu5","slide":11,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/jq58nidk","slide":11,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/i5cruxcz","slide":11,"name":"footer-page","text":"11 / 16","textPreview":"11 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/sve907u1","slide":11,"name":"case-thesis","text":"Two different records were rendered with the same visible label—an issue that was easy to miss manually.","textPreview":"Two different records were rendered with the same visible label—an issue that was easy to miss manually.","textChars":104,"textLines":1,"bbox":[60,90,840,48]}
+{"kind":"shape","id":"sh/a9sjmtov","slide":11,"name":"duplicate-one-frame","bbox":[65,160,399,256]}
+{"kind":"shape","id":"sh/wba1o361","slide":11,"name":"duplicate-two-frame","bbox":[497,160,399,256]}
+{"kind":"textbox","id":"sh/yxs3qtor","slide":11,"name":"case-caption-one","text":"Record ID 1","textPreview":"Record ID 1","textChars":11,"textLines":1,"bbox":[160,421,205,25]}
+{"kind":"textbox","id":"sh/jy1kjy5c","slide":11,"name":"case-caption-two","text":"Record ID 2","textPreview":"Record ID 2","textChars":11,"textLines":1,"bbox":[592,421,205,25]}
+{"kind":"textbox","id":"sh/kzals36x","slide":11,"name":"case-explanation","text":"Detection: an automated scenario compared identifiers and labels across the returned chart data.\nDiagnosis: the query succeeded, so the defect was traced to response transformation rather than database execution.\nValue: the regression case now protects the correction from returning in later releases.","textPreview":"Detection: an automated scenario compared identifiers and labels across the returned chart data. | Diagnosis: the query succeeded, so the...","textChars":301,"textLines":3,"bbox":[132,475,696,135]}
+{"kind":"image","id":"im/4jatwn2h","slide":11,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"image","id":"im/47qlgza5","slide":11,"name":"","geometry":"roundRect","alt":"First duplicate chart label, record ID 1","bbox":[68,163,393,250]}
+{"kind":"image","id":"im/i58je9sf","slide":11,"name":"","geometry":"roundRect","alt":"Second duplicate chart label, record ID 2","bbox":[500,163,393,250]}
+{"kind":"notes","id":"nt/at8luv","slide":11,"text":""}
+{"kind":"slide","id":"sl/ck14n3","slide":12,"title":"Result Analysis — Final Outcomes","textShapes":11}
+{"kind":"shape","id":"sh/a9o3m94r","slide":12,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/xcfmhon2","slide":12,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/wb65ojmh","slide":12,"name":"slide-title","text":"Result Analysis — Final Outcomes","textPreview":"Result Analysis — Final Outcomes","textChars":32,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/n6d4be50","slide":12,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/m543i94f","slide":12,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/98fmdon6","slide":12,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/o76lkjml","slide":12,"name":"footer-page","text":"12 / 16","textPreview":"12 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/eh43ep4j","slide":12,"name":"results-thesis","text":"The internship closed every planned deliverable and doubled the automated test inventory.","textPreview":"The internship closed every planned deliverable and doubled the automated test inventory.","textChars":89,"textLines":1,"bbox":[60,90,840,45]}
+{"kind":"textbox","id":"sh/5wzqlk3u","slide":12,"name":"metric-deliverables","text":"24 / 24","textPreview":"24 / 24","textChars":7,"textLines":1,"bbox":[610,171,230,55]}
+{"kind":"textbox","id":"sh/ito7a54j","slide":12,"name":"metric-deliverables-label","text":"planned deliverables completed","textPreview":"planned deliverables completed","textChars":30,"textLines":1,"bbox":[600,228,250,38]}
+{"kind":"shape","id":"sh/jux8jalo","slide":12,"name":"metric-rule-1","bbox":[630,284,190,2]}
+{"kind":"textbox","id":"sh/wr6p8vmd","slide":12,"name":"metric-production","text":"100+","textPreview":"100+","textChars":4,"textLines":1,"bbox":[610,305,230,55]}
+{"kind":"textbox","id":"sh/hsf6h03y","slide":12,"name":"metric-production-label","text":"production fixes and enhancements merged","textPreview":"production fixes and enhancements merged","textChars":40,"textLines":1,"bbox":[595,362,260,50]}
+{"kind":"shape","id":"sh/upo76547","slide":12,"name":"metric-rule-2","bbox":[630,431,190,2]}
+{"kind":"textbox","id":"sh/vqxofals","slide":12,"name":"metric-coverage","text":"100%","textPreview":"100%","textChars":4,"textLines":1,"bbox":[610,452,230,55]}
+{"kind":"textbox","id":"sh/0napkzmh","slide":12,"name":"metric-coverage-label","text":"of the planned Analytics API scope automated","textPreview":"of the planned Analytics API scope automated","textChars":44,"textLines":1,"bbox":[595,509,260,50]}
+{"kind":"textbox","id":"sh/1ojqt432","slide":12,"name":"results-summary","text":"Final state: completion, regression stability, and reusable execution—not just more test cases.","textPreview":"Final state: completion, regression stability, and reusable execution—not just more test cases.","textChars":95,"textLines":1,"bbox":[110,584,740,43]}
+{"kind":"chart","id":"ch/8jud8zex","slide":12,"name":"","chartType":"bar","title":"Automated API test cases","bbox":[65,170,500,330]}
+{"kind":"image","id":"im/2pkjylsf","slide":12,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/ck14n3","slide":12,"text":""}
+{"kind":"slide","id":"sl/m7tknn","slide":13,"title":"Result Analysis — API Automation Coverage","textShapes":6}
+{"kind":"shape","id":"sh/10z2doby","slide":13,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/ex8ji9sn","slide":13,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/fyhkbets","slide":13,"name":"slide-title","text":"Result Analysis — API Automation Coverage","textPreview":"Result Analysis — API Automation Coverage","textChars":41,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/o3qlojap","slide":13,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/94j2hoba","slide":13,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/218jm9sj","slide":13,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/n2hkfet4","slide":13,"name":"footer-page","text":"13 / 16","textPreview":"13 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/xsj2l8b6","slide":13,"name":"coverage-thesis","text":"The final suite validates complete user flows across every planned Analytics endpoint group.","textPreview":"The final suite validates complete user flows across every planned Analytics endpoint group.","textChars":92,"textLines":1,"bbox":[60,89,840,46]}
+{"kind":"textbox","id":"sh/5sbex8nq","slide":13,"name":"coverage-groups","text":"Dashboard CRUD and execution\nChart configuration and output\nSQL generation and validation\nLegacy and grouped filters\nPivot-table dynamic structures\nFunnel stages and ordering\nPreviously fixed regressions","textPreview":"Dashboard CRUD and execution | Chart configuration and output | SQL generation and validation | Legacy and grouped filters | Pivot-table ...","textChars":203,"textLines":7,"bbox":[62,160,320,330]}
+{"kind":"shape","id":"sh/kr2d43ml","slide":13,"name":"postman-ui-frame","bbox":[407,149,496,366]}
+{"kind":"textbox","id":"sh/i50v2t4f","slide":13,"name":"coverage-validations","text":"Assertions cover status codes, JSON structure, field values, response content, expected errors, and regression behavior.","textPreview":"Assertions cover status codes, JSON structure, field values, response content, expected errors, and regression behavior.","textChars":120,"textLines":1,"bbox":[100,545,760,58]}
+{"kind":"image","id":"im/1gvedor2","slide":13,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"image","id":"im/4rytsfu5","slide":13,"name":"","geometry":"roundRect","alt":"Postman Analytics API collection with automated assertions","bbox":[410,152,490,360]}
+{"kind":"notes","id":"nt/m7tknn","slide":13,"text":""}
+{"kind":"slide","id":"sl/hywr7p","slide":14,"title":"Conclusion & Future Scope","textShapes":9}
+{"kind":"shape","id":"sh/t032p03a","slide":14,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/6xc3ulkz","slide":14,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/rylknqlk","slide":14,"name":"slide-title","text":"Conclusion & Future Scope","textPreview":"Conclusion & Future Scope","textChars":25,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/03el0f21","slide":14,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/14nmt03m","slide":14,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/e1c3y5kv","slide":14,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/f25kralg","slide":14,"name":"footer-page","text":"14 / 16","textPreview":"14 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/psnmxk3i","slide":14,"name":"conclusion-thesis","text":"Backend correctness and systematic automation must evolve together in a production analytics platform.","textPreview":"Backend correctness and systematic automation must evolve together in a production analytics platform.","textChars":102,"textLines":1,"bbox":[60,89,840,48]}
+{"kind":"textbox","id":"sh/l0jelcvm","slide":14,"name":"conclusion-head","text":"Key conclusions","textPreview":"Key conclusions","textChars":15,"textLines":1,"bbox":[78,164,350,32]}
+{"kind":"textbox","id":"sh/kzaxc7e1","slide":14,"name":"conclusion-list","text":"Dynamic SQL is high-risk: small filter or aggregation errors can produce believable but incorrect charts.\nLayered services improve debugging: controllers, services, repositories, and clients localize changes.\nAutomation is an engineering asset: repeatable regression validation supports continuous product development.","textPreview":"Dynamic SQL is high-risk: small filter or aggregation errors can produce believable but incorrect charts. | Layered services improve debu...","textChars":318,"textLines":3,"bbox":[78,210,350,290]}
+{"kind":"textbox","id":"sh/jy1wj2dg","slide":14,"name":"future-head","text":"Future scope","textPreview":"Future scope","textChars":12,"textLines":1,"bbox":[520,164,350,32]}
+{"kind":"textbox","id":"sh/yxsfaxwv","slide":14,"name":"future-list","text":"CI/CD gates: run relevant Newman folders automatically on pull requests and deployments.\nBetter reporting: generate structured HTML or dashboard views of failures and trends.\nBroader validation: expand negative, performance, test-data, and new-chart coverage.","textPreview":"CI/CD gates: run relevant Newman folders automatically on pull requests and deployments. | Better reporting: generate structured HTML or ...","textChars":259,"textLines":3,"bbox":[520,210,350,290]}
+{"kind":"shape","id":"sh/t43ypcvy","slide":14,"name":"conclusion-divider","bbox":[478,165,2,355]}
+{"kind":"textbox","id":"sh/83uxgred","slide":14,"name":"final-takeaway","text":"Final takeaway: the completed work strengthened both the product and the engineering process used to validate it.","textPreview":"Final takeaway: the completed work strengthened both the product and the engineering process used to validate it.","textChars":113,"textLines":1,"bbox":[105,560,750,54]}
+{"kind":"image","id":"im/907i98vm","slide":14,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/hywr7p","slide":14,"text":""}
+{"kind":"slide","id":"sl/03rmto","slide":15,"title":"References","textShapes":15}
+{"kind":"shape","id":"sh/pwb2hgvi","slide":15,"name":"header-shadow","bbox":[0,58,960,4]}
+{"kind":"shape","id":"sh/2tk3m1w7","slide":15,"name":"header-band","bbox":[0,0,960,56]}
+{"kind":"textbox","id":"sh/nutkf6dc","slide":15,"name":"slide-title","text":"References","textPreview":"References","textChars":10,"textLines":1,"bbox":[28,8,870,40]}
+{"kind":"shape","id":"sh/czmlsve9","slide":15,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/x0v2lgvu","slide":15,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/axk3qlw3","slide":15,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/bydkjqdo","slide":15,"name":"footer-page","text":"15 / 16","textPreview":"15 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"textbox","id":"sh/lovmp0vq","slide":15,"name":"ref-number-1","text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[73,113,27,27]}
+{"kind":"textbox","id":"sh/xw7m5sni","slide":15,"name":"reference-1","text":"ClickHouse Documentation\nhttps://clickhouse.com/docs","textPreview":"ClickHouse Documentation | https://clickhouse.com/docs","textChars":52,"textLines":2,"bbox":[115,108,740,58]}
+{"kind":"textbox","id":"sh/cvy5wnmx","slide":15,"name":"ref-number-2","text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[73,195,27,27]}
+{"kind":"textbox","id":"sh/bup43i5c","slide":15,"name":"reference-2","text":"The Go Programming Language Documentation\nhttps://go.dev/doc/","textPreview":"The Go Programming Language Documentation | https://go.dev/doc/","textChars":61,"textLines":2,"bbox":[115,190,740,58]}
+{"kind":"textbox","id":"sh/atgnud47","slide":15,"name":"ref-number-3","text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[73,277,27,27]}
+{"kind":"textbox","id":"sh/l0rm9snu","slide":15,"name":"reference-3","text":"Postman Learning Center — Tests and scripting\nhttps://learning.postman.com/","textPreview":"Postman Learning Center — Tests and scripting | https://learning.postman.com/","textChars":75,"textLines":2,"bbox":[115,272,740,58]}
+{"kind":"textbox","id":"sh/kzy50nm9","slide":15,"name":"ref-number-4","text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[73,359,27,27]}
+{"kind":"textbox","id":"sh/zyp4725o","slide":15,"name":"reference-4","text":"Newman — Postman command-line collection runner\nhttps://github.com/postmanlabs/newman","textPreview":"Newman — Postman command-line collection runner | https://github.com/postmanlabs/newman","textChars":85,"textLines":2,"bbox":[115,354,740,58]}
+{"kind":"textbox","id":"sh/yxgnyx43","slide":15,"name":"ref-number-5","text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[73,441,27,27]}
+{"kind":"textbox","id":"sh/14nmx8na","slide":15,"name":"reference-5","text":"gRPC Documentation\nhttps://grpc.io/docs/","textPreview":"gRPC Documentation | https://grpc.io/docs/","textChars":40,"textLines":2,"bbox":[115,436,740,58]}
+{"kind":"textbox","id":"sh/03elo3mp","slide":15,"name":"ref-number-6","text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[73,523,27,27]}
+{"kind":"textbox","id":"sh/s7i543ul","slide":15,"name":"reference-6","text":"Project final report and internal engineering documentation\nSuperAGI Analytics Module","textPreview":"Project final report and internal engineering documentation | SuperAGI Analytics Module","textChars":85,"textLines":2,"bbox":[115,518,740,58]}
+{"kind":"image","id":"im/h0jedory","slide":15,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/03rmto","slide":15,"text":""}
+{"kind":"slide","id":"sl/jv2uyf","slide":16,"title":"Thank You","textShapes":4}
+{"kind":"shape","id":"sh/cvupsfqh","slide":16,"name":"top-shadow","bbox":[0,0,960,5]}
+{"kind":"shape","id":"sh/rul8ja9w","slide":16,"name":"thanks-shadow","bbox":[67,292,826,70]}
+{"kind":"shape","id":"sh/q9c7q58b","slide":16,"name":"thanks-surface","bbox":[62,283,826,70]}
+{"kind":"textbox","id":"sh/583qhkr6","slide":16,"name":"thanks-title","text":"Thank You","textPreview":"Thank You","textChars":9,"textLines":1,"bbox":[170,292,620,44]}
+{"kind":"textbox","id":"sh/47apofql","slide":16,"name":"questions","text":"Questions & Discussion","textPreview":"Questions & Discussion","textChars":22,"textLines":1,"bbox":[270,385,420,36]}
+{"kind":"shape","id":"sh/3618fa90","slide":16,"name":"footer-left","bbox":[0,690,480,30]}
+{"kind":"shape","id":"sh/i5s7m58f","slide":16,"name":"footer-right","bbox":[480,690,480,30]}
+{"kind":"textbox","id":"sh/h4jqd0ru","slide":16,"name":"footer-school","text":"School of Computer Engineering","textPreview":"School of Computer Engineering","textChars":30,"textLines":1,"bbox":[170,695,310,18]}
+{"kind":"textbox","id":"sh/g3apkvq9","slide":16,"name":"footer-page","text":"16 / 16","textPreview":"16 / 16","textChars":7,"textLines":1,"bbox":[630,695,180,18]}
+{"kind":"image","id":"im/d4nul87e","slide":16,"name":"","alt":"Manipal Institute of Technology emblem","bbox":[875,607,64,77]}
+{"kind":"notes","id":"nt/jv2uyf","slide":16,"text":""}

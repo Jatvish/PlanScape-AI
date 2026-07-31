@@ -1,0 +1,496 @@
+import { type FormEvent, useEffect, useMemo, useState } from 'react';
+
+import {
+  createEvaluationMetricRows,
+  createEvidenceSummary,
+  formatConfidence,
+  formatPrintedDimensions,
+} from '../evidence/evidenceSummary';
+import {
+  parseEvidenceExtractionResponse,
+  type EvidenceExtractionResponse,
+} from '../evidence/evidenceTypes';
+import { ProposalReviewPanel } from '../reconstruction/ProposalReviewPanel';
+import type { PromotionResult } from '../reconstruction/reconstructionTypes';
+import {
+  formatProviderError,
+  formatProviderName,
+  parseProviderHealth,
+  parseSafeProviderError,
+  type ProviderHealth,
+} from '../evidence/providerDiagnostics';
+import {
+  manualImportToEvidenceResponse,
+  type ManualImportResponse,
+} from '../evidence/manualEvidenceImport';
+import { ManualEvidenceImportPanel } from './ManualEvidenceImportPanel';
+import { SimpleEvidenceImportPanel } from './SimpleEvidenceImportPanel';
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+
+interface EvidenceWorkspaceProps {
+  readonly onCandidatePromoted: (result: PromotionResult) => void;
+  readonly onReturnToViewer: () => void;
+}
+
+type RequestStatus = 'idle' | 'processing' | 'success';
+
+async function readErrorMessage(response: Response): Promise<string> {
+  try {
+    const body: unknown = await response.json();
+    const providerError = parseSafeProviderError(body);
+    if (providerError) {
+      return formatProviderError(providerError);
+    }
+    if (
+      typeof body === 'object' &&
+      body !== null &&
+      'detail' in body &&
+      typeof body.detail === 'string'
+    ) {
+      return body.detail;
+    }
+  } catch {
+    // A non-JSON upstream failure still gets a useful status message below.
+  }
+  return `Evidence extraction failed with HTTP ${response.status}.`;
+}
+
+export function EvidenceWorkspace({
+  onCandidatePromoted,
+  onReturnToViewer,
+}: EvidenceWorkspaceProps) {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [evaluateGolden, setEvaluateGolden] = useState(false);
+  const [saveResult, setSaveResult] = useState(false);
+  const [status, setStatus] = useState<RequestStatus>('idle');
+  const [error, setError] = useState<string | null>(null);
+  const [response, setResponse] = useState<EvidenceExtractionResponse | null>(
+    null,
+  );
+  const [manualImport, setManualImport] = useState<ManualImportResponse | null>(
+    null,
+  );
+  const [providerHealth, setProviderHealth] = useState<ProviderHealth | null>(
+    null,
+  );
+  const summary = useMemo(
+    () => (response ? createEvidenceSummary(response.evidence) : null),
+    [response],
+  );
+  const roomLabelsById = useMemo(
+    () => new Map(
+      response?.evidence.rooms.map((room) => [room.id, room.rawLabel]) ?? [],
+    ),
+    [response],
+  );
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    let active = true;
+    void fetch(`${API_BASE_URL}/health`)
+      .then(async (result) => {
+        if (!result.ok) throw new Error(`Health returned HTTP ${result.status}.`);
+        return parseProviderHealth(await result.json() as unknown);
+      })
+      .then((health) => {
+        if (active) setProviderHealth(health);
+      })
+      .catch(() => {
+        if (active) setProviderHealth(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (selectedFile === null) {
+      setError('Choose a PDF, PNG, JPG, or JPEG plan first.');
+      return;
+    }
+
+    setStatus('processing');
+    setError(null);
+    setResponse(null);
+    setManualImport(null);
+    const form = new FormData();
+    form.append('file', selectedFile);
+    form.append('evaluate_golden', String(evaluateGolden));
+    form.append('save_result', String(saveResult));
+
+    try {
+      const result = await fetch(`${API_BASE_URL}/api/plans/evidence`, {
+        body: form,
+        method: 'POST',
+      });
+      if (!result.ok) {
+        throw new Error(await readErrorMessage(result));
+      }
+      const parsed = parseEvidenceExtractionResponse(
+        await result.json() as unknown,
+      );
+      setResponse(parsed);
+      setStatus('success');
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : 'Evidence extraction failed unexpectedly.',
+      );
+      setStatus('idle');
+    }
+  };
+
+  return (
+    <main className="evidence-workspace">
+      <header className="evidence-workspace__header">
+        <div>
+          <div className="eyebrow">Phase 4A · source evidence</div>
+          <h1>Upload Plan</h1>
+          <p>
+            Extract reviewable evidence only. This does not create walls,
+            coordinates, room polygons, or a normalized FloorPlan.
+          </p>
+        </div>
+        <button onClick={onReturnToViewer} type="button">
+          Return to 3D viewer
+        </button>
+      </header>
+
+      <section className="evidence-path-grid" aria-label="Evidence extraction paths">
+        <article className="evidence-path-card">
+          <strong>Mock extraction</strong>
+          <span>Deterministic development evidence without an external AI call.</span>
+        </article>
+        <article className="evidence-path-card">
+          <strong>Configured automated provider extraction</strong>
+          <span>
+            Send the uploaded plan to the provider shown by the development indicator.
+          </span>
+        </article>
+        <article className="evidence-path-card evidence-path-card--manual">
+          <strong>ChatGPT concierge import</strong>
+          <span>
+            Import compact SimpleArchitecturalEvidence, map it deterministically, then use
+            the same review flow.
+          </span>
+        </article>
+      </section>
+
+      {import.meta.env.DEV && providerHealth && (
+        <aside
+          className="provider-indicator"
+          data-configured={providerHealth.providerConfigured}
+          data-provider={providerHealth.provider}
+        >
+          <strong>{formatProviderName(providerHealth.provider)}</strong>
+          <span>{providerHealth.model}</span>
+          {providerHealth.provider === 'local_qwen' && (
+            <>
+              <span>
+                {providerHealth.providerConfigured ? 'Configured' : 'Unconfigured'}
+              </span>
+              <span>
+                {providerHealth.endpointReachable === true
+                  ? 'Endpoint reachable'
+                  : providerHealth.endpointReachable === false
+                    ? 'LM Studio unreachable'
+                    : 'Endpoint not checked'}
+              </span>
+              {providerHealth.modelAvailable === false && (
+                <span>Model unavailable</span>
+              )}
+            </>
+          )}
+          {!providerHealth.providerConfigured &&
+            providerHealth.provider !== 'local_qwen' && (
+              <span>API key not configured</span>
+            )}
+        </aside>
+      )}
+
+      <section className="evidence-upload-card" aria-label="Plan upload">
+        <div className="evidence-card-heading">
+          <div className="eyebrow">Automated provider path</div>
+          <h2>Upload a plan for extraction</h2>
+          <p>
+            This path uses the configured backend provider. Mock mode remains
+            deterministic and does not inspect the uploaded plan.
+          </p>
+        </div>
+        <form onSubmit={submit}>
+          <label className="file-picker">
+            <span>Architectural plan</span>
+            <input
+              accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+              onChange={(event) =>
+                setSelectedFile(event.target.files?.item(0) ?? null)
+              }
+              type="file"
+            />
+            <output>
+              {selectedFile ? `Selected: ${selectedFile.name}` : 'No file selected'}
+            </output>
+            <small>PDF, PNG, JPG, or JPEG · maximum size is set by the API</small>
+          </label>
+          <div className="evidence-options">
+            <label>
+              <input
+                checked={evaluateGolden}
+                onChange={(event) => setEvaluateGolden(event.target.checked)}
+                type="checkbox"
+              />
+              Evaluate against the Golden visible-evidence benchmark
+            </label>
+            <label>
+              <input
+                checked={saveResult}
+                onChange={(event) => setSaveResult(event.target.checked)}
+                type="checkbox"
+              />
+              Save development JSON explicitly
+            </label>
+          </div>
+          <button disabled={status === 'processing'} type="submit">
+            {status === 'processing' ? 'Extracting page evidence…' : 'Extract evidence'}
+          </button>
+        </form>
+        {error && <p className="evidence-message evidence-message--error">{error}</p>}
+        {status === 'success' && (
+          <p className="evidence-message evidence-message--success">
+            Evidence extracted. Review uncertainty before using it downstream.
+          </p>
+        )}
+      </section>
+
+      <SimpleEvidenceImportPanel
+        apiBaseUrl={API_BASE_URL}
+        onClear={() => {
+          if (manualImport) {
+            setManualImport(null);
+            setResponse(null);
+            setStatus('idle');
+          }
+        }}
+        onImported={(imported) => {
+          setError(null);
+          setManualImport(imported);
+          setResponse(manualImportToEvidenceResponse(imported));
+          setStatus('success');
+        }}
+      />
+
+      <details className="advanced-import-disclosure">
+        <summary>Import Internal ArchitecturalEvidence (Advanced)</summary>
+        <ManualEvidenceImportPanel
+          apiBaseUrl={API_BASE_URL}
+          onClear={() => {
+            if (manualImport) {
+              setManualImport(null);
+              setResponse(null);
+              setStatus('idle');
+            }
+          }}
+          onImported={(imported) => {
+            setError(null);
+            setManualImport(imported);
+            setResponse(manualImportToEvidenceResponse(imported));
+            setStatus('success');
+          }}
+        />
+      </details>
+
+      {response && summary && (
+        <div className="evidence-results">
+          <section className="evidence-summary-card">
+            <div>
+              <div className="eyebrow">Extraction summary</div>
+              <h2>{response.evidence.source.filename}</h2>
+              <p>
+                {response.evidence.extractionMetadata.provider} ·{' '}
+                {response.evidence.extractionMetadata.modelIdentifier} · schema{' '}
+                {response.evidence.version}
+              </p>
+            </div>
+            <dl className="evidence-stat-grid">
+              <div><dt>Pages</dt><dd>{summary.pageCount}</dd></div>
+              <div><dt>Rooms</dt><dd>{summary.roomCount}</dd></div>
+              <div><dt>Dimensions</dt><dd>{summary.dimensionCount}</dd></div>
+              <div><dt>Doors</dt><dd>{summary.doorCount}</dd></div>
+              <div><dt>Sliding openings</dt><dd>{summary.slidingOpeningCount}</dd></div>
+              <div><dt>Windows</dt><dd>{summary.windowCount}</dd></div>
+              <div><dt>Vents</dt><dd>{summary.ventCount}</dd></div>
+              <div><dt>All openings</dt><dd>{summary.openingCount}</dd></div>
+              <div><dt>Adjacency candidates</dt><dd>{summary.adjacencyCount}</dd></div>
+              <div><dt>Warnings</dt><dd>{summary.warningCount}</dd></div>
+            </dl>
+            <p className="evidence-unit">
+              Detected unit: <strong>{summary.unit}</strong> at{' '}
+              {formatConfidence(response.evidence.units.confidence)} confidence
+            </p>
+            <p>{response.evidence.units.sourceEvidenceDescription}</p>
+            {manualImport && (
+              <div className="manual-import-provenance">
+                <p>
+                  Imported from {manualImport.importMetadata.importedFilename} on{' '}
+                  {manualImport.importMetadata.importTimestamp}.
+                </p>
+                <p>
+                  Canonical SHA-256:{' '}
+                  <code>{manualImport.importMetadata.canonicalEvidenceSha256}</code>
+                </p>
+                {manualImport.importMetadata.originalSourcePlanFilename && (
+                  <p>
+                    Original plan: {manualImport.importMetadata.originalSourcePlanFilename}
+                  </p>
+                )}
+                {manualImport.importMetadata.operatorNote && (
+                  <p>Operator note: {manualImport.importMetadata.operatorNote}</p>
+                )}
+              </div>
+            )}
+            {response.savedOutputPath && (
+              <p className="evidence-saved-path">
+                Saved development output: {response.savedOutputPath}
+              </p>
+            )}
+          </section>
+
+          <section className="evidence-list-card">
+            <h2>Room label evidence</h2>
+            {response.evidence.rooms.length === 0 ? (
+              <p>No room labels were returned.</p>
+            ) : (
+              <ul className="evidence-entity-list">
+                {response.evidence.rooms.map((room) => (
+                  <li key={room.id}>
+                    <div>
+                      <strong>{room.rawLabel}</strong>
+                      <span>Page {room.pageIndex + 1} · {formatConfidence(room.confidence)}</span>
+                    </div>
+                    <p>
+                      Normalized candidate: {room.normalizedLabel ?? 'unknown'}
+                    </p>
+                    <p>{formatPrintedDimensions(room.printedDimensions)}</p>
+                    {room.possibleDuplicateOf.length > 0 && (
+                      <p>Possible duplicate of {room.possibleDuplicateOf.join(', ')}</p>
+                    )}
+                    {room.uncertaintyReasons.length > 0 && (
+                      <p>Uncertainty: {room.uncertaintyReasons.join('; ')}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="evidence-list-card">
+            <h2>Opening code evidence</h2>
+            {response.evidence.openings.length === 0 ? (
+              <p>No opening codes or symbols were returned.</p>
+            ) : (
+              <ul className="evidence-entity-list evidence-entity-list--compact">
+                {response.evidence.openings.map((opening) => (
+                  <li key={opening.id}>
+                    <div>
+                      <strong>
+                        {opening.normalizedCode ?? opening.rawArchitecturalCode ?? 'Uncoded'}
+                      </strong>
+                      <span>{opening.kind} · page {opening.pageIndex + 1} ·{' '}
+                        {formatConfidence(opening.confidence)}</span>
+                    </div>
+                    {opening.uncertaintyReasons.length > 0 && (
+                      <p>Uncertainty: {opening.uncertaintyReasons.join('; ')}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="evidence-list-card">
+            <h2>Adjacency candidates</h2>
+            {response.evidence.adjacencyCandidates.length === 0 ? (
+              <p>No adjacency candidates were returned.</p>
+            ) : (
+              <ul className="evidence-entity-list evidence-entity-list--compact">
+                {response.evidence.adjacencyCandidates.map((adjacency) => (
+                  <li key={adjacency.id}>
+                    <div>
+                      <strong>
+                        {roomLabelsById.get(adjacency.sourceRoomEvidenceId) ??
+                          adjacency.sourceRoomEvidenceId}
+                        {' ↔ '}
+                        {roomLabelsById.get(adjacency.targetRoomEvidenceId) ??
+                          adjacency.targetRoomEvidenceId}
+                      </strong>
+                      <span>{formatConfidence(adjacency.confidence)}</span>
+                    </div>
+                    <p>
+                      {adjacency.relationshipKind}
+                      {adjacency.supportingOpeningEvidenceId
+                        ? ` · opening ${adjacency.supportingOpeningEvidenceId}`
+                        : ''}
+                    </p>
+                    {adjacency.uncertaintyReasons.length > 0 && (
+                      <p>
+                        Uncertainty: {adjacency.uncertaintyReasons.join('; ')}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          {response.warnings.length > 0 && (
+            <section className="evidence-list-card evidence-warning-card">
+              <h2>Warnings and uncertainty</h2>
+              <ul>
+                {response.warnings.map((warning, index) => (
+                  <li key={`${warning.code}-${warning.pageIndex ?? 'all'}-${index}`}>
+                    <strong>{warning.code}</strong> — {warning.message}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {response.evaluation && (
+            <section className="evidence-list-card">
+              <h2>Golden visible-evidence benchmark</h2>
+              <p>
+                Independent metrics only; there is intentionally no aggregate
+                “accuracy” score.
+              </p>
+              <div className="metric-table" role="table" aria-label="Golden metrics">
+                {createEvaluationMetricRows(response.evaluation).map((metric) => (
+                  <div className="metric-row" key={metric.label} role="row">
+                    <strong role="cell">{metric.label}</strong>
+                    <span role="cell">{metric.detected}/{metric.expected}</span>
+                    <span role="cell">Recall {metric.recallPercent}</span>
+                    <span role="cell">Unexpected {metric.falsePositives}</span>
+                  </div>
+                ))}
+              </div>
+              <p>
+                Exact room dimension pairs:{' '}
+                {response.evaluation.dimensions.exactMatchCount}/
+                {response.evaluation.dimensions.expectedCount}; median absolute
+                error {response.evaluation.dimensions.medianAbsoluteErrorMm ?? 'n/a'} mm.
+              </p>
+            </section>
+          )}
+
+          <ProposalReviewPanel
+            evidence={response.evidence}
+            key={`${response.evidence.source.filename}-${response.evidence.extractionMetadata.modelIdentifier}`}
+            onCandidatePromoted={onCandidatePromoted}
+          />
+        </div>
+      )}
+    </main>
+  );
+}

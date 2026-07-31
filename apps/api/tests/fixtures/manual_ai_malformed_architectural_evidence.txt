@@ -1,0 +1,97 @@
+Here is the ArchitecturalEvidence JSON requested:
+
+```json
+{
+  “version”: “1.0”,
+  “source”: {
+    “filename”: “sanitized-customer-plan.png”,
+    “sourceType”: “png”,
+    “pages”: [
+      {
+        “pageIndex”: 0,
+        “imageWidth”: 1600,
+        “imageHeight”: 1200,
+        “sourceType”: “png”,
+        “preprocessing”: {
+          “originalWidth”: 1600,
+          “originalHeight”: 1200,
+          “processedWidth”: 1600,
+          “processedHeight”: 1200,
+          “scaleFactor”: 1.0,
+          “appliedTransformations”: [],
+        },
+      },
+    ],
+  },
+  “drawing”: {
+    “title”: “SANITIZED APARTMENT PLAN”,
+    “orientationEvidence”: null,
+    “scaleAnnotations”: [],
+    “confidence”: 0.86,
+    “uncertaintyReasons”: [],
+  },
+  “units”: {
+    “detectedUnit”: “ft_in”,
+    “confidence”: 0.94,
+    “sourceEvidenceDescription”: “Visible feet and inch marks were printed beside room dimensions.”,
+    “alternativeCandidates”: [],
+    “uncertaintyReasons”: [“'”, """],
+  },
+  “rooms”: [
+    {
+      “id”: “room_living”,
+      “pageIndex”: 0,
+      “confidence”: 0.91,
+      “evidenceBasis”: [“VISIBLE_TEXT”],
+      “uncertaintyReasons”: [],
+      “notes”: “Sanitized regression evidence.”,
+      “rawLabel”: “LIVING ROOM”,
+      “normalizedLabel”: “Living Room”,
+      “approximateRegion”: null,
+      “printedDimensions”: {
+        “raw”: “17'6" x 13'0"”,
+        “width”: null,
+        “depth”: null,
+        “units”: “ft_in”,
+        “parseConfidence”: 0.9,
+      },
+      “possibleDuplicateOf”: [],
+    },
+    {
+      “id”: “room_bedroom_1”,
+      “pageIndex”: 0,
+      “confidence”: 0.88,
+      “evidenceBasis”: [“VISIBLE_TEXT”],
+      “uncertaintyReasons”: [],
+      “notes”: null,
+      “rawLabel”: “BEDROOM 1”,
+      “normalizedLabel”: “Bedroom 1”,
+      “approximateRegion”: null,
+      “printedDimensions”: {
+        “raw”: “12'0" x 10'0"”,
+        “width”: null,
+        “depth”: null,
+        “units”: “ft_in”,
+        “parseConfidence”: 0.87,
+      },
+      “possibleDuplicateOf”: [],
+    },
+  ],
+  “dimensions”: [],
+  “openings”: [],
+  “adjacencyCandidates”: [],
+  “annotations”: [],
+  “warnings”: [],
+  “extractionMetadata”: {
+    “provider”: “manual_json”,
+    “modelIdentifier”: “sanitized-external-ai-response”,
+    “evidenceSchemaVersion”: “1.0”,
+    “promptVersion”: “manual-architectural-evidence-v1”,
+    “extractionTimestamp”: “2026-07-17T00:00:00Z”,
+    “pagesExtracted”: 1,
+    “mergeStrategy”: “manual operator supplied ArchitecturalEvidence 1.0”,
+  },
+}
+```
+
+I preserved unknown values where the plan was unclear.

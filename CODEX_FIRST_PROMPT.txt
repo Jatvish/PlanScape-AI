@@ -1,0 +1,76 @@
+Read AGENTS.md, PROJECT_SPEC.md, ARCHITECTURE.md, FLOOR_PLAN_SCHEMA.md, IMPLEMENTATION_PLAN.md, and TESTING_STRATEGY.md completely before making changes.
+
+This is a greenfield project. Your goal is to build PlanScape AI, a floor-plan-to-3D walkthrough system.
+
+Before writing code:
+1. Inspect all repository files.
+2. Analyze the proposed architecture.
+3. Identify contradictions or missing technical decisions that block Phase 1.
+4. Resolve only decisions necessary for Phase 1. Keep the documented core architecture intact unless there is a concrete technical reason to change it.
+5. Create a concise internal implementation plan and then implement Phase 1 end-to-end. Do not stop after planning.
+
+PHASE 1 REQUIREMENTS
+
+- Create the frontend application.
+- Use React, TypeScript, Vite, React Three Fiber, Three.js, and Drei.
+- Use strict TypeScript.
+- Implement normalized floor-plan TypeScript domain types based on FLOOR_PLAN_SCHEMA.md.
+- Add a sample apartment JSON/TypeScript fixture containing multiple rooms and internal/external walls.
+- Implement explicit millimetre-to-world conversion where 1000 mm = 1 Three.js world unit.
+- Build deterministic wall geometry from wall start/end coordinates, thickness, and height.
+- Keep wall transform/math logic outside React components where practical and unit test it.
+- Generate floors from room polygons. Use a robust Three.js-compatible triangulation/shape approach for supported simple polygons and document current polygon limitations.
+- Generate ceilings.
+- Add a perspective camera.
+- Add basic scene lighting.
+- Add orbit controls for debugging.
+- Add a debug grid and coordinate axes.
+- Provide a clean minimal UI showing the fixture/building name, scale convention, and a way to toggle key debug helpers.
+- Add Vitest tests for scale conversion and horizontal, vertical, and diagonal wall transform math.
+- Add scripts for development, type checking, testing, linting if configured, and production build.
+- Update README.md with exact commands to install and run the Phase 1 application.
+
+DO NOT IMPLEMENT YET
+
+- AI or OpenAI API calls
+- blueprint upload or parsing
+- FastAPI backend
+- physics or WASD controls
+- doors/windows/opening subtraction unless essential to the fixture (prefer deferring to Phase 3)
+- furniture
+- interior-design generation
+- authentication
+- database
+- billing
+
+QUALITY RULES
+
+- Do not fake measurement accuracy.
+- Do not replace the normalized schema with ad-hoc scene objects.
+- Geometry must be deterministic.
+- Use millimetres in domain data and convert at the geometry boundary.
+- Define and document the plan-to-Three coordinate mapping.
+- Do not add unnecessary architecture or paid services.
+- Avoid giant components and hidden magic constants.
+- Preserve a clean path for Phase 2 first-person physics and Phase 5 AI interpretation.
+
+AFTER IMPLEMENTATION
+
+1. Run dependency installation as needed.
+2. Run type checking.
+3. Run tests.
+4. Run linting if configured.
+5. Run the production build.
+6. Fix failures caused by the implementation.
+7. Verify the application startup path.
+8. Update documentation to match the actual implementation.
+
+Do not merely tell me what to do. Perform the implementation in the repository.
+
+At the end, report:
+- files created/changed
+- architecture and geometry decisions
+- exact commands/tests run and their results
+- known limitations
+- whether Phase 1 exit criteria are satisfied
+- the exact recommended next Phase 2 task

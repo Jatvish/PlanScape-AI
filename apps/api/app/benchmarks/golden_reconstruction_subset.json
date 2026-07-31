@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "source": "Golden fixture evaluation boundary only; never imported by reconstruction",
+  "rooms": [
+    {"normalizedLabel": "drawing_foyer", "xMm": 9690, "yMm": 0, "widthMm": 3960, "depthMm": 5490},
+    {"normalizedLabel": "living", "xMm": 4420, "yMm": 4110, "widthMm": 5120, "depthMm": 6480},
+    {"normalizedLabel": "dining", "xMm": 5490, "yMm": 10590, "widthMm": 4050, "depthMm": 5265},
+    {"normalizedLabel": "kitchen", "xMm": 9690, "yMm": 13230, "widthMm": 3960, "depthMm": 3660},
+    {"normalizedLabel": "master_bedroom", "xMm": 0, "yMm": 12770, "widthMm": 5340, "depthMm": 3960}
+  ],
+  "importantAdjacencies": [
+    ["drawing_foyer", "living"],
+    ["living", "dining"],
+    ["dining", "kitchen"],
+    ["master_bedroom", "dining"]
+  ],
+  "expectedSharedWallPairs": [
+    ["drawing_foyer", "living"],
+    ["living", "dining"],
+    ["dining", "kitchen"],
+    ["master_bedroom", "dining"]
+  ],
+  "expectedOpening": {
+    "code": "D1",
+    "kind": "door",
+    "connectedRoomLabels": ["drawing_foyer", "living"]
+  }
+}

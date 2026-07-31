@@ -1,0 +1,19 @@
+{
+  "source": "C:\\Users\\jatvi\\Downloads\\STUDENT PROJECT DIARY-UG_ 2026.docx",
+  "source_sha256": "3d559060db306747fbd091fe31ae657dce09a3f0fe77d95349efea54a89b022d",
+  "output": "C:\\Projects\\planscape-ai\\output\\documents\\STUDENT_PROJECT_DIARY_FINAL_2026.docx",
+  "output_sha256": "f4a56da923de5755c1289b2db6616079dbddb42ed1717a8feb5c0719e4ec9c94",
+  "baseline_part_count": 32,
+  "final_part_count": 34,
+  "protected_changes": [],
+  "missing_parts": [],
+  "added_parts": [
+    "word/media/image2.png",
+    "word/media/image3.png"
+  ],
+  "allowed_added_parts": [
+    "word/media/image2.png",
+    "word/media/image3.png"
+  ],
+  "unexpected_added_parts": []
+}

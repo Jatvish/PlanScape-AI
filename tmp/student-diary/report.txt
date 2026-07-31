@@ -1,0 +1,1310 @@
+Development and Feature Engineering in the Analytics Module of a CRM SaaS
+
+
+                    A Project Work / Practice School Report submitted
+
+                                             to
+
+              MANIPAL ACADEMY OF HIGHER EDUCATION
+
+
+                        for partial fulfilment of the requirement for
+
+                                  the award of the degree
+
+                                             of
+
+                         BACHELOR OF TECHNOLOGY
+
+                                             in
+
+                   COMPUTER SCIENCE & ENGINEERING
+
+
+                                       Submitted by
+
+                            Yechuri Venkata Siva Sai Jatvish
+                                        220905246
+
+                                  Under the guidance of
+
+               Dr. Ramakrishna M                          Mr. Parth Pathak
+                Associate Professor                SDE-2, Engineering Department
+          School of Computer Engineering                      SuperAGI
+                  MIT Manipal                         Koramangala, Bengaluru
+
+
+
+
+                  SCHOOL OF COMPUTER ENGINEERING
+
+                                         July 2026
+                              DECLARATION
+I hereby declare that this project work entitled Development and Feature Engineering in
+the Analytics Module of a CRM SaaS is original and has been carried out by me during my
+internship at SuperAGI and under the guidance of Dr. Ramakrishna M, Associate Professor,
+School of Computer Engineering, M.I.T, Manipal. No part of this work has been submitted
+for the award of a degree or diploma either to this University or to any other Universities.
+
+
+
+
+Place: Manipal
+Date:
+
+
+
+
+                                                                Student Name and Signature
+
+
+
+
+                                             i
+                      SCHOOL OF COMPUTER ENGINEERING
+
+
+
+
+                                                                              Place: Manipal
+                                                                     Date:
+
+
+
+                                   CERTIFICATE
+
+
+   This is to certify that the project titled Development and Feature Engineering in the Ana-
+lytics Module of a CRM SaaS is a record of the bonafide work done by Yechuri Venkata Siva
+Sai Jatvish (Reg. No. 220905246) submitted in partial fulfilment of the requirements for the
+award of the Degree of Bachelor of Technology (B.Tech.) in COMPUTER SCIENCE & EN-
+GINEERING of Manipal Institute of Technology, Manipal, Karnataka, during the academic
+year 2025–2026.
+    The project work was carried out as part of an industry internship at SuperAGI, where the
+student contributed to the development, maintenance, and automated testing of the Analytics
+Module of a CRM SaaS platform.
+
+
+
+
+    Dr. Ramakrishna M                           Dr. P C Siddalindaswamy
+    Associate Professor,                        Professor & Associate Dean,
+    School of Computer Engineering,             School of Computer Engineering,
+    Manipal Institute of Technology, Manipal    Manipal Institute of Technology,
+                                                Manipal
+
+
+
+
+                                                                                           ii
+PROJECT COMPLETION LETTER
+                        ACKNOWLEDGMENTS
+I would like to express my sincere gratitude to my internal guide, Dr. Ramakrishna M, As-
+sociate Professor, School of Computer Engineering, Manipal Institute of Technology, for his
+guidance and support throughout my internship and my report preparation.
+    I am thankful to my external guide, Mr. Parth Pathak, SDE-2, Engineering Department, Su-
+perAGI, for mentoring me during the internship and for helping me understand the engineering
+practices which are generally followed in a production SaaS environment. His feedback during
+development, testing, and code review helped me improve the quality of my work.
+    In addition, I would like to thank the team of Analytics of SuperAGI for creating such a
+collaborative working environment and providing me with an opportunity to participate in pro-
+duction features, bug fix, regression testing, and automation tasks within the Analytics module.
+The internship was helpful for me in gaining experience in backend development, ClickHouse
+analytics, Go microservices, and API testing.
+    Finally, I thank the School of Computer Engineering, Manipal Institute of Technology,
+Manipal, for providing the academic structure and support required for this industry internship.
+
+
+
+
+                                               iv
+                                    ABSTRACT
+Analytics features are increasingly becoming an integral part of the CRM solution rather than
+using any external Business Intelligence tools. In such cases, backend services need to perform
+a conversion of dashboard configuration to a database query, its efficient execution, formatting
+of the results as charts and doing this while maintaining correctness despite customer schemas
+being different across workspaces.
+    This document details the progress made by working on the Analytics Module of an AI-
+native CRM SaaS application during my internship of four months at SuperAGI. The internship
+involved work on backend feature development, enhancements in SQL generation, chart and
+dashboard support, fixing bugs in production environment, and automated testing of APIs.
+Backend services were largely written using Go programming language and used technologies
+like ClickHouse for query execution, PostgreSQL for metadata storage, gRPC services for
+schema resolution, and REST APIs for charts and dashboards.
+    Enhancements were made to the SQL generator, group filters builder, chart transformation
+logic, dashboard execution, and regression validation flows. Another major component of the
+internship included creation of a fully functional test suite for the Analytics Module, based on
+Postman and Newman. By the end of the internship, over 6,400 automated API test cases
+were implemented and covered critical flows related to dashboards, charts, SQL validation, fil-
+ters, pivot tables, funnel charts, and analytics execution. Moreover, more than 100 production
+bugs and features improvements were merged after thorough code review and validation.
+    The internship was concluded with the successful implementation of all deliverables. The
+final deliverable was a more robust module with enhanced backend flows, increased regression
+coverage, reusable testing workflows, and enhanced ability to perform validation in production.
+This experience was valuable as an introduction into software engineering at a startup company
+and provided hands-on experience in task execution, debugging, code reviews, CI/CD, and QA
+of a production-ready SaaS product.
+
+
+
+
+                                               v
+Contents
+
+Declaration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      i
+
+Certificate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    ii
+
+Project Completion Letter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         iii
+
+Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         iv
+
+Abstract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     v
+
+List of Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    ix
+
+List of Figures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      x
+
+Abbreviations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       xi
+
+Notations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xii
+
+1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         1
+  1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         1
+  1.2 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         1
+  1.3 Objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2
+       1.3.1 Primary Objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+       1.3.2 Specific Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . .           2
+  1.4 Target Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          3
+  1.5 Project Work Schedule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            3
+  1.6 Organization of the Report . . . . . . . . . . . . . . . . . . . . . . . . . . . .           3
+  1.7 Contribution Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             4
+
+2 Background Theory and Literature Review . . . . . . . . . . . . . . . . . . . . .                5
+  2.1 Background Theory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            5
+      2.1.1 CRM Analytics Systems . . . . . . . . . . . . . . . . . . . . . . . . .                5
+      2.1.2 ClickHouse for Analytical Workloads . . . . . . . . . . . . . . . . . .                5
+      2.1.3 Go-Based Backend Services . . . . . . . . . . . . . . . . . . . . . . .                6
+      2.1.4 Dynamic SQL Generation . . . . . . . . . . . . . . . . . . . . . . . .                 6
+
+                                                 vi
+         2.1.5 REST APIs and gRPC . . . . . . . . . . . . . . . . . . . . . . . . . .           6
+         2.1.6 Postman and Newman for API Automation . . . . . . . . . . . . . . .              7
+   2.2   Literature Survey . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    7
+   2.3   Summary of Literature Review . . . . . . . . . . . . . . . . . . . . . . . . . .       8
+   2.4   Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    8
+
+3 Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       9
+  3.1 Detailed Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        9
+      3.1.1 Development Approach . . . . . . . . . . . . . . . . . . . . . . . . . .            9
+      3.1.2 System Architecture Overview . . . . . . . . . . . . . . . . . . . . . .            9
+      3.1.3 Analytics Execution Pipeline . . . . . . . . . . . . . . . . . . . . . . .         10
+      3.1.4 SQL Generation Strategy . . . . . . . . . . . . . . . . . . . . . . . . .          11
+      3.1.5 Dashboard Execution Flow . . . . . . . . . . . . . . . . . . . . . . . .           12
+      3.1.6 Chart Data Transformation . . . . . . . . . . . . . . . . . . . . . . . .          12
+      3.1.7 Test Automation Methodology . . . . . . . . . . . . . . . . . . . . . .            13
+  3.2 Tools Used . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     15
+  3.3 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      15
+
+4 Result Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    16
+  4.1 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    16
+       4.1.1 Backend Development and Bug Fix Outcomes . . . . . . . . . . . . . .              16
+       4.1.2 API Automation Outcomes . . . . . . . . . . . . . . . . . . . . . . . .           17
+       4.1.3 Progress Stage vs Final Stage . . . . . . . . . . . . . . . . . . . . . . .       18
+  4.2 Discussion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     18
+       4.2.1 Effectiveness of SQL Generation Improvements . . . . . . . . . . . . .            18
+       4.2.2 Value of the Automated Test Suite . . . . . . . . . . . . . . . . . . . .         18
+       4.2.3 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       19
+  4.3 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      19
+
+5 Conclusion and Future Scope . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        20
+  5.1 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        20
+  5.2 Conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      20
+  5.3 Future Scope . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       21
+      5.3.1 CI/CD Integration for the Test Suite . . . . . . . . . . . . . . . . . . .         21
+      5.3.2 Improved Reporting . . . . . . . . . . . . . . . . . . . . . . . . . . . .         21
+      5.3.3 Expanded Negative Test Coverage . . . . . . . . . . . . . . . . . . . .            21
+      5.3.4 Performance Validation . . . . . . . . . . . . . . . . . . . . . . . . . .         21
+      5.3.5 Test Data Management . . . . . . . . . . . . . . . . . . . . . . . . . .           21
+      5.3.6 Coverage for New Chart Types . . . . . . . . . . . . . . . . . . . . . .           21
+  5.4 Contribution Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         22
+
+                                                                                               vii
+References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+Appendix A Code Listing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+Appendix B Additional Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+Plagiarism Report . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+
+Project Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+
+Project / Internship Offer Letter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+
+
+
+                                                                                            viii
+List of Tables
+
+ 1.1   Target Specifications for the Internship Work . . . . . . . . . . . . . . . . . . .   3
+ 1.2   Four-Month Internship Work Schedule . . . . . . . . . . . . . . . . . . . . . .       3
+
+ 2.1   Summary of Literature and Tool Survey . . . . . . . . . . . . . . . . . . . . .       7
+
+ 3.1   Backend Layer Responsibilities . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+ 3.2   Tools and Technologies Used During the Internship . . . . . . . . . . . . . . . 15
+
+ 4.1   Production Work Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . .       16
+ 4.2   API Automation Result Summary . . . . . . . . . . . . . . . . . . . . . . . .         17
+ 4.3   Endpoint Groups Covered by Automation . . . . . . . . . . . . . . . . . . . .         17
+ 4.4   Progress Stage vs Final Stage Comparison . . . . . . . . . . . . . . . . . . . .      18
+
+
+
+
+                                             ix
+List of Figures
+
+ 3.1   High-Level Architecture of the Analytics Module . . . . . . . . . . . . . . . . 9
+ 3.2   Analytics Execution Pipeline . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+ 3.3   Dashboard Execution Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+ 3.4   Postman and Newman Automation Pipeline . . . . . . . . . . . . . . . . . . . 14
+
+
+
+
+                                            x
+                          ABBREVIATIONS
+
+API     Application Programming Interface
+BI      Business Intelligence
+CI/CD   Continuous Integration / Continuous Deployment
+CRM     Customer Relationship Management
+DTO     Data Transfer Object
+gRPC    Google Remote Procedure Call
+HTTP    Hypertext Transfer Protocol
+JSON    JavaScript Object Notation
+LLM     Large Language Model
+OLAP    Online Analytical Processing
+ORM     Object Relational Mapping
+PR      Pull Request
+QA      Quality Assurance
+REST    Representational State Transfer
+SaaS    Software as a Service
+SQL     Structured Query Language
+UI      User Interface
+
+
+
+
+                                         xi
+                              NOTATIONS
+
+Q   Generated SQL query
+R   Result set returned from ClickHouse
+C   Chart configuration received from the UI
+F   Filter condition group
+T   Total number of automated test cases
+E   Number of API endpoints covered by automation
+P   Number of production bug fixes and feature enhancements
+W   Workspace identifier used for tenant-scoped execution
+
+
+
+
+                                         xii
+                                     CHAPTER 1
+
+                                INTRODUCTION
+
+1.1   Introduction
+
+In the past few years, there has been a great deal of evolution in CRM products, which are
+no longer limited to just contact management and pipeline tracking. Today, revenue teams
+expect a unified product for performance trends, conversion patterns, campa- ign analysis and
+customer engagements – all within one product without switching out to any other analytics
+tools. This has resulted in the need for a well-engineered ana- lytics layer. During my four
+months internship at SuperAGI, an AI native CRM SaaS company based in Bengaluru, I worked
+at the Analytics team. It is the team in charge of ser- vices that allow users to create dashboards,
+choose chart types, run analytical queries and view rendered charts within the CRM product
+itself. The job requires both backend programming skills and understanding of how data flows
+through various layers and how it can be visualized. SuperAGI works on multiple customer
+workspaces, each of which can have their own definitions of objects, their custom fields and
+dashboards. It means that for the analytics backend, it is not enough to generate pre-defined
+SQLs and reports. At each time, query should be assembled based on the configuration of
+particular user in parti- cular workspace. Doing that correctly is harder than it sounds – even
+a small mistake in filter parsing or aggregation logic can result in wrong chart data without
+displaying any errors. As a part of my internship work, I worked on three related areas: backend
+feature engi- neering, fixing bugs in production and automated testing of APIs. On the backend
+side, I helped with services for SQL generation, chart data transformation, dashboard execu-
+tion and filters processing. In the testing area, I developed and finalized the API re- gression
+testing suite based on Postman and Newman frameworks for the Analytics module. By the end
+of the internship, I managed to fix and develop more than 100 pro- duction issues in features
+implemented by me, and also implement more than 6,400 au- tomated API test cases for the
+whole planned Analytics module scope.
+
+
+1.2   Motivation
+
+There were two factors that dictated my approach to my tasks during the internship from its
+very beginning.
+    First, there was the challenge of dynamic SQL generation. As every customer workspace
+creates its own set of objects with their own fields structure, a single path in the backend must
+build different but still correct queries for every possible combination of workspace, chart type,
+and filters applied. An error in filter building logic or aggregation can slip without throwing
+
+
+                                                 1
+an exception; it will only generate incorrect data, which can be difficult to find. Finding these
+potential failures and implementing the corresponding tools for detecting them became one of
+the most exciting tasks during the internship.
+    Second, there was the problem of current state of regression coverage of Analytics Module
+API at the time of my joining. Automated testing of the majority of the main flows imple-
+mented in the module was absent. This means that even the carefully examined changes in the
+backend might bring some regressions, which will be only found manually while testing some
+specific cases. Creating a robust automated test coverage seemed like something that would
+have tangible value beyond the internship.
+    These two factors drove me to an approach combining backend development and API vali-
+dation.
+
+
+1.3     Objective
+
+1.3.1    Primary Objective
+
+The main goal of the internship is to support the building, stabilization, and automation of the
+testing of the Analytics module of the AI-native CRM
+
+1.3.2    Specific Objectives
+
+      • Understand and support the backend services architecture of the analytics dashboard,
+        chart, and queries.
+
+      • Enhance the logic of SQL generation for group filters, calculations, funnels stages, and
+        other types of queries for charts.
+
+      • Address the bugs that occur in the production in areas of chart transformation, dashboard
+        execution, filters, and SQL generation.
+
+      • Support building an automated suite of API tests using Postman and Newman for all key
+        endpoints of the Analytics module.
+
+      • Increase the regression test suite up to more than 6,400 test cases.
+
+      • Work within the engineering workflow of the team that includes sprint planning, feature
+        branches, code reviews, local verification, etc.
+
+
+
+
+                                                                                               2
+1.4   Target Specifications
+
+
+                    Table 1.1: Target Specifications for the Internship Work
+
+ Target Area                Specification
+
+ Feature Development        Complete all planned backend deliverables for the Analytics Mod-
+                            ule.
+ Production Fixes           Resolve and merge production bug fixes and improvements after
+                            code review.
+ SQL Generation             Improve support for grouped filters, calculated fields, funnel logic,
+                            and chart-specific query construction.
+ Dashboard Stability        Improve dashboard creation, execution, and configuration flows.
+ Test Automation            Fully automate the API through Postman and Newman for all crit-
+                            ical analytics processes.
+ Regression Coverage        Increase regression test cases beyond 6,400 test cases.
+ Documentation              Documentation of work done, testing procedure, and results for
+                            academic submission.
+
+
+1.5   Project Work Schedule
+
+
+                       Table 1.2: Four-Month Internship Work Schedule
+
+ Period             Work Summary
+
+ Month 1            Onboarding, creation of repository, studying code base of Analytics Mod-
+                    ule, fixing bugs, studies on SQL generation and beginning of backend tasks.
+ Month 2            Improvements of SQL generation, filter builder enhancements, fixes for
+                    dashboard and chart transformations and creation of Postman collection.
+ Month 3            Fixing production issues, increasing automation test coverage, regression
+                    testing, more validations of charts and dashboards and code reviews.
+ Month 4            Completion of all deliverables, completion of API automation tests, support
+                    for Newman tests, regression suite cleanup and documentation.
+
+
+1.6   Organization of the Report
+
+Chapter 2 describes the background theory and literature associated with the project, which
+includes CRM analytics systems, ClickHouse, Go-based backend services, REST and gRPC
+communication protocols, and API automation technologies. Chapter 3 gives an account of
+the methodology and system design utilized during the internship, which include analytics
+
+                                                                                                    3
+execution pipeline, SQL generation technique, dashboard execution process, and automation
+method. Chapter 4 illustrates the results and discusses the engineering results of the project.
+Finally, chapter 5 ends the report with conclusions, key findings, future scope, and contribution
+summary.
+
+
+1.7     Contribution Summary
+
+      • Worked on the fix for 100+ production bugs and feature enhancements that were
+        merged into the Analytics Module codebase.
+
+      • Developed over 6,400 automated API tests using Postman and Newman.
+
+      • Attained 100% success in automating the APIs of the Analytics Module.
+
+      • Successfully delivered all the 24 deliverables set for the internship period.
+
+      • Conducted work related to SQL generation, dashboard services, filter builders, chart
+        transformations, and regressions validation.
+
+      • Gained practical knowledge in the areas of Go, ClickHouse, PostgreSQL, gRPC, REST
+        APIs, Bazel, Postman, Newman, Jenkins, and production-level development practices.
+
+
+
+
+                                                                                               4
+                                    CHAPTER 2
+
+   BACKGROUND THEORY AND LITERATURE
+               REVIEW
+This chapter is dedicated to describing the technologies and techniques used to provide the
+technical foundations of the internship project. Specifically, the fundamental concepts of CRM
+analytics, the technical components of the Analytics Module, and some information about ad-
+ditional resources are going to be provided. The purpose of the chapter is not a theoretical
+overview of the material, but an insight into the technical background of the engineering pro-
+cess.
+
+
+2.1     Background Theory
+
+2.1.1   CRM Analytics Systems
+
+Modern CRM platforms have expanded significantly during the last decade. From simple con-
+tact record management and sales pipeline visualization tools they turned into marketing cam-
+paigns managing platforms, customer support software, automation frameworks, and platforms
+with embedded analytics. As for the analytics part of such platforms, there are many challenges
+as it is used by various categories of users who have different purposes – from weekly reports
+reading by sales managers to funnel analysis by business analysts.
+    For the AI-powered CRM platform that was created by SuperAGI, there is another problem
+as the analytics module is used differently depending on the customer workspace where it
+is employed. Namely, the analytics layer must be able to create runtime queries to handle
+different sets of object types, custom fields, and relationships. Thus, the backend cannot use
+any predefined reports and a rigid data model, and the query must be composed according to
+the required report type, current workspace, and grouping requirements.
+
+2.1.2   ClickHouse for Analytical Workloads
+
+ClickHouse is a column-based database management system tailored for querying purposes.
+While row-based databases have to fetch the entire row to select few columns, ClickHouse
+keeps separate storage for each column. As a result, queries that need to read many rows but
+select only few columns run much faster than in row-based databases. This way of storing data
+gives a significant performance benefit when working with dashboards and charts – most of the
+queries are date range filtered, grouped by dimension and aggregated by measure.
+    There is one very interesting feature about ClickHouse that was found out during the intern-
+ship. It is very sensitive to the structure of the SQL statement being executed. Inappropriate
+
+                                               5
+column selection, wrong aggregation, invalid data types and wrong window functions usage
+all lead to query failures or even silent incorrectness of the results. The SQL query might run
+successfully and return data for rendering, but due to some small misstatement in SQL there
+will be incorrect data shown.
+
+2.1.3   Go-Based Backend Services
+
+The Go programming language was employed as the main backend technology for the Ana-
+lytics Module. This technology is particularly suitable for such purposes since it allows fast
+compiling, supports concurrency via goroutines and channels, provides explicit and traceable
+patterns for errors handling, and favors the separation of responsibility in packages. The layers
+of services that comprise the Analytics Module included controllers for processing HTTP re-
+quests, services for carrying out the logic, repositories for database interactions, and clients for
+gRPC communication within the internal services.
+    The existence of these layers simplified the process of debugging. In case an incorrect
+result was received when using some chart, it was possible to determine the layer at which the
+problem occurred, whether it was the layer of payload processing, SQL constructing, database
+execution, or response formatting.
+
+2.1.4   Dynamic SQL Generation
+
+The generation of SQL queries is undoubtedly the most important part of the Analytics module.
+Given the parameters passed to the backend in the form of chart configuration coming from
+the frontend, the backend should be able to generate a proper SQL query that would work
+with ClickHouse. These parameters include the following: dimensions, measures, filters (with
+AND and OR), date range filters, calculation of measures based on other columns, stage-based
+aggregation for the creation of funnels, window functions, etc.
+    All these features add up to make the generation process harder since there may be various
+edge cases to consider that can lead to failures of query generation. During my internship, I had
+the chance to work on this query generation engine to fix the bugs and ensure the correctness
+of the queries generated.
+
+2.1.5   REST APIs and gRPC
+
+REST API endpoints have been designed by the Analytics Module. The endpoint for creating
+dashboards, configuring charts, validating SQL queries, filtering and executing analytics can
+be found on the frontend side. Such endpoints were also mainly used by the automated testing
+system.
+    The internal communication between the analytics module and the schema of the CRM is
+done via gRPC. Before making a SQL query, the backend part of the analytics should get in-
+formation about fields, objects, and relationships in the specific workspace. This information
+
+                                                                                                  6
+can be received by calling gRPC API, which provides high-speed service-to-service communi-
+cation with no JSON deserialisation overheads.
+
+2.1.6       Postman and Newman for API Automation
+
+Postman gives a defined platform where one can create and execute API tests. Tests can be
+grouped into collections, while each individual test has a pre-request script that is used for
+setup, and test script that is used for response validations. These tests are written in JavaScript
+and can check HTTP status code, response structure, specific value of fields and business logic
+conditions. Using environment variables makes it easier to execute a given collection in several
+environments by setting up only a few configuration variables.
+    Newman is the command-line runner for Postman collections. It enables the same tests that
+run in the Postman UI to be executed from a terminal, which is important for CI/CD integration
+and for running tests without requiring the Postman desktop application. During the internship,
+Newman was used to execute the full Analytics Module regression suite and capture results for
+review.
+
+
+2.2       Literature Survey
+
+
+                        Table 2.1: Summary of Literature and Tool Survey
+
+      Sl.      Source / Tool      Approach                   Relevance to Project
+
+      1        ClickHouse Doc-    Column-oriented            Used to understand query ex-
+               umentation         OLAP database              ecution patterns, aggregation
+                                                             behaviour, and SQL construc-
+                                                             tion for analytics workloads.
+      2        Go Documenta-      Systems-level backend      Informed idiomatic Go pat-
+               tion               language                   terns for services, interfaces,
+                                                             error handling, and concur-
+                                                             rency.
+      3        REST API Design    Resource-based HTTP        Applied to the structure of
+               Practices          design                     dashboard, chart, SQL valida-
+                                                             tion, and analytics execution
+                                                             endpoints.
+      4        gRPC Documen-      Contract-based      RPC    Relevant to internal schema
+               tation             framework                  resolution calls between ana-
+                                                             lytics and CRM services.
+
+
+
+
+                                                                                                 7
+      Sl.    Source / Tool      Approach                    Relevance to Project
+
+      5      Postman Docu-      API collection and test     Directly applied for writing
+             mentation          scripting                   request collections, managing
+                                                            environment variables, and au-
+                                                            thoring JavaScript assertions.
+      6      Newman Docu-       CLI-based      collection   Used to configure and exe-
+             mentation          runner                      cute API test suites outside the
+                                                            Postman desktop environment.
+      7      Bazel Build Sys-   Reproducible       build    Relevant to backend build and
+             tem                tooling                     test workflows in the Go
+                                                            monorepo.
+      8      Jenkins CI/CD      Continuous integration      Relevant to automated valida-
+                                pipeline                    tion triggered by code changes
+                                                            and pull request merges.
+
+
+2.3       Summary of Literature Review
+
+From the survey it became clear that there is no single software that would solve all problems
+of developing and maintaining the analytics module. ClickHouse takes care of execution, Go
+lays the foundation of implementation of the backend, REST and gRPC are responsible for
+the communication part, and the API regression testing is covered by Postman and Newman.
+These are not substitutes but play their own parts in the overall architecture of the system.
+    The main lesson to be learned from analyzing these materials is that there should be a
+balance between solid backend engineering and automatic validation for the analytics system
+to work properly. These three layers, namely the SQL generation layer, the chart transformation
+layer, and the dashboard execution layer, are interdependent. Any change in one of them may
+affect the other two in unpredictable way.
+
+
+2.4       Conclusions
+
+The background theory and tool survey established a clear technical foundation for the intern-
+ship work. The columnar nature of ClickHouse fit the analytics query pattern perfectly. Go
+programming language is great for layered backend services because of its structure in terms
+of error handling and concurrency. REST APIs are appropriate for frontend-backend commu-
+nication, while gRPC allows for typed and efficient communication to resolve schema between
+services. The pair of Postman and Newman helps to validate API behavior in a structured and
+repeatable manner. In summary, the use of these tools, properly done, made a good foundation
+for analytics engineering in production.
+
+
+                                                                                               8
+                                     CHAPTER 3
+
+                               METHODOLOGY
+This chapter describes the approach followed during the internship for backend development,
+bug fixing, as well as test automation. It includes the architectural overview of the whole
+system, the analytics pipeline, SQL generation approach, the dashboard execution process, and
+test automation approach. Moreover, the chapter describes the tools which were used during
+the internship and gives an evaluation of the efficiency of the methodology.
+
+
+3.1     Detailed Methodology
+
+3.1.1   Development Approach
+
+The internship project had an iterative and industry-oriented workflow. All tasks were man-
+aged by engineering tickets that contained the description of specific features, issues or testing.
+Before the implementation each ticket was discussed within the team or with the guide from
+outside to clarify the required behavior and acceptance criteria. The tickets were implemented
+using feature branches and code was merged using pull requests.
+    It is quite unlike the workflow which is typical for academic projects where there is a design
+phase followed by the implementation phase. In contrast to this approach, the development,
+testing, debugging and reviewing took place in a cycle where a single fix could be reviewed
+twice or thrice. It means that it took more time to complete some individual change, however,
+the result was higher than in case of the solo work.
+
+3.1.2   System Architecture Overview
+
+The Analytics Module is sandwiched between the frontend of the CRM and the data layer.
+As soon as a user requests a chart or a dashboard, the request passes through the following
+modules:
+
+   CRM Web UI                Analytics REST           Analytics Services          SQL Generation       Click
+Dashboard Builder              Controllers               Go Backend                   Engine            Exec
+
+
+
+                              PostgreSQL                CRM Schema                                        Re
+                                Metadata                 gRPC Client                                  Transfo
+
+                 Figure 3.1: High-Level Architecture of the Analytics Module
+
+
+
+
+                                                9
+    The backend had layers of functionality that were well-defined, making it easy to under-
+stand the system as well as debug any issues:
+
+                          Table 3.1: Backend Layer Responsibilities
+
+ Layer                 Responsibility
+
+ Controllers           Parse HTTP requests, validate inputs at the API boundary, and return
+                       structured responses.
+ Services              Contain business logic for dashboard, chart, filter, SQL generation, and
+                       execution flows.
+ Repositories          Interact with PostgreSQL for metadata persistence and ClickHouse for
+                       query execution.
+ Clients               Communicate with internal services such as the CRM schema service
+                       through gRPC.
+ Models and DTOs       Represent request payloads, response structures, database records, and
+                       internal data.
+
+
+3.1.3   Analytics Execution Pipeline
+
+The pipeline for executing a task involves rendering a response out of a chart/dashboard request.
+This happens in the following order:
+
+
+
+
+                                                                                              10
+                            Receive Chart / Dashboard Configuration
+
+
+
+                            Validate Payload and Workspace Context
+
+
+
+                          Resolve Object Schema and Field Metadata
+
+
+
+                        Build Filters, Aggregations, and Grouping Logic
+
+
+
+                               Generate ClickHouse SQL Query
+
+
+
+                              Execute Query and Fetch Result Set
+
+
+
+                         Transform Result into Chart-Specific Response
+
+
+
+                                  Return Response to Frontend
+
+                          Figure 3.2: Analytics Execution Pipeline
+
+
+    The most challenging operations in the chain were schema resolution, SQL generation, and
+result transformation, as these stages were especially vulnerable to discrepancies caused by
+different data structure in workspaces.
+
+3.1.4   SQL Generation Strategy
+
+The SQL generation engine did not build queries from raw concatenated strings but constructed
+them by means of structured builder steps. It made individual components much more testable
+and helped to understand which component of the query was responsible for particular pieces
+of code.
+    The general approach for generating a query was:
+
+   1. Determine the chart type and extract configuration parameters.
+
+   2. Resolve fields for dimensions, measures, grouping, and filter panels according to the
+      schema of the workspace.
+
+
+
+                                                                                          11
+   3. Translate UI-based filter conditions into SQL clauses for the WHERE statement, keeping
+      AND/OR group structure intact.
+
+   4. Ensure the proper scoping of the workspace to avoid cross-tenant access.
+
+   5. Construct clauses for aggregation, grouping, sorting, and limiting results.
+
+   6. Perform validation of the assembled query before its execution.
+
+   7. Return query results with necessary metadata for the chart.
+
+    One of the trickiest parts of the process described above was the handling of grouped filters.
+If the user sets up a condition group with AND and OR logical operators inside it, the SQL
+generator has to keep the exact nesting of these operators in the query. The mistake in nesting
+will create an erroneous query, which will execute without errors but return results, filtered with
+the wrong conditions.
+
+3.1.5   Dashboard Execution Flow
+
+There are multiple chart configuration options within dashboards. The dashboard execution
+service retrieves the saved metadata, prepares configuration for each chart, performs filtering at
+a dashboard level, and orchestrates the process of SQL execution for each chart:
+
+                                         Load Dashboard                  Prepare Chart
+         Dashboard Request
+                                             Metadata                   Configurations
+
+
+
+        Assemble Dashboard                 Generate and                Apply Dashboard
+              Response                     Execute SQL                  and Chart Filters
+
+                             Figure 3.3: Dashboard Execution Flow
+
+
+    The errors in the execution of a dashboard might occur at any of these steps. Eventually, I
+got decently good at recognising the source of an issue by looking at the error message, request
+payload, and reviewing the generated SQL.
+
+3.1.6   Chart Data Transformation
+
+The query result returned from ClickHouse is transformed into the structure that can be ren-
+dered by the front end. The specifics of the transform code depends on the chart type. For
+bar and line charts, it involves building series out of dimensions and measures, handling miss-
+ing points and sorting. Pivot tables require two-dimensional transform where row and column
+headings should be derived dynamically from the query result along with transforming values
+in a way to make the table consistent regardless of the input data structure. Funnel charts show
+
+                                                                                                12
+conversions between various stages and transformation needs to account for the order of stages
+and mapping of the number/measure to the corresponding stage.
+   Transformation code errors were not always easily detectable since the query would be
+executed successfully and the data would be returned.
+
+3.1.7   Test Automation Methodology
+
+This automation suite leveraged the concept of structured Postman Collections. In the collec-
+tion, each folder represented a particular API section, and every single request in the folder
+had some assertions verifying the response. The methodology that was used for creating and
+updating the suite was as follows:
+
+    • Group similar endpoints together in named Postman folders according to API sections.
+
+    • Store URLs, token, workspace ID, and other reusable IDs in environment variables.
+
+    • Create pre-request scripts whenever dynamic setups or data chain is needed.
+
+    • Create post-response assertions testing statuses, JSON structure, particular fields, and
+      business logic.
+
+    • Run collection folders in Newman after any significant backend changes.
+
+    • Address failing tests because of wrong assumptions, outdated test data, or backend bugs.
+
+    • Incrementally add more flows until all flows from Analytics Module are covered.
+
+
+
+
+                                                                                           13
+                 Postman Collection
+
+
+
+                Environment Variables
+
+
+
+                API Request Execution
+
+
+
+                JavaScript Assertions
+
+
+
+                  Newman CLI Run
+
+
+
+         Regression Report and Failure Review
+
+Figure 3.4: Postman and Newman Automation Pipeline
+
+
+
+
+                                                     14
+3.2   Tools Used
+
+
+               Table 3.2: Tools and Technologies Used During the Internship
+
+ Tool / Technol-    Usage
+ ogy
+
+ Go                 Backend service development for analytics APIs, business logic, SQL
+                    generation, and data transformation.
+ ClickHouse         Analytical database for generated SQL query execution and result re-
+                    trieval.
+ PostgreSQL         Metadata persistence for dashboards, charts, filters, and configurations.
+ gRPC               Internal service communication for CRM schema and object field reso-
+                    lution.
+ REST APIs          Frontend-facing APIs for dashboard, chart, SQL validation, filter, and
+                    analytics execution flows.
+ Postman            API test collection development, environment management, and re-
+                    sponse validation scripting.
+ Newman             Command-line execution of Postman collections for regression and
+                    CI/CD pipeline testing.
+ Bazel              Build and test tooling for the Go backend monorepo.
+ Jenkins            CI/CD pipeline for build validation and release workflow support.
+ Git                Version control, feature branching, and pull request collaboration.
+
+
+3.3   Conclusions
+
+The above methodology was both feasible and effective in the context of an engineering SaaS
+company. The multi-layered backend system allowed for easier debugging and change isola-
+tion compared to using a monolithic code base. The gradual approach towards query formation
+through SQL ensured there was little chance of constructing queries with issues. The automa-
+tion done using Postman, although time-consuming, enabled automated regression testing on
+a wide range of API interactions. The process was therefore very much in line with the way
+things are done within a production software engineering company.
+
+
+
+
+                                                                                           15
+                                   CHAPTER 4
+
+                               RESULT ANALYSIS
+This chapter highlights the results of the work done through the internship and explains the
+importance of these results. It is important to note that since the internship was that of pro-
+duction engineering and not experimental research carried out in the lab, the results have been
+presented in terms of engineering achievements.
+
+
+4.1     Results
+
+4.1.1   Backend Development and Bug Fix Outcomes
+
+All the 24 deliverables scheduled for the internship have been successfully delivered within
+the four months duration. Some of the technical backend engineering deliverables included
+improved SQL generation, chart data transformation, dashboard execution, filter builder group-
+ings, funnel chart query, window functions, and fixing bugs in production.
+
+                            Table 4.1: Production Work Summary
+
+ Metric                        Result
+
+ Planned internship deliver-   24 / 24 completed
+ ables
+ Production bug fixes and      100+ merged into the production codebase
+ feature enhancements
+ Primary backend language      Go
+ Analytical query database     ClickHouse
+ Metadata        persistence   PostgreSQL
+ database
+ Internal service communi-     gRPC
+ cation
+ Primary automation tools      Postman and Newman
+
+
+    The important changes made in the backend include: corrections in the parsed SQL WHERE
+clause due to wrong interpretation of the grouped filters, corrections in the transformation al-
+gorithm for dynamic column headers in the pivot tables, correction of the SQL query creation
+algorithm for proper stage-by-stage aggregation of different object types in funnel charts, and
+improvements in calculating fields in the aggregation query.
+
+
+
+                                              16
+4.1.2   API Automation Outcomes
+
+At the start of the internship, the automated API test suite was approximately 50% complete
+relative to the planned scope. By the end of the four-month period, the suite reached full
+coverage of the planned Analytics Module API scope.
+
+                        Table 4.2: API Automation Result Summary
+
+ Area                        Result
+
+ Coverage at start of intern- Approximately 50% of planned scope
+ ship
+ Coverage at end of intern- 100% of planned Analytics Module scope
+ ship
+ Test case count at start     3,200+
+ Test case count at end       6,400+
+ Execution method             Newman command-line runner
+ Validation types covered     Status code, JSON structure, field-level values, response con-
+                              tent, and regression assertions
+
+
+                    Table 4.3: Endpoint Groups Covered by Automation
+
+ Endpoint Group           Validation Performed
+
+ Dashboard Endpoints    Creation, configuration loading, update, execution, and response
+                        structure validation.
+ Chart Endpoints        Chart configuration, execution, output structure, and chart-type-
+                        specific response field checks.
+ SQL Endpoints          SQL generation, query output verification, validation endpoint
+                        checks, and error response handling.
+ Filter Endpoints       Legacy filters, grouped filters, AND/OR condition logic, date fil-
+                        ters, and operator-level validation.
+ Pivot Table Endpoints  Dynamic row and column structure, normalised values, and re-
+                        sponse consistency.
+ Funnel Chart Endpoints Stage configuration, stage ordering, and stage-level output value
+                        validation.
+ Regression Scenarios   Previously fixed bug reproductions and commonly used produc-
+                        tion analytics flows.
+
+
+
+
+                                                                                          17
+4.1.3   Progress Stage vs Final Stage
+
+The earlier progress report covered work up to approximately the internship midpoint. The
+table below compares the state at that point with the final outcomes.
+
+                     Table 4.4: Progress Stage vs Final Stage Comparison
+
+ Area                    Progress Stage                       Final Stage
+
+ Planned Tickets         19 / 24 completed                    24 / 24 completed
+ Automation Cover-       Around 50% of planned scope          100% of planned scope
+ age
+ Automated       Test    3,200+                               6,400+
+ Cases
+ Production Contri-      Initial features and bug fixes100+ bug fixes and enhance-
+ butions                                               ments merged
+ Primary Focus           Development and early automa- Completion, regression, stabili-
+                         tion                          sation, documentation
+
+
+4.2     Discussion
+
+4.2.1   Effectiveness of SQL Generation Improvements
+
+It was clear from the improvements that were made to the SQL generation engine that these im-
+pacted the reliability of the analytics. The grouped filter bug fix addressed an issue which would
+cause incorrect values to be displayed in the charts, yet no errors were reported. This problem
+could be challenging to diagnose since the chart appeared to have been rendered properly but
+there were filter conditions being applied to the query in the wrong order or incorrectly group.
+Test cases for such problems would make sure that the problem is fixed and any regression in
+the future can be easily detected.
+    The funnel chart SQL improvements were made to address another type of issue. There are
+funnel queries which require counting and ordering in stages. If there is an error in the way the
+funnel query is written, then incorrect stage percentages could be computed.
+
+4.2.2   Value of the Automated Test Suite
+
+Perhaps the greatest value of doing automation work in terms of usefulness was the possibility
+for repeatable execution. Until full coverage of the test cases for a good proportion of Analytics
+Module API flows was achieved, manual validation of changes done in the backend needed to
+go through the manual execution of an endpoint combination that was very time-consuming.
+    One of the most useful advantages of doing the automation work was the ease of switching
+between environments. By defining the base URL, the authentication token, and the workspace
+
+                                                                                               18
+ID in Postman environment files, a single collection was able to target different environments
+– whether that was the development environment or a staging deployment or even an entirely
+different environment.
+
+4.2.3   Limitations
+
+The automation suite is not entirely self-sufficient. It relies on valid input data in the target envi-
+ronment, proper configuration of the environment variables, and availability of ClickHouse and
+PostgreSQL servers. There are some of the more advanced test cases, especially those that in-
+volve funnel chart and pivot table tests, which need certain configurations within the workspace
+in order to generate the expected response format. Just like any other API automation suite, it
+needs maintenance in case there are changes in the contract, payloads, or business rules.
+    Implementation specifics, internal service names, endpoints, and workspace IDs have been
+generalized through this document since they refer to the actual production codebase belonging
+to SuperAGI.
+
+
+4.3     Conclusions
+
+All objectives of the internship have been met. A total of 24 deliverables as initially intended
+have been accomplished, with over 100 contributions merged into the production codebase
+through fixes and features, while the automated API testing suite achieved complete test cov-
+erage of over 6,400 tests as originally planned. Through the combination of backend engi-
+neering skills and test automation process, an excellent exposure to the process of developing
+a production analytics component has been gained. This proves the importance of systematic
+automation and proper backend development when combined.
+
+
+
+
+                                                                                                    19
+                                    CHAPTER 5
+
+           CONCLUSION AND FUTURE SCOPE
+
+5.1   Summary
+
+This document presents the experience gained during a four-months’ long internship at Super-
+AGI performed as a part of the B.Tech Practice School program. The internship took place in
+the Analytics Team, which is the team that develops backend services for creating dashboards,
+executing analytical queries, and rendering charts on an AI-native CRM SaaS product.
+    The tasks covered three interrelated areas. The backend feature engineering included devel-
+opment and improvement of Go services related to SQL generation, chart data manipulation,
+dashboard execution, and grouped filters. The production bug fixing required the identifica-
+tion, reproduction, and resolution of bugs in the API flows of the Analytics Module. The test
+automation comprised development and completion of the Postman and Newman based regres-
+sion suite to cover the whole Analytics Module API scope as planned.
+    All 24 deliverables have been completed by the end of the internship. Over 100 production
+bug fixes and feature improvements have been merged into the repository, and the size of the
+automated API suite increased from about 3,200 to over 6,400 tests covering the planned scope.
+
+
+5.2   Conclusions
+
+A few clear conclusions can be drawn from the internship experience.
+    Dynamic SQL generation for a multi-workspace analytics system is considerably more
+complex than it first appears. The interaction between grouped filter conditions, calculated
+fields, multiple chart types, funnel aggregation logic, and workspace-level scoping creates a
+large number of edge cases. Many of these cannot be caught through standard code review
+alone — they require targeted regression tests that validate the generated queries against spe-
+cific input configurations.
+    The layered backend architecture made engineering work significantly more manageable.
+Having distinct layers for HTTP handling, business logic, database interaction, and internal
+service communication meant that debugging was more tractable and changes could be made
+at the appropriate level without touching unrelated parts of the system.
+    API automation at this scale is a long-term investment. The work of writing over 6,400 test
+cases required sustained effort across multiple weeks, but the repeatability and consistency it
+provided justified that effort. In a SaaS product that is under continuous active development,
+repeatable regression validation is a meaningful part of the engineering process, not an optional
+extra.
+
+
+                                               20
+   Postman and Newman are practical solutions for these kinds of tests. While Postman and
+Newman aren’t the most advanced testing frameworks out there, they are neat and organised
+and can easily be run in CI/CD using Newman.
+
+
+5.3     Future Scope
+
+5.3.1   CI/CD Integration for the Test Suite
+
+Automation using the Newman library may be better integrated into the CI/CD process so that
+specific test folders can be run automatically whenever the pull request is created or even prior
+to production deployment. That will help in moving the regression validation from a manual
+action after the change to an automated gate within the release process.
+
+5.3.2   Improved Reporting
+
+It is also possible to create reports in structured HTML or within a dashboard when Newman
+run the regression tests. This way, it would be possible to easily detect which test groups
+are failing and also trace any unstable endpoints over time as well as failure patterns in many
+Newman executions.
+
+5.3.3   Expanded Negative Test Coverage
+
+Although there are already some tests within the test suite related to the failure handling ca-
+pabilities, it is possible to include more tests for such cases as invalid payload, absence of
+workspace context, wrong chart configuration, bad filter structure, and database failures.
+
+5.3.4   Performance Validation
+
+Performance testing for dashboard execution and execution of complex ClickHouse queries
+may be implemented since the test suite already covers all other aspects of functional testing.
+
+5.3.5   Test Data Management
+
+Creating a test data setup which will consist of seed scripts, reusable workspace templates,
+and post-run cleanup automation would enhance the stability of the test suite. Some test cases
+depend on a specific configuration of data which is not always available within all testing
+environments.
+
+5.3.6   Coverage for New Chart Types
+
+As the product evolves with the appearance of new chart types and analytics functionality, the
+regression test suite should evolve as well. Creating a specific strategy for implementing new
+
+
+
+                                                                                              21
+test coverage along with new feature releases will help in keeping up with the changes within
+the product.
+
+
+5.4     Contribution Summary
+
+      • Completed all 24 deliverables for my planned internship.
+
+      • Integrated more than 100+ production-ready bugs and features fixes into the code base
+        of the Analytics Module.
+
+      • Performed over 6,400 API tests via Postman and Newman.
+
+      • Met 100% of my planned scope of work regarding API automation for the Analytics
+        Module.
+
+      • Provided contributions to SQL generation, filters, dashboards, charts and regression.
+
+      • Obtained production-level knowledge in Go, ClickHouse, PostgreSQL, gRPC, REST
+        API, Postman, Newman,
+
+
+
+
+                                                                                                22
+                             BIBLIOGRAPHY
+[1] ClickHouse Documentation, “ClickHouse: Open-source column-oriented database man-
+    agement system,” Available: https://clickhouse.com/docs.
+
+[2] The Go Programming Language Documentation, Available: https://go.dev/
+    doc/.
+
+[3] Postman Learning Center, “Writing tests and scripting in Postman,” Available: https:
+    //learning.postman.com/.
+
+[4] Postman, “Newman: The command-line collection runner for Postman,” Available:
+    https://github.com/postmanlabs/newman.
+
+[5] gRPC Documentation, “A high performance, open source universal RPC framework,”
+    Available: https://grpc.io/docs/.
+
+[6] Bazel Documentation, “Build and test software of any size, quickly and reliably,” Avail-
+    able: https://bazel.build/docs.
+
+[7] Jenkins Documentation, “Jenkins User Documentation,” Available: https://www.
+    jenkins.io/doc/.
+
+[8] PostgreSQL Global Development Group, “PostgreSQL Documentation,” Available:
+    https://www.postgresql.org/docs/.
+
+
+
+
+                                            23
+                                   CHAPTER A
+
+                                CODE LISTING
+This appendix can contain any relevant code snippets, algorithms, or configurations which are
+too technical for the main body of the report but still worth referencing. The source code from
+the Analytics Module cannot be included in this report because it is part of the production code
+of SuperAGI. Below are the artefacts created during the internship:
+
+    • Go services for parsing grouped filters, building SQL queries, and transforming chart
+      data.
+
+    • Postman collection scripts for pre-request setup, environment variable chaining, and
+      JavaScript-based response validation.
+
+    • Newman execution commands and environment configuration for running the API re-
+      gression suite across different deployment environments.
+
+
+
+
+                                              24
+                                  CHAPTER B
+
+                           ADDITIONAL DATA
+This appendix may contain supplementary tables, design diagrams, or data referenced else-
+where in the report. No additional confidential data has been included here. Any screenshots
+or system outputs that would require sharing internal company information have been excluded
+in accordance with appropriate confidentiality practices.
+
+
+
+
+                                            25
+                 PLAGIARISM REPORT
+
+
+
+             PLACEHOLDER FOR PLAGIARISM REPORT
+
+
+Insert the Turnitin or prescribed plagiarism checking tool output here. Only the
+statistics summary page is required. Ensure content plagiarism is below 15% and
+AI-detected content is below 20% before submission.
+
+
+
+
+                                      26
+                       PROJECT DETAILS
+
+
+Field                    Details
+
+Student Name             Yechuri Venkata Siva Sai Jatvish
+Registration Number      220905246
+Department               COMPUTER SCIENCE & ENGINEERING
+Project Title            Development and Feature Engineering in the Analytics
+                         Module of a CRM SaaS
+Company                  SuperAGI
+Company Location         Koramangala, Bengaluru
+External Guide           Mr. Parth Pathak, SDE-2, Engineering Department
+Internal Guide           Dr. Ramakrishna M, Associate Professor
+Internship Duration      Four months
+Primary Domain           Backend Engineering, Data Engineering, and Test Automa-
+                         tion
+Primary Technologies     Go, ClickHouse, PostgreSQL, gRPC, REST APIs, Postman,
+                         Newman, Bazel, Jenkins
+Final Outcomes           100+ production contributions; 6,400+ automated test cases;
+                         24/24 deliverables completed
+
+
+
+
+                                     27
+ PROJECT / INTERNSHIP OFFER LETTER
+
+
+
+
+offer_letter.png
+
