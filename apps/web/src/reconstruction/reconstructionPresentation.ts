@@ -179,6 +179,7 @@ export function createProposalPreviewFloorPlan(
         opening.kind === 'door' || opening.kind === 'sliding_door',
       )
       .map(adaptOpening),
+    wallOpenings: [],
     windows: validOpenings
       .filter((opening) => opening.kind === 'window')
       .map(adaptOpening),

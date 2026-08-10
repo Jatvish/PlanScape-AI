@@ -1,22 +1,31 @@
 import { useMemo, useState } from 'react';
 
 import type { FloorPlan } from '../domain/floorPlan';
+import {
+  defaultOpeningVerticalExtent,
+  type OpeningPlacementRequest,
+  type ReviewedOpeningKind,
+} from './graphicalOpeningPlacement';
 import type { ReviewedOpeningAddition } from './reconstructionTypes';
 import {
   formatMillimetresAsFeetAndInches,
-  nextDeterministicReviewId,
   parseArchitecturalLengthInput,
 } from './spatialReview';
 
 interface ReviewedOpeningEditorProps {
+  readonly activePlacement: OpeningPlacementRequest | null;
   readonly floorPlan: FloorPlan | null;
+  readonly generatingWalls: boolean;
+  readonly onBeginPlacement: (request: OpeningPlacementRequest) => void;
+  readonly onCancelPlacement: () => void;
+  readonly onGenerateWalls: () => void;
   readonly onOpeningsChange: (
     openings: readonly ReviewedOpeningAddition[],
   ) => void;
+  readonly onOpenPreview: () => void;
   readonly openings: readonly ReviewedOpeningAddition[];
+  readonly previewError: string | null;
 }
-
-type OpeningKind = ReviewedOpeningAddition['kind'];
 
 function wallLength(wall: FloorPlan['walls'][number]): number {
   return Math.hypot(wall.end[0] - wall.start[0], wall.end[1] - wall.start[1]);
@@ -27,175 +36,313 @@ function parseLength(value: string, allowZero = false): number | null {
   return parseArchitecturalLengthInput(value);
 }
 
+function openingKindLabel(kind: ReviewedOpeningKind): string {
+  return kind === 'wall_opening'
+    ? 'Wall opening'
+    : kind[0].toUpperCase() + kind.slice(1);
+}
+
 export function ReviewedOpeningEditor({
+  activePlacement,
   floorPlan,
+  generatingWalls,
+  onBeginPlacement,
+  onCancelPlacement,
+  onGenerateWalls,
   onOpeningsChange,
+  onOpenPreview,
   openings,
+  previewError,
 }: ReviewedOpeningEditorProps) {
-  const [kind, setKind] = useState<OpeningKind>('door');
-  const [wallId, setWallId] = useState('');
+  const initialExtent = defaultOpeningVerticalExtent('door');
+  const [kind, setKind] = useState<ReviewedOpeningKind>('door');
   const [code, setCode] = useState('');
-  const [offset, setOffset] = useState('');
-  const [width, setWidth] = useState('');
-  const [height, setHeight] = useState('');
-  const [sillHeight, setSillHeight] = useState('0');
+  const [bottomHeight, setBottomHeight] = useState(`${initialExtent.bottomMm} mm`);
+  const [topHeight, setTopHeight] = useState(`${initialExtent.topMm} mm`);
   const [error, setError] = useState<string | null>(null);
   const walls = useMemo(() => floorPlan?.walls ?? [], [floorPlan]);
 
-  const addOpening = () => {
-    const offsetMm = parseLength(offset, true);
-    const widthMm = parseLength(width);
-    const heightMm = parseLength(height);
-    const sillHeightMm = parseLength(sillHeight, true);
-    if (!floorPlan || !walls.some((wall) => wall.id === wallId)) {
-      setError('Choose a wall from the reviewed preview.');
+  const changeKind = (next: ReviewedOpeningKind) => {
+    const extent = defaultOpeningVerticalExtent(next);
+    setKind(next);
+    setBottomHeight(`${extent.bottomMm} mm`);
+    setTopHeight(`${extent.topMm} mm`);
+    setError(null);
+  };
+
+  const beginPlacement = () => {
+    const bottomMm = parseLength(bottomHeight, true);
+    const topMm = parseLength(topHeight);
+    if (!floorPlan) {
+      setError('Generate the reviewed walls before placing an opening.');
       return;
     }
-    if (
-      offsetMm === null ||
-      widthMm === null ||
-      heightMm === null ||
-      sillHeightMm === null
-    ) {
-      setError('Enter each measurement as feet/inches (3′0″) or millimetres (900 mm).');
+    if (bottomMm === null || topMm === null || topMm <= bottomMm) {
+      setError('Top height must be greater than the non-negative bottom height.');
       return;
     }
-    const existingIds = new Set(openings.map((opening) => opening.id));
-    onOpeningsChange([
-      ...openings,
-      {
-        id: nextDeterministicReviewId('manual-opening', existingIds),
-        kind,
-        code: code.trim() || null,
-        wallId,
-        offsetMm,
-        widthMm,
-        heightMm,
-        sillHeightMm,
-      },
-    ]);
-    setCode('');
-    setOffset('');
-    setWidth('');
-    setHeight('');
-    setSillHeight(kind === 'window' || kind === 'vent' ? '' : '0');
+    setError(null);
+    onBeginPlacement({
+      kind,
+      code: code.trim() || null,
+      bottomMm,
+      topMm,
+    });
+  };
+
+  const updateOpening = (
+    openingId: string,
+    updates: Partial<ReviewedOpeningAddition>,
+  ) => {
+    onOpeningsChange(
+      openings.map((opening) =>
+        opening.id === openingId ? { ...opening, ...updates } : opening,
+      ),
+    );
+  };
+
+  const updateOpeningLength = (
+    opening: ReviewedOpeningAddition,
+    field: 'offsetMm' | 'widthMm' | 'bottomMm' | 'topMm',
+    rawValue: string,
+  ) => {
+    const value = parseLength(
+      rawValue,
+      field === 'offsetMm' || field === 'bottomMm',
+    );
+    if (value === null) {
+      setError('Enter feet/inches such as 3′0″ or millimetres such as 900 mm.');
+      return;
+    }
+    if (field === 'bottomMm') {
+      const currentTop = opening.sillHeightMm + opening.heightMm;
+      if (value >= currentTop) {
+        setError('Bottom height must remain below the top height.');
+        return;
+      }
+      updateOpening(opening.id, {
+        sillHeightMm: value,
+        heightMm: currentTop - value,
+      });
+    } else if (field === 'topMm') {
+      if (value <= opening.sillHeightMm) {
+        setError('Top height must remain above the bottom height.');
+        return;
+      }
+      updateOpening(opening.id, {
+        heightMm: value - opening.sillHeightMm,
+      });
+    } else {
+      updateOpening(opening.id, { [field]: value });
+    }
     setError(null);
   };
 
   return (
-    <section className="reviewed-opening-editor" aria-labelledby="reviewed-opening-title">
+    <section
+      aria-labelledby="reviewed-opening-title"
+      className="reviewed-opening-editor"
+      id="reviewed-structural-openings"
+    >
       <div>
         <div className="eyebrow">Human structural opening review</div>
-        <h3 id="reviewed-opening-title">Add doors, windows, and vents</h3>
+        <h3 id="reviewed-opening-title">Add doors, wall openings, windows, and vents</h3>
         <p>
-          Generate the reviewed 3D preview after room placement to obtain its
-          deterministic walls. Then select a wall and enter the measured opening.
-          Offset is measured from that wall’s listed start point toward its end.
+          Generated walls appear directly over the calibrated blueprint. Choose
+          an opening type, then click its two endpoints on one highlighted wall.
+          The saved wall-relative measurements remain editable below.
         </p>
       </div>
+
+      <div className="reviewed-wall-actions">
+        <div>
+          <strong>Walls</strong>
+          <span>
+            {floorPlan
+              ? `${floorPlan.walls.length} deterministic wall segments are ready on the blueprint.`
+              : 'No current reviewed walls are prepared.'}
+          </span>
+        </div>
+        <button disabled={generatingWalls} onClick={onGenerateWalls} type="button">
+          {generatingWalls
+            ? 'Generating walls…'
+            : floorPlan
+              ? 'Refresh walls after room changes'
+              : 'Generate walls now'}
+        </button>
+        {floorPlan && (
+          <button disabled={generatingWalls} onClick={onOpenPreview} type="button">
+            Open reviewed 3D preview
+          </button>
+        )}
+      </div>
+
+      <p className="spatial-review-warning">
+        Missing rooms, Utilities, and Balcony footprints are drawn in “Rooms &amp;
+        spaces” above. Individual divider walls, balcony exposed edges, and
+        railings still require a future explicit review tool.
+      </p>
+      {previewError && (
+        <p className="evidence-message evidence-message--error">{previewError}</p>
+      )}
+
       {!floorPlan ? (
         <p className="evidence-message">
-          Open the reviewed 3D preview first. This prevents an opening from being
-          attached to a guessed or stale wall.
+          Click “Generate walls now”. The graphical placement controls will then
+          appear here and the wall overlay will appear on the blueprint.
         </p>
       ) : (
-        <div className="reviewed-opening-form">
+        <div className="graphical-opening-form">
           <label>
-            Type
+            Opening type
             <select
-              onChange={(event) => {
-                const next = event.target.value as OpeningKind;
-                setKind(next);
-                if (next === 'door' || next === 'sliding_door') setSillHeight('0');
-              }}
+              onChange={(event) => changeKind(event.target.value as ReviewedOpeningKind)}
               value={kind}
             >
               <option value="door">Door</option>
-              <option value="sliding_door">Sliding door</option>
+              <option value="wall_opening">Wall opening (no door)</option>
               <option value="window">Window</option>
               <option value="vent">Vent</option>
             </select>
           </label>
           <label>
-            Wall
-            <select onChange={(event) => setWallId(event.target.value)} value={wallId}>
-              <option value="">Choose wall…</option>
-              {walls.map((wall) => (
-                <option key={wall.id} value={wall.id}>
-                  {wall.id} · ({wall.start[0].toFixed(0)}, {wall.start[1].toFixed(0)}) → ({wall.end[0].toFixed(0)}, {wall.end[1].toFixed(0)}) · {formatMillimetresAsFeetAndInches(wallLength(wall))}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Code (optional)
+            Printed plan code (optional)
             <input onChange={(event) => setCode(event.target.value)} value={code} />
+            <small>
+              Only enter a label printed on the plan, such as D1, W2, or V1.
+              Leave blank when no code is shown.
+            </small>
           </label>
           <label>
-            Offset from wall start
+            Bottom height
             <input
-              onChange={(event) => setOffset(event.target.value)}
-              placeholder="Example: 2′6″"
-              value={offset}
+              onChange={(event) => setBottomHeight(event.target.value)}
+              value={bottomHeight}
             />
+            <small>Door default: 0 mm · Window default: 900 mm.</small>
           </label>
           <label>
-            Width
+            Top height
             <input
-              onChange={(event) => setWidth(event.target.value)}
-              placeholder="Example: 3′0″"
-              value={width}
+              onChange={(event) => setTopHeight(event.target.value)}
+              value={topHeight}
             />
+            <small>Door/window default: 2100 mm.</small>
           </label>
-          <label>
-            Height
-            <input
-              onChange={(event) => setHeight(event.target.value)}
-              placeholder="Example: 7′0″"
-              value={height}
-            />
-          </label>
-          <label>
-            Sill height
-            <input
-              onChange={(event) => setSillHeight(event.target.value)}
-              placeholder={kind === 'window' || kind === 'vent' ? 'Example: 3′0″' : '0'}
-              value={sillHeight}
-            />
-          </label>
-          <button onClick={addOpening} type="button">Add reviewed opening</button>
+          {activePlacement ? (
+            <button onClick={onCancelPlacement} type="button">
+              Cancel blueprint placement
+            </button>
+          ) : (
+            <button onClick={beginPlacement} type="button">
+              Place {openingKindLabel(kind).toLowerCase()} on blueprint
+            </button>
+          )}
         </div>
       )}
+      {floorPlan && (
+        <p className="spatial-review-warning">
+          Vertical defaults are editable starting values for review, not
+          measurements extracted from the blueprint. Confirm or replace them
+          before promotion.
+        </p>
+      )}
+
       {error && <p className="evidence-message evidence-message--error">{error}</p>}
+
       {openings.length > 0 && (
         <div className="reviewed-opening-list">
+          <h4>Saved openings — editable</h4>
           {openings.map((opening) => (
-            <div key={opening.id}>
-              <span>
-                <strong>{opening.kind.replace('_', ' ')}</strong> on {opening.wallId}
-                {' · '}offset {formatMillimetresAsFeetAndInches(opening.offsetMm)}
-                {' · '}{formatMillimetresAsFeetAndInches(opening.widthMm)} wide
-                {' · '}{formatMillimetresAsFeetAndInches(opening.heightMm)} high
-                {' · '}sill {formatMillimetresAsFeetAndInches(opening.sillHeightMm)}
-              </span>
+            <fieldset key={opening.id}>
+              <legend>{opening.id}</legend>
+              <label>
+                Type
+                <select
+                  onChange={(event) =>
+                    updateOpening(opening.id, {
+                      kind: event.target.value as ReviewedOpeningKind,
+                    })
+                  }
+                  value={opening.kind}
+                >
+                  <option value="door">Door</option>
+                  <option value="wall_opening">Wall opening (no door)</option>
+                  <option value="window">Window</option>
+                  <option value="vent">Vent</option>
+                </select>
+              </label>
+              <label>
+                Printed code
+                <input
+                  onChange={(event) =>
+                    updateOpening(opening.id, {
+                      code: event.target.value.trim() || null,
+                    })
+                  }
+                  value={opening.code ?? ''}
+                />
+              </label>
+              <label>
+                Wall
+                <select
+                  onChange={(event) =>
+                    updateOpening(opening.id, { wallId: event.target.value })
+                  }
+                  value={opening.wallId}
+                >
+                  {walls.map((wall) => (
+                    <option key={wall.id} value={wall.id}>
+                      {wall.id} · {formatMillimetresAsFeetAndInches(wallLength(wall))}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {(
+                [
+                  ['offsetMm', 'Wall offset', opening.offsetMm],
+                  ['widthMm', 'Width', opening.widthMm],
+                  ['bottomMm', 'Bottom height', opening.sillHeightMm],
+                  [
+                    'topMm',
+                    'Top height',
+                    opening.sillHeightMm + opening.heightMm,
+                  ],
+                ] as const
+              ).map(([field, label, value]) => (
+                <label key={`${opening.id}-${field}-${value}`}>
+                  {label}
+                  <input
+                    defaultValue={formatMillimetresAsFeetAndInches(value)}
+                    onBlur={(event) =>
+                      updateOpeningLength(opening, field, event.target.value)
+                    }
+                  />
+                  <small>{value.toFixed(1)} mm</small>
+                </label>
+              ))}
               <button
-                onClick={() => onOpeningsChange(
-                  openings.filter((candidate) => candidate.id !== opening.id),
-                )}
+                onClick={() =>
+                  onOpeningsChange(
+                    openings.filter((candidate) => candidate.id !== opening.id),
+                  )
+                }
                 type="button"
               >
-                Remove
+                Remove opening
               </button>
-            </div>
+            </fieldset>
           ))}
         </div>
       )}
-      {openings.some((opening) =>
-        opening.kind === 'door' || opening.kind === 'sliding_door',
+
+      {openings.some(
+        (opening) => opening.kind === 'door' || opening.kind === 'wall_opening',
       ) && (
         <p className="spatial-review-warning">
-          Candidate first-person mode is enabled only after this reviewed door is
-          validated and promoted. A start point must still pass floor and wall
+          Candidate first-person mode is enabled after a reviewed door or wall
+          opening is validated and promoted. A wall opening is a real pass-through
+          gap, not a door model. The start point must still pass floor and wall
           clearance checks.
         </p>
       )}

@@ -29,6 +29,7 @@ import { SimpleEvidenceImportPanel } from './SimpleEvidenceImportPanel';
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
 interface EvidenceWorkspaceProps {
+  readonly active: boolean;
   readonly onCandidatePromoted: (result: PromotionResult) => void;
   readonly onReturnToViewer: () => void;
 }
@@ -57,6 +58,7 @@ async function readErrorMessage(response: Response): Promise<string> {
 }
 
 export function EvidenceWorkspace({
+  active,
   onCandidatePromoted,
   onReturnToViewer,
 }: EvidenceWorkspaceProps) {
@@ -144,7 +146,11 @@ export function EvidenceWorkspace({
   };
 
   return (
-    <main className="evidence-workspace">
+    <main
+      aria-hidden={!active}
+      className="evidence-workspace"
+      hidden={!active}
+    >
       <header className="evidence-workspace__header">
         <div>
           <div className="eyebrow">Phase 4A · source evidence</div>

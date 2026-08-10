@@ -249,6 +249,11 @@ export function createArchitecturalAssemblyLayout(
   const slidingClearIntervals: SlidingClearInterval[] = [];
 
   for (const opening of openings) {
+    if (opening.kind === 'wall_opening') {
+      // A wall opening is intentionally empty. It has structural segmentation
+      // but no door leaf, frame, or other visual assembly.
+      continue;
+    }
     if (opening.kind === 'window') {
       boxes.push(...createWindowAssembly(opening));
     } else if (opening.kind === 'vent') {

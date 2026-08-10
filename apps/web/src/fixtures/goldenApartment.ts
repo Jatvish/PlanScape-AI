@@ -907,6 +907,7 @@ export function createGoldenApartmentFixture(): FloorPlan {
       })),
     ],
     doors: createGoldenDoors(walls),
+    wallOpenings: [],
     windows: createGoldenWindowVents(walls, GOLDEN_WINDOW_DEFINITIONS),
     vents: createGoldenWindowVents(walls, GOLDEN_VENT_DEFINITIONS),
     diagnostics: [

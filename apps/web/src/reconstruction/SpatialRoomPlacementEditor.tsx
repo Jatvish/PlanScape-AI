@@ -9,9 +9,19 @@ import {
   useState,
 } from 'react';
 
+import type { FloorPlan, Point2D } from '../domain/floorPlan';
+import {
+  openingFromWallSpan,
+  pointAtWallOffset,
+  snapPointToWall,
+  snapPointToWalls,
+  type OpeningPlacementRequest,
+  type WallSnap,
+} from './graphicalOpeningPlacement';
 import type { RoomReviewPlacement } from './reconstructionPresentation';
 import type {
   ProposalRoom,
+  ReviewedOpeningAddition,
   ReviewedRoomAddition,
 } from './reconstructionTypes';
 import {
@@ -32,13 +42,20 @@ import {
 } from './spatialReview';
 
 interface SpatialRoomPlacementEditorProps {
+  readonly onOpeningPlacementCancel: () => void;
+  readonly onOpeningPlacementComplete: (
+    opening: ReviewedOpeningAddition,
+  ) => void;
   readonly onPlacementsChange: (
     placements: Readonly<Record<string, RoomReviewPlacement>>,
   ) => void;
   readonly onRoomAdditionsChange: (
     additions: readonly ReviewedRoomAddition[],
   ) => void;
+  readonly openingAdditions: readonly ReviewedOpeningAddition[];
+  readonly openingPlacement: OpeningPlacementRequest | null;
   readonly placements: Readonly<Record<string, RoomReviewPlacement>>;
+  readonly reviewedFloorPlan: FloorPlan | null;
   readonly roomAdditions: readonly ReviewedRoomAddition[];
   readonly rooms: readonly ProposalRoom[];
 }
@@ -63,6 +80,11 @@ interface RoomDrawState {
   readonly pointerId: number;
   readonly start: SpatialPoint;
   readonly target: DrawTarget;
+}
+
+interface OpeningSnapState {
+  readonly request: OpeningPlacementRequest;
+  readonly snap: WallSnap;
 }
 
 function displayedRoomName(room: ProposalRoom, index: number): string {
@@ -90,9 +112,14 @@ function targetKey(target: PlacementTarget): string {
 }
 
 export function SpatialRoomPlacementEditor({
+  onOpeningPlacementCancel,
+  onOpeningPlacementComplete,
   onPlacementsChange,
   onRoomAdditionsChange,
+  openingAdditions,
+  openingPlacement,
   placements,
+  reviewedFloorPlan,
   roomAdditions,
   rooms,
 }: SpatialRoomPlacementEditorProps) {
@@ -109,6 +136,10 @@ export function SpatialRoomPlacementEditor({
   const [dragState, setDragState] = useState<RoomDragState | null>(null);
   const [drawState, setDrawState] = useState<RoomDrawState | null>(null);
   const [drawTarget, setDrawTarget] = useState<DrawTarget | null>(null);
+  const [firstOpeningState, setFirstOpeningState] =
+    useState<OpeningSnapState | null>(null);
+  const [hoveredOpeningState, setHoveredOpeningState] =
+    useState<OpeningSnapState | null>(null);
   const [newRoomName, setNewRoomName] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -140,6 +171,15 @@ export function SpatialRoomPlacementEditor({
     },
     [imageUrl],
   );
+
+  const firstOpeningSnap =
+    firstOpeningState?.request === openingPlacement
+      ? firstOpeningState.snap
+      : null;
+  const hoveredOpeningSnap =
+    hoveredOpeningState?.request === openingPlacement
+      ? hoveredOpeningState.snap
+      : null;
 
   const knownLengthMm = useMemo(
     () =>
@@ -198,6 +238,7 @@ export function SpatialRoomPlacementEditor({
     resetCalibrationPoints();
     onPlacementsChange({});
     onRoomAdditionsChange([]);
+    onOpeningPlacementCancel();
   };
 
   const normalizedPointFromClient = (
@@ -245,6 +286,53 @@ export function SpatialRoomPlacementEditor({
     if (!point) return;
     if (calibrationPoints.length < 2) {
       setCalibrationPoints([...calibrationPoints, point]);
+      return;
+    }
+    if (openingPlacement && reviewedFloorPlan && millimetresPerPixel) {
+      const planPoint = planPointFromClient(event.clientX, event.clientY);
+      if (!planPoint) return;
+      const point: Point2D = [planPoint.x, planPoint.y];
+      const toleranceMm = Math.max(100, millimetresPerPixel * 18);
+      if (!firstOpeningSnap) {
+        const snap = snapPointToWalls(
+          point,
+          reviewedFloorPlan.walls,
+          toleranceMm,
+        );
+        if (!snap) {
+          setInputError('Click closer to one of the highlighted generated walls.');
+          return;
+        }
+        setFirstOpeningState({ request: openingPlacement, snap });
+        setHoveredOpeningState({ request: openingPlacement, snap });
+        setInputError(null);
+        return;
+      }
+      const wall = reviewedFloorPlan.walls.find(
+        (candidate) => candidate.id === firstOpeningSnap.wallId,
+      );
+      const second = wall
+        ? snapPointToWall(point, wall, toleranceMm)
+        : null;
+      if (!second) {
+        setInputError('The second endpoint must be on the same highlighted wall.');
+        return;
+      }
+      const existingIds = new Set(openingAdditions.map((opening) => opening.id));
+      const opening = openingFromWallSpan(
+        nextDeterministicReviewId('manual-opening', existingIds),
+        openingPlacement,
+        firstOpeningSnap,
+        second,
+      );
+      if (!opening) {
+        setInputError('Opening endpoints must be at least 100 mm apart on one wall.');
+        return;
+      }
+      setFirstOpeningState(null);
+      setHoveredOpeningState(null);
+      setInputError(null);
+      onOpeningPlacementComplete(opening);
       return;
     }
     if (!millimetresPerPixel || !selectedRoomId || drawTarget) return;
@@ -433,7 +521,7 @@ export function SpatialRoomPlacementEditor({
   };
 
   const beginDrawing = (event: PointerEvent<HTMLDivElement>) => {
-    if (!drawTarget || calibrationPoints.length !== 2) return;
+    if (openingPlacement || !drawTarget || calibrationPoints.length !== 2) return;
     const point = planPointFromClient(event.clientX, event.clientY);
     if (!point) return;
     event.preventDefault();
@@ -453,6 +541,44 @@ export function SpatialRoomPlacementEditor({
     if (!point) return;
     event.preventDefault();
     replaceDrawState({ ...current, current: point });
+  };
+
+  const trackOpeningWall = (event: PointerEvent<HTMLDivElement>) => {
+    if (
+      !openingPlacement ||
+      !reviewedFloorPlan ||
+      !millimetresPerPixel ||
+      drawStateRef.current
+    ) {
+      return;
+    }
+    const planPoint = planPointFromClient(event.clientX, event.clientY);
+    if (!planPoint) return;
+    const point: Point2D = [planPoint.x, planPoint.y];
+    const toleranceMm = Math.max(100, millimetresPerPixel * 18);
+    if (firstOpeningSnap) {
+      const wall = reviewedFloorPlan.walls.find(
+        (candidate) => candidate.id === firstOpeningSnap.wallId,
+      );
+      const snap = wall ? snapPointToWall(point, wall, toleranceMm) : null;
+      setHoveredOpeningState(
+        snap ? { request: openingPlacement, snap } : null,
+      );
+    } else {
+      const snap = snapPointToWalls(
+        point,
+        reviewedFloorPlan.walls,
+        toleranceMm,
+      );
+      setHoveredOpeningState(
+        snap ? { request: openingPlacement, snap } : null,
+      );
+    }
+  };
+
+  const handleCanvasPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    continueDrawing(event);
+    trackOpeningWall(event);
   };
 
   const commitDrawnRectangle = (
@@ -579,7 +705,11 @@ export function SpatialRoomPlacementEditor({
   );
 
   return (
-    <section className="spatial-review-editor" aria-labelledby="spatial-review-title">
+    <section
+      className="spatial-review-editor"
+      id="reviewed-room-footprints"
+      aria-labelledby="spatial-review-title"
+    >
       <div>
         <div className="eyebrow">Human spatial calibration</div>
         <h3 id="spatial-review-title">Trace and place rooms on the blueprint</h3>
@@ -729,14 +859,41 @@ export function SpatialRoomPlacementEditor({
         balcony railings, and exterior traversal are not inferred by this tool.
       </p>
 
+      {reviewedFloorPlan && (
+        <div className="blueprint-wall-legend">
+          <strong>{reviewedFloorPlan.walls.length} generated wall segments</strong>
+          <span><i data-swatch="wall" /> Wall</span>
+          <span><i data-swatch="opening" /> Saved opening</span>
+          <span><i data-swatch="selected" /> Selected wall</span>
+        </div>
+      )}
+      {openingPlacement && (
+        <div className="blueprint-opening-status" role="status">
+          <strong>
+            Placing {openingPlacement.kind.replace('_', ' ')}
+          </strong>
+          <span>
+            {firstOpeningSnap
+              ? `Start selected on ${firstOpeningSnap.wallId}. Click the other endpoint on this same wall.`
+              : 'Click the first endpoint on a highlighted wall, then click the second endpoint.'}
+          </span>
+          <button onClick={onOpeningPlacementCancel} type="button">Cancel</button>
+        </div>
+      )}
+
       {imageUrl ? (
         <div
           aria-label="Blueprint spatial placement surface"
           className="spatial-review-canvas"
           data-drawing={drawTarget !== null}
+          data-opening-mode={openingPlacement !== null}
+          id="blueprint-spatial-canvas"
           onClick={interactWithBlueprint}
           onPointerDown={beginDrawing}
-          onPointerMove={continueDrawing}
+          onPointerLeave={() => {
+            if (!firstOpeningSnap) setHoveredOpeningState(null);
+          }}
+          onPointerMove={handleCanvasPointerMove}
           onPointerUp={finishDrawing}
           ref={canvasRef}
           role="application"
@@ -753,15 +910,76 @@ export function SpatialRoomPlacementEditor({
             src={imageUrl}
           />
           <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1 1">
+            {reviewedFloorPlan && totalWidthMm !== null && totalHeightMm !== null &&
+              reviewedFloorPlan.walls.map((wall) => {
+                const selectedWallId = firstOpeningSnap?.wallId ?? hoveredOpeningSnap?.wallId;
+                return (
+                  <line
+                    className="generated-wall-line"
+                    data-selected={selectedWallId === wall.id}
+                    key={wall.id}
+                    x1={wall.start[0] / totalWidthMm}
+                    x2={wall.end[0] / totalWidthMm}
+                    y1={wall.start[1] / totalHeightMm}
+                    y2={wall.end[1] / totalHeightMm}
+                  />
+                );
+              })}
+            {reviewedFloorPlan && totalWidthMm !== null && totalHeightMm !== null &&
+              openingAdditions.map((opening) => {
+                const wall = reviewedFloorPlan.walls.find(
+                  (candidate) => candidate.id === opening.wallId,
+                );
+                if (!wall) return null;
+                const start = pointAtWallOffset(wall, opening.offsetMm);
+                const end = pointAtWallOffset(
+                  wall,
+                  opening.offsetMm + opening.widthMm,
+                );
+                if (!start || !end) return null;
+                return (
+                  <line
+                    className="reviewed-opening-line"
+                    key={opening.id}
+                    x1={start[0] / totalWidthMm}
+                    x2={end[0] / totalWidthMm}
+                    y1={start[1] / totalHeightMm}
+                    y2={end[1] / totalHeightMm}
+                  />
+                );
+              })}
             {calibrationPoints.map((point, index) => (
-              <circle cx={point.x} cy={point.y} key={index} r="0.008" />
+              <circle
+                className="calibration-point"
+                cx={point.x}
+                cy={point.y}
+                key={index}
+                r="0.008"
+              />
             ))}
             {calibrationPoints.length === 2 && (
               <line
+                className="calibration-line"
                 x1={calibrationPoints[0].x}
                 x2={calibrationPoints[1].x}
                 y1={calibrationPoints[0].y}
                 y2={calibrationPoints[1].y}
+              />
+            )}
+            {firstOpeningSnap && totalWidthMm !== null && totalHeightMm !== null && (
+              <circle
+                className="opening-endpoint opening-endpoint--start"
+                cx={firstOpeningSnap.point[0] / totalWidthMm}
+                cy={firstOpeningSnap.point[1] / totalHeightMm}
+                r="0.009"
+              />
+            )}
+            {hoveredOpeningSnap && totalWidthMm !== null && totalHeightMm !== null && (
+              <circle
+                className="opening-endpoint opening-endpoint--hover"
+                cx={hoveredOpeningSnap.point[0] / totalWidthMm}
+                cy={hoveredOpeningSnap.point[1] / totalHeightMm}
+                r="0.008"
               />
             )}
           </svg>

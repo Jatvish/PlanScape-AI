@@ -90,4 +90,26 @@ describe('Phase 3B architectural assembly descriptors', () => {
     expect(goldenApartment.windows).toHaveLength(8);
     expect(goldenApartment.vents).toHaveLength(5);
   });
+
+  it('does not place a door or another assembly inside a pass-through wall opening', () => {
+    const layout = segmentFloorPlanWalls({
+      ...goldenApartment,
+      wallOpenings: [
+        {
+          id: 'reviewed-pass-through',
+          wallId: goldenApartment.walls[0].id,
+          offset: 500,
+          width: 900,
+          height: 2100,
+          sillHeight: 0,
+        },
+      ],
+    });
+
+    expect(
+      createArchitecturalAssemblyLayout(layout.openings).boxes.filter(
+        (box) => box.sourceOpeningId === 'reviewed-pass-through',
+      ),
+    ).toEqual([]);
+  });
 });

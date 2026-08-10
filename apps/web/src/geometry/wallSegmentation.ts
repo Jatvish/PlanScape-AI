@@ -7,7 +7,7 @@ import type {
 import { mmToWorld } from './scale';
 import { getWallTransform, type WallTransform } from './wallTransform';
 
-export type StructuralOpeningKind = 'door' | 'window' | 'vent';
+export type StructuralOpeningKind = 'door' | 'wall_opening' | 'window' | 'vent';
 
 export interface WallOpeningDescriptor extends WallOpening {
   readonly kind: StructuralOpeningKind;
@@ -333,6 +333,10 @@ export function createFloorPlanOpeningDescriptors(
 ): readonly WallOpeningDescriptor[] {
   return [
     ...floorPlan.doors.map((opening) => ({ ...opening, kind: 'door' as const })),
+    ...(floorPlan.wallOpenings ?? []).map((opening) => ({
+      ...opening,
+      kind: 'wall_opening' as const,
+    })),
     ...floorPlan.windows.map((opening) => ({
       ...opening,
       kind: 'window' as const,
@@ -349,7 +353,7 @@ export function segmentFloorPlanWalls(
   const openingIds = openings.map(({ id }) => id);
   if (new Set(openingIds).size !== openingIds.length) {
     throw new RangeError(
-      'Structural opening identifiers must be globally unique across doors, windows, and vents.',
+      'Structural opening identifiers must be globally unique across doors, wall openings, windows, and vents.',
     );
   }
 

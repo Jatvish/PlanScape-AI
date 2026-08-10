@@ -126,6 +126,7 @@ export const sampleApartment = {
       sillHeight: 0,
     },
     ],
+    wallOpenings: [],
     windows: [],
     vents: [],
     diagnostics: [],

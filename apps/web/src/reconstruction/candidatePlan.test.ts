@@ -30,6 +30,7 @@ const result: PromotionResult = {
       { id: 'wall', start: [0, 0], end: [4000, 0], thickness: 150, height: 3000 },
     ],
     doors: [],
+    wallOpenings: [],
     windows: [],
     vents: [],
     diagnostics: [],
@@ -78,6 +79,27 @@ describe('promoted candidate catalog adapter', () => {
 
     expect(entry.firstPersonEnabled).toBe(true);
     expect(entry.playerSpawns).toEqual([]);
+  });
+
+  it('also enables first person for a reviewed pass-through wall opening', () => {
+    const entry = createCandidatePlanEntry({
+      ...result,
+      candidate: {
+        ...result.candidate,
+        wallOpenings: [
+          {
+            id: 'opening-reviewed',
+            wallId: 'wall',
+            offset: 1000,
+            width: 900,
+            height: 2100,
+            sillHeight: 0,
+          },
+        ],
+      },
+    });
+
+    expect(entry.firstPersonEnabled).toBe(true);
   });
 
   it('rejects an empty promoted candidate before viewer state can crash', () => {

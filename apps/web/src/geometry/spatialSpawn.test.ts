@@ -37,6 +37,7 @@ const collisionPlan: FloorPlan = {
     },
   ],
   doors: [],
+  wallOpenings: [],
   windows: [],
   vents: [],
   diagnostics: [],

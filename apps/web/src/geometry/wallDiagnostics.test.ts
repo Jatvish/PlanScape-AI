@@ -79,6 +79,7 @@ describe('wall diagnostics', () => {
       walls,
       rooms: [],
       doors: [],
+      wallOpenings: [],
       windows: [],
       vents: [],
       diagnostics: [],

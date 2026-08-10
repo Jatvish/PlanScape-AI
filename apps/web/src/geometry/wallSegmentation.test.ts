@@ -370,4 +370,25 @@ describe('segmentWall', () => {
       segmentWall(horizontalWall, openings),
     );
   });
+
+  it('segments a reviewed wall opening as a real gap without creating a doorway threshold', () => {
+    const result = segmentWall(horizontalWall, [
+      windowOpening({
+        id: 'opening-pass-through',
+        kind: 'wall_opening',
+        offset: 2000,
+        width: 900,
+        sillHeight: 0,
+        height: 2100,
+      }),
+    ]);
+
+    expect(result.openings[0]).toMatchObject({ kind: 'wall_opening' });
+    expect(result.doorways).toEqual([]);
+    expect(result.solids.map(({ kind }) => kind)).toEqual([
+      'side',
+      'header',
+      'side',
+    ]);
+  });
 });

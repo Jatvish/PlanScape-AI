@@ -40,6 +40,11 @@ import { OpeningLabels } from './OpeningLabels';
 import type { GoldenExteriorEdgeEntry } from '../fixtures/goldenExteriorEdges';
 import { createArchitecturalAssemblyLayout } from '../geometry/architecturalAssemblies';
 import { createExteriorSafetyDescriptors } from '../geometry/exteriorSafety';
+import { FurnitureLayer } from '../interiors/FurnitureLayer';
+import type {
+  FurnitureItem,
+  FurnitureKind,
+} from '../interiors/interiorTypes';
 
 export type ViewerMode = 'overview' | 'firstPerson';
 
@@ -47,8 +52,24 @@ interface PlanSceneProps {
   readonly environmentGround: EnvironmentGroundDescriptor | null;
   readonly floorPlan: FloorPlan;
   readonly exteriorEdges: readonly GoldenExteriorEdgeEntry[];
+  readonly furnitureDraggingId: string | null;
+  readonly furnitureEditable: boolean;
+  readonly furnitureItems: readonly FurnitureItem[];
+  readonly furniturePendingKind: FurnitureKind | null;
+  readonly furnitureSelectedId: string | null;
   readonly isPointerLocked: boolean;
   readonly mode: ViewerMode;
+  readonly onFurnitureAdd: (
+    kind: FurnitureKind,
+    position: readonly [number, number],
+  ) => void;
+  readonly onFurnitureDragEnd: () => void;
+  readonly onFurnitureDragStart: (id: string) => void;
+  readonly onFurnitureMove: (
+    id: string,
+    position: readonly [number, number],
+  ) => void;
+  readonly onFurnitureSelect: (id: string) => void;
   readonly onPlayerPositionChange: (position: PlayerWorldPosition) => void;
   readonly onPointerLockChange: (locked: boolean) => void;
   readonly onSpatialSpawnPick: (point: Point2D) => void;
@@ -68,10 +89,11 @@ interface PlanSceneProps {
 interface OverviewControlsProps {
   readonly centreX: number;
   readonly centreZ: number;
+  readonly enabled: boolean;
   readonly span: number;
 }
 
-function OverviewControls({ centreX, centreZ, span }: OverviewControlsProps) {
+function OverviewControls({ centreX, centreZ, enabled, span }: OverviewControlsProps) {
   const camera = useThree((state) => state.camera);
 
   useEffect(() => {
@@ -86,6 +108,7 @@ function OverviewControls({ centreX, centreZ, span }: OverviewControlsProps) {
 
   return (
     <OrbitControls
+      enabled={enabled}
       makeDefault
       maxDistance={Math.max(35, span * 4)}
       maxPolarAngle={Math.PI / 2 - 0.02}
@@ -99,8 +122,18 @@ export function PlanScene({
   environmentGround,
   floorPlan,
   exteriorEdges,
+  furnitureDraggingId,
+  furnitureEditable,
+  furnitureItems,
+  furniturePendingKind,
+  furnitureSelectedId,
   isPointerLocked,
   mode,
+  onFurnitureAdd,
+  onFurnitureDragEnd,
+  onFurnitureDragStart,
+  onFurnitureMove,
+  onFurnitureSelect,
   onPlayerPositionChange,
   onPointerLockChange,
   onSpatialSpawnPick,
@@ -183,7 +216,12 @@ export function PlanScene({
       <fog attach="fog" args={['#17201e', span * 1.2, span * 3.5]} />
 
       {mode === 'overview' && (
-        <OverviewControls centreX={centreX} centreZ={centreZ} span={span} />
+        <OverviewControls
+          centreX={centreX}
+          centreZ={centreZ}
+          enabled={!furnitureDraggingId}
+          span={span}
+        />
       )}
 
       <ambientLight intensity={0.85} />
@@ -221,6 +259,21 @@ export function PlanScene({
         thresholds={thresholds}
         traversalSupports={traversalSupports}
         wallSolids={wallLayout.solids}
+      />
+
+      <FurnitureLayer
+        draggingId={furnitureDraggingId}
+        editable={mode === 'overview' && furnitureEditable}
+        items={furnitureItems}
+        onAdd={onFurnitureAdd}
+        onDragEnd={onFurnitureDragEnd}
+        onDragStart={onFurnitureDragStart}
+        onMove={onFurnitureMove}
+        onSelect={onFurnitureSelect}
+        pendingKind={furniturePendingKind}
+        planBounds={planBounds}
+        selectedId={furnitureSelectedId}
+        shadowsEnabled={shadowsEnabled}
       />
 
       {mode === 'overview' && (

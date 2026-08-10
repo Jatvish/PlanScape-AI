@@ -9,6 +9,7 @@ import {
 import { ProposalPreview } from './ProposalPreview';
 import { ReviewedOpeningEditor } from './ReviewedOpeningEditor';
 import { SpatialRoomPlacementEditor } from './SpatialRoomPlacementEditor';
+import type { OpeningPlacementRequest } from './graphicalOpeningPlacement';
 import {
   createProposalSummary,
   createReconstructionReview,
@@ -87,6 +88,7 @@ export function ProposalReviewPanel({
   const [error, setError] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [previewStatus, setPreviewStatus] = useState<'idle' | 'processing'>('idle');
+  const [previewError, setPreviewError] = useState<string | null>(null);
   const [reviewedPreviewFloorPlan, setReviewedPreviewFloorPlan] =
     useState<FloorPlan | null>(null);
   const [evaluation, setEvaluation] = useState<GoldenProposalEvaluation | null>(
@@ -106,6 +108,8 @@ export function ProposalReviewPanel({
   const [openingAdditions, setOpeningAdditions] = useState<
     readonly ReviewedOpeningAddition[]
   >([]);
+  const [openingPlacement, setOpeningPlacement] =
+    useState<OpeningPlacementRequest | null>(null);
   const [rejectedCandidateIds, setRejectedCandidateIds] = useState<Set<string>>(
     new Set(),
   );
@@ -157,6 +161,7 @@ export function ProposalReviewPanel({
   const invalidateReview = (preservePreviewFloorPlan = false) => {
     setReviewResult(null);
     setPromotionResult(null);
+    setPreviewError(null);
     if (!preservePreviewFloorPlan) setReviewedPreviewFloorPlan(null);
     setShowPreview(false);
   };
@@ -168,6 +173,7 @@ export function ProposalReviewPanel({
     setReviewResult(null);
     setPromotionResult(null);
     setReviewedPreviewFloorPlan(null);
+    setPreviewError(null);
     setShowPreview(false);
     try {
       const response = await fetch(
@@ -187,6 +193,7 @@ export function ProposalReviewPanel({
       setRoomPlacements({});
       setRoomAdditions([]);
       setOpeningAdditions([]);
+      setOpeningPlacement(null);
       setRejectedCandidateIds(new Set());
       setAcceptProposal(false);
       setAcceptWallEstimates(false);
@@ -202,18 +209,15 @@ export function ProposalReviewPanel({
     }
   };
 
-  const togglePreview = async () => {
-    if (showPreview) {
-      setShowPreview(false);
-      return;
-    }
+  const generateReviewedPreview = async (showAfterGeneration: boolean) => {
     if (!proposal || !review) return;
     if (!needsSpatialReview) {
       setReviewedPreviewFloorPlan(null);
-      setShowPreview(true);
+      setShowPreview(showAfterGeneration);
       return;
     }
     setError(null);
+    setPreviewError(null);
     setPreviewStatus('processing');
     try {
       const response = await fetch(
@@ -227,14 +231,31 @@ export function ProposalReviewPanel({
       if (!response.ok) throw new Error(await apiError(response));
       const parsed = parseReviewedProposalPreview(await response.json() as unknown);
       setReviewedPreviewFloorPlan(parsed.floorPlan);
-      setShowPreview(true);
+      setShowPreview(showAfterGeneration);
+      if (showAfterGeneration) {
+        window.setTimeout(() => {
+          document
+            .getElementById('reviewed-proposal-preview')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 0);
+      }
     } catch (caught) {
-      setError(
-        caught instanceof Error ? caught.message : 'Reviewed preview generation failed.',
-      );
+      const message = caught instanceof Error
+        ? caught.message
+        : 'Reviewed preview generation failed.';
+      setError(message);
+      setPreviewError(message);
     } finally {
       setPreviewStatus('idle');
     }
+  };
+
+  const togglePreview = async () => {
+    if (showPreview) {
+      setShowPreview(false);
+      return;
+    }
+    await generateReviewedPreview(true);
   };
 
   const evaluateGolden = async () => {
@@ -380,6 +401,18 @@ export function ProposalReviewPanel({
                       : 'Open proposal preview'}
               </button>
               <button onClick={evaluateGolden} type="button">Run Golden proposal evaluation</button>
+              {needsSpatialReview && (
+                <button
+                  onClick={() =>
+                    document
+                      .getElementById('reviewed-structural-openings')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  type="button"
+                >
+                  Add doors, windows &amp; vents
+                </button>
+              )}
               <button
                 onClick={() => downloadStableJson(`${proposal.metadata.proposalId}.json`, proposal)}
                 type="button"
@@ -390,10 +423,12 @@ export function ProposalReviewPanel({
           </section>
 
           {showPreview && (
-            <ProposalPreview
-              floorPlanOverride={reviewedPreviewFloorPlan}
-              proposal={proposal}
-            />
+            <div id="reviewed-proposal-preview">
+              <ProposalPreview
+                floorPlanOverride={reviewedPreviewFloorPlan}
+                proposal={proposal}
+              />
+            </div>
           )}
 
           <ProposalInspection
@@ -410,31 +445,94 @@ export function ProposalReviewPanel({
               proposal are not changed by these controls.
             </p>
             {needsSpatialReview && (
+              <nav className="review-workflow-links" aria-label="Human review sections">
+                <button
+                  onClick={() =>
+                    document
+                      .getElementById('reviewed-room-footprints')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  type="button"
+                >
+                  1. Rooms &amp; spaces
+                </button>
+                <button
+                  onClick={() =>
+                    document
+                      .getElementById('reviewed-structural-openings')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  type="button"
+                >
+                  2. Doors, windows &amp; vents
+                </button>
+              </nav>
+            )}
+            {needsSpatialReview && (
               <SpatialRoomPlacementEditor
                 key={proposal.metadata.proposalId}
                 onPlacementsChange={(placements) => {
                   invalidateReview();
                   setRoomPlacements({ ...placements });
                   setOpeningAdditions([]);
+                  setOpeningPlacement(null);
                 }}
                 onRoomAdditionsChange={(additions) => {
                   invalidateReview();
                   setRoomAdditions([...additions]);
                   setOpeningAdditions([]);
+                  setOpeningPlacement(null);
                 }}
+                onOpeningPlacementCancel={() => setOpeningPlacement(null)}
+                onOpeningPlacementComplete={(opening) => {
+                  invalidateReview(true);
+                  setOpeningAdditions((current) => [...current, opening]);
+                  setOpeningPlacement(null);
+                  window.setTimeout(() => {
+                    document
+                      .getElementById('reviewed-structural-openings')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 0);
+                }}
+                openingAdditions={openingAdditions}
+                openingPlacement={openingPlacement}
                 placements={roomPlacements}
+                reviewedFloorPlan={reviewedPreviewFloorPlan}
                 roomAdditions={roomAdditions}
                 rooms={proposal.rooms}
               />
             )}
             {needsSpatialReview && (
               <ReviewedOpeningEditor
+                activePlacement={openingPlacement}
                 floorPlan={reviewedPreviewFloorPlan}
+                generatingWalls={previewStatus === 'processing'}
+                onBeginPlacement={(request) => {
+                  setOpeningPlacement(request);
+                  window.setTimeout(() => {
+                    document
+                      .getElementById('blueprint-spatial-canvas')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }, 0);
+                }}
+                onCancelPlacement={() => setOpeningPlacement(null)}
+                onGenerateWalls={() => {
+                  setOpeningPlacement(null);
+                  void generateReviewedPreview(false).then(() => {
+                    window.setTimeout(() => {
+                      document
+                        .getElementById('blueprint-spatial-canvas')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 0);
+                  });
+                }}
                 onOpeningsChange={(openings) => {
                   invalidateReview(true);
                   setOpeningAdditions([...openings]);
                 }}
+                onOpenPreview={() => void generateReviewedPreview(true)}
                 openings={openingAdditions}
+                previewError={previewError}
               />
             )}
             {proposal.openings

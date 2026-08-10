@@ -112,8 +112,9 @@ describe('player spawn catalogs', () => {
           floorElevation: 0,
         },
       ],
-      doors: [],
-      windows: [],
+    doors: [],
+    wallOpenings: [],
+    windows: [],
       vents: [],
       diagnostics: [],
     };

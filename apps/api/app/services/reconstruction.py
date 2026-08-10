@@ -2079,6 +2079,7 @@ def promote_proposal(
         if wall.id not in rejected
     ]
     opening_groups: dict[OpeningKind, list[CandidateOpening]] = defaultdict(list)
+    wall_openings: list[CandidateOpening] = []
     for opening in proposal.openings:
         if not opening.required_for_promotion or opening.id in rejected:
             continue
@@ -2103,17 +2104,19 @@ def promote_proposal(
             )
         )
     for reviewed_opening in review.opening_additions:
-        opening_groups[reviewed_opening.kind].append(
-            CandidateOpening(
-                id=reviewed_opening.id,
-                code=reviewed_opening.code,
-                wall_id=reviewed_opening.wall_id,
-                offset=reviewed_opening.offset_mm,
-                width=reviewed_opening.width_mm,
-                height=reviewed_opening.height_mm,
-                sill_height=reviewed_opening.sill_height_mm,
-            )
+        candidate_opening = CandidateOpening(
+            id=reviewed_opening.id,
+            code=reviewed_opening.code,
+            wall_id=reviewed_opening.wall_id,
+            offset=reviewed_opening.offset_mm,
+            width=reviewed_opening.width_mm,
+            height=reviewed_opening.height_mm,
+            sill_height=reviewed_opening.sill_height_mm,
         )
+        if reviewed_opening.kind == "wall_opening":
+            wall_openings.append(candidate_opening)
+        else:
+            opening_groups[OpeningKind(reviewed_opening.kind)].append(candidate_opening)
     source_kind = (
         "pdf" if proposal.metadata.source_filename.casefold().endswith(".pdf") else "image"
     )
@@ -2134,6 +2137,7 @@ def promote_proposal(
         walls=walls,
         rooms=rooms,
         doors=opening_groups[OpeningKind.DOOR] + opening_groups[OpeningKind.SLIDING_DOOR],
+        wall_openings=wall_openings,
         windows=opening_groups[OpeningKind.WINDOW],
         vents=opening_groups[OpeningKind.VENT],
         diagnostics=[

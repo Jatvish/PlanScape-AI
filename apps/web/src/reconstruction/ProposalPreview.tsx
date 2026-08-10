@@ -43,8 +43,18 @@ export function ProposalPreview({ floorPlanOverride, proposal }: ProposalPreview
             environmentGround={null}
             exteriorEdges={NO_EXTERIOR_EDGE_INVENTORY}
             floorPlan={floorPlan}
+            furnitureDraggingId={null}
+            furnitureEditable={false}
+            furnitureItems={[]}
+            furniturePendingKind={null}
+            furnitureSelectedId={null}
             isPointerLocked={false}
             mode="overview"
+            onFurnitureAdd={() => undefined}
+            onFurnitureDragEnd={() => undefined}
+            onFurnitureDragStart={() => undefined}
+            onFurnitureMove={() => undefined}
+            onFurnitureSelect={() => undefined}
             onPlayerPositionChange={() => undefined}
             onPointerLockChange={() => undefined}
             onSpatialSpawnPick={() => undefined}

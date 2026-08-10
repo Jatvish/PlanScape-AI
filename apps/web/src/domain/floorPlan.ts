@@ -47,6 +47,8 @@ export interface WallOpening {
 export type Door = WallOpening;
 export type WindowOpening = WallOpening;
 export type VentOpening = WallOpening;
+/** A reviewed pass-through aperture. It is a wall gap, not a door asset. */
+export type StructuralWallOpening = WallOpening;
 
 export type DiagnosticSeverity = 'info' | 'warning' | 'error';
 
@@ -65,6 +67,7 @@ export interface FloorPlan {
   readonly walls: readonly Wall[];
   readonly rooms: readonly Room[];
   readonly doors: readonly Door[];
+  readonly wallOpenings: readonly StructuralWallOpening[];
   readonly windows: readonly WindowOpening[];
   readonly vents: readonly VentOpening[];
   readonly diagnostics: readonly Diagnostic[];

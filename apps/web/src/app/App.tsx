@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useCallback, useMemo, useState } from 'react';
+import { Suspense, useCallback, useMemo, useRef, useState } from 'react';
 
 import {
   PLAYER_MINIMUM_SPAWN_CLEARANCE_MM,
@@ -33,10 +33,23 @@ import {
 import { EvidenceWorkspace } from './EvidenceWorkspace';
 import type { PromotionResult } from '../reconstruction/reconstructionTypes';
 import { createCandidatePlanEntry } from '../reconstruction/candidatePlan';
+import { downloadText } from './textDownload';
+import {
+  createPlanScapeProject,
+  parsePlanScapeProject,
+  projectFilename,
+} from './projectFile';
+import { InteriorsPanel } from '../interiors/InteriorsPanel';
+import {
+  createFurnitureItem,
+  type FurnitureItem,
+  type FurnitureKind,
+} from '../interiors/interiorTypes';
 
 type SelectablePlanId = PlanId | 'candidate';
 
 export function App() {
+  const projectFileInput = useRef<HTMLInputElement>(null);
   const [workspaceMode, setWorkspaceMode] = useState<'evidence' | 'viewer'>(
     'viewer',
   );
@@ -62,6 +75,13 @@ export function App() {
   const [playerPosition, setPlayerPosition] = useState<PlayerWorldPosition | null>(
     null,
   );
+  const [projectMessage, setProjectMessage] = useState<string | null>(null);
+  const [furnitureItems, setFurnitureItems] = useState<readonly FurnitureItem[]>([]);
+  const [interiorsOpen, setInteriorsOpen] = useState(false);
+  const [pendingFurnitureKind, setPendingFurnitureKind] =
+    useState<FurnitureKind | null>(null);
+  const [selectedFurnitureId, setSelectedFurnitureId] = useState<string | null>(null);
+  const [draggingFurnitureId, setDraggingFurnitureId] = useState<string | null>(null);
   const shadowConfiguration = getShadowConfiguration(shadowsEnabled);
   const candidatePlan = useMemo(
     () => promotedCandidate ? createCandidatePlanEntry(promotedCandidate) : null,
@@ -106,6 +126,10 @@ export function App() {
   }, [spatialStartPlan]);
 
   const requestFirstPerson = useCallback(() => {
+    setInteriorsOpen(false);
+    setPendingFurnitureKind(null);
+    setSelectedFurnitureId(null);
+    setDraggingFurnitureId(null);
     if (selectedPlanId === 'candidate') {
       if (candidatePlan?.firstPersonEnabled) {
         setGoldenViewer((current) => beginGoldenStartSelection(current));
@@ -159,6 +183,10 @@ export function App() {
     setSampleMode('overview');
     setGoldenViewer(resetGoldenViewerState());
     setSelectedPlanId(nextPlanId);
+    setInteriorsOpen(false);
+    setPendingFurnitureKind(null);
+    setSelectedFurnitureId(null);
+    setDraggingFurnitureId(null);
   }, []);
 
   const openEvidenceWorkspace = useCallback(() => {
@@ -169,23 +197,119 @@ export function App() {
     setPlayerPosition(null);
     setSampleMode('overview');
     setGoldenViewer(returnGoldenOverview());
+    setInteriorsOpen(false);
+    setPendingFurnitureKind(null);
+    setSelectedFurnitureId(null);
+    setDraggingFurnitureId(null);
     setWorkspaceMode('evidence');
   }, []);
 
-  if (workspaceMode === 'evidence') {
-    return (
-      <EvidenceWorkspace
-        onCandidatePromoted={setPromotedCandidate}
-        onReturnToViewer={() => setWorkspaceMode('viewer')}
-      />
+  const promoteCandidate = useCallback((promotion: PromotionResult) => {
+    setPromotedCandidate(promotion);
+    setFurnitureItems([]);
+    setInteriorsOpen(false);
+    setPendingFurnitureKind(null);
+    setSelectedFurnitureId(null);
+    setDraggingFurnitureId(null);
+  }, []);
+
+  const saveProject = useCallback(() => {
+    if (!promotedCandidate) return;
+    const project = createPlanScapeProject(promotedCandidate, furnitureItems);
+    downloadText({
+      content: `${JSON.stringify(project, null, 2)}\n`,
+      filename: projectFilename(promotedCandidate),
+      mediaType: 'application/json',
+    });
+    setProjectMessage('Project downloaded. Keep this file to reopen the candidate later.');
+  }, [furnitureItems, promotedCandidate]);
+
+  const loadProject = useCallback(async (file: File | null) => {
+    if (!file) return;
+    try {
+      const project = parsePlanScapeProject(JSON.parse(await file.text()) as unknown);
+      setPromotedCandidate(project.promotion);
+      setFurnitureItems(project.interiors);
+      setSelectedPlanId('candidate');
+      setWorkspaceMode('viewer');
+      setGoldenViewer(resetGoldenViewerState());
+      setInteriorsOpen(false);
+      setPendingFurnitureKind(null);
+      setSelectedFurnitureId(null);
+      setDraggingFurnitureId(null);
+      setProjectMessage(`Loaded ${project.promotion.candidate.building.name}.`);
+    } catch (caught) {
+      setProjectMessage(caught instanceof Error ? caught.message : 'Could not load this project file.');
+    } finally {
+      if (projectFileInput.current) projectFileInput.current.value = '';
+    }
+  }, []);
+
+  const addFurniture = useCallback((
+    kind: FurnitureKind,
+    position: readonly [number, number],
+  ) => {
+    const item = createFurnitureItem(
+      kind,
+      [Math.round(position[0]), Math.round(position[1])],
+      furnitureItems,
     );
-  }
+    setFurnitureItems([...furnitureItems, item]);
+    setSelectedFurnitureId(item.id);
+    setPendingFurnitureKind(null);
+  }, [furnitureItems]);
+
+  const moveFurniture = useCallback((
+    id: string,
+    position: readonly [number, number],
+  ) => {
+    setFurnitureItems((current) => current.map((item) =>
+      item.id === id
+        ? { ...item, position: [Math.round(position[0]), Math.round(position[1])] }
+        : item,
+    ));
+  }, []);
+
+  const updateFurniture = useCallback((updated: FurnitureItem) => {
+    setFurnitureItems((current) => current.map((item) =>
+      item.id === updated.id ? updated : item,
+    ));
+  }, []);
+
+  const deleteFurniture = useCallback((id: string) => {
+    setFurnitureItems((current) => current.filter((item) => item.id !== id));
+    setSelectedFurnitureId((selected) => selected === id ? null : selected);
+  }, []);
+
+  const duplicateFurniture = useCallback((id: string) => {
+    const source = furnitureItems.find((item) => item.id === id);
+    if (!source) return;
+    const duplicate = {
+      ...createFurnitureItem(
+        source.kind,
+        [source.position[0] + 250, source.position[1] + 250],
+        furnitureItems,
+      ),
+      bounds: { ...source.bounds },
+      rotationDegrees: source.rotationDegrees,
+    };
+    setFurnitureItems([...furnitureItems, duplicate]);
+    setSelectedFurnitureId(duplicate.id);
+  }, [furnitureItems]);
 
   return (
-    <main className="app-shell">
+    <>
+      <EvidenceWorkspace
+        active={workspaceMode === 'evidence'}
+        onCandidatePromoted={promoteCandidate}
+        onReturnToViewer={() => setWorkspaceMode('viewer')}
+      />
+      {workspaceMode === 'viewer' && (
+      <main className="app-shell">
       <section
         className="scene-panel"
         aria-label="3D floor plan viewer"
+        data-furniture-placing={Boolean(pendingFurnitureKind)}
         data-spawn-selecting={spawnSelectionActive}
       >
         <Canvas
@@ -199,9 +323,29 @@ export function App() {
               environmentGround={selectedPlan.environmentGround}
               exteriorEdges={selectedPlan.exteriorEdges}
               floorPlan={selectedPlan.floorPlan}
+              furnitureDraggingId={
+                selectedPlanId === 'candidate' ? draggingFurnitureId : null
+              }
+              furnitureEditable={
+                selectedPlanId === 'candidate' && interiorsOpen && !spawnSelectionActive
+              }
+              furnitureItems={
+                selectedPlanId === 'candidate' ? furnitureItems : []
+              }
+              furniturePendingKind={
+                selectedPlanId === 'candidate' ? pendingFurnitureKind : null
+              }
+              furnitureSelectedId={
+                selectedPlanId === 'candidate' ? selectedFurnitureId : null
+              }
               isPointerLocked={isPointerLocked}
               key={selectedPlan.id}
               mode={mode}
+              onFurnitureAdd={addFurniture}
+              onFurnitureDragEnd={() => setDraggingFurnitureId(null)}
+              onFurnitureDragStart={setDraggingFurnitureId}
+              onFurnitureMove={moveFurniture}
+              onFurnitureSelect={setSelectedFurnitureId}
               onPlayerPositionChange={setPlayerPosition}
               onPointerLockChange={setIsPointerLocked}
               onSpatialSpawnPick={pickSpatialSpawn}
@@ -286,8 +430,8 @@ export function App() {
         </div>
         {selectedPlanId === 'candidate' && !candidatePlan?.firstPersonEnabled && (
           <p className="interaction-hint">
-            Add and promote at least one reviewed door before candidate
-            first-person mode is enabled.
+            Add and promote at least one reviewed door or pass-through wall
+            opening before candidate first-person mode is enabled.
           </p>
         )}
 
@@ -298,6 +442,42 @@ export function App() {
         >
           Upload Plan
         </button>
+        <input
+          accept=".json,application/json"
+          className="visually-hidden"
+          onChange={(event) => void loadProject(event.target.files?.item(0) ?? null)}
+          ref={projectFileInput}
+          type="file"
+        />
+        <button
+          className="project-file-action"
+          onClick={() => projectFileInput.current?.click()}
+          type="button"
+        >
+          Open saved project
+        </button>
+        {promotedCandidate && (
+          <button className="project-file-action" onClick={saveProject} type="button">
+            Save project
+          </button>
+        )}
+        {selectedPlanId === 'candidate' && mode === 'overview' && (
+          <button
+            aria-pressed={interiorsOpen}
+            className="interiors-toggle"
+            onClick={() => {
+              setGoldenViewer(returnGoldenOverview());
+              setInteriorsOpen((open) => !open);
+              setPendingFurnitureKind(null);
+              setSelectedFurnitureId(null);
+              setDraggingFurnitureId(null);
+            }}
+            type="button"
+          >
+            {interiorsOpen ? 'Close interiors' : `Edit interiors (${furnitureItems.length})`}
+          </button>
+        )}
+        {projectMessage && <p className="interaction-hint">{projectMessage}</p>}
 
         {spawnSelectionActive && spatialStartPlan && mode === 'overview' && (
           <div
@@ -432,6 +612,27 @@ export function App() {
         )}
       </header>
 
+      {selectedPlanId === 'candidate' && mode === 'overview' && interiorsOpen && (
+        <InteriorsPanel
+          items={furnitureItems}
+          onAddKind={(kind) => {
+            setPendingFurnitureKind(kind);
+            setSelectedFurnitureId(null);
+          }}
+          onClose={() => {
+            setInteriorsOpen(false);
+            setPendingFurnitureKind(null);
+            setSelectedFurnitureId(null);
+            setDraggingFurnitureId(null);
+          }}
+          onDelete={deleteFurniture}
+          onDuplicate={duplicateFurniture}
+          onUpdate={updateFurniture}
+          pendingKind={pendingFurnitureKind}
+          selectedId={selectedFurnitureId}
+        />
+      )}
+
       {mode === 'overview' ? (
         <aside className="axis-key" aria-label="Coordinate mapping">
           <span><b>X</b> plan x</span>
@@ -441,6 +642,8 @@ export function App() {
       ) : (
         <div className="crosshair" aria-hidden="true" />
       )}
-    </main>
+      </main>
+      )}
+    </>
   );
 }

@@ -226,7 +226,7 @@ export interface ReviewedOpeningAddition {
   readonly code: string | null;
   readonly heightMm: number;
   readonly id: string;
-  readonly kind: 'door' | 'sliding_door' | 'window' | 'vent';
+  readonly kind: 'door' | 'wall_opening' | 'window' | 'vent';
   readonly offsetMm: number;
   readonly sillHeightMm: number;
   readonly wallId: string;

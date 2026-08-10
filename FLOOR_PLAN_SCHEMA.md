@@ -52,6 +52,7 @@ This document describes the canonical intermediate representation. Millimetres a
       "sillHeight": 0
     }
   ],
+  "wallOpenings": [],
   "windows": [
     {
       "id": "window_001",
@@ -86,6 +87,7 @@ This document describes the canonical intermediate representation. Millimetres a
 - `walls`
 - `rooms`
 - `doors`
+- `wallOpenings`
 - `windows`
 - `vents`
 - `diagnostics`
@@ -128,7 +130,7 @@ Initial implementation may support only simple non-self-intersecting polygons. D
 
 Doors, windows, and vents share one wall-relative geometry contract:
 
-- `id: globally unique string across doors, windows, and vents`
+- `id: globally unique string across doors, wall openings, windows, and vents`
 - optional `code: architectural schedule/source code such as D1, W1, or V1`
 - `wallId: existing wall ID`
 - `offset: distance in mm from wall start along the wall centerline to the opening start`
@@ -156,6 +158,13 @@ Same wall-relative placement system as doors:
 - `sillHeight`
 
 Windows normally use a non-zero sill and therefore retain both lower sill wall and upper header wall solids.
+
+## Wall Opening
+
+A wall opening uses the same wall-relative geometry contract as a door, but is
+an explicit empty pass-through rather than a door asset. It normally has a zero
+sill. It is segmented from the visible wall and physics collider identically,
+so it is traversable when its reviewed height and width provide clearance.
 
 ## Vent
 

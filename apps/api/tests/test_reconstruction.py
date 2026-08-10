@@ -680,6 +680,15 @@ def test_reviewed_structural_openings_preserve_preview_collider_geometry(
                     height_mm=1000.0,
                     sill_height_mm=900.0,
                 ),
+                ReviewedOpeningAddition(
+                    id="manual-opening-003",
+                    kind="wall_opening",
+                    wall_id=initial_preview.floor_plan.walls[2].id,
+                    offset_mm=100.0,
+                    width_mm=600.0,
+                    height_mm=2100.0,
+                    sill_height_mm=0.0,
+                ),
             ]
         },
         deep=True,
@@ -690,8 +699,11 @@ def test_reviewed_structural_openings_preserve_preview_collider_geometry(
 
     assert preview.floor_plan.doors == promoted.candidate.doors
     assert preview.floor_plan.windows == promoted.candidate.windows
+    assert preview.floor_plan.wall_openings == promoted.candidate.wall_openings
     assert len(promoted.candidate.doors) == 1
     assert len(promoted.candidate.windows) == 1
+    assert len(promoted.candidate.wall_openings) == 1
+    assert not any(item.id == "manual-opening-003" for item in promoted.candidate.doors)
     assert promoted.candidate.doors[0].wall_id == wall.id
 
 

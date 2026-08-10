@@ -387,20 +387,13 @@ class ReviewedRoomAddition(ProposalModel):
 
 class ReviewedOpeningAddition(ProposalModel):
     id: str = Field(min_length=1)
-    kind: OpeningKind
+    kind: Literal["door", "wall_opening", "window", "vent"]
     code: str | None = None
     wall_id: str = Field(min_length=1)
     offset_mm: Annotated[float, Field(ge=0)]
     width_mm: PositiveMillimetres
     height_mm: PositiveMillimetres
     sill_height_mm: Annotated[float, Field(ge=0)]
-
-    @model_validator(mode="after")
-    def kind_must_be_structural(self) -> ReviewedOpeningAddition:
-        if self.kind == OpeningKind.UNKNOWN_OPENING:
-            raise ValueError("Reviewed opening kind must be door, sliding door, window, or vent.")
-        return self
-
 
 class ReconstructionReview(ProposalModel):
     version: Literal["1.0"] = "1.0"
@@ -487,6 +480,7 @@ class CandidateFloorPlan(ProposalModel):
     walls: list[CandidateWall]
     rooms: list[CandidateRoom]
     doors: list[CandidateOpening]
+    wall_openings: list[CandidateOpening]
     windows: list[CandidateOpening]
     vents: list[CandidateOpening]
     diagnostics: list[CandidateDiagnostic]
