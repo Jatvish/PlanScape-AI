@@ -3,8 +3,10 @@ import type {
   PromotionResult,
   ReconstructionProposal,
   ReconstructionReview,
+  ReviewedExteriorEdgeAddition,
   ReviewedOpeningAddition,
   ReviewedRoomAddition,
+  ReviewedWallAddition,
   ReviewDecision,
 } from './reconstructionTypes';
 
@@ -36,11 +38,13 @@ export interface RoomReviewPlacement {
 export interface ReviewDraft {
   readonly acceptProposal: boolean;
   readonly acceptWallEstimates: boolean;
+  readonly exteriorEdgeAdditions?: readonly ReviewedExteriorEdgeAddition[];
   readonly openingValues: Readonly<Record<string, OpeningReviewValues>>;
   readonly openingAdditions?: readonly ReviewedOpeningAddition[];
   readonly rejectedCandidateIds: ReadonlySet<string>;
   readonly roomAdditions?: readonly ReviewedRoomAddition[];
   readonly roomPlacements?: Readonly<Record<string, RoomReviewPlacement>>;
+  readonly wallAdditions?: readonly ReviewedWallAddition[];
 }
 
 export function createProposalSummary(
@@ -293,7 +297,13 @@ export function createReconstructionReview(
     roomAdditions: [...(draft.roomAdditions ?? [])].sort((left, right) =>
       left.id.localeCompare(right.id),
     ),
+    wallAdditions: [...(draft.wallAdditions ?? [])].sort((left, right) =>
+      left.id.localeCompare(right.id),
+    ),
     openingAdditions: [...(draft.openingAdditions ?? [])].sort((left, right) =>
+      left.id.localeCompare(right.id),
+    ),
+    exteriorEdgeAdditions: [...(draft.exteriorEdgeAdditions ?? [])].sort((left, right) =>
       left.id.localeCompare(right.id),
     ),
   };

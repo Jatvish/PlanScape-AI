@@ -1,17 +1,9 @@
 import type { Point2D } from '../domain/floorPlan';
+import type { ExteriorEdgeClassification, ExteriorEdgeEntry } from '../geometry/exteriorSafety';
 
-export type GoldenExteriorEdgeClassification =
-  | 'ACCESS_OPENING'
-  | 'AMBIGUOUS'
-  | 'CONNECTED_TO_BUILDING'
-  | 'EXPOSED_EDGE'
-  | 'STRUCTURAL_WALL';
+export type GoldenExteriorEdgeClassification = ExteriorEdgeClassification;
 
-export interface GoldenExteriorEdgeEntry {
-  readonly accessOpeningId: string | null;
-  readonly canonicalWallId: string;
-  readonly classification: GoldenExteriorEdgeClassification;
-  readonly id: string;
+export interface GoldenExteriorEdgeEntry extends ExteriorEdgeEntry {
   readonly polygonEnd: Point2D;
   readonly polygonStart: Point2D;
   readonly side: 'bottom' | 'left' | 'right' | 'top';
@@ -45,4 +37,4 @@ export const goldenExteriorEdgeInventory = [
   { id: 'utility:left', spaceId: 'room_utility', side: 'left', polygonStart: [9690, 18370], polygonEnd: [9690, 17040], classification: 'STRUCTURAL_WALL', canonicalWallId: 'wall_v_9615_13080_18610', accessOpeningId: null },
 ] as const satisfies readonly GoldenExteriorEdgeEntry[];
 
-export const NO_EXTERIOR_EDGE_INVENTORY: readonly GoldenExteriorEdgeEntry[] = [];
+export const NO_EXTERIOR_EDGE_INVENTORY: readonly ExteriorEdgeEntry[] = [];

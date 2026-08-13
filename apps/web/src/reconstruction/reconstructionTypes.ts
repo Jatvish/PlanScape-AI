@@ -203,12 +203,14 @@ export interface ReviewDecision {
 
 export interface ReconstructionReview {
   readonly decisions: readonly ReviewDecision[];
+  readonly exteriorEdgeAdditions: readonly ReviewedExteriorEdgeAddition[];
   readonly openingAdditions: readonly ReviewedOpeningAddition[];
   readonly proposalId: string;
   readonly reviewId: string;
   readonly reviewedAt: string;
   readonly reviewer: string;
   readonly roomAdditions: readonly ReviewedRoomAddition[];
+  readonly wallAdditions: readonly ReviewedWallAddition[];
   readonly status: 'DRAFT' | 'ACCEPTED' | 'REJECTED';
   readonly version: '1.0';
 }
@@ -233,6 +235,35 @@ export interface ReviewedOpeningAddition {
   readonly widthMm: number;
 }
 
+export type ReviewedWallClassification = 'EXTERIOR' | 'PARTITION';
+
+/** A human-measured wall segment. It never modifies raw evidence or proposal walls. */
+export interface ReviewedWallAddition {
+  readonly classification: ReviewedWallClassification;
+  readonly endMm: { readonly x: number; readonly y: number };
+  readonly heightMm: number;
+  readonly id: string;
+  readonly startMm: { readonly x: number; readonly y: number };
+  readonly thicknessMm: number;
+}
+
+export type ReviewedExteriorEdgeClassification =
+  | 'ACCESS_OPENING'
+  | 'CONNECTED_TO_BUILDING'
+  | 'EXPOSED_EDGE'
+  | 'STRUCTURAL_WALL';
+
+/** Explicit reviewed semantics for an outer candidate wall; never inferred from a room label. */
+export interface ReviewedExteriorEdgeAddition {
+  readonly accessOpeningId: string | null;
+  readonly classification: ReviewedExteriorEdgeClassification;
+  readonly curbHeightMm: number;
+  readonly id: string;
+  readonly railingHeightMm: number;
+  readonly spaceName: string;
+  readonly wallId: string;
+}
+
 export interface ReviewedProposalPreview {
   readonly diagnostics: readonly ProposalDiagnostic[];
   readonly floorPlan: FloorPlan;
@@ -252,6 +283,8 @@ export interface CandidateManifest {
   readonly acceptedAssumptionIds: readonly string[];
   readonly candidateId: string;
   readonly confidence: number;
+  /** Present for newly promoted candidates; absent only in legacy saved projects. */
+  readonly exteriorEdges?: readonly ReviewedExteriorEdgeAddition[];
   readonly excludedEntityIds: readonly string[];
   readonly promotedAt: string;
   readonly proposalId: string;

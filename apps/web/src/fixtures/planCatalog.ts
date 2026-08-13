@@ -22,11 +22,8 @@ import {
   createEnvironmentGroundDescriptor,
   type EnvironmentGroundDescriptor,
 } from '../geometry/environmentGround';
-import {
-  goldenExteriorEdgeInventory,
-  NO_EXTERIOR_EDGE_INVENTORY,
-  type GoldenExteriorEdgeEntry,
-} from './goldenExteriorEdges';
+import { goldenExteriorEdgeInventory, NO_EXTERIOR_EDGE_INVENTORY } from './goldenExteriorEdges';
+import type { ExteriorEdgeEntry } from '../geometry/exteriorSafety';
 
 export type PlanId = 'golden' | 'sample';
 
@@ -35,7 +32,7 @@ export interface PlanCatalogEntry {
   readonly confidenceSummary: string;
   readonly floorPlan: FloorPlan;
   readonly environmentGround: EnvironmentGroundDescriptor | null;
-  readonly exteriorEdges: readonly GoldenExteriorEdgeEntry[];
+  readonly exteriorEdges: readonly ExteriorEdgeEntry[];
   readonly id: PlanId;
   readonly label: string;
   readonly playerSpawns: readonly PlayerSpawnCatalogEntry[];

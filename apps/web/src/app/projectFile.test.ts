@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import type { PromotionResult } from '../reconstruction/reconstructionTypes';
 import { createFurnitureItem } from '../interiors/interiorTypes';
-import { createPlanScapeProject, parsePlanScapeProject } from './projectFile';
+import { EMPTY_WALL_FINISH_STATE, fillWallPartition } from '../interiors/wallFinishTypes';
+import {
+  createCatalogPlanProject,
+  createPlanScapeProject,
+  parsePlanScapeProject,
+} from './projectFile';
 
 const promotion: PromotionResult = {
   candidate: {
@@ -23,10 +28,20 @@ const promotion: PromotionResult = {
 describe('local PlanScape project files', () => {
   it('round-trips a promoted candidate through a versioned envelope', () => {
     const furniture = [createFurnitureItem('sofa', [2500, 1800], [])];
+    const wallFinishes = fillWallPartition(
+      EMPTY_WALL_FINISH_STATE,
+      promotion.candidate.walls[0],
+      'left',
+      100,
+      100,
+      'warm_ivory_paint',
+    );
     const project = createPlanScapeProject(
       promotion,
       furniture,
       '2026-08-10T00:00:00Z',
+      wallFinishes,
+      { wallAndCeilingHeightMm: 3657.6 },
     );
     expect(parsePlanScapeProject(JSON.parse(JSON.stringify(project)))).toEqual(project);
   });
@@ -37,8 +52,24 @@ describe('local PlanScape project files', () => {
       [],
       '2026-08-10T00:00:00Z',
     );
-    const { interiors: _interiors, ...legacyProject } = project;
+    const legacyProject = {
+      format: project.format,
+      promotion: project.promotion,
+      savedAt: project.savedAt,
+      version: project.version,
+    };
     expect(parsePlanScapeProject(legacyProject).interiors).toEqual([]);
+    expect(parsePlanScapeProject(legacyProject).wallFinishes).toEqual(EMPTY_WALL_FINISH_STATE);
+    expect(parsePlanScapeProject(legacyProject).scenePresentation.wallAndCeilingHeightMm).toBeNull();
+  });
+
+  it('round-trips a Golden interior project without copying its frozen fixture', () => {
+    const project = createCatalogPlanProject(
+      'golden',
+      [createFurnitureItem('chair', [1200, 800], [])],
+      '2026-08-10T00:00:00Z',
+    );
+    expect(parsePlanScapeProject(JSON.parse(JSON.stringify(project)))).toEqual(project);
   });
 
   it('rejects an unsupported envelope before it reaches the viewer', () => {

@@ -21,6 +21,7 @@ import {
 import type { RoomReviewPlacement } from './reconstructionPresentation';
 import type {
   ProposalRoom,
+  ReviewedExteriorEdgeAddition,
   ReviewedOpeningAddition,
   ReviewedRoomAddition,
 } from './reconstructionTypes';
@@ -44,7 +45,7 @@ import {
 interface SpatialRoomPlacementEditorProps {
   readonly onOpeningPlacementCancel: () => void;
   readonly onOpeningPlacementComplete: (
-    opening: ReviewedOpeningAddition,
+    opening: ReviewedOpeningAddition | ReviewedExteriorEdgeAddition,
   ) => void;
   readonly onPlacementsChange: (
     placements: Readonly<Record<string, RoomReviewPlacement>>,

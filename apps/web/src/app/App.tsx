@@ -35,16 +35,50 @@ import type { PromotionResult } from '../reconstruction/reconstructionTypes';
 import { createCandidatePlanEntry } from '../reconstruction/candidatePlan';
 import { downloadText } from './textDownload';
 import {
+  catalogProjectFilename,
+  createCatalogPlanProject,
   createPlanScapeProject,
   parsePlanScapeProject,
   projectFilename,
 } from './projectFile';
+import type { UploadWorkspaceState } from './uploadWorkspace';
 import { InteriorsPanel } from '../interiors/InteriorsPanel';
 import {
   createFurnitureItem,
   type FurnitureItem,
   type FurnitureKind,
+  type InteriorDesignId,
 } from '../interiors/interiorTypes';
+import type { Wall } from '../domain/floorPlan';
+import {
+  applyScenePresentationSettings,
+  DEFAULT_SCENE_PRESENTATION,
+  type ScenePresentationSettings,
+} from '../scene/scenePresentation';
+import {
+  formatInteriorMeasurement,
+  parseInteriorMeasurement,
+  type InteriorMeasurementUnit,
+} from '../interiors/interiorMeasurements';
+import {
+  EMPTY_WALL_FINISH_STATE,
+  WALL_FINISH_DESIGNS,
+  addWallDivider,
+  addWallFinishArea,
+  fillVisibleWallBay,
+  moveWallDivider,
+  undoLastWallFinishAction,
+  validateWallFinishStateForWalls,
+  type WallDividerOrientation,
+  type WallFinishId,
+  type WallFinishState,
+  type WallFinishSurfaceBounds,
+  type WallFinishTool,
+  type WallSurfaceSide,
+} from '../interiors/wallFinishTypes';
+import { EMPTY_FLOOR_FINISH_STATE, assignFloorFinish, validateFloorFinishState, type FloorFinishState } from '../interiors/floorFinishTypes';
+import { EMPTY_CEILING_STATE, setCeilingFeatureForRoom, validateCeilingState, type CeilingState } from '../interiors/ceilingTypes';
+import { EMPTY_DOOR_DESIGN_STATE, assignDoorDesign, validateDoorDesignState, type DoorDesignState } from '../interiors/doorDesignTypes';
 
 type SelectablePlanId = PlanId | 'candidate';
 
@@ -57,8 +91,17 @@ export function App() {
   const [showAssemblies, setShowAssemblies] = useState(true);
   const [showAxes, setShowAxes] = useState(true);
   const [showCeilings, setShowCeilings] = useState(false);
+  const [doorsOpen, setDoorsOpen] = useState(true);
   const [showRoomLabels, setShowRoomLabels] = useState(true);
   const [showOpenings, setShowOpenings] = useState(false);
+  const [scenePresentation, setScenePresentation] = useState<ScenePresentationSettings>({
+    wallAndCeilingHeightMm: 3657.6,
+  });
+  const [sceneHeightUnit, setSceneHeightUnit] = useState<InteriorMeasurementUnit>('ft_in');
+  const [sceneHeightInput, setSceneHeightInput] = useState('12\u20320\u2033');
+  const [sceneHeightError, setSceneHeightError] = useState<string | null>(null);
+  const [focusedRoomId, setFocusedRoomId] = useState<string | null>(null);
+  const [roomFocusPicking, setRoomFocusPicking] = useState(false);
   const [shadowsEnabled, setShadowsEnabled] = useState(
     DEFAULT_SHADOWS_ENABLED,
   );
@@ -76,12 +119,27 @@ export function App() {
     null,
   );
   const [projectMessage, setProjectMessage] = useState<string | null>(null);
+  const [uploadWorkspace, setUploadWorkspace] = useState<UploadWorkspaceState | null>(null);
+  const [workspaceSessionKey, setWorkspaceSessionKey] = useState(0);
   const [furnitureItems, setFurnitureItems] = useState<readonly FurnitureItem[]>([]);
   const [interiorsOpen, setInteriorsOpen] = useState(false);
   const [pendingFurnitureKind, setPendingFurnitureKind] =
     useState<FurnitureKind | null>(null);
+  const [pendingFurnitureDesignId, setPendingFurnitureDesignId] =
+    useState<InteriorDesignId | null>(null);
   const [selectedFurnitureId, setSelectedFurnitureId] = useState<string | null>(null);
   const [draggingFurnitureId, setDraggingFurnitureId] = useState<string | null>(null);
+  const [interiorPlanId, setInteriorPlanId] =
+    useState<SelectablePlanId | null>(null);
+  const [wallFinishState, setWallFinishState] = useState<WallFinishState>(
+    EMPTY_WALL_FINISH_STATE,
+  );
+  const [wallFinishTool, setWallFinishTool] = useState<WallFinishTool>('navigate');
+  const [wallFinishId, setWallFinishId] = useState<WallFinishId>(WALL_FINISH_DESIGNS[0].id);
+  const [wallFinishEditing, setWallFinishEditing] = useState(false);
+  const [floorFinishState, setFloorFinishState] = useState<FloorFinishState>(EMPTY_FLOOR_FINISH_STATE);
+  const [ceilingState, setCeilingState] = useState<CeilingState>(EMPTY_CEILING_STATE);
+  const [doorDesignState, setDoorDesignState] = useState<DoorDesignState>(EMPTY_DOOR_DESIGN_STATE);
   const shadowConfiguration = getShadowConfiguration(shadowsEnabled);
   const candidatePlan = useMemo(
     () => promotedCandidate ? createCandidatePlanEntry(promotedCandidate) : null,
@@ -90,6 +148,16 @@ export function App() {
   const selectedPlan = selectedPlanId === 'candidate'
     ? candidatePlan ?? PLAN_CATALOG[DEFAULT_PLAN_ID]
     : PLAN_CATALOG[selectedPlanId];
+  const effectiveFloorPlan = useMemo(
+    () => applyScenePresentationSettings(selectedPlan.floorPlan, scenePresentation),
+    [scenePresentation, selectedPlan.floorPlan],
+  );
+  const focusedRoom = useMemo(
+    () => focusedRoomId
+      ? effectiveFloorPlan.rooms.find((room) => room.id === focusedRoomId) ?? null
+      : null,
+    [effectiveFloorPlan.rooms, focusedRoomId],
+  );
   const defaultSpawn = selectedPlanId === 'candidate'
     ? null
     : resolvePlanSpawn(selectedPlanId);
@@ -111,6 +179,19 @@ export function App() {
     : selectedPlanId === 'golden'
     ? goldenViewer.committedSpawn
     : defaultSpawn;
+  const interiorsAvailable =
+    selectedPlanId === 'candidate'
+      ? interiorPlanId === 'candidate'
+      : selectedPlanId === 'golden' && interiorPlanId === 'golden';
+  const activeFurnitureItems = interiorPlanId === selectedPlanId
+    ? furnitureItems
+    : [];
+  const activeWallFinishState = interiorPlanId === selectedPlanId
+    ? wallFinishState
+    : EMPTY_WALL_FINISH_STATE;
+  const activeFloorFinishState = interiorPlanId === selectedPlanId ? floorFinishState : EMPTY_FLOOR_FINISH_STATE;
+  const activeCeilingState = interiorPlanId === selectedPlanId ? ceilingState : EMPTY_CEILING_STATE;
+  const activeDoorDesignState = interiorPlanId === selectedPlanId ? doorDesignState : EMPTY_DOOR_DESIGN_STATE;
 
   const selectOverview = useCallback(() => {
     if (document.pointerLockElement) {
@@ -126,10 +207,14 @@ export function App() {
   }, [spatialStartPlan]);
 
   const requestFirstPerson = useCallback(() => {
+    setFocusedRoomId(null);
+    setRoomFocusPicking(false);
     setInteriorsOpen(false);
     setPendingFurnitureKind(null);
     setSelectedFurnitureId(null);
     setDraggingFurnitureId(null);
+    setWallFinishEditing(false);
+    setWallFinishTool('navigate');
     if (selectedPlanId === 'candidate') {
       if (candidatePlan?.firstPersonEnabled) {
         setGoldenViewer((current) => beginGoldenStartSelection(current));
@@ -187,6 +272,10 @@ export function App() {
     setPendingFurnitureKind(null);
     setSelectedFurnitureId(null);
     setDraggingFurnitureId(null);
+    setWallFinishEditing(false);
+    setWallFinishTool('navigate');
+    setFocusedRoomId(null);
+    setRoomFocusPicking(false);
   }, []);
 
   const openEvidenceWorkspace = useCallback(() => {
@@ -202,61 +291,146 @@ export function App() {
     setSelectedFurnitureId(null);
     setDraggingFurnitureId(null);
     setWorkspaceMode('evidence');
+    setFocusedRoomId(null);
+    setRoomFocusPicking(false);
   }, []);
 
   const promoteCandidate = useCallback((promotion: PromotionResult) => {
     setPromotedCandidate(promotion);
     setFurnitureItems([]);
+    setWallFinishState(EMPTY_WALL_FINISH_STATE);
+    setFloorFinishState(EMPTY_FLOOR_FINISH_STATE);
+    setCeilingState(EMPTY_CEILING_STATE);
+    setDoorDesignState(EMPTY_DOOR_DESIGN_STATE);
+    setInteriorPlanId('candidate');
     setInteriorsOpen(false);
     setPendingFurnitureKind(null);
     setSelectedFurnitureId(null);
     setDraggingFurnitureId(null);
+    setWallFinishEditing(false);
+    setWallFinishTool('navigate');
+    setFocusedRoomId(null);
+    setRoomFocusPicking(false);
   }, []);
 
   const saveProject = useCallback(() => {
-    if (!promotedCandidate) return;
-    const project = createPlanScapeProject(promotedCandidate, furnitureItems);
+    const project = interiorPlanId === 'golden'
+      ? createCatalogPlanProject('golden', furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace)
+      : promotedCandidate
+      ? createPlanScapeProject(promotedCandidate, furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace)
+      : null;
+    if (!project) return;
     downloadText({
       content: `${JSON.stringify(project, null, 2)}\n`,
-      filename: projectFilename(promotedCandidate),
+      filename: interiorPlanId === 'golden'
+        ? catalogProjectFilename('golden')
+        : projectFilename(promotedCandidate!),
       mediaType: 'application/json',
     });
-    setProjectMessage('Project downloaded. Keep this file to reopen the candidate later.');
-  }, [furnitureItems, promotedCandidate]);
+    setProjectMessage('Project downloaded. Keep this file to reopen the editable interior layer later.');
+  }, [ceilingState, doorDesignState, floorFinishState, furnitureItems, interiorPlanId, promotedCandidate, scenePresentation, uploadWorkspace, wallFinishState]);
+
+  const downloadGoldenInteriorProject = useCallback(() => {
+    const project = createCatalogPlanProject('golden');
+    downloadText({
+      content: `${JSON.stringify(project, null, 2)}\n`,
+      filename: catalogProjectFilename('golden'),
+      mediaType: 'application/json',
+    });
+    setProjectMessage('Golden interior project downloaded. Open it below to start furnishing a separate Golden overlay.');
+  }, []);
 
   const loadProject = useCallback(async (file: File | null) => {
     if (!file) return;
     try {
       const project = parsePlanScapeProject(JSON.parse(await file.text()) as unknown);
-      setPromotedCandidate(project.promotion);
       setFurnitureItems(project.interiors);
-      setSelectedPlanId('candidate');
+      setWallFinishState(validateWallFinishStateForWalls(
+        project.wallFinishes,
+        'catalogPlanId' in project
+          ? PLAN_CATALOG[project.catalogPlanId].floorPlan.walls
+          : project.promotion.candidate.walls,
+      ));
+      const planForInteriors = 'catalogPlanId' in project
+        ? PLAN_CATALOG[project.catalogPlanId].floorPlan
+        : project.promotion.candidate;
+      setFloorFinishState(validateFloorFinishState(project.floorFinishes, planForInteriors.rooms));
+      setCeilingState(validateCeilingState(project.ceilings, planForInteriors.rooms));
+      setDoorDesignState(validateDoorDesignState(project.doorDesigns, planForInteriors.doors));
+      setScenePresentation(project.scenePresentation);
+      setUploadWorkspace(project.uploadWorkspace);
+      setWorkspaceSessionKey((current) => current + 1);
+      const displayHeight = project.scenePresentation.wallAndCeilingHeightMm;
+      setSceneHeightInput(formatInteriorMeasurement(
+        displayHeight ?? ('catalogPlanId' in project
+          ? PLAN_CATALOG[project.catalogPlanId].floorPlan.building.defaultCeilingHeight
+          : project.promotion.candidate.building.defaultCeilingHeight),
+        sceneHeightUnit,
+      ));
+      setSceneHeightError(null);
+      if ('catalogPlanId' in project) {
+        setPromotedCandidate(null);
+        setInteriorPlanId(project.catalogPlanId);
+        setSelectedPlanId(project.catalogPlanId);
+      } else {
+        setPromotedCandidate(project.promotion);
+        setInteriorPlanId('candidate');
+        setSelectedPlanId('candidate');
+      }
       setWorkspaceMode('viewer');
       setGoldenViewer(resetGoldenViewerState());
       setInteriorsOpen(false);
       setPendingFurnitureKind(null);
       setSelectedFurnitureId(null);
       setDraggingFurnitureId(null);
-      setProjectMessage(`Loaded ${project.promotion.candidate.building.name}.`);
+      setWallFinishEditing(false);
+      setWallFinishTool('navigate');
+      setFocusedRoomId(null);
+      setRoomFocusPicking(false);
+      setProjectMessage(
+        'catalogPlanId' in project
+          ? 'Loaded Golden interior project. Edit interiors is available in Overview and after releasing the cursor in First person.'
+          : `Loaded ${project.promotion.candidate.building.name}.`,
+      );
     } catch (caught) {
       setProjectMessage(caught instanceof Error ? caught.message : 'Could not load this project file.');
     } finally {
       if (projectFileInput.current) projectFileInput.current.value = '';
     }
-  }, []);
+  }, [sceneHeightUnit]);
+
+  const applySceneHeight = useCallback(() => {
+    const value = parseInteriorMeasurement(sceneHeightInput, sceneHeightUnit);
+    if (value === null || value < 2100 || value > 6000) {
+      setSceneHeightError('Enter a height from 2100 to 6000 mm (about 6\u203211\u2033 to 19\u20328\u2033).');
+      return;
+    }
+    setScenePresentation({ wallAndCeilingHeightMm: value });
+    setSceneHeightInput(formatInteriorMeasurement(value, sceneHeightUnit));
+    setSceneHeightError(null);
+  }, [sceneHeightInput, sceneHeightUnit]);
+
+  const usePlanHeight = useCallback(() => {
+    setScenePresentation(DEFAULT_SCENE_PRESENTATION);
+    setSceneHeightInput(formatInteriorMeasurement(selectedPlan.floorPlan.building.defaultCeilingHeight, sceneHeightUnit));
+    setSceneHeightError(null);
+  }, [sceneHeightUnit, selectedPlan.floorPlan.building.defaultCeilingHeight]);
 
   const addFurniture = useCallback((
     kind: FurnitureKind,
+    designId: InteriorDesignId,
     position: readonly [number, number],
   ) => {
     const item = createFurnitureItem(
       kind,
       [Math.round(position[0]), Math.round(position[1])],
       furnitureItems,
+      designId,
     );
     setFurnitureItems([...furnitureItems, item]);
     setSelectedFurnitureId(item.id);
     setPendingFurnitureKind(null);
+    setPendingFurnitureDesignId(null);
   }, [furnitureItems]);
 
   const moveFurniture = useCallback((
@@ -291,18 +465,59 @@ export function App() {
         furnitureItems,
       ),
       bounds: { ...source.bounds },
+      designId: source.designId,
+      elevation: source.elevation,
       rotationDegrees: source.rotationDegrees,
     };
     setFurnitureItems([...furnitureItems, duplicate]);
     setSelectedFurnitureId(duplicate.id);
   }, [furnitureItems]);
 
+  const fillWallFinish = useCallback((
+    wall: Wall,
+    side: WallSurfaceSide,
+    uMm: number,
+    vMm: number,
+    bounds: WallFinishSurfaceBounds,
+  ) => {
+    setWallFinishState((current) => fillVisibleWallBay(current, wall, side, uMm, vMm, wallFinishId, bounds));
+  }, [wallFinishId]);
+
+  const addWallFinishSelection = useCallback((
+    wall: Wall,
+    side: WallSurfaceSide,
+    start: readonly [number, number],
+    end: readonly [number, number],
+  ) => {
+    if (Math.abs(start[0] - end[0]) < 25 || Math.abs(start[1] - end[1]) < 25) {
+      setProjectMessage('Drag a visible wall area at least 25 mm wide and high.');
+      return;
+    }
+    setWallFinishState((current) => addWallFinishArea(current, wall, side, start, end, wallFinishId));
+  }, [wallFinishId]);
+
+  const addFinishDivider = useCallback((
+    wall: Wall,
+    side: WallSurfaceSide,
+    orientation: WallDividerOrientation,
+    offsetMm: number,
+  ) => {
+    setWallFinishState((current) => addWallDivider(current, wall, side, orientation, offsetMm));
+  }, []);
+
+  const moveFinishDivider = useCallback((wall: Wall, dividerId: string, offsetMm: number) => {
+    setWallFinishState((current) => moveWallDivider(current, wall, dividerId, offsetMm));
+  }, []);
+
   return (
     <>
       <EvidenceWorkspace
         active={workspaceMode === 'evidence'}
+        key={workspaceSessionKey}
+        initialWorkspace={uploadWorkspace}
         onCandidatePromoted={promoteCandidate}
         onReturnToViewer={() => setWorkspaceMode('viewer')}
+        onWorkspaceChange={setUploadWorkspace}
       />
       {workspaceMode === 'viewer' && (
       <main className="app-shell">
@@ -310,6 +525,7 @@ export function App() {
         className="scene-panel"
         aria-label="3D floor plan viewer"
         data-furniture-placing={Boolean(pendingFurnitureKind)}
+        data-room-focus-picking={roomFocusPicking}
         data-spawn-selecting={spawnSelectionActive}
       >
         <Canvas
@@ -320,35 +536,54 @@ export function App() {
         >
           <Suspense fallback={null}>
             <PlanScene
+              ceilingState={activeCeilingState}
+              doorDesignState={activeDoorDesignState}
+              doorsOpen={doorsOpen}
               environmentGround={selectedPlan.environmentGround}
               exteriorEdges={selectedPlan.exteriorEdges}
-              floorPlan={selectedPlan.floorPlan}
+              floorPlan={effectiveFloorPlan}
+              floorFinishState={activeFloorFinishState}
+              focusedRoomId={focusedRoomId}
               furnitureDraggingId={
                 selectedPlanId === 'candidate' ? draggingFurnitureId : null
               }
               furnitureEditable={
-                selectedPlanId === 'candidate' && interiorsOpen && !spawnSelectionActive
+                interiorsAvailable &&
+                interiorsOpen &&
+                !spawnSelectionActive &&
+                !isPointerLocked
               }
-              furnitureItems={
-                selectedPlanId === 'candidate' ? furnitureItems : []
-              }
+              furnitureItems={activeFurnitureItems}
               furniturePendingKind={
-                selectedPlanId === 'candidate' ? pendingFurnitureKind : null
+                interiorsAvailable ? pendingFurnitureKind : null
+              }
+              furniturePendingDesignId={
+                interiorsAvailable ? pendingFurnitureDesignId : null
               }
               furnitureSelectedId={
-                selectedPlanId === 'candidate' ? selectedFurnitureId : null
+                interiorsAvailable ? selectedFurnitureId : null
               }
               isPointerLocked={isPointerLocked}
               key={selectedPlan.id}
               mode={mode}
+              roomFocusPicking={roomFocusPicking}
               onFurnitureAdd={addFurniture}
               onFurnitureDragEnd={() => setDraggingFurnitureId(null)}
               onFurnitureDragStart={setDraggingFurnitureId}
               onFurnitureMove={moveFurniture}
               onFurnitureSelect={setSelectedFurnitureId}
+              onRoomFocusPick={(roomId) => {
+                setFocusedRoomId(roomId);
+                setRoomFocusPicking(false);
+                setProjectMessage(null);
+              }}
               onPlayerPositionChange={setPlayerPosition}
               onPointerLockChange={setIsPointerLocked}
               onSpatialSpawnPick={pickSpatialSpawn}
+              onWallFinishArea={addWallFinishSelection}
+              onWallFinishDividerAdd={addFinishDivider}
+              onWallFinishDividerMove={moveFinishDivider}
+              onWallFinishFill={fillWallFinish}
               playerSpawn={playerSpawn}
               selectedSpatialSpawn={
                 spatialStartPlan
@@ -360,10 +595,19 @@ export function App() {
               showCeilings={showCeilings}
               showGrid={showGrid}
               showOpenings={showOpenings}
-              showRoomLabels={showRoomLabels}
+              showRoomLabels={showRoomLabels && !interiorsOpen}
               shadowsEnabled={shadowsEnabled}
               spawnSelectionActive={spawnSelectionActive}
               traversalSupports={selectedPlan.traversalSupports}
+              wallFinishEditing={
+                interiorsAvailable &&
+                interiorsOpen &&
+                wallFinishEditing &&
+                !spawnSelectionActive &&
+                !isPointerLocked
+              }
+              wallFinishState={activeWallFinishState}
+              wallFinishTool={wallFinishTool}
             />
           </Suspense>
         </Canvas>
@@ -456,25 +700,41 @@ export function App() {
         >
           Open saved project
         </button>
-        {promotedCandidate && (
+        {interiorPlanId && (
           <button className="project-file-action" onClick={saveProject} type="button">
             Save project
           </button>
         )}
-        {selectedPlanId === 'candidate' && mode === 'overview' && (
+        {selectedPlanId === 'golden' && interiorPlanId !== 'golden' && (
+          <button
+            className="project-file-action"
+            onClick={downloadGoldenInteriorProject}
+            type="button"
+          >
+            Download Golden interior project
+          </button>
+        )}
+        {interiorsAvailable && (
           <button
             aria-pressed={interiorsOpen}
             className="interiors-toggle"
             onClick={() => {
-              setGoldenViewer(returnGoldenOverview());
+              if (document.pointerLockElement) document.exitPointerLock();
+              setIsPointerLocked(false);
               setInteriorsOpen((open) => !open);
               setPendingFurnitureKind(null);
               setSelectedFurnitureId(null);
               setDraggingFurnitureId(null);
+              setWallFinishEditing(false);
+              setWallFinishTool('navigate');
             }}
             type="button"
           >
-            {interiorsOpen ? 'Close interiors' : `Edit interiors (${furnitureItems.length})`}
+            {interiorsOpen
+              ? 'Close interior studio'
+              : isPointerLocked
+                ? 'Press Esc to edit interiors'
+                : `Edit interiors (${activeFurnitureItems.length})`}
           </button>
         )}
         {projectMessage && <p className="interaction-hint">{projectMessage}</p>}
@@ -586,6 +846,88 @@ export function App() {
                 />
                 Assemblies
               </label>
+              <label>
+                <input
+                  checked={doorsOpen}
+                  onChange={(event) => setDoorsOpen(event.target.checked)}
+                  type="checkbox"
+                />
+                Doors open
+              </label>
+              <div className="scene-height-control">
+                <strong>Wall &amp; ceiling height</strong>
+                <div className="scene-height-inputs">
+                  <input
+                    aria-label="Wall and ceiling height"
+                    onChange={(event) => setSceneHeightInput(event.target.value)}
+                    value={sceneHeightInput}
+                  />
+                  <select
+                    aria-label="Wall and ceiling height unit"
+                    onChange={(event) => {
+                      const nextUnit = event.target.value as InteriorMeasurementUnit;
+                      const current = scenePresentation.wallAndCeilingHeightMm
+                        ?? selectedPlan.floorPlan.building.defaultCeilingHeight;
+                      setSceneHeightUnit(nextUnit);
+                      setSceneHeightInput(formatInteriorMeasurement(current, nextUnit));
+                    }}
+                    value={sceneHeightUnit}
+                  >
+                    <option value="ft_in">Feet / inches</option>
+                    <option value="mm">Millimetres</option>
+                  </select>
+                  <button onClick={applySceneHeight} type="button">Apply</button>
+                </div>
+                <div className="scene-height-actions">
+                  <button onClick={usePlanHeight} type="button">Use plan height</button>
+                </div>
+                <small>
+                  {scenePresentation.wallAndCeilingHeightMm === null
+                    ? `Using the plan default: ${formatInteriorMeasurement(selectedPlan.floorPlan.building.defaultCeilingHeight, sceneHeightUnit)}.`
+                    : 'Display override only; the saved source plan remains unchanged.'}
+                </small>
+                {sceneHeightError && <small className="scene-height-error">{sceneHeightError}</small>}
+              </div>
+              <div className="room-focus-control">
+                <strong>Room focus</strong>
+                {focusedRoom ? (
+                  <>
+                    <span>{focusedRoom.name}</span>
+                    <button
+                      onClick={() => {
+                        setFocusedRoomId(null);
+                        setRoomFocusPicking(false);
+                      }}
+                      type="button"
+                    >
+                      Show whole plan
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    aria-pressed={roomFocusPicking}
+                    onClick={() => {
+                      setRoomFocusPicking((active) => !active);
+                      setPendingFurnitureKind(null);
+                      setPendingFurnitureDesignId(null);
+                      setSelectedFurnitureId(null);
+                      setDraggingFurnitureId(null);
+                      setWallFinishEditing(false);
+                      setWallFinishTool('navigate');
+                    }}
+                    type="button"
+                  >
+                    {roomFocusPicking ? 'Cancel room selection' : 'Select room to focus'}
+                  </button>
+                )}
+                <small>
+                  {roomFocusPicking
+                    ? 'Click a room floor in the 3D view.'
+                    : focusedRoom
+                      ? 'New furniture centres and dragging are constrained to this room.'
+                      : 'Focus the camera and edit one room at a time.'}
+                </small>
+              </div>
             </fieldset>
             <p className="interaction-hint">
               Drag to orbit · scroll to zoom · right-drag to pan
@@ -602,6 +944,7 @@ export function App() {
             <p>Left Shift — Sprint</p>
             <p>Mouse — Look</p>
             <p>Esc — Release cursor</p>
+            <p>After Esc — Edit interiors</p>
             {playerPosition && (
               <output className="player-position" data-testid="player-position">
                 X {playerPosition.x.toFixed(2)} · Y {playerPosition.y.toFixed(2)} · Z{' '}
@@ -612,24 +955,47 @@ export function App() {
         )}
       </header>
 
-      {selectedPlanId === 'candidate' && mode === 'overview' && interiorsOpen && (
+      {interiorsAvailable && interiorsOpen && (
         <InteriorsPanel
-          items={furnitureItems}
-          onAddKind={(kind) => {
+          ceilingState={activeCeilingState}
+          doorDesignState={activeDoorDesignState}
+          floorFinishState={activeFloorFinishState}
+          floorPlan={effectiveFloorPlan}
+          firstPerson={mode === 'firstPerson'}
+          items={activeFurnitureItems}
+          onAddKind={(kind, designId) => {
             setPendingFurnitureKind(kind);
+            setPendingFurnitureDesignId(designId ?? null);
             setSelectedFurnitureId(null);
           }}
+          onAddCeilingFeature={(roomId, featureId, dropMm) => {
+            setCeilingState((current) => setCeilingFeatureForRoom(current, roomId, featureId, dropMm));
+          }}
+          onAssignDoorDesign={(doorId, designId) => setDoorDesignState((current) => assignDoorDesign(current, doorId, designId))}
+          onAssignFloorFinish={(roomId, finishId) => setFloorFinishState((current) => assignFloorFinish(current, roomId, finishId))}
           onClose={() => {
             setInteriorsOpen(false);
             setPendingFurnitureKind(null);
             setSelectedFurnitureId(null);
             setDraggingFurnitureId(null);
+            setWallFinishEditing(false);
+            setWallFinishTool('navigate');
           }}
+          onClearWallFinishes={() => setWallFinishState(EMPTY_WALL_FINISH_STATE)}
           onDelete={deleteFurniture}
           onDuplicate={duplicateFurniture}
+          onUndoWallFinish={() => setWallFinishState(undoLastWallFinishAction)}
           onUpdate={updateFurniture}
+          onWallFinishEditingChange={setWallFinishEditing}
+          onWallFinishIdChange={setWallFinishId}
+          onWallFinishToolChange={setWallFinishTool}
           pendingKind={pendingFurnitureKind}
+          pendingDesignId={pendingFurnitureDesignId}
           selectedId={selectedFurnitureId}
+          wallFinishEditing={wallFinishEditing}
+          wallFinishId={wallFinishId}
+          wallFinishState={activeWallFinishState}
+          wallFinishTool={wallFinishTool}
         />
       )}
 
@@ -639,9 +1005,9 @@ export function App() {
           <span><b>Y</b> elevation</span>
           <span><b>Z</b> plan y</span>
         </aside>
-      ) : (
+      ) : !interiorsOpen ? (
         <div className="crosshair" aria-hidden="true" />
-      )}
+      ) : null}
       </main>
       )}
     </>

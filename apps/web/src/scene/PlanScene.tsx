@@ -37,30 +37,52 @@ import {
 } from '../geometry/environmentGround';
 import { EnvironmentGroundMesh } from './EnvironmentGroundMesh';
 import { OpeningLabels } from './OpeningLabels';
-import type { GoldenExteriorEdgeEntry } from '../fixtures/goldenExteriorEdges';
 import { createArchitecturalAssemblyLayout } from '../geometry/architecturalAssemblies';
-import { createExteriorSafetyDescriptors } from '../geometry/exteriorSafety';
+import { createExteriorSafetyDescriptors, type ExteriorEdgeEntry } from '../geometry/exteriorSafety';
 import { FurnitureLayer } from '../interiors/FurnitureLayer';
 import type {
   FurnitureItem,
   FurnitureKind,
+  InteriorDesignId,
 } from '../interiors/interiorTypes';
+import { WallFinishLayer } from '../interiors/WallFinishLayer';
+import type {
+  WallDividerOrientation,
+  WallFinishState,
+  WallFinishSurfaceBounds,
+  WallFinishTool,
+  WallSurfaceSide,
+} from '../interiors/wallFinishTypes';
+import type { Wall } from '../domain/floorPlan';
+import { getRoomFocusBounds } from '../interiors/roomFocus';
+import type { CeilingState } from '../interiors/ceilingTypes';
+import type { FloorFinishState } from '../interiors/floorFinishTypes';
+import type { DoorDesignState } from '../interiors/doorDesignTypes';
+import { getDoorDesign } from '../interiors/doorDesignTypes';
 
 export type ViewerMode = 'overview' | 'firstPerson';
 
 interface PlanSceneProps {
+  readonly ceilingState: CeilingState;
+  readonly doorDesignState: DoorDesignState;
+  readonly doorsOpen: boolean;
   readonly environmentGround: EnvironmentGroundDescriptor | null;
   readonly floorPlan: FloorPlan;
-  readonly exteriorEdges: readonly GoldenExteriorEdgeEntry[];
+  readonly floorFinishState: FloorFinishState;
+  readonly focusedRoomId: string | null;
+  readonly exteriorEdges: readonly ExteriorEdgeEntry[];
   readonly furnitureDraggingId: string | null;
   readonly furnitureEditable: boolean;
   readonly furnitureItems: readonly FurnitureItem[];
   readonly furniturePendingKind: FurnitureKind | null;
+  readonly furniturePendingDesignId: InteriorDesignId | null;
   readonly furnitureSelectedId: string | null;
   readonly isPointerLocked: boolean;
   readonly mode: ViewerMode;
+  readonly roomFocusPicking: boolean;
   readonly onFurnitureAdd: (
     kind: FurnitureKind,
+    designId: InteriorDesignId,
     position: readonly [number, number],
   ) => void;
   readonly onFurnitureDragEnd: () => void;
@@ -70,6 +92,7 @@ interface PlanSceneProps {
     position: readonly [number, number],
   ) => void;
   readonly onFurnitureSelect: (id: string) => void;
+  readonly onRoomFocusPick: (roomId: string) => void;
   readonly onPlayerPositionChange: (position: PlayerWorldPosition) => void;
   readonly onPointerLockChange: (locked: boolean) => void;
   readonly onSpatialSpawnPick: (point: Point2D) => void;
@@ -84,27 +107,51 @@ interface PlanSceneProps {
   readonly shadowsEnabled: boolean;
   readonly spawnSelectionActive: boolean;
   readonly traversalSupports: readonly TraversalSupportSurface[];
+  readonly wallFinishEditing: boolean;
+  readonly wallFinishState: WallFinishState;
+  readonly wallFinishTool: WallFinishTool;
+  readonly onWallFinishArea: (
+    wall: Wall,
+    side: WallSurfaceSide,
+    start: readonly [number, number],
+    end: readonly [number, number],
+  ) => void;
+  readonly onWallFinishDividerAdd: (
+    wall: Wall,
+    side: WallSurfaceSide,
+    orientation: WallDividerOrientation,
+    offsetMm: number,
+  ) => void;
+  readonly onWallFinishDividerMove: (wall: Wall, dividerId: string, offsetMm: number) => void;
+  readonly onWallFinishFill: (
+    wall: Wall,
+    side: WallSurfaceSide,
+    uMm: number,
+    vMm: number,
+    bounds: WallFinishSurfaceBounds,
+  ) => void;
 }
 
 interface OverviewControlsProps {
   readonly centreX: number;
   readonly centreZ: number;
   readonly enabled: boolean;
+  readonly focused: boolean;
   readonly span: number;
 }
 
-function OverviewControls({ centreX, centreZ, enabled, span }: OverviewControlsProps) {
+function OverviewControls({ centreX, centreZ, enabled, focused, span }: OverviewControlsProps) {
   const camera = useThree((state) => state.camera);
 
   useEffect(() => {
     camera.position.set(
       centreX + span * 0.8,
-      Math.max(10, span * 0.8),
+      Math.max(focused ? 3.8 : 10, span * (focused ? 1.15 : 0.8)),
       centreZ + span * 0.9,
     );
     camera.lookAt(centreX, 0.8, centreZ);
     camera.updateMatrixWorld();
-  }, [camera, centreX, centreZ, span]);
+  }, [camera, centreX, centreZ, focused, span]);
 
   return (
     <OrbitControls
@@ -119,24 +166,36 @@ function OverviewControls({ centreX, centreZ, enabled, span }: OverviewControlsP
 }
 
 export function PlanScene({
+  ceilingState,
+  doorDesignState,
+  doorsOpen,
   environmentGround,
   floorPlan,
+  floorFinishState,
+  focusedRoomId,
   exteriorEdges,
   furnitureDraggingId,
   furnitureEditable,
   furnitureItems,
   furniturePendingKind,
+  furniturePendingDesignId,
   furnitureSelectedId,
   isPointerLocked,
   mode,
+  roomFocusPicking,
   onFurnitureAdd,
   onFurnitureDragEnd,
   onFurnitureDragStart,
   onFurnitureMove,
   onFurnitureSelect,
+  onRoomFocusPick,
   onPlayerPositionChange,
   onPointerLockChange,
   onSpatialSpawnPick,
+  onWallFinishArea,
+  onWallFinishDividerAdd,
+  onWallFinishDividerMove,
+  onWallFinishFill,
   playerSpawn,
   selectedSpatialSpawn,
   showAxes,
@@ -148,6 +207,9 @@ export function PlanScene({
   shadowsEnabled,
   spawnSelectionActive,
   traversalSupports,
+  wallFinishEditing,
+  wallFinishState,
+  wallFinishTool,
 }: PlanSceneProps) {
   const shadowConfiguration = getShadowConfiguration(shadowsEnabled);
   const wallLayout = useMemo(
@@ -155,8 +217,12 @@ export function PlanScene({
     [floorPlan],
   );
   const assemblyLayout = useMemo(
-    () => createArchitecturalAssemblyLayout(wallLayout.openings),
-    [wallLayout],
+    () => createArchitecturalAssemblyLayout(wallLayout.openings, { doorsOpen }),
+    [doorsOpen, wallLayout],
+  );
+  const doorColours = useMemo(
+    () => new Map(doorDesignState.assignments.map((assignment) => [assignment.doorId, getDoorDesign(assignment.designId).color])),
+    [doorDesignState.assignments],
   );
   const safetyAssemblies = useMemo(
     () => createExteriorSafetyDescriptors(floorPlan, exteriorEdges),
@@ -209,6 +275,21 @@ export function PlanScene({
   const centreZ = (minZ + maxZ) / 2;
   const span = Math.max(maxX - minX, maxZ - minZ, 1);
   const gridSize = Math.ceil(span / 5) * 5;
+  const focusedRoom = useMemo(
+    () => focusedRoomId
+      ? floorPlan.rooms.find((room) => room.id === focusedRoomId) ?? null
+      : null,
+    [floorPlan.rooms, focusedRoomId],
+  );
+  const focusedBounds = useMemo(
+    () => focusedRoom ? getRoomFocusBounds(focusedRoom) : null,
+    [focusedRoom],
+  );
+  const viewCentreX = focusedBounds ? mmToWorld(focusedBounds.centreX) : centreX;
+  const viewCentreZ = focusedBounds ? mmToWorld(focusedBounds.centreY) : centreZ;
+  const viewSpan = focusedBounds
+    ? Math.max(mmToWorld(focusedBounds.width), mmToWorld(focusedBounds.depth), 1)
+    : span;
 
   return (
     <>
@@ -217,10 +298,11 @@ export function PlanScene({
 
       {mode === 'overview' && (
         <OverviewControls
-          centreX={centreX}
-          centreZ={centreZ}
-          enabled={!furnitureDraggingId}
-          span={span}
+          centreX={viewCentreX}
+          centreZ={viewCentreZ}
+          enabled={!furnitureDraggingId && (!wallFinishEditing || wallFinishTool === 'navigate')}
+          focused={Boolean(focusedRoom)}
+          span={viewSpan}
         />
       )}
 
@@ -251,7 +333,12 @@ export function PlanScene({
 
       <BuildingStructure
         assemblyBoxes={assemblyLayout.boxes}
+        ceilingState={ceilingState}
+        doorColours={doorColours}
         floorPlan={floorPlan}
+        floorFinishState={floorFinishState}
+        focusedRoomId={focusedRoomId}
+        onRoomFocusPick={roomFocusPicking ? onRoomFocusPick : null}
         shadowsEnabled={shadowsEnabled}
         safetyBoxes={safetyAssemblies.flatMap((assembly) => assembly.visualBoxes)}
         showAssemblies={showAssemblies}
@@ -261,9 +348,26 @@ export function PlanScene({
         wallSolids={wallLayout.solids}
       />
 
+      <WallFinishLayer
+        editing={wallFinishEditing}
+        onArea={(event, end) => onWallFinishArea(event.wall, event.side, [event.uMm, event.vMm], end)}
+        onDividerAdd={(event, orientation) => onWallFinishDividerAdd(
+          event.wall,
+          event.side,
+          orientation,
+          orientation === 'vertical' ? event.uMm : event.vMm,
+        )}
+        onDividerMove={onWallFinishDividerMove}
+        onFill={(event) => onWallFinishFill(event.wall, event.side, event.uMm, event.vMm, event.surfaceBounds)}
+        state={wallFinishState}
+        tool={wallFinishTool}
+        wallSolids={wallLayout.solids}
+        walls={floorPlan.walls}
+      />
+
       <FurnitureLayer
-        draggingId={furnitureDraggingId}
-        editable={mode === 'overview' && furnitureEditable}
+        editable={furnitureEditable}
+        focusedRoom={focusedRoom}
         items={furnitureItems}
         onAdd={onFurnitureAdd}
         onDragEnd={onFurnitureDragEnd}
@@ -271,6 +375,7 @@ export function PlanScene({
         onMove={onFurnitureMove}
         onSelect={onFurnitureSelect}
         pendingKind={furniturePendingKind}
+        pendingDesignId={furniturePendingDesignId}
         planBounds={planBounds}
         selectedId={furnitureSelectedId}
         shadowsEnabled={shadowsEnabled}
@@ -305,6 +410,7 @@ export function PlanScene({
             isPointerLocked={isPointerLocked}
             onPlayerPositionChange={onPlayerPositionChange}
             onPointerLockChange={onPointerLockChange}
+            pointerLockEnabled={!furnitureEditable}
             spawn={validatedSpawn}
           />
         )}

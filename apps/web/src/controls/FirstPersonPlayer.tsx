@@ -27,6 +27,7 @@ interface FirstPersonPlayerProps {
   readonly isPointerLocked: boolean;
   readonly onPlayerPositionChange: (position: PlayerWorldPosition) => void;
   readonly onPointerLockChange: (locked: boolean) => void;
+  readonly pointerLockEnabled: boolean;
   readonly spawn: ValidatedPlayerSpawn;
 }
 
@@ -42,6 +43,7 @@ export function FirstPersonPlayer({
   isPointerLocked,
   onPlayerPositionChange,
   onPointerLockChange,
+  pointerLockEnabled,
   spawn,
 }: FirstPersonPlayerProps) {
   const rigidBody = useRef<RapierRigidBody>(null);
@@ -242,7 +244,7 @@ export function FirstPersonPlayer({
         />
       </RigidBody>
       <PointerLockControls
-        enabled
+        enabled={pointerLockEnabled}
         makeDefault
         onLock={() => onPointerLockChange(true)}
         onUnlock={() => onPointerLockChange(false)}

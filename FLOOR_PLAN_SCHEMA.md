@@ -196,8 +196,8 @@ Create strict TypeScript domain types for the frontend/geometry engine and equiv
 
 - `ArchitecturalEvidence 1.0` reports visible/inferred source evidence and uncertainty. It has no authoritative plan geometry.
 - `ReconstructionProposal 1.0` carries resolved, alternative, and unresolved fields; normalized image regions; provisional coordinate constraints; candidate geometry; diagnostics; and field provenance. Unknown fields are forbidden and non-finite numeric values are rejected.
-- `ReconstructionReview 1.0` records human accept/reject/select/override decisions as an overlay. Numeric room-placement overrides use `xMm`, `yMm`, and `rotationDegrees` (`0`, `90`, `180`, or `270`) on a room candidate. They are human-reviewed coordinates, not extracted evidence, and never edit evidence or proposal in place.
-- `CandidateManifest 1.0` records proposal/review identity, accepted assumptions, excluded candidate IDs, source filename, confidence, and promotion timestamp without polluting geometry entities.
+- `ReconstructionReview 1.0` records human accept/reject/select/override decisions as an overlay. Numeric room-placement overrides use `xMm`, `yMm`, and `rotationDegrees` (`0`, `90`, `180`, or `270`) on a room candidate. It can also carry explicitly measured rectangular room additions, wall-relative opening additions, individual wall additions, and exterior-edge classifications. They are human-reviewed coordinates and structure, not extracted evidence, and never edit evidence or proposal in place.
+- `CandidateManifest 1.0` records proposal/review identity, accepted assumptions, excluded candidate IDs, source filename, confidence, promotion timestamp, and reviewed exterior-edge semantics without polluting canonical geometry entities.
 - `FloorPlan 1.0` remains the accepted renderer/physics source of truth in canonical millimetres.
 
 Each proposed semantic or numeric field can retain its own provenance: source evidence IDs, derivation kind, confidence, concise audit summary, assumption IDs, human-override state, and warnings. Concise audit summaries explain deterministic derivation without storing hidden reasoning traces.

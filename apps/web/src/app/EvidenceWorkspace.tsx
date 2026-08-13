@@ -25,6 +25,8 @@ import {
 } from '../evidence/manualEvidenceImport';
 import { ManualEvidenceImportPanel } from './ManualEvidenceImportPanel';
 import { SimpleEvidenceImportPanel } from './SimpleEvidenceImportPanel';
+import type { UploadWorkspaceState } from './uploadWorkspace';
+import type { ReconstructionWorkspaceState } from '../reconstruction/reconstructionWorkspace';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
@@ -32,6 +34,8 @@ interface EvidenceWorkspaceProps {
   readonly active: boolean;
   readonly onCandidatePromoted: (result: PromotionResult) => void;
   readonly onReturnToViewer: () => void;
+  readonly initialWorkspace?: UploadWorkspaceState | null;
+  readonly onWorkspaceChange?: (workspace: UploadWorkspaceState | null) => void;
 }
 
 type RequestStatus = 'idle' | 'processing' | 'success';
@@ -59,17 +63,18 @@ async function readErrorMessage(response: Response): Promise<string> {
 
 export function EvidenceWorkspace({
   active,
+  initialWorkspace = null,
   onCandidatePromoted,
   onReturnToViewer,
+  onWorkspaceChange,
 }: EvidenceWorkspaceProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [evaluateGolden, setEvaluateGolden] = useState(false);
   const [saveResult, setSaveResult] = useState(false);
   const [status, setStatus] = useState<RequestStatus>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [response, setResponse] = useState<EvidenceExtractionResponse | null>(
-    null,
-  );
+  const [response, setResponse] = useState<EvidenceExtractionResponse | null>(initialWorkspace?.evidenceResponse ?? null);
+  const [reconstruction, setReconstruction] = useState<ReconstructionWorkspaceState | null>(initialWorkspace?.reconstruction ?? null);
   const [manualImport, setManualImport] = useState<ManualImportResponse | null>(
     null,
   );
@@ -86,6 +91,10 @@ export function EvidenceWorkspace({
     ),
     [response],
   );
+
+  useEffect(() => {
+    onWorkspaceChange?.(response ? { evidenceResponse: response, reconstruction } : null);
+  }, [onWorkspaceChange, reconstruction, response]);
 
   useEffect(() => {
     if (!import.meta.env.DEV) return;
@@ -116,6 +125,7 @@ export function EvidenceWorkspace({
     setStatus('processing');
     setError(null);
     setResponse(null);
+    setReconstruction(null);
     setManualImport(null);
     const form = new FormData();
     form.append('file', selectedFile);
@@ -493,7 +503,9 @@ export function EvidenceWorkspace({
           <ProposalReviewPanel
             evidence={response.evidence}
             key={`${response.evidence.source.filename}-${response.evidence.extractionMetadata.modelIdentifier}`}
+            initialWorkspace={reconstruction}
             onCandidatePromoted={onCandidatePromoted}
+            onWorkspaceChange={setReconstruction}
           />
         </div>
       )}

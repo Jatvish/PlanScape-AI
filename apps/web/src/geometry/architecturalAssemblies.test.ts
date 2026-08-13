@@ -62,6 +62,29 @@ describe('Phase 3B architectural assembly descriptors', () => {
     }
   });
 
+  it('closes hinged and sliding door visuals without changing structural openings', () => {
+    const openLayout = createArchitecturalAssemblyLayout(structuralLayout.openings);
+    const closedLayout = createArchitecturalAssemblyLayout(structuralLayout.openings, { doorsOpen: false });
+    const hinged = structuralLayout.openings.find(
+      (opening) => opening.kind === 'door' && !opening.code?.startsWith('SLD') && opening.code !== 'OPEN',
+    );
+    expect(hinged).toBeDefined();
+    const openLeaf = openLayout.boxes.find(
+      (box) => box.sourceOpeningId === hinged!.openingId && box.assemblyKind === 'doorLeaf',
+    );
+    const closedLeaf = closedLayout.boxes.find(
+      (box) => box.sourceOpeningId === hinged!.openingId && box.assemblyKind === 'doorLeaf',
+    );
+    expect(openLeaf).toBeDefined();
+    expect(closedLeaf).toBeDefined();
+    expect(openLeaf!.rotationY).not.toBeCloseTo(hinged!.rotationY);
+    expect(closedLeaf!.rotationY).toBeCloseTo(hinged!.rotationY);
+    expect(closedLeaf!.position[0]).toBeCloseTo(hinged!.position[0]);
+    expect(closedLeaf!.position[2]).toBeCloseTo(hinged!.position[2]);
+    expect(closedLayout.slidingClearIntervals).toEqual([]);
+    expect(structuralLayout.openings).toEqual(segmentFloorPlanWalls(goldenApartment).openings);
+  });
+
   it('leaves a positive clear interval in every static SLD assembly', () => {
     const layout = createArchitecturalAssemblyLayout(structuralLayout.openings);
     const sliding = structuralLayout.openings.filter(

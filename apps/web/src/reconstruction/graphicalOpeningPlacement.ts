@@ -1,9 +1,11 @@
 import type { Point2D, Wall } from '../domain/floorPlan';
 import type {
+  ReviewedExteriorEdgeAddition,
   ReviewedOpeningAddition,
 } from './reconstructionTypes';
 
 export type ReviewedOpeningKind = ReviewedOpeningAddition['kind'];
+export type BlueprintStructuralKind = ReviewedOpeningKind | 'balcony_railing';
 
 export interface OpeningVerticalExtent {
   readonly bottomMm: number;
@@ -12,7 +14,7 @@ export interface OpeningVerticalExtent {
 
 export interface OpeningPlacementRequest extends OpeningVerticalExtent {
   readonly code: string | null;
-  readonly kind: ReviewedOpeningKind;
+  readonly kind: BlueprintStructuralKind;
 }
 
 export interface WallSnap {
@@ -32,8 +34,9 @@ const DEFAULT_VERTICAL_EXTENTS: Readonly<
 };
 
 export function defaultOpeningVerticalExtent(
-  kind: ReviewedOpeningKind,
+  kind: BlueprintStructuralKind,
 ): OpeningVerticalExtent {
+  if (kind === 'balcony_railing') return { bottomMm: 150, topMm: 1100 };
   return DEFAULT_VERTICAL_EXTENTS[kind];
 }
 
@@ -101,7 +104,7 @@ export function openingFromWallSpan(
   first: WallSnap,
   second: WallSnap,
   minimumWidthMm = 100,
-): ReviewedOpeningAddition | null {
+): ReviewedOpeningAddition | ReviewedExteriorEdgeAddition | null {
   if (
     first.wallId !== second.wallId ||
     !Number.isFinite(request.bottomMm) ||
@@ -114,6 +117,9 @@ export function openingFromWallSpan(
   const offsetMm = Math.min(first.offsetMm, second.offsetMm);
   const widthMm = Math.abs(second.offsetMm - first.offsetMm);
   if (!Number.isFinite(widthMm) || widthMm < minimumWidthMm) return null;
+  if (request.kind === 'balcony_railing') {
+    return { id, wallId: first.wallId, spaceName: request.code ?? 'Balcony railing', classification: 'EXPOSED_EDGE', accessOpeningId: null, curbHeightMm: Math.max(150, request.bottomMm), railingHeightMm: request.topMm };
+  }
   return {
     id,
     kind: request.kind,

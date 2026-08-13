@@ -9,10 +9,19 @@ import { TraversalSupportMesh } from './TraversalSupportMesh';
 import type { ArchitecturalAssemblyBox } from '../geometry/architecturalAssemblies';
 import type { SafetyVisualBox } from '../geometry/exteriorSafety';
 import { ArchitecturalAssemblies } from './ArchitecturalAssemblies';
+import { FloorFinishLayer } from '../interiors/FloorFinishLayer';
+import type { FloorFinishState } from '../interiors/floorFinishTypes';
+import { CeilingLayer } from '../interiors/CeilingLayer';
+import type { CeilingState } from '../interiors/ceilingTypes';
 
 interface BuildingStructureProps {
   readonly assemblyBoxes: readonly ArchitecturalAssemblyBox[];
+  readonly ceilingState: CeilingState;
+  readonly doorColours: ReadonlyMap<string, string>;
   readonly floorPlan: FloorPlan;
+  readonly floorFinishState: FloorFinishState;
+  readonly focusedRoomId: string | null;
+  readonly onRoomFocusPick: ((roomId: string) => void) | null;
   readonly shadowsEnabled: boolean;
   readonly safetyBoxes: readonly SafetyVisualBox[];
   readonly showAssemblies: boolean;
@@ -24,7 +33,12 @@ interface BuildingStructureProps {
 
 export function BuildingStructure({
   assemblyBoxes,
+  ceilingState,
+  doorColours,
   floorPlan,
+  floorFinishState,
+  focusedRoomId,
+  onRoomFocusPick,
   shadowsEnabled,
   safetyBoxes,
   showAssemblies,
@@ -38,12 +52,16 @@ export function BuildingStructure({
       {floorPlan.rooms.map((room) => (
         <RoomSurfaceMesh
           defaultCeilingHeight={floorPlan.building.defaultCeilingHeight}
+          focused={room.id === focusedRoomId}
           key={`${room.id}_floor`}
+          onSelect={onRoomFocusPick ?? undefined}
           room={room}
           shadowsEnabled={shadowsEnabled}
           surface="floor"
         />
       ))}
+      <FloorFinishLayer floorPlan={floorPlan} state={floorFinishState} />
+      <CeilingLayer floorPlan={floorPlan} state={ceilingState} />
 
       {traversalSupports.map((support) => (
         <TraversalSupportMesh
@@ -78,6 +96,7 @@ export function BuildingStructure({
 
       {showAssemblies && (
         <ArchitecturalAssemblies
+          doorColours={doorColours}
           openingBoxes={assemblyBoxes}
           safetyBoxes={safetyBoxes}
           shadowsEnabled={shadowsEnabled}

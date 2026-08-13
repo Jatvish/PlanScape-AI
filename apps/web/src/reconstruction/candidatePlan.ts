@@ -1,4 +1,3 @@
-import { NO_EXTERIOR_EDGE_INVENTORY } from '../fixtures/goldenExteriorEdges';
 import { createCandidateFloorSupports } from '../geometry/candidateFloorInfill';
 import { getFloorPlanBounds } from '../geometry/planBounds';
 import type { PromotionResult } from './reconstructionTypes';
@@ -12,7 +11,18 @@ export function createCandidatePlanEntry(result: PromotionResult) {
     label: 'Candidate',
     floorPlan: result.candidate,
     environmentGround: null,
-    exteriorEdges: NO_EXTERIOR_EDGE_INVENTORY,
+    // Older exported session projects predate reviewed exterior-edge records.
+    // Treat their missing inventory as empty instead of preventing the project
+    // from reopening; newly promoted candidates always include this field.
+    exteriorEdges: (result.manifest.exteriorEdges ?? []).map((edge) => ({
+      id: edge.id,
+      spaceId: edge.spaceName,
+      canonicalWallId: edge.wallId,
+      classification: edge.classification,
+      accessOpeningId: edge.accessOpeningId,
+      curbHeightMm: edge.curbHeightMm,
+      railingHeightMm: edge.railingHeightMm,
+    })),
     playerSpawns: [],
     traversalSupports: createCandidateFloorSupports(result.candidate),
     bounds: getFloorPlanBounds(result.candidate),

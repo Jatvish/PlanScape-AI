@@ -38,11 +38,12 @@ describe('reviewed structural opening editor', () => {
       previewError: null,
     }));
 
-    expect(markup).toContain('Add doors, wall openings, windows, and vents');
+    expect(markup).toContain('Add doors, wall openings, windows, vents, and balcony railings');
     expect(markup).toContain('value="door"');
     expect(markup).toContain('value="wall_opening"');
     expect(markup).toContain('value="window"');
     expect(markup).toContain('value="vent"');
+    expect(markup).toContain('value="balcony_railing"');
     expect(markup).toContain('deterministic wall segments are ready');
     expect(markup).toContain('Open reviewed 3D preview');
     expect(markup).toContain('Place door on blueprint');

@@ -3,6 +3,7 @@ import type { SafetyVisualBox } from '../geometry/exteriorSafety';
 import { DoubleSide } from 'three';
 
 interface ArchitecturalAssembliesProps {
+  readonly doorColours?: ReadonlyMap<string, string>;
   readonly openingBoxes: readonly ArchitecturalAssemblyBox[];
   readonly safetyBoxes: readonly SafetyVisualBox[];
   readonly shadowsEnabled: boolean;
@@ -12,9 +13,11 @@ type RenderableBox = ArchitecturalAssemblyBox | SafetyVisualBox;
 
 function AssemblyBox({
   box,
+  doorColour,
   shadowsEnabled,
 }: {
   readonly box: RenderableBox;
+  readonly doorColour?: string;
   readonly shadowsEnabled: boolean;
 }) {
   const materialKind = 'materialKind' in box ? box.materialKind : 'safety';
@@ -23,7 +26,7 @@ function AssemblyBox({
     materialKind === 'glass'
       ? '#9ed7e5'
       : materialKind === 'door'
-        ? '#9b6842'
+      ? doorColour ?? '#9b6842'
         : materialKind === 'mainDoor'
           ? '#5b3021'
           : materialKind === 'grille'
@@ -53,6 +56,7 @@ function AssemblyBox({
 }
 
 export function ArchitecturalAssemblies({
+  doorColours = new Map(),
   openingBoxes,
   safetyBoxes,
   shadowsEnabled,
@@ -60,7 +64,7 @@ export function ArchitecturalAssemblies({
   return (
     <group name="architectural-assemblies">
       {openingBoxes.map((box) => (
-        <AssemblyBox box={box} key={box.id} shadowsEnabled={shadowsEnabled} />
+        <AssemblyBox box={box} doorColour={doorColours.get(box.sourceOpeningId)} key={box.id} shadowsEnabled={shadowsEnabled} />
       ))}
       {safetyBoxes.map((box) => (
         <AssemblyBox box={box} key={box.id} shadowsEnabled={shadowsEnabled} />

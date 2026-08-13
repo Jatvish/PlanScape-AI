@@ -52,9 +52,11 @@ from app.domain.reconstruction import (
     ReconstructionReview,
     ReviewDecision,
     ReviewDecisionKind,
+    ReviewedExteriorEdgeAddition,
     ReviewedOpeningAddition,
     ReviewedProposalPreview,
     ReviewedRoomAddition,
+    ReviewedWallAddition,
     ReviewResult,
     ReviewStatus,
     RoomCandidate,
@@ -1696,6 +1698,125 @@ def _reviewed_room_geometry_diagnostics(
     return diagnostics
 
 
+def _reviewed_wall_addition_candidates(
+    additions: list[ReviewedWallAddition],
+    reserved_ids: set[str],
+) -> tuple[list[WallCandidate], list[ProposalDiagnostic]]:
+    walls: list[WallCandidate] = []
+    diagnostics: list[ProposalDiagnostic] = []
+    for addition in additions:
+        if addition.id in reserved_ids:
+            diagnostics.append(
+                ProposalDiagnostic(
+                    severity=DiagnosticSeverity.BLOCKING,
+                    code="REVIEW_WALL_ID_CONFLICT",
+                    message="Reviewed wall ID conflicts with an existing proposal entity.",
+                    entity_id=addition.id,
+                )
+            )
+            continue
+        reserved_ids.add(addition.id)
+        provenance = _provenance(
+            DerivationKind.HUMAN_OVERRIDDEN,
+            0.5,
+            "Explicit human-reviewed wall segment; it is not extracted source geometry.",
+            assumptions=["human-reviewed-structural-wall"],
+            warnings=["Confirm this segment against the source plan before promotion."],
+        )
+        walls.append(
+            WallCandidate(
+                id=addition.id,
+                start=PointMm(x=addition.start_x_mm, y=addition.start_y_mm),
+                end=PointMm(x=addition.end_x_mm, y=addition.end_y_mm),
+                thickness_mm=_numeric(addition.thickness_mm, provenance),
+                height_mm=_numeric(addition.height_mm, provenance),
+                classification=addition.classification,
+                source_room_candidate_ids=[],
+                confidence=0.5,
+                status=CandidateStatus.RESOLVED,
+                provenance=provenance,
+                warnings=list(provenance.warnings),
+            )
+        )
+    return walls, diagnostics
+
+
+def _effective_reviewed_walls(
+    rooms: list[RoomCandidate], review: ReconstructionReview
+) -> tuple[list[WallCandidate], list[ProposalDiagnostic]]:
+    generated = generate_wall_candidates(rooms)
+    reserved_ids = {item.id for item in generated}
+    additions, diagnostics = _reviewed_wall_addition_candidates(
+        review.wall_additions, reserved_ids
+    )
+    walls = [*generated, *additions]
+    for item in diagnose_walls(walls):
+        if item.severity == DiagnosticSeverity.BLOCKING:
+            diagnostics.append(item)
+        elif item.severity == DiagnosticSeverity.ERROR:
+            # A manually authored wall must never promote while it overlaps or
+            # otherwise conflicts with the deterministic room-wall layout.
+            diagnostics.append(item.model_copy(update={"severity": DiagnosticSeverity.BLOCKING}))
+    return walls, diagnostics
+
+
+def _reviewed_exterior_edge_diagnostics(
+    additions: list[ReviewedExteriorEdgeAddition],
+    walls: list[WallCandidate],
+    openings: list[OpeningCandidate],
+    reviewed_openings: list[ReviewedOpeningAddition],
+) -> list[ProposalDiagnostic]:
+    diagnostics: list[ProposalDiagnostic] = []
+    walls_by_id = {wall.id: wall for wall in walls}
+    opening_by_id = {opening.id: opening.selected_parent_wall_id for opening in openings}
+    opening_by_id.update({item.id: item.wall_id for item in reviewed_openings})
+    seen_wall_ids: set[str] = set()
+    for edge in additions:
+        if edge.wall_id in seen_wall_ids:
+            diagnostics.append(ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING,
+                code="REVIEWED_EXTERIOR_EDGE_DUPLICATE_WALL",
+                message="Only one exterior-edge classification is allowed per wall.",
+                entity_id=edge.id,
+            ))
+        seen_wall_ids.add(edge.wall_id)
+        wall = walls_by_id.get(edge.wall_id)
+        if wall is None:
+            diagnostics.append(ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING,
+                code="REVIEWED_EXTERIOR_EDGE_WALL_NOT_FOUND",
+                message="Reviewed exterior edge references a wall outside the effective layout.",
+                entity_id=edge.id,
+            ))
+            continue
+        if wall.classification != WallClassification.EXTERIOR:
+            diagnostics.append(ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING,
+                code="REVIEWED_EXTERIOR_EDGE_NOT_EXTERIOR",
+                message="Only an exterior wall can be classified as a reviewed exterior edge.",
+                entity_id=edge.id,
+            ))
+        if edge.classification == "ACCESS_OPENING":
+            opening_wall_id = opening_by_id.get(edge.access_opening_id or "")
+            if opening_wall_id is None:
+                diagnostics.append(ProposalDiagnostic(
+                    severity=DiagnosticSeverity.BLOCKING,
+                    code="REVIEWED_EXTERIOR_ACCESS_NOT_FOUND",
+                    message="Reviewed access edge references an unknown structural opening.",
+                    entity_id=edge.id,
+                ))
+            elif opening_wall_id != edge.wall_id:
+                diagnostics.append(ProposalDiagnostic(
+                    severity=DiagnosticSeverity.BLOCKING,
+                    code="REVIEWED_EXTERIOR_ACCESS_WALL_MISMATCH",
+                    message=(
+                        "The reviewed access opening must belong to its classified exterior wall."
+                    ),
+                    entity_id=edge.id,
+                ))
+    return diagnostics
+
+
 def _reviewed_opening_addition_diagnostics(
     additions: list[ReviewedOpeningAddition],
     walls: list[WallCandidate],
@@ -1886,7 +2007,10 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
     )
     diagnostics.extend(room_diagnostics)
     diagnostics.extend(_reviewed_room_geometry_diagnostics(effective_rooms))
-    effective_walls = generate_wall_candidates(effective_rooms)
+    effective_walls, reviewed_wall_diagnostics = _effective_reviewed_walls(
+        effective_rooms, review
+    )
+    diagnostics.extend(reviewed_wall_diagnostics)
     reserved_addition_ids = {
         *(item.id for item in proposal.rooms),
         *(item.id for item in proposal.walls),
@@ -1899,6 +2023,14 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
             review.opening_additions,
             effective_walls,
             reserved_addition_ids,
+        )
+    )
+    diagnostics.extend(
+        _reviewed_exterior_edge_diagnostics(
+            review.exterior_edge_additions,
+            effective_walls,
+            proposal.openings,
+            review.opening_additions,
         )
     )
     if not accepted:
@@ -2066,14 +2198,27 @@ def promote_proposal(
                 ceiling_height=DEFAULT_WALL_HEIGHT_MM,
             )
         )
-    reviewed_walls = generate_wall_candidates(effective_rooms)
+    reviewed_walls, reviewed_wall_diagnostics = _effective_reviewed_walls(
+        effective_rooms, review
+    )
+    if reviewed_wall_diagnostics:
+        raise ValueError("Reviewed wall geometry remains invalid.")
+    edge_by_wall_id = {
+        edge.wall_id: edge
+        for edge in review.exterior_edge_additions
+        if edge.classification == "EXPOSED_EDGE"
+    }
     walls = [
         CandidateWall(
             id=wall.id,
             start=(wall.start.x, wall.start.y),
             end=(wall.end.x, wall.end.y),
             thickness=wall.thickness_mm.value or DEFAULT_WALL_THICKNESS_MM,
-            height=wall.height_mm.value or DEFAULT_WALL_HEIGHT_MM,
+            height=(
+                edge_by_wall_id[wall.id].curb_height_mm
+                if wall.id in edge_by_wall_id
+                else wall.height_mm.value or DEFAULT_WALL_HEIGHT_MM
+            ),
         )
         for wall in reviewed_walls
         if wall.id not in rejected
@@ -2159,6 +2304,34 @@ def promote_proposal(
                 [
                     CandidateDiagnostic(
                         severity="warning",
+                        code="HUMAN_REVIEWED_STRUCTURAL_WALLS",
+                        message=(
+                            f"{len(review.wall_additions)} wall segment(s) use "
+                            "explicit human-reviewed millimetre geometry."
+                        ),
+                    )
+                ]
+                if review.wall_additions
+                else []
+            ),
+            *(
+                [
+                    CandidateDiagnostic(
+                        severity="warning",
+                        code="HUMAN_REVIEWED_EXTERIOR_EDGES",
+                        message=(
+                            f"{len(review.exterior_edge_additions)} exterior edge "
+                            "classification(s) were explicitly reviewed."
+                        ),
+                    )
+                ]
+                if review.exterior_edge_additions
+                else []
+            ),
+            *(
+                [
+                    CandidateDiagnostic(
+                        severity="warning",
                         code="HUMAN_REVIEWED_STRUCTURAL_OPENINGS",
                         message=(
                             f"{len(review.opening_additions)} structural opening(s) use "
@@ -2187,8 +2360,11 @@ def promote_proposal(
             "wall-default-height-mm",
             *(f"human-room-footprint:{item.id}" for item in review.room_additions),
             *(f"human-structural-opening:{item.id}" for item in review.opening_additions),
+            *(f"human-structural-wall:{item.id}" for item in review.wall_additions),
+            *(f"human-exterior-edge:{item.id}" for item in review.exterior_edge_additions),
         ],
         source_evidence_filename=proposal.metadata.source_filename,
+        exterior_edges=review.exterior_edge_additions,
     )
     return PromotionResult(candidate=candidate, manifest=manifest)
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import type { FloorPlan } from '../domain/floorPlan';
 import type { ArchitecturalEvidence } from '../evidence/evidenceTypes';
@@ -8,6 +8,7 @@ import {
 } from './ProposalInspection';
 import { ProposalPreview } from './ProposalPreview';
 import { ReviewedOpeningEditor } from './ReviewedOpeningEditor';
+import { ReviewedStructureEditor } from './ReviewedStructureEditor';
 import { SpatialRoomPlacementEditor } from './SpatialRoomPlacementEditor';
 import type { OpeningPlacementRequest } from './graphicalOpeningPlacement';
 import {
@@ -25,15 +26,20 @@ import {
   type ReconstructionProposal,
   type ReconstructionReview,
   type ReviewedOpeningAddition,
+  type ReviewedExteriorEdgeAddition,
   type ReviewedRoomAddition,
+  type ReviewedWallAddition,
   type ReviewResult,
 } from './reconstructionTypes';
+import type { ReconstructionWorkspaceState } from './reconstructionWorkspace';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
 interface ProposalReviewPanelProps {
   readonly evidence: ArchitecturalEvidence;
   readonly onCandidatePromoted: (result: PromotionResult) => void;
+  readonly initialWorkspace?: ReconstructionWorkspaceState | null;
+  readonly onWorkspaceChange?: (workspace: ReconstructionWorkspaceState | null) => void;
 }
 
 type ProposalRequestStatus = 'idle' | 'processing' | 'success';
@@ -45,6 +51,10 @@ async function apiError(response: Response): Promise<string> {
       const detail = body.detail;
       if (typeof detail === 'string') {
         return detail;
+      }
+      if (Array.isArray(detail)) {
+        const first = detail.find((item) => typeof item === 'object' && item !== null && 'msg' in item && typeof item.msg === 'string');
+        if (first && typeof first === 'object' && 'msg' in first) return String(first.msg);
       }
       if (
         typeof detail === 'object' &&
@@ -82,9 +92,11 @@ function initialOpeningValues(
 export function ProposalReviewPanel({
   evidence,
   onCandidatePromoted,
+  initialWorkspace = null,
+  onWorkspaceChange,
 }: ProposalReviewPanelProps) {
-  const [proposal, setProposal] = useState<ReconstructionProposal | null>(null);
-  const [status, setStatus] = useState<ProposalRequestStatus>('idle');
+  const [proposal, setProposal] = useState<ReconstructionProposal | null>(initialWorkspace?.proposal ?? null);
+  const [status, setStatus] = useState<ProposalRequestStatus>(initialWorkspace ? 'success' : 'idle');
   const [error, setError] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [previewStatus, setPreviewStatus] = useState<'idle' | 'processing'>('idle');
@@ -94,26 +106,49 @@ export function ProposalReviewPanel({
   const [evaluation, setEvaluation] = useState<GoldenProposalEvaluation | null>(
     null,
   );
-  const [acceptProposal, setAcceptProposal] = useState(false);
-  const [acceptWallEstimates, setAcceptWallEstimates] = useState(false);
+  const initialDecisions = initialWorkspace?.review.decisions ?? [];
+  const [acceptProposal, setAcceptProposal] = useState(initialWorkspace?.review.status === 'ACCEPTED');
+  const [acceptWallEstimates, setAcceptWallEstimates] = useState(initialDecisions.some((item) => item.id === 'accept-wall-defaults'));
   const [openingValues, setOpeningValues] = useState<
     Record<string, OpeningReviewValues>
-  >({});
+  >(() => {
+    const values = initialWorkspace ? initialOpeningValues(initialWorkspace.proposal) : {};
+    initialDecisions.filter((item) => item.kind === 'OVERRIDE_NUMERIC' && item.targetEntityId && item.targetField && typeof item.numericValue === 'number').forEach((item) => {
+      if (item.targetField === 'offsetMm' || item.targetField === 'widthMm' || item.targetField === 'heightMm' || item.targetField === 'sillHeightMm') {
+        values[item.targetEntityId!] = { ...values[item.targetEntityId!], [item.targetField]: item.numericValue!.toString() } as OpeningReviewValues;
+      }
+    });
+    return values;
+  });
   const [roomPlacements, setRoomPlacements] = useState<
     Record<string, RoomReviewPlacement>
-  >({});
+  >(() => Object.fromEntries(Object.entries(
+    initialDecisions.filter((item) => item.kind === 'OVERRIDE_NUMERIC' && item.targetEntityId && item.targetField && typeof item.numericValue === 'number')
+      .reduce<Record<string, Record<string, number>>>((result, item) => ({ ...result, [item.targetEntityId!]: { ...result[item.targetEntityId!], [item.targetField!]: item.numericValue! } }), {}),
+  ).flatMap(([id, value]) => Number.isFinite(value.xMm) && Number.isFinite(value.yMm) && Number.isFinite(value.widthMm) && Number.isFinite(value.depthMm) && (value.rotationDegrees === 0 || value.rotationDegrees === 90 || value.rotationDegrees === 180 || value.rotationDegrees === 270)
+    ? [[id, value as unknown as RoomReviewPlacement]] : [])));
   const [roomAdditions, setRoomAdditions] = useState<
     readonly ReviewedRoomAddition[]
-  >([]);
+  >(initialWorkspace?.review.roomAdditions ?? []);
   const [openingAdditions, setOpeningAdditions] = useState<
     readonly ReviewedOpeningAddition[]
-  >([]);
+  >(initialWorkspace?.review.openingAdditions ?? []);
+  const [wallAdditions, setWallAdditions] = useState<
+    readonly ReviewedWallAddition[]
+  >(initialWorkspace?.review.wallAdditions ?? []);
+  const [exteriorEdgeAdditions, setExteriorEdgeAdditions] = useState<
+    readonly ReviewedExteriorEdgeAddition[]
+  >((initialWorkspace?.review.exteriorEdgeAdditions ?? []).map((edge) =>
+    edge.classification === 'EXPOSED_EDGE' && edge.curbHeightMm <= 0
+      ? { ...edge, curbHeightMm: 150 }
+      : edge,
+  ));
   const [openingPlacement, setOpeningPlacement] =
     useState<OpeningPlacementRequest | null>(null);
   const [rejectedCandidateIds, setRejectedCandidateIds] = useState<Set<string>>(
-    new Set(),
+    new Set(initialDecisions.filter((item) => item.kind === 'REJECT_CANDIDATE' && item.targetEntityId).map((item) => item.targetEntityId!)),
   );
-  const [reviewedAt, setReviewedAt] = useState('');
+  const [reviewedAt, setReviewedAt] = useState(initialWorkspace?.review.reviewedAt ?? '');
   const [reviewResult, setReviewResult] = useState<ReviewResult | null>(null);
   const [promotionResult, setPromotionResult] = useState<PromotionResult | null>(
     null,
@@ -135,6 +170,8 @@ export function ProposalReviewPanel({
               roomPlacements,
               roomAdditions,
               openingAdditions,
+              wallAdditions,
+              exteriorEdgeAdditions,
             },
             reviewedAt || proposal.metadata.generatedAt,
           )
@@ -149,6 +186,8 @@ export function ProposalReviewPanel({
       roomAdditions,
       roomPlacements,
       openingAdditions,
+      wallAdditions,
+      exteriorEdgeAdditions,
     ],
   );
   const needsSpatialReview = useMemo(
@@ -157,6 +196,10 @@ export function ProposalReviewPanel({
       proposal.coordinateSystem.originAnchorRoomId === null,
     [proposal],
   );
+
+  useEffect(() => {
+    onWorkspaceChange?.(proposal && review ? { proposal, review } : null);
+  }, [onWorkspaceChange, proposal, review]);
 
   const invalidateReview = (preservePreviewFloorPlan = false) => {
     setReviewResult(null);
@@ -193,6 +236,8 @@ export function ProposalReviewPanel({
       setRoomPlacements({});
       setRoomAdditions([]);
       setOpeningAdditions([]);
+      setWallAdditions([]);
+      setExteriorEdgeAdditions([]);
       setOpeningPlacement(null);
       setRejectedCandidateIds(new Set());
       setAcceptProposal(false);
@@ -466,6 +511,16 @@ export function ProposalReviewPanel({
                 >
                   2. Doors, windows &amp; vents
                 </button>
+                <button
+                  onClick={() =>
+                    document
+                      .getElementById('reviewed-structural-layout')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  type="button"
+                >
+                  3. Walls &amp; balcony edges
+                </button>
               </nav>
             )}
             {needsSpatialReview && (
@@ -475,18 +530,26 @@ export function ProposalReviewPanel({
                   invalidateReview();
                   setRoomPlacements({ ...placements });
                   setOpeningAdditions([]);
+                  setWallAdditions([]);
+                  setExteriorEdgeAdditions([]);
                   setOpeningPlacement(null);
                 }}
                 onRoomAdditionsChange={(additions) => {
                   invalidateReview();
                   setRoomAdditions([...additions]);
                   setOpeningAdditions([]);
+                  setWallAdditions([]);
+                  setExteriorEdgeAdditions([]);
                   setOpeningPlacement(null);
                 }}
                 onOpeningPlacementCancel={() => setOpeningPlacement(null)}
                 onOpeningPlacementComplete={(opening) => {
                   invalidateReview(true);
-                  setOpeningAdditions((current) => [...current, opening]);
+                  if ('classification' in opening) {
+                    setExteriorEdgeAdditions((current) => [...current, opening]);
+                  } else {
+                    setOpeningAdditions((current) => [...current, opening]);
+                  }
                   setOpeningPlacement(null);
                   window.setTimeout(() => {
                     document
@@ -500,6 +563,18 @@ export function ProposalReviewPanel({
                 reviewedFloorPlan={reviewedPreviewFloorPlan}
                 roomAdditions={roomAdditions}
                 rooms={proposal.rooms}
+              />
+            )}
+            {needsSpatialReview && (
+              <ReviewedStructureEditor
+                onOpenPreview={() => void generateReviewedPreview(true)}
+                onWallsChange={(walls) => {
+                  invalidateReview();
+                  setWallAdditions([...walls]);
+                  setExteriorEdgeAdditions([]);
+                  setOpeningAdditions([]);
+                }}
+                walls={wallAdditions}
               />
             )}
             {needsSpatialReview && (

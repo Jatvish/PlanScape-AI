@@ -395,6 +395,45 @@ class ReviewedOpeningAddition(ProposalModel):
     height_mm: PositiveMillimetres
     sill_height_mm: Annotated[float, Field(ge=0)]
 
+
+class ReviewedWallAddition(ProposalModel):
+    id: str = Field(min_length=1)
+    start_x_mm: float
+    start_y_mm: float
+    end_x_mm: float
+    end_y_mm: float
+    thickness_mm: PositiveMillimetres
+    height_mm: PositiveMillimetres
+    classification: Literal[WallClassification.EXTERIOR, WallClassification.PARTITION]
+
+    @model_validator(mode="after")
+    def requires_non_zero_length(self) -> ReviewedWallAddition:
+        if self.start_x_mm == self.end_x_mm and self.start_y_mm == self.end_y_mm:
+            raise ValueError("Reviewed wall endpoints must not be identical.")
+        return self
+
+
+class ReviewedExteriorEdgeAddition(ProposalModel):
+    id: str = Field(min_length=1)
+    wall_id: str = Field(min_length=1)
+    space_name: str = Field(min_length=1)
+    classification: Literal[
+        "ACCESS_OPENING", "CONNECTED_TO_BUILDING", "EXPOSED_EDGE", "STRUCTURAL_WALL"
+    ]
+    access_opening_id: str | None = None
+    curb_height_mm: PositiveMillimetres = 150
+    railing_height_mm: PositiveMillimetres = 1100
+
+    @model_validator(mode="after")
+    def classification_requires_consistent_access(self) -> ReviewedExteriorEdgeAddition:
+        if self.classification == "ACCESS_OPENING" and not self.access_opening_id:
+            raise ValueError("An ACCESS_OPENING edge requires an accepted opening ID.")
+        if self.classification == "EXPOSED_EDGE" and self.access_opening_id:
+            raise ValueError("An EXPOSED_EDGE cannot also carry an access opening ID.")
+        if self.railing_height_mm <= self.curb_height_mm:
+            raise ValueError("Railing height must be greater than curb height.")
+        return self
+
 class ReconstructionReview(ProposalModel):
     version: Literal["1.0"] = "1.0"
     review_id: str
@@ -405,12 +444,16 @@ class ReconstructionReview(ProposalModel):
     decisions: list[ReviewDecision]
     room_additions: list[ReviewedRoomAddition] = Field(default_factory=list)
     opening_additions: list[ReviewedOpeningAddition] = Field(default_factory=list)
+    wall_additions: list[ReviewedWallAddition] = Field(default_factory=list)
+    exterior_edge_additions: list[ReviewedExteriorEdgeAddition] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def addition_ids_are_unique(self) -> ReconstructionReview:
         ids = [
             *(item.id for item in self.room_additions),
             *(item.id for item in self.opening_additions),
+            *(item.id for item in self.wall_additions),
+            *(item.id for item in self.exterior_edge_additions),
         ]
         if len(ids) != len(set(ids)):
             raise ValueError("Reviewed room and opening addition IDs must be globally unique.")
@@ -495,6 +538,7 @@ class CandidateManifest(ProposalModel):
     confidence: Confidence
     excluded_entity_ids: list[str]
     accepted_assumption_ids: list[str]
+    exterior_edges: list[ReviewedExteriorEdgeAddition] = Field(default_factory=list)
     source_evidence_filename: str
 
 

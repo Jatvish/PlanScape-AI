@@ -23,8 +23,10 @@ from app.domain.reconstruction import (
     ReconstructionReview,
     ReviewDecision,
     ReviewDecisionKind,
+    ReviewedExteriorEdgeAddition,
     ReviewedOpeningAddition,
     ReviewedRoomAddition,
+    ReviewedWallAddition,
     ReviewStatus,
     WallClassification,
 )
@@ -705,6 +707,90 @@ def test_reviewed_structural_openings_preserve_preview_collider_geometry(
     assert len(promoted.candidate.wall_openings) == 1
     assert not any(item.id == "manual-opening-003" for item in promoted.candidate.doors)
     assert promoted.candidate.doors[0].wall_id == wall.id
+
+
+def test_reviewed_manual_exterior_wall_and_exposed_edge_promote_deterministically(
+    client: TestClient,
+) -> None:
+    proposal = unplaced_dimensioned_proposal(client)
+    room = proposal.rooms[0]
+    review = spatial_review(proposal.metadata.proposal_id, {room.id: (0.0, 0.0, 0.0)}).model_copy(
+        update={
+            "wall_additions": [
+                ReviewedWallAddition(
+                    id="manual-wall-001",
+                    start_x_mm=10_000.0,
+                    start_y_mm=10_000.0,
+                    end_x_mm=12_000.0,
+                    end_y_mm=10_000.0,
+                    thickness_mm=150.0,
+                    height_mm=3_000.0,
+                    classification=WallClassification.EXTERIOR,
+                )
+            ],
+            "exterior_edge_additions": [
+                ReviewedExteriorEdgeAddition(
+                    id="exterior-edge-001",
+                    wall_id="manual-wall-001",
+                    space_name="Reviewed balcony",
+                    classification="EXPOSED_EDGE",
+                    access_opening_id=None,
+                    curb_height_mm=150.0,
+                    railing_height_mm=1100.0,
+                )
+            ],
+        },
+        deep=True,
+    )
+
+    result = review_proposal(proposal, review)
+    promoted = promote_proposal(proposal, review)
+    preview = create_reviewed_proposal_preview(proposal, review)
+
+    assert result.promotion_ready
+    candidate_wall = next(wall for wall in promoted.candidate.walls if wall.id == "manual-wall-001")
+    assert candidate_wall.height == 150.0
+    assert preview.floor_plan.walls == promoted.candidate.walls
+    assert promoted.manifest.exterior_edges[0].wall_id == "manual-wall-001"
+    assert "human-structural-wall:manual-wall-001" in promoted.manifest.accepted_assumption_ids
+
+
+def test_reviewed_exterior_edge_rejects_a_non_exterior_wall(client: TestClient) -> None:
+    proposal = unplaced_dimensioned_proposal(client)
+    room = proposal.rooms[0]
+    review = spatial_review(proposal.metadata.proposal_id, {room.id: (0.0, 0.0, 0.0)}).model_copy(
+        update={
+            "wall_additions": [
+                ReviewedWallAddition(
+                    id="manual-wall-001",
+                    start_x_mm=10_000.0,
+                    start_y_mm=10_000.0,
+                    end_x_mm=12_000.0,
+                    end_y_mm=10_000.0,
+                    thickness_mm=150.0,
+                    height_mm=3_000.0,
+                    classification=WallClassification.PARTITION,
+                )
+            ],
+            "exterior_edge_additions": [
+                ReviewedExteriorEdgeAddition(
+                    id="exterior-edge-001",
+                    wall_id="manual-wall-001",
+                    space_name="Not a balcony",
+                    classification="EXPOSED_EDGE",
+                    access_opening_id=None,
+                    curb_height_mm=150.0,
+                    railing_height_mm=1100.0,
+                )
+            ],
+        },
+        deep=True,
+    )
+
+    result = review_proposal(proposal, review)
+
+    assert not result.promotion_ready
+    assert any(item.code == "REVIEWED_EXTERIOR_EDGE_NOT_EXTERIOR" for item in result.diagnostics)
 
 
 def test_reviewed_opening_outside_wall_is_blocked(client: TestClient) -> None:

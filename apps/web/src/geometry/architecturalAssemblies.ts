@@ -183,11 +183,14 @@ function createVentAssembly(
 
 function createHingedDoorLeaf(
   opening: StructuralOpeningTransform,
+  doorsOpen: boolean,
 ): ArchitecturalAssemblyBox {
   const edgeClearance = mmToWorld(35);
   const leafWidth = opening.dimensions[0] - 2 * edgeClearance;
   const leafHeight = opening.dimensions[1] - mmToWorld(50);
-  const swingRadians = -(PHASE_3B_DOOR_OPEN_ANGLE_DEGREES * Math.PI) / 180;
+  const swingRadians = doorsOpen
+    ? -(PHASE_3B_DOOR_OPEN_ANGLE_DEGREES * Math.PI) / 180
+    : 0;
   const hingeX = -opening.dimensions[0] / 2 + edgeClearance;
   const centreDistance = leafWidth / 2;
 
@@ -207,6 +210,7 @@ function createHingedDoorLeaf(
 
 function createSlidingAssembly(
   opening: StructuralOpeningTransform,
+  doorsOpen: boolean,
 ): ArchitecturalAssemblyLayout {
   const profile = mmToWorld(PHASE_3B_FRAME_PROFILE_MM);
   const depth = mmToWorld(PHASE_3B_FRAME_DEPTH_MM);
@@ -223,7 +227,13 @@ function createSlidingAssembly(
         assemblyKind: 'slidingPanel',
         dimensions: [panelWidth, panelHeight, mmToWorld(PHASE_3B_GLAZING_DEPTH_MM)],
         id: `slidingPanel:${index}`,
-        localPosition: [panelCentre + index * mmToWorld(35), 0, mmToWorld(index * 22 - 11)],
+        localPosition: [
+          doorsOpen
+            ? panelCentre + index * mmToWorld(35)
+            : index === 0 ? panelCentre : -panelCentre,
+          0,
+          mmToWorld(index * 22 - 11),
+        ],
         materialKind: 'glass',
       }),
     );
@@ -231,19 +241,25 @@ function createSlidingAssembly(
 
   return {
     boxes,
-    slidingClearIntervals: [
+    slidingClearIntervals: doorsOpen ? [
       {
         openingId: opening.openingId,
         startLocalX: -width / 2 + profile + panelWidth + mmToWorld(35),
         endLocalX: width / 2 - profile,
       },
-    ],
+    ] : [],
   };
+}
+
+interface ArchitecturalAssemblyOptions {
+  /** Visual leaf/panel state only; structural openings and physics are unchanged. */
+  readonly doorsOpen?: boolean;
 }
 
 /** Pure visual derivation; structural openings and wall solids are never mutated. */
 export function createArchitecturalAssemblyLayout(
   openings: readonly StructuralOpeningTransform[],
+  { doorsOpen = true }: ArchitecturalAssemblyOptions = {},
 ): ArchitecturalAssemblyLayout {
   const boxes: ArchitecturalAssemblyBox[] = [];
   const slidingClearIntervals: SlidingClearInterval[] = [];
@@ -259,11 +275,11 @@ export function createArchitecturalAssemblyLayout(
     } else if (opening.kind === 'vent') {
       boxes.push(...createVentAssembly(opening));
     } else if (opening.code?.startsWith('SLD')) {
-      const sliding = createSlidingAssembly(opening);
+      const sliding = createSlidingAssembly(opening, doorsOpen);
       boxes.push(...sliding.boxes);
       slidingClearIntervals.push(...sliding.slidingClearIntervals);
     } else if (opening.code !== 'OPEN') {
-      boxes.push(createHingedDoorLeaf(opening));
+      boxes.push(createHingedDoorLeaf(opening, doorsOpen));
     }
   }
 

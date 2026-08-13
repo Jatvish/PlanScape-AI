@@ -4,6 +4,7 @@ import type { FloorPlan } from '../domain/floorPlan';
 import {
   defaultOpeningVerticalExtent,
   type OpeningPlacementRequest,
+  type BlueprintStructuralKind,
   type ReviewedOpeningKind,
 } from './graphicalOpeningPlacement';
 import type { ReviewedOpeningAddition } from './reconstructionTypes';
@@ -36,7 +37,8 @@ function parseLength(value: string, allowZero = false): number | null {
   return parseArchitecturalLengthInput(value);
 }
 
-function openingKindLabel(kind: ReviewedOpeningKind): string {
+function openingKindLabel(kind: BlueprintStructuralKind): string {
+  if (kind === 'balcony_railing') return 'Balcony railing';
   return kind === 'wall_opening'
     ? 'Wall opening'
     : kind[0].toUpperCase() + kind.slice(1);
@@ -55,14 +57,14 @@ export function ReviewedOpeningEditor({
   previewError,
 }: ReviewedOpeningEditorProps) {
   const initialExtent = defaultOpeningVerticalExtent('door');
-  const [kind, setKind] = useState<ReviewedOpeningKind>('door');
+  const [kind, setKind] = useState<BlueprintStructuralKind>('door');
   const [code, setCode] = useState('');
   const [bottomHeight, setBottomHeight] = useState(`${initialExtent.bottomMm} mm`);
   const [topHeight, setTopHeight] = useState(`${initialExtent.topMm} mm`);
   const [error, setError] = useState<string | null>(null);
   const walls = useMemo(() => floorPlan?.walls ?? [], [floorPlan]);
 
-  const changeKind = (next: ReviewedOpeningKind) => {
+  const changeKind = (next: BlueprintStructuralKind) => {
     const extent = defaultOpeningVerticalExtent(next);
     setKind(next);
     setBottomHeight(`${extent.bottomMm} mm`);
@@ -77,8 +79,10 @@ export function ReviewedOpeningEditor({
       setError('Generate the reviewed walls before placing an opening.');
       return;
     }
-    if (bottomMm === null || topMm === null || topMm <= bottomMm) {
-      setError('Top height must be greater than the non-negative bottom height.');
+    if (bottomMm === null || topMm === null || topMm <= bottomMm || (kind === 'balcony_railing' && bottomMm <= 0)) {
+      setError(kind === 'balcony_railing'
+        ? 'Balcony curb height must be greater than 0 mm and below the railing top.'
+        : 'Top height must be greater than the non-negative bottom height.');
       return;
     }
     setError(null);
@@ -146,7 +150,7 @@ export function ReviewedOpeningEditor({
     >
       <div>
         <div className="eyebrow">Human structural opening review</div>
-        <h3 id="reviewed-opening-title">Add doors, wall openings, windows, and vents</h3>
+        <h3 id="reviewed-opening-title">Add doors, wall openings, windows, vents, and balcony railings</h3>
         <p>
           Generated walls appear directly over the calibrated blueprint. Choose
           an opening type, then click its two endpoints on one highlighted wall.
@@ -178,9 +182,9 @@ export function ReviewedOpeningEditor({
       </div>
 
       <p className="spatial-review-warning">
-        Missing rooms, Utilities, and Balcony footprints are drawn in “Rooms &amp;
-        spaces” above. Individual divider walls, balcony exposed edges, and
-        railings still require a future explicit review tool.
+        Draw missing rooms, Utilities, and Balcony footprints in “Rooms &amp;
+        spaces” above. Add balcony railings here by selecting the railing type
+        and clicking two endpoints on the highlighted exterior wall.
       </p>
       {previewError && (
         <p className="evidence-message evidence-message--error">{previewError}</p>
@@ -196,38 +200,40 @@ export function ReviewedOpeningEditor({
           <label>
             Opening type
             <select
-              onChange={(event) => changeKind(event.target.value as ReviewedOpeningKind)}
+              onChange={(event) => changeKind(event.target.value as BlueprintStructuralKind)}
               value={kind}
             >
               <option value="door">Door</option>
               <option value="wall_opening">Wall opening (no door)</option>
               <option value="window">Window</option>
               <option value="vent">Vent</option>
+              <option value="balcony_railing">Balcony railing</option>
             </select>
           </label>
           <label>
-            Printed plan code (optional)
+            {kind === 'balcony_railing' ? 'Balcony / terrace name (optional)' : 'Printed plan code (optional)'}
             <input onChange={(event) => setCode(event.target.value)} value={code} />
             <small>
-              Only enter a label printed on the plan, such as D1, W2, or V1.
-              Leave blank when no code is shown.
+              {kind === 'balcony_railing'
+                ? 'Used to identify this reviewed railing; for example, Master balcony.'
+                : 'Only enter a label printed on the plan, such as D1, W2, or V1. Leave blank when no code is shown.'}
             </small>
           </label>
           <label>
-            Bottom height
+            {kind === 'balcony_railing' ? 'Curb height' : 'Bottom height'}
             <input
               onChange={(event) => setBottomHeight(event.target.value)}
               value={bottomHeight}
             />
-            <small>Door default: 0 mm · Window default: 900 mm.</small>
+            <small>{kind === 'balcony_railing' ? 'Railing curb default: 150 mm.' : 'Door default: 0 mm · Window default: 900 mm.'}</small>
           </label>
           <label>
-            Top height
+            {kind === 'balcony_railing' ? 'Railing top height' : 'Top height'}
             <input
               onChange={(event) => setTopHeight(event.target.value)}
               value={topHeight}
             />
-            <small>Door/window default: 2100 mm.</small>
+            <small>{kind === 'balcony_railing' ? 'Railing top default: 1100 mm.' : 'Door/window default: 2100 mm.'}</small>
           </label>
           {activePlacement ? (
             <button onClick={onCancelPlacement} type="button">

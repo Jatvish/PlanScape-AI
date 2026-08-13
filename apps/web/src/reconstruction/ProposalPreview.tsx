@@ -7,13 +7,19 @@ import { NO_TRAVERSAL_SUPPORTS } from '../geometry/traversalSupport';
 import { PlanScene } from '../scene/PlanScene';
 import { createProposalPreviewFloorPlan } from './reconstructionPresentation';
 import type { ReconstructionProposal } from './reconstructionTypes';
+import type { ReviewedExteriorEdgeAddition } from './reconstructionTypes';
+import { EMPTY_WALL_FINISH_STATE } from '../interiors/wallFinishTypes';
+import { EMPTY_FLOOR_FINISH_STATE } from '../interiors/floorFinishTypes';
+import { EMPTY_CEILING_STATE } from '../interiors/ceilingTypes';
+import { EMPTY_DOOR_DESIGN_STATE } from '../interiors/doorDesignTypes';
 
 interface ProposalPreviewProps {
+  readonly exteriorEdges?: readonly ReviewedExteriorEdgeAddition[];
   readonly floorPlanOverride?: FloorPlan | null;
   readonly proposal: ReconstructionProposal;
 }
 
-export function ProposalPreview({ floorPlanOverride, proposal }: ProposalPreviewProps) {
+export function ProposalPreview({ exteriorEdges = [], floorPlanOverride, proposal }: ProposalPreviewProps) {
   const floorPlan = useMemo(
     () => floorPlanOverride ?? createProposalPreviewFloorPlan(proposal),
     [floorPlanOverride, proposal],
@@ -40,28 +46,48 @@ export function ProposalPreview({ floorPlanOverride, proposal }: ProposalPreview
       >
         <Suspense fallback={null}>
           <PlanScene
+            ceilingState={EMPTY_CEILING_STATE}
+            doorDesignState={EMPTY_DOOR_DESIGN_STATE}
+            doorsOpen
             environmentGround={null}
-            exteriorEdges={NO_EXTERIOR_EDGE_INVENTORY}
+            exteriorEdges={exteriorEdges.length === 0 ? NO_EXTERIOR_EDGE_INVENTORY : exteriorEdges.map((edge) => ({
+              id: edge.id,
+              spaceId: edge.spaceName,
+              canonicalWallId: edge.wallId,
+              classification: edge.classification,
+              accessOpeningId: edge.accessOpeningId,
+              curbHeightMm: edge.curbHeightMm,
+              railingHeightMm: edge.railingHeightMm,
+            }))}
             floorPlan={floorPlan}
+            floorFinishState={EMPTY_FLOOR_FINISH_STATE}
+            focusedRoomId={null}
             furnitureDraggingId={null}
             furnitureEditable={false}
             furnitureItems={[]}
-            furniturePendingKind={null}
+              furniturePendingKind={null}
+              furniturePendingDesignId={null}
             furnitureSelectedId={null}
             isPointerLocked={false}
             mode="overview"
+            roomFocusPicking={false}
             onFurnitureAdd={() => undefined}
             onFurnitureDragEnd={() => undefined}
             onFurnitureDragStart={() => undefined}
             onFurnitureMove={() => undefined}
             onFurnitureSelect={() => undefined}
+            onRoomFocusPick={() => undefined}
             onPlayerPositionChange={() => undefined}
             onPointerLockChange={() => undefined}
             onSpatialSpawnPick={() => undefined}
+            onWallFinishArea={() => undefined}
+            onWallFinishDividerAdd={() => undefined}
+            onWallFinishDividerMove={() => undefined}
+            onWallFinishFill={() => undefined}
             playerSpawn={null}
             selectedSpatialSpawn={null}
             shadowsEnabled={false}
-            showAssemblies={false}
+            showAssemblies
             showAxes
             showCeilings={false}
             showGrid
@@ -69,6 +95,9 @@ export function ProposalPreview({ floorPlanOverride, proposal }: ProposalPreview
             showRoomLabels
             spawnSelectionActive={false}
             traversalSupports={NO_TRAVERSAL_SUPPORTS}
+            wallFinishEditing={false}
+            wallFinishState={EMPTY_WALL_FINISH_STATE}
+            wallFinishTool="navigate"
           />
         </Suspense>
       </Canvas>

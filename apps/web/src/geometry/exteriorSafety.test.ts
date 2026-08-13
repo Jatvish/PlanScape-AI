@@ -71,6 +71,33 @@ describe('Golden exposed-edge safety descriptors', () => {
     }
   });
 
+  it('uses reviewed curb and railing heights for a candidate edge while preserving visual/collider parity', () => {
+    const wall = goldenApartment.walls.find((candidate) => candidate.id === 'wall_v_n1805_5460_8810');
+    expect(wall).toBeDefined();
+    const candidatePlan = {
+      ...goldenApartment,
+      walls: goldenApartment.walls.map((candidate) =>
+        candidate.id === wall?.id ? { ...candidate, height: 150 } : candidate,
+      ),
+    };
+    const [descriptor] = createExteriorSafetyDescriptors(candidatePlan, [
+      {
+        id: 'reviewed-edge-001',
+        spaceId: 'reviewed-balcony',
+        canonicalWallId: wall!.id,
+        classification: 'EXPOSED_EDGE',
+        accessOpeningId: null,
+        curbHeightMm: 150,
+        railingHeightMm: 1100,
+      },
+    ]);
+
+    expect(descriptor.barrier.dimensions[1]).toBeCloseTo(0.95);
+    expect(descriptor.barrier.position[1]).toBeCloseTo(0.625);
+    expect(descriptor.visualBoxes.some((box) => box.id.endsWith(':topRail'))).toBe(true);
+    expect(descriptor.visualBoxes.every((box) => box.sourceEdgeId === descriptor.barrier.sourceEdgeId)).toBe(true);
+  });
+
   it('preserves canonical counts, segmented openings, and environment bounds', () => {
     expect(goldenApartment.walls).toHaveLength(54);
     expect(segmentFloorPlanWalls(goldenApartment).openings).toHaveLength(38);
