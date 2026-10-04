@@ -1,0 +1,2003 @@
+[
+  {
+    "id": "GothicBed_01",
+    "min": [
+      -0.7113074660301208,
+      -1.181181374931839e-7,
+      -1.053105354309082
+    ],
+    "max": [
+      0.782444417476654,
+      1.5338401794433594,
+      0.9868945479393005
+    ],
+    "boundsMm": {
+      "width": 1494,
+      "depth": 2040,
+      "height": 1534
+    },
+    "triangles": 18745,
+    "upperMeanZ": -0.8356805983668482,
+    "materials": [
+      "GothicBed_01"
+    ]
+  },
+  {
+    "id": "sofa_02",
+    "min": [
+      -0.903316353505943,
+      0.00020572543144226074,
+      -0.4776984825730324
+    ],
+    "max": [
+      0.9038509977399372,
+      0.7096946537494659,
+      0.34005289524793625
+    ],
+    "boundsMm": {
+      "width": 1807,
+      "depth": 818,
+      "height": 709
+    },
+    "triangles": 2728,
+    "upperMeanZ": -0.09019138923157817,
+    "materials": [
+      "sofa_02"
+    ]
+  },
+  {
+    "id": "sofa_03",
+    "min": [
+      -1.365588665008545,
+      0.0006283945986069739,
+      -0.46388354897499084
+    ],
+    "max": [
+      1.365588665008545,
+      1.1188924312591553,
+      0.46120065450668335
+    ],
+    "boundsMm": {
+      "width": 2731,
+      "depth": 925,
+      "height": 1118
+    },
+    "triangles": 8004,
+    "upperMeanZ": -0.2187454547386231,
+    "materials": [
+      "sofa_03",
+      "sofa_03_fringe"
+    ]
+  },
+  {
+    "id": "modern_arm_chair_01",
+    "min": [
+      -0.4068087339401245,
+      0.0003815953677985817,
+      -0.5754517316818237
+    ],
+    "max": [
+      0.4135356843471527,
+      1.0232336521148682,
+      0.41110995411872864
+    ],
+    "boundsMm": {
+      "width": 820,
+      "depth": 987,
+      "height": 1023
+    },
+    "triangles": 8916,
+    "upperMeanZ": -0.4743489224235301,
+    "materials": [
+      "modern_arm_chair_01_legs",
+      "modern_arm_chair_01_pillow"
+    ]
+  },
+  {
+    "id": "modern_coffee_table_01",
+    "min": [
+      -0.2999998927116394,
+      -0.00011512637138366699,
+      -0.6006690263748169
+    ],
+    "max": [
+      0.3000001311302185,
+      0.3898848593235016,
+      0.601161003112793
+    ],
+    "boundsMm": {
+      "width": 600,
+      "depth": 1202,
+      "height": 390
+    },
+    "triangles": 4504,
+    "upperMeanZ": 0.000560055769491881,
+    "materials": [
+      "modern_coffee_table_01"
+    ]
+  },
+  {
+    "id": "modern_wooden_cabinet",
+    "min": [
+      -1.220000147819519,
+      0.000016823410987854004,
+      -0.27000001072883606
+    ],
+    "max": [
+      1.2200002670288086,
+      0.680159330368042,
+      0.25
+    ],
+    "boundsMm": {
+      "width": 2440,
+      "depth": 520,
+      "height": 680
+    },
+    "triangles": 24976,
+    "upperMeanZ": 0.12956562392572138,
+    "materials": [
+      "modern_wooden_cabinet"
+    ]
+  },
+  {
+    "id": "Ottoman_01",
+    "min": [
+      -0.44019922614097595,
+      -0.00003309562089270912,
+      -0.30965369939804077
+    ],
+    "max": [
+      0.44435855746269226,
+      0.6242908239364624,
+      0.31149476766586304
+    ],
+    "boundsMm": {
+      "width": 885,
+      "depth": 621,
+      "height": 624
+    },
+    "triangles": 4240,
+    "upperMeanZ": -0.019752241340385404,
+    "materials": [
+      "Ottoman_01"
+    ]
+  },
+  {
+    "id": "wicker_basket_01",
+    "min": [
+      -0.19188226759433746,
+      -0.0009166551753878593,
+      -0.14794304966926575
+    ],
+    "max": [
+      0.19134199619293213,
+      0.11650627851486206,
+      0.14707215130329132
+    ],
+    "boundsMm": {
+      "width": 383,
+      "depth": 295,
+      "height": 117
+    },
+    "triangles": 22276,
+    "upperMeanZ": -0.0005048668322948577,
+    "materials": [
+      "wicker_basket_01"
+    ]
+  },
+  {
+    "id": "potted_plant_01",
+    "min": [
+      -0.33836793899536133,
+      -0.013706624373488907,
+      -0.36367878317832947
+    ],
+    "max": [
+      0.24901919066905975,
+      1.336457371711731,
+      0.2698860168457031
+    ],
+    "boundsMm": {
+      "width": 587,
+      "depth": 634,
+      "height": 1350
+    },
+    "triangles": 176226,
+    "upperMeanZ": -0.12285234557900736,
+    "materials": [
+      "potted_plant_01_pot",
+      "potted_plant_01_leaves"
+    ]
+  },
+  {
+    "id": "mid_century_lounge_chair",
+    "min": [
+      -0.5043071508407593,
+      -5.651812884366336e-8,
+      -0.6613625288009644
+    ],
+    "max": [
+      0.504307210445404,
+      1.1690846681594849,
+      0.5289482474327087
+    ],
+    "boundsMm": {
+      "width": 1009,
+      "depth": 1190,
+      "height": 1169
+    },
+    "triangles": 6148,
+    "upperMeanZ": -0.5368990010913761,
+    "materials": [
+      "mid_century_lounge_chair"
+    ]
+  },
+  {
+    "id": "ArmChair_01",
+    "min": [
+      -0.4242154359817505,
+      -0.0004314967372920364,
+      -0.4173066020011902
+    ],
+    "max": [
+      0.4242154657840729,
+      1.064656138420105,
+      0.34845367074012756
+    ],
+    "boundsMm": {
+      "width": 848,
+      "depth": 766,
+      "height": 1065
+    },
+    "triangles": 5626,
+    "upperMeanZ": -0.35466525806103133,
+    "materials": [
+      "Armchair_01"
+    ]
+  },
+  {
+    "id": "dining_chair_02",
+    "min": [
+      -0.21678538620471954,
+      0.0012850910425186157,
+      -0.33102381229400635
+    ],
+    "max": [
+      0.21678538620471954,
+      0.9746627807617188,
+      0.24539630115032196
+    ],
+    "boundsMm": {
+      "width": 434,
+      "depth": 576,
+      "height": 973
+    },
+    "triangles": 22013,
+    "upperMeanZ": -0.252575941840999,
+    "materials": [
+      "dining_chair_02"
+    ]
+  },
+  {
+    "id": "bar_chair_round_01",
+    "min": [
+      -0.22873215470129996,
+      0.000028868282242910936,
+      -0.24440671979688527
+    ],
+    "max": [
+      0.25441810926987707,
+      0.7505773305892944,
+      0.24158905539702846
+    ],
+    "boundsMm": {
+      "width": 483,
+      "depth": 486,
+      "height": 751
+    },
+    "triangles": 14373,
+    "upperMeanZ": -0.012137902921456788,
+    "materials": [
+      "Bar Chair"
+    ]
+  },
+  {
+    "id": "modern_coffee_table_02",
+    "min": [
+      -0.5985692739486694,
+      -0.00019758939743041992,
+      -0.5973209142684937
+    ],
+    "max": [
+      0.6005420684814453,
+      0.36905208230018616,
+      0.6023358702659607
+    ],
+    "boundsMm": {
+      "width": 1199,
+      "depth": 1200,
+      "height": 369
+    },
+    "triangles": 13645,
+    "upperMeanZ": 0.19326569261952373,
+    "materials": [
+      "modern_coffee_table_02_base",
+      "modern_coffee_table_02_wood"
+    ]
+  },
+  {
+    "id": "coffee_table_round_01",
+    "min": [
+      -0.6506505608558655,
+      -0.0013774335384368896,
+      -0.6506507992744446
+    ],
+    "max": [
+      0.6506503820419312,
+      0.4896320104598999,
+      0.6506507992744446
+    ],
+    "boundsMm": {
+      "width": 1301,
+      "depth": 1301,
+      "height": 491
+    },
+    "triangles": 4044,
+    "upperMeanZ": 0.0012699211608633457,
+    "materials": [
+      "coffee_table_round_01"
+    ]
+  },
+  {
+    "id": "round_wooden_table_02",
+    "min": [
+      -0.3980890214443207,
+      -4.383679197417223e-9,
+      -0.3980890214443207
+    ],
+    "max": [
+      0.3980890214443207,
+      0.7460266351699829,
+      0.3980890214443207
+    ],
+    "boundsMm": {
+      "width": 796,
+      "depth": 796,
+      "height": 746
+    },
+    "triangles": 4254,
+    "upperMeanZ": -0.0002336613067781672,
+    "materials": [
+      "round_wooden_table_02"
+    ]
+  },
+  {
+    "id": "chinese_console_table",
+    "min": [
+      -0.8588905930519104,
+      -0.0002779662609100342,
+      -0.1690254807472229
+    ],
+    "max": [
+      0.8607341051101685,
+      0.6604641675949097,
+      0.1697675883769989
+    ],
+    "boundsMm": {
+      "width": 1720,
+      "depth": 339,
+      "height": 661
+    },
+    "triangles": 13648,
+    "upperMeanZ": -0.0034019083288556714,
+    "materials": [
+      "chinese_console_table"
+    ]
+  },
+  {
+    "id": "chinese_tea_table",
+    "min": [
+      -0.4215477406978607,
+      0,
+      -0.4184304475784302
+    ],
+    "max": [
+      0.4197671413421631,
+      0.4986410439014435,
+      0.4171915352344513
+    ],
+    "boundsMm": {
+      "width": 841,
+      "depth": 836,
+      "height": 499
+    },
+    "triangles": 2508,
+    "upperMeanZ": -0.0003204805886044222,
+    "materials": [
+      "chinese_tea_table"
+    ]
+  },
+  {
+    "id": "chinese_cabinet",
+    "min": [
+      -0.6329219937324524,
+      -0.00004253143197274767,
+      -0.2558270990848541
+    ],
+    "max": [
+      0.6295740604400635,
+      2.872056245803833,
+      0.2893827594816685
+    ],
+    "boundsMm": {
+      "width": 1262,
+      "depth": 545,
+      "height": 2872
+    },
+    "triangles": 15668,
+    "upperMeanZ": -0.028476098613752113,
+    "materials": [
+      "chinese_cabinet"
+    ]
+  },
+  {
+    "id": "chinese_commode",
+    "min": [
+      -2.2466022968292236,
+      0,
+      -0.6190232038497925
+    ],
+    "max": [
+      2.2438840866088867,
+      2.019874095916748,
+      0.5508769750595093
+    ],
+    "boundsMm": {
+      "width": 4490,
+      "depth": 1170,
+      "height": 2020
+    },
+    "triangles": 6775,
+    "upperMeanZ": 0.4289499927121068,
+    "materials": [
+      "chinese_commode"
+    ]
+  },
+  {
+    "id": "ClassicNightstand_01",
+    "min": [
+      -0.2838761508464813,
+      -4.329826097659861e-8,
+      -0.2120964378118515
+    ],
+    "max": [
+      0.28387612104415894,
+      0.6999649405479431,
+      0.2120964378118515
+    ],
+    "boundsMm": {
+      "width": 568,
+      "depth": 424,
+      "height": 700
+    },
+    "triangles": 2002,
+    "upperMeanZ": 0.05819833081946752,
+    "materials": [
+      "ClassicNightstand_01"
+    ]
+  },
+  {
+    "id": "ornate_mirror_01",
+    "min": [
+      -0.2432478666305542,
+      -0.41095438599586487,
+      0.00028827227652072906
+    ],
+    "max": [
+      0.2432478666305542,
+      0.33320102095603943,
+      0.026246607303619385
+    ],
+    "boundsMm": {
+      "width": 486,
+      "depth": 26,
+      "height": 744
+    },
+    "triangles": 14246,
+    "upperMeanZ": 0.0161527142530113,
+    "materials": [
+      "ornate_mirror_01"
+    ]
+  },
+  {
+    "id": "brass_vase_01",
+    "min": [
+      -0.11365963518619537,
+      0.0014527724124491215,
+      -0.11365959048271179
+    ],
+    "max": [
+      0.11365952342748642,
+      0.6939247250556946,
+      0.11365959048271179
+    ],
+    "boundsMm": {
+      "width": 227,
+      "depth": 227,
+      "height": 692
+    },
+    "triangles": 21440,
+    "upperMeanZ": -3.759155349775918e-9,
+    "materials": [
+      "brass_vase_001"
+    ]
+  },
+  {
+    "id": "ceramic_vase_03",
+    "min": [
+      -0.056120797991752625,
+      0.00002455843787174672,
+      -0.056119807064533234
+    ],
+    "max": [
+      0.05611971765756607,
+      0.41439637541770935,
+      0.056119803339242935
+    ],
+    "boundsMm": {
+      "width": 112,
+      "depth": 112,
+      "height": 414
+    },
+    "triangles": 11136,
+    "upperMeanZ": -0.0008376997584771189,
+    "materials": [
+      "ceramic_vase_03"
+    ]
+  },
+  {
+    "id": "potted_plant_04",
+    "min": [
+      -0.08394315838813782,
+      0.0003753884811885655,
+      -0.08394315838813782
+    ],
+    "max": [
+      0.08394316583871841,
+      0.26783305406570435,
+      0.1008082702755928
+    ],
+    "boundsMm": {
+      "width": 168,
+      "depth": 185,
+      "height": 267
+    },
+    "triangles": 8929,
+    "upperMeanZ": 0.020972315429926218,
+    "materials": [
+      "potted_plant_04"
+    ]
+  },
+  {
+    "id": "luxury_cloud_bed",
+    "min": [
+      -1.0700000524520874,
+      2.980232241545089e-10,
+      -1.1349999904632568
+    ],
+    "max": [
+      1.0700000524520874,
+      1.173511335849762,
+      1.1999999994039536
+    ],
+    "boundsMm": {
+      "width": 2140,
+      "depth": 2335,
+      "height": 1174
+    },
+    "triangles": 32148,
+    "upperMeanZ": 1.0900651302565474,
+    "materials": [
+      "linen",
+      "walnut",
+      "fabric"
+    ]
+  },
+  {
+    "id": "luxury_wing_bed",
+    "min": [
+      -1.0549999475479126,
+      0,
+      -1.1100000143051147
+    ],
+    "max": [
+      1.0549999475479126,
+      1.37087881565094,
+      1.1819999969005586
+    ],
+    "boundsMm": {
+      "width": 2110,
+      "depth": 2292,
+      "height": 1371
+    },
+    "triangles": 38091,
+    "upperMeanZ": 1.0819521182109564,
+    "materials": [
+      "walnut",
+      "linen",
+      "heritage_linen",
+      "oak"
+    ]
+  },
+  {
+    "id": "luxury_cane_bed",
+    "min": [
+      -1.065000057220459,
+      0,
+      -1.1100000143051147
+    ],
+    "max": [
+      1.065000057220459,
+      1.4425000008940696,
+      1.2099999982118606
+    ],
+    "boundsMm": {
+      "width": 2130,
+      "depth": 2320,
+      "height": 1443
+    },
+    "triangles": 11067,
+    "upperMeanZ": 1.0619047619046413,
+    "materials": [
+      "walnut",
+      "linen",
+      "heritage_linen",
+      "oak"
+    ]
+  },
+  {
+    "id": "luxury_arch_bed",
+    "min": [
+      -1.029873251914978,
+      0,
+      -1.250430357661173
+    ],
+    "max": [
+      1.029873251914978,
+      1.2559999996423723,
+      1.3310289339352726
+    ],
+    "boundsMm": {
+      "width": 2060,
+      "depth": 2581,
+      "height": 1256
+    },
+    "triangles": 9339,
+    "upperMeanZ": 1.2668661436799127,
+    "materials": [
+      "linen",
+      "heritage_linen",
+      "bronze",
+      "seam"
+    ]
+  },
+  {
+    "id": "luxury_canopy_bed",
+    "min": [
+      -1.0549999475479126,
+      0,
+      -1.2429999999999999
+    ],
+    "max": [
+      1.0549999475479126,
+      1.4808787107467651,
+      1.1819999969005586
+    ],
+    "boundsMm": {
+      "width": 2110,
+      "depth": 2425,
+      "height": 1481
+    },
+    "triangles": 86351,
+    "upperMeanZ": 1.0425066908311287,
+    "materials": [
+      "walnut",
+      "linen",
+      "heritage_linen",
+      "oak"
+    ]
+  },
+  {
+    "id": "luxury_cloud_sofa",
+    "min": [
+      -1.3249999967217445,
+      2.384185793236071e-9,
+      -0.5099999904632568
+    ],
+    "max": [
+      1.3249999967217445,
+      0.9940973484435555,
+      0.5452332967702027
+    ],
+    "boundsMm": {
+      "width": 2650,
+      "depth": 1055,
+      "height": 994
+    },
+    "triangles": 34828,
+    "upperMeanZ": 0.40100721593253663,
+    "materials": [
+      "fabric",
+      "bronze",
+      "linen"
+    ]
+  },
+  {
+    "id": "luxury_equal_sectional",
+    "min": [
+      -1.5240000162124634,
+      0.07999999940395355,
+      -1.5240000162124634
+    ],
+    "max": [
+      1.5240000162124634,
+      1.0612509831786157,
+      1.5240000162124634
+    ],
+    "boundsMm": {
+      "width": 3048,
+      "depth": 3048,
+      "height": 981
+    },
+    "triangles": 59080,
+    "upperMeanZ": 0.6461642225021902,
+    "materials": [
+      "fabric",
+      "linen"
+    ]
+  },
+  {
+    "id": "luxury_crescent_sofa",
+    "min": [
+      -1.3792803287506104,
+      -2.98023217215615e-10,
+      -0.7423337697982788
+    ],
+    "max": [
+      1.3792803287506104,
+      1.0399999856948854,
+      0.4525063335895539
+    ],
+    "boundsMm": {
+      "width": 2759,
+      "depth": 1195,
+      "height": 1040
+    },
+    "triangles": 12044,
+    "upperMeanZ": 0.07969266958995742,
+    "materials": [
+      "fabric",
+      "linen",
+      "seam",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_tuxedo_sofa",
+    "min": [
+      -1.1949999967217444,
+      2.384185793236071e-9,
+      -0.5099999904632568
+    ],
+    "max": [
+      1.1949999967217444,
+      0.9944967273085219,
+      0.5549999976158142
+    ],
+    "boundsMm": {
+      "width": 2390,
+      "depth": 1065,
+      "height": 994
+    },
+    "triangles": 118048,
+    "upperMeanZ": 0.469919426180299,
+    "materials": [
+      "fabric",
+      "bronze",
+      "leather"
+    ]
+  },
+  {
+    "id": "luxury_chaise_sofa",
+    "min": [
+      -1.3549999967217445,
+      2.384185793236071e-9,
+      -0.954999976158142
+    ],
+    "max": [
+      1.3549999967217445,
+      0.9936061432111698,
+      0.6939999993890524
+    ],
+    "boundsMm": {
+      "width": 2710,
+      "depth": 1649,
+      "height": 994
+    },
+    "triangles": 34828,
+    "upperMeanZ": 0.40100669479385925,
+    "materials": [
+      "fabric",
+      "bronze",
+      "linen"
+    ]
+  },
+  {
+    "id": "luxury_boucle_swivel",
+    "min": [
+      -0.5449638962745667,
+      0.037499999105930326,
+      -0.5679368376731873
+    ],
+    "max": [
+      0.5449638962745667,
+      0.9200000071525574,
+      0.30000001192092896
+    ],
+    "boundsMm": {
+      "width": 1090,
+      "depth": 868,
+      "height": 883
+    },
+    "triangles": 8144,
+    "upperMeanZ": -0.07656962704020868,
+    "materials": [
+      "linen",
+      "bronze",
+      "dark"
+    ]
+  },
+  {
+    "id": "luxury_smoked_wardrobe",
+    "min": [
+      -1.399999976158142,
+      -2.8610229518832853e-8,
+      -0.4055000008940697
+    ],
+    "max": [
+      1.399999976158142,
+      2.4400000286102292,
+      0.3400000035762787
+    ],
+    "boundsMm": {
+      "width": 2800,
+      "depth": 746,
+      "height": 2440
+    },
+    "triangles": 14280,
+    "upperMeanZ": -0.17717857142857657,
+    "materials": [
+      "walnut",
+      "oak",
+      "bronze",
+      "glass"
+    ]
+  },
+  {
+    "id": "luxury_reeded_credenza",
+    "min": [
+      -1.1174999475479126,
+      -3.5762786898541066e-9,
+      -0.3340000004321337
+    ],
+    "max": [
+      1.1174999475479126,
+      0.8824999988079071,
+      0.30000001192092896
+    ],
+    "boundsMm": {
+      "width": 2235,
+      "depth": 634,
+      "height": 883
+    },
+    "triangles": 12440,
+    "upperMeanZ": -0.2567735205656948,
+    "materials": [
+      "walnut",
+      "stone",
+      "oak",
+      "dark",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_induction_range",
+    "min": [
+      -0.44999998807907104,
+      -8.344650248570673e-9,
+      -0.45513680577278137
+    ],
+    "max": [
+      0.44999998807907104,
+      0.9357999999690801,
+      0.32499998807907104
+    ],
+    "boundsMm": {
+      "width": 900,
+      "depth": 780,
+      "height": 936
+    },
+    "triangles": 28884,
+    "upperMeanZ": -0.23738413285149682,
+    "materials": [
+      "steel",
+      "dark",
+      "glass",
+      "light",
+      "bronze",
+      "screen"
+    ]
+  },
+  {
+    "id": "luxury_column_fridge",
+    "min": [
+      -0.46000000834465027,
+      0.009999973773956339,
+      -0.4600000001490116
+    ],
+    "max": [
+      0.46000000834465027,
+      1.8300000262260436,
+      0.36999999403953554
+    ],
+    "boundsMm": {
+      "width": 920,
+      "depth": 830,
+      "height": 1820
+    },
+    "triangles": 10044,
+    "upperMeanZ": -0.29639999999999456,
+    "materials": [
+      "steel",
+      "bronze",
+      "dark",
+      "light"
+    ]
+  },
+  {
+    "id": "luxury_coffee_station",
+    "min": [
+      -0.23499999940395355,
+      0.025000000894069674,
+      -0.42073366045951843
+    ],
+    "max": [
+      0.2375941127538681,
+      0.5599999986588955,
+      0.20000000298023224
+    ],
+    "boundsMm": {
+      "width": 473,
+      "depth": 621,
+      "height": 535
+    },
+    "triangles": 12632,
+    "upperMeanZ": -0.08041796193942208,
+    "materials": [
+      "steel",
+      "dark",
+      "bronze",
+      "ceramic"
+    ]
+  },
+  {
+    "id": "luxury_combination_oven",
+    "min": [
+      -0.30000001192092896,
+      5.960464483090178e-9,
+      -0.40099817514419556
+    ],
+    "max": [
+      0.30000001192092896,
+      0.4499999940395355,
+      0.2750000059604645
+    ],
+    "boundsMm": {
+      "width": 600,
+      "depth": 676,
+      "height": 450
+    },
+    "triangles": 27072,
+    "upperMeanZ": -0.2995461871300374,
+    "materials": [
+      "steel",
+      "dark",
+      "glass",
+      "light",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_downdraft_island",
+    "min": [
+      -0.8999999761581421,
+      2.384185793236071e-9,
+      -0.4749999940395355
+    ],
+    "max": [
+      0.8999999761581421,
+      0.9145000000130385,
+      0.4749999940395355
+    ],
+    "boundsMm": {
+      "width": 1800,
+      "depth": 950,
+      "height": 914
+    },
+    "triangles": 21128,
+    "upperMeanZ": -0.08881530923917491,
+    "materials": [
+      "walnut",
+      "oak",
+      "stone",
+      "dark",
+      "steel"
+    ]
+  },
+  {
+    "id": "luxury_oval_bath",
+    "min": [
+      -0.8700000023841858,
+      -1.4305114759416426e-8,
+      -0.40000000117737566
+    ],
+    "max": [
+      0.8749999996125698,
+      0.7666652798652649,
+      0.40000000117737566
+    ],
+    "boundsMm": {
+      "width": 1745,
+      "depth": 800,
+      "height": 767
+    },
+    "triangles": 2412,
+    "upperMeanZ": 0.13743913076697675,
+    "materials": [
+      "stone",
+      "steel",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_fluted_vanity",
+    "min": [
+      -0.8600000143051147,
+      1.1920928966180355e-9,
+      -0.30099999966472385
+    ],
+    "max": [
+      0.8600000143051147,
+      1.045670509338379,
+      0.28999999165534973
+    ],
+    "boundsMm": {
+      "width": 1720,
+      "depth": 591,
+      "height": 1046
+    },
+    "triangles": 13544,
+    "upperMeanZ": 0.10163560960446416,
+    "materials": [
+      "walnut",
+      "oak",
+      "stone",
+      "ceramic",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_walkin_shower",
+    "min": [
+      -0.6000000238418579,
+      6.705522526129215e-10,
+      -0.5
+    ],
+    "max": [
+      0.6000000238418579,
+      2.1599999523162845,
+      0.5
+    ],
+    "boundsMm": {
+      "width": 1200,
+      "depth": 1000,
+      "height": 2160
+    },
+    "triangles": 105508,
+    "upperMeanZ": 0.08362249196395483,
+    "materials": [
+      "stone",
+      "glass",
+      "bronze",
+      "dark",
+      "steel"
+    ]
+  },
+  {
+    "id": "luxury_smart_toilet",
+    "min": [
+      -0.2225,
+      0,
+      -0.365
+    ],
+    "max": [
+      0.234,
+      0.4975,
+      0.32799999833106996
+    ],
+    "boundsMm": {
+      "width": 457,
+      "depth": 693,
+      "height": 498
+    },
+    "triangles": 9196,
+    "upperMeanZ": -0.01789084965768523,
+    "materials": [
+      "ceramic",
+      "dark",
+      "steel"
+    ]
+  },
+  {
+    "id": "luxury_pedestal_bowl",
+    "min": [
+      -0.3199999928474426,
+      0,
+      -0.2949999934062361
+    ],
+    "max": [
+      0.3199999928474426,
+      1.105980634689331,
+      0.2949999934062361
+    ],
+    "boundsMm": {
+      "width": 640,
+      "depth": 590,
+      "height": 1106
+    },
+    "triangles": 2796,
+    "upperMeanZ": 0.1411531608093625,
+    "materials": [
+      "stone",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_end_bench",
+    "min": [
+      -0.7749999761581421,
+      0.022499999105930327,
+      -0.23999999463558197
+    ],
+    "max": [
+      0.7749999761581421,
+      0.5203216078877448,
+      0.23999999463558197
+    ],
+    "boundsMm": {
+      "width": 1550,
+      "depth": 480,
+      "height": 498
+    },
+    "triangles": 20428,
+    "upperMeanZ": 0.00011948529582202821,
+    "materials": [
+      "leather",
+      "seam",
+      "walnut"
+    ]
+  },
+  {
+    "id": "luxury_round_pouf",
+    "min": [
+      -0.3499999940395355,
+      0,
+      -0.3563748598098755
+    ],
+    "max": [
+      0.3499999940395355,
+      0.465,
+      0.3563748598098755
+    ],
+    "boundsMm": {
+      "width": 700,
+      "depth": 713,
+      "height": 465
+    },
+    "triangles": 8304,
+    "upperMeanZ": 0.000204326925226129,
+    "materials": [
+      "leather",
+      "seam"
+    ]
+  },
+  {
+    "id": "luxury_bar_trolley",
+    "min": [
+      -0.4000000059604645,
+      0.0009999985396862004,
+      -0.23000000417232513
+    ],
+    "max": [
+      0.4000000059604645,
+      0.9438068270683289,
+      0.23000000417232513
+    ],
+    "boundsMm": {
+      "width": 800,
+      "depth": 460,
+      "height": 943
+    },
+    "triangles": 14168,
+    "upperMeanZ": 0.004036448856838692,
+    "materials": [
+      "stone",
+      "bronze",
+      "dark"
+    ]
+  },
+  {
+    "id": "luxury_dressing_mirror",
+    "min": [
+      -0.37049856781959534,
+      0.0369025394320488,
+      -0.014599999986588955
+    ],
+    "max": [
+      0.37049856781959534,
+      1.8520257139205933,
+      0.38159334659576416
+    ],
+    "boundsMm": {
+      "width": 741,
+      "depth": 396,
+      "height": 1815
+    },
+    "triangles": 1368,
+    "upperMeanZ": -0.00036308234881108524,
+    "materials": [
+      "bronze",
+      "mirror"
+    ]
+  },
+  {
+    "id": "luxury_coat_tree",
+    "min": [
+      -0.30000001192092896,
+      4.470348362317633e-10,
+      -0.30000001192092896
+    ],
+    "max": [
+      0.30000001192092896,
+      1.7924999999999998,
+      0.30000001192092896
+    ],
+    "boundsMm": {
+      "width": 600,
+      "depth": 600,
+      "height": 1792
+    },
+    "triangles": 13648,
+    "upperMeanZ": -0.028320777973647522,
+    "materials": [
+      "stone",
+      "walnut"
+    ]
+  },
+  {
+    "id": "luxury_arc_lamp",
+    "min": [
+      -0.2207290232181549,
+      4.470348362317633e-10,
+      -0.17000000178813934
+    ],
+    "max": [
+      0.2207290232181549,
+      0.6699999988079071,
+      0.17000000178813934
+    ],
+    "boundsMm": {
+      "width": 441,
+      "depth": 340,
+      "height": 670
+    },
+    "triangles": 18876,
+    "upperMeanZ": 0.00014548787876453862,
+    "materials": [
+      "stone",
+      "bronze",
+      "linen",
+      "seam",
+      "light"
+    ]
+  },
+  {
+    "id": "luxury_linen_corner",
+    "min": [
+      -1.5290000022053718,
+      -1.7881393449270533e-9,
+      -1.5290000022053718
+    ],
+    "max": [
+      1.5240000162124634,
+      0.9764528071880341,
+      1.5240000162124634
+    ],
+    "boundsMm": {
+      "width": 3053,
+      "depth": 3053,
+      "height": 976
+    },
+    "triangles": 59800,
+    "upperMeanZ": 0.6057375770732706,
+    "materials": [
+      "linen",
+      "walnut"
+    ]
+  },
+  {
+    "id": "luxury_leather_corner",
+    "min": [
+      -1.5240000162124634,
+      -1.7881393449270533e-9,
+      -1.5240000162124634
+    ],
+    "max": [
+      1.5240000162124634,
+      0.9764528071880341,
+      1.5240000162124634
+    ],
+    "boundsMm": {
+      "width": 3048,
+      "depth": 3048,
+      "height": 976
+    },
+    "triangles": 66980,
+    "upperMeanZ": 0.6196845956433007,
+    "materials": [
+      "leather",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_low_corner",
+    "min": [
+      -1.5499500210762025,
+      -1.7881393449270533e-9,
+      -1.5499500210762025
+    ],
+    "max": [
+      1.5499500210762025,
+      0.8208984363079072,
+      1.5499500210762025
+    ],
+    "boundsMm": {
+      "width": 3100,
+      "depth": 3100,
+      "height": 821
+    },
+    "triangles": 59480,
+    "upperMeanZ": 0.6252493761818173,
+    "materials": [
+      "linen",
+      "dark"
+    ]
+  },
+  {
+    "id": "luxury_linen_two_seat",
+    "min": [
+      -0.9199999994039536,
+      0,
+      -0.47999998927116394
+    ],
+    "max": [
+      0.9199999994039536,
+      1.000129177238331,
+      0.4975281169324639
+    ],
+    "boundsMm": {
+      "width": 1840,
+      "depth": 978,
+      "height": 1000
+    },
+    "triangles": 24948,
+    "upperMeanZ": 0.35989046970158434,
+    "materials": [
+      "walnut",
+      "linen"
+    ]
+  },
+  {
+    "id": "luxury_club_two_seat",
+    "min": [
+      -0.9199999994039536,
+      0,
+      -0.47999998927116394
+    ],
+    "max": [
+      0.9199999994039536,
+      1.0249999856948853,
+      0.49499999821186064
+    ],
+    "boundsMm": {
+      "width": 1840,
+      "depth": 975,
+      "height": 1025
+    },
+    "triangles": 39256,
+    "upperMeanZ": 0.3073817014904346,
+    "materials": [
+      "leather",
+      "bronze"
+    ]
+  },
+  {
+    "id": "luxury_linen_three_seat",
+    "min": [
+      -1.2499999994039535,
+      0,
+      -0.47999998927116394
+    ],
+    "max": [
+      1.2499999994039535,
+      1.0001923687081256,
+      0.4975281169324639
+    ],
+    "boundsMm": {
+      "width": 2500,
+      "depth": 978,
+      "height": 1000
+    },
+    "triangles": 36044,
+    "upperMeanZ": 0.3647822022291957,
+    "materials": [
+      "walnut",
+      "linen"
+    ]
+  },
+  {
+    "id": "luxury_track_three_seat",
+    "min": [
+      -1.275,
+      0,
+      -0.5049999952316284
+    ],
+    "max": [
+      1.275,
+      1.000201531619513,
+      0.5049999952316284
+    ],
+    "boundsMm": {
+      "width": 2550,
+      "depth": 1010,
+      "height": 1000
+    },
+    "triangles": 39324,
+    "upperMeanZ": 0.36473193707923035,
+    "materials": [
+      "walnut",
+      "linen"
+    ]
+  },
+  {
+    "id": "luxury_ergonomic_office",
+    "min": [
+      -0.3270000011324882,
+      0.004000000566244125,
+      -0.34620552197081816
+    ],
+    "max": [
+      0.3519999994337559,
+      1.3601155059045733,
+      0.3502354025840759
+    ],
+    "boundsMm": {
+      "width": 679,
+      "depth": 696,
+      "height": 1356
+    },
+    "triangles": 26036,
+    "upperMeanZ": 0.23485829536881342,
+    "materials": [
+      "steel",
+      "dark"
+    ]
+  },
+  {
+    "id": "luxury_white_study_desk",
+    "min": [
+      -0.8500000238418579,
+      0.0015000002533197415,
+      -0.39641517400741577
+    ],
+    "max": [
+      0.8500000238418579,
+      0.7820000000949949,
+      0.375
+    ],
+    "boundsMm": {
+      "width": 1700,
+      "depth": 771,
+      "height": 780
+    },
+    "triangles": 6492,
+    "upperMeanZ": 0.021577544709689263,
+    "materials": [
+      "lacquer",
+      "steel",
+      "dark"
+    ]
+  },
+  {
+    "id": "Sofa_01",
+    "min": [
+      -0.7781115770339966,
+      -0.0005869903834536672,
+      -0.3612036406993866
+    ],
+    "max": [
+      0.7933560013771057,
+      0.7959280610084534,
+      0.29681089520454407
+    ],
+    "boundsMm": {
+      "width": 1571,
+      "depth": 658,
+      "height": 797
+    },
+    "triangles": 4101,
+    "upperMeanZ": -0.2751592430377692,
+    "materials": [
+      "Sofa_01"
+    ]
+  },
+  {
+    "id": "GlamVelvetSofa",
+    "min": [
+      -1.1139731407165527,
+      0.000045447788579622284,
+      -0.6277002692222595
+    ],
+    "max": [
+      1.0744699239730835,
+      0.7875869274139404,
+      0.3951283097267151
+    ],
+    "boundsMm": {
+      "width": 2188,
+      "depth": 1023,
+      "height": 788
+    },
+    "triangles": 4196,
+    "upperMeanZ": -0.23902120153672057,
+    "materials": [
+      "GlamVelvetSofa_legs",
+      "GlamVelvetSofa_feet",
+      "GlamVelvetSofa_fabric_champagne",
+      "GlamVelvetSofa_fabric_navy",
+      "GlamVelvetSofa_fabric_gray",
+      "GlamVelvetSofa_fabric_black",
+      "GlamVelvetSofa_fabric_palepink"
+    ]
+  },
+  {
+    "id": "refined_oak_platform_bed",
+    "min": [
+      -1.2140984535217285,
+      -8.940696655246327e-10,
+      -1.1841331720352173
+    ],
+    "max": [
+      1.2140984535217285,
+      0.7014627385139466,
+      1.1841331720352173
+    ],
+    "boundsMm": {
+      "width": 2428,
+      "depth": 2368,
+      "height": 701
+    },
+    "triangles": 15879,
+    "upperMeanZ": 0.8982184814011925,
+    "materials": [
+      "dark",
+      "oak",
+      "walnut",
+      "linen",
+      "heritage_linen"
+    ]
+  },
+  {
+    "id": "refined_upholstered_divan_bed",
+    "min": [
+      -1.1184998750686646,
+      -1.7881393449270533e-9,
+      -1.149999976158142
+    ],
+    "max": [
+      1.1184998750686646,
+      0.7014627385139466,
+      1.149999976158142
+    ],
+    "boundsMm": {
+      "width": 2237,
+      "depth": 2300,
+      "height": 701
+    },
+    "triangles": 33159,
+    "upperMeanZ": 0.8982184814011925,
+    "materials": [
+      "linen",
+      "bronze",
+      "heritage_linen",
+      "fabric"
+    ]
+  },
+  {
+    "id": "refined_low_walnut_bed",
+    "min": [
+      -1.0845444053411484,
+      -0.0008164865215009309,
+      -1.129999999821186
+    ],
+    "max": [
+      1.0813958257436753,
+      0.8554999998509885,
+      1.187499998807907
+    ],
+    "boundsMm": {
+      "width": 2166,
+      "depth": 2317,
+      "height": 856
+    },
+    "triangles": 22363,
+    "upperMeanZ": 1.1417838288156674,
+    "materials": [
+      "walnut",
+      "bronze",
+      "linen",
+      "heritage_linen",
+      "fabric",
+      "seam"
+    ]
+  },
+  {
+    "id": "refined_low_channel_bed",
+    "min": [
+      -1.1569534374968817,
+      8.940696724635266e-10,
+      -1.1699999570846558
+    ],
+    "max": [
+      1.1569534374968817,
+      0.9620001912117004,
+      1.2900000005960464
+    ],
+    "boundsMm": {
+      "width": 2314,
+      "depth": 2460,
+      "height": 962
+    },
+    "triangles": 37343,
+    "upperMeanZ": 1.1949862771903075,
+    "materials": [
+      "linen",
+      "dark",
+      "seam",
+      "heritage_linen"
+    ]
+  },
+  {
+    "id": "atelier_ivory_corner",
+    "min": [
+      -0.04500000178813934,
+      0.01899999946355751,
+      -0.045000001788139427
+    ],
+    "max": [
+      3.125999927520752,
+      0.9748843771960062,
+      3.125999927520752
+    ],
+    "boundsMm": {
+      "width": 3171,
+      "depth": 3171,
+      "height": 956
+    },
+    "triangles": 66448,
+    "upperMeanZ": 2.059225604547711,
+    "materials": [
+      "ivory_woven_linen",
+      "matching_warm_white_pillows"
+    ]
+  },
+  {
+    "id": "atelier_grey_corner",
+    "min": [
+      -0.008999999612569809,
+      -2.682209010451686e-9,
+      -0.008999999612569809
+    ],
+    "max": [
+      3.069000005722046,
+      0.9710780998947255,
+      3.069000005722046
+    ],
+    "boundsMm": {
+      "width": 3078,
+      "depth": 3078,
+      "height": 971
+    },
+    "triangles": 66568,
+    "upperMeanZ": 2.013320734525501,
+    "materials": [
+      "mayfair_grey_weave",
+      "matching_warm_white_pillows",
+      "black_stained_timber"
+    ]
+  },
+  {
+    "id": "atelier_grey_two_seat",
+    "min": [
+      -5.245208734017126e-8,
+      -2.682209010451686e-9,
+      -0.009062886238098145
+    ],
+    "max": [
+      2.1400000524520877,
+      0.9709175165238002,
+      1.0599999713897705
+    ],
+    "boundsMm": {
+      "width": 2140,
+      "depth": 1069,
+      "height": 971
+    },
+    "triangles": 37208,
+    "upperMeanZ": 0.6617083168893771,
+    "materials": [
+      "mayfair_grey_weave",
+      "matching_warm_white_pillows",
+      "black_stained_timber"
+    ]
+  },
+  {
+    "id": "atelier_grey_three_seat",
+    "min": [
+      3.33786012163273e-8,
+      -2.682209010451686e-9,
+      -0.009062886238098145
+    ],
+    "max": [
+      3.069999966621399,
+      0.9709175165238002,
+      1.0599999713897705
+    ],
+    "boundsMm": {
+      "width": 3070,
+      "depth": 1069,
+      "height": 971
+    },
+    "triangles": 49128,
+    "upperMeanZ": 0.6843552994786913,
+    "materials": [
+      "mayfair_grey_weave",
+      "matching_warm_white_pillows",
+      "black_stained_timber"
+    ]
+  },
+  {
+    "id": "atelier_brown_corner",
+    "min": [
+      -0.008999999612569809,
+      -2.682209010451686e-9,
+      -0.008999999612569809
+    ],
+    "max": [
+      3.069000005722046,
+      0.9710780998947255,
+      3.069000005722046
+    ],
+    "boundsMm": {
+      "width": 3078,
+      "depth": 3078,
+      "height": 971
+    },
+    "triangles": 66568,
+    "upperMeanZ": 2.013320734525501,
+    "materials": [
+      "mayfair_dark_beige_weave",
+      "matching_warm_white_pillows",
+      "black_stained_timber"
+    ]
+  },
+  {
+    "id": "atelier_navy_corner",
+    "min": [
+      -0.008999999612569809,
+      -2.682209010451686e-9,
+      -0.008999999612569809
+    ],
+    "max": [
+      3.069000005722046,
+      0.9710780998947255,
+      3.069000005722046
+    ],
+    "boundsMm": {
+      "width": 3078,
+      "depth": 3078,
+      "height": 971
+    },
+    "triangles": 66568,
+    "upperMeanZ": 2.013320734525501,
+    "materials": [
+      "mayfair_midnight_weave",
+      "matching_warm_white_pillows",
+      "black_stained_timber"
+    ]
+  },
+  {
+    "id": "premium_grey_marble_dining",
+    "min": [
+      -1.100000023841858,
+      5.960464413701239e-11,
+      -0.5249999761581421
+    ],
+    "max": [
+      1.100000023841858,
+      0.7599999904632568,
+      0.5249999761581421
+    ],
+    "boundsMm": {
+      "width": 2200,
+      "depth": 1050,
+      "height": 760
+    },
+    "triangles": 15864,
+    "upperMeanZ": 0.0000011865920110052689,
+    "materials": [
+      "grey_veined_marble",
+      "gunmetal_shadow_reveal"
+    ]
+  },
+  {
+    "id": "premium_cream_marble_dining",
+    "min": [
+      -1.2000000476837158,
+      -1.862645142292063e-10,
+      -0.550000011920929
+    ],
+    "max": [
+      1.2000000476837158,
+      0.7599999904632568,
+      0.550000011920929
+    ],
+    "boundsMm": {
+      "width": 2400,
+      "depth": 1100,
+      "height": 760
+    },
+    "triangles": 15096,
+    "upperMeanZ": 0.0000016648924075620532,
+    "materials": [
+      "cream_veined_marble",
+      "satin_walnut",
+      "brushed_bronze"
+    ]
+  },
+  {
+    "id": "premium_clear_glass_dining",
+    "min": [
+      -1.100000023841858,
+      -1.899898051382909e-10,
+      -0.5
+    ],
+    "max": [
+      1.100000023841858,
+      0.7599999904632568,
+      0.5
+    ],
+    "boundsMm": {
+      "width": 2200,
+      "depth": 1000,
+      "height": 760
+    },
+    "triangles": 17268,
+    "upperMeanZ": 0.00008753600481717201,
+    "materials": [
+      "clear_polished_glass",
+      "satin_stainless_steel",
+      "mounting_pad",
+      "gunmetal_shadow_reveal"
+    ]
+  },
+  {
+    "id": "premium_walnut_bedside",
+    "min": [
+      -0.28999999165534973,
+      -9.499490256914545e-11,
+      -0.23700000021606685
+    ],
+    "max": [
+      0.28999999165534973,
+      0.5799999833106995,
+      0.2199999988079071
+    ],
+    "boundsMm": {
+      "width": 580,
+      "depth": 457,
+      "height": 580
+    },
+    "triangles": 20088,
+    "upperMeanZ": -0.13182468423447868,
+    "materials": [
+      "cream_veined_marble",
+      "satin_walnut",
+      "drawer_shadow_gap",
+      "brushed_bronze",
+      "mounting_pad",
+      "gunmetal_shadow_reveal"
+    ]
+  },
+  {
+    "id": "premium_stone_bedside",
+    "min": [
+      -0.26000267267227173,
+      2.2351741811588166e-10,
+      -0.26000267267227173
+    ],
+    "max": [
+      0.26000267267227173,
+      0.550000011920929,
+      0.26000267267227173
+    ],
+    "boundsMm": {
+      "width": 520,
+      "depth": 520,
+      "height": 550
+    },
+    "triangles": 7864,
+    "upperMeanZ": 1.851075920786759e-12,
+    "materials": [
+      "grey_veined_marble",
+      "gunmetal_shadow_reveal"
+    ]
+  },
+  {
+    "id": "premium_espresso_recliner",
+    "min": [
+      -0.5001176385887635,
+      -2.5910810302898213e-9,
+      -0.9239769724613723
+    ],
+    "max": [
+      0.5098823614112364,
+      1.0799999974089187,
+      0.49602302753862737
+    ],
+    "boundsMm": {
+      "width": 1010,
+      "depth": 1420,
+      "height": 1080
+    },
+    "triangles": 30964,
+    "upperMeanZ": 0.35798537813653847,
+    "materials": [
+      "espresso_grained_leather",
+      "blackened_steel_mechanism",
+      "rubber_floor_glides",
+      "tonal_leather_welt",
+      "brushed_nickel_controls"
+    ]
+  }
+]

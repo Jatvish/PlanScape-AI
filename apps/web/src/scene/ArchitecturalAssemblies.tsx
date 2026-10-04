@@ -1,9 +1,11 @@
 import type { ArchitecturalAssemblyBox } from '../geometry/architecturalAssemblies';
 import type { SafetyVisualBox } from '../geometry/exteriorSafety';
 import { DoubleSide } from 'three';
+import { DoorLeafModel } from '../interiors/DoorLeafModel';
+import { getDoorDesign, type DoorDesignId } from '../interiors/doorDesignTypes';
 
 interface ArchitecturalAssembliesProps {
-  readonly doorColours?: ReadonlyMap<string, string>;
+  readonly doorDesigns?: ReadonlyMap<string, DoorDesignId>;
   readonly openingBoxes: readonly ArchitecturalAssemblyBox[];
   readonly safetyBoxes: readonly SafetyVisualBox[];
   readonly shadowsEnabled: boolean;
@@ -13,22 +15,25 @@ type RenderableBox = ArchitecturalAssemblyBox | SafetyVisualBox;
 
 function AssemblyBox({
   box,
-  doorColour,
+  designId,
   shadowsEnabled,
 }: {
   readonly box: RenderableBox;
-  readonly doorColour?: string;
+  readonly designId?: DoorDesignId;
   readonly shadowsEnabled: boolean;
 }) {
   const materialKind = 'materialKind' in box ? box.materialKind : 'safety';
+  if ('assemblyKind' in box && box.assemblyKind === 'doorLeaf') return <group position={box.position} rotation={[0, box.rotationY, 0]} name={box.id}>
+    <DoorLeafModel dimensions={box.dimensions} designId={designId} mainDoor={materialKind === 'mainDoor'} shadowsEnabled={shadowsEnabled} />
+  </group>;
   const transparent = materialKind === 'glass';
   const color =
     materialKind === 'glass'
       ? '#9ed7e5'
       : materialKind === 'door'
-      ? doorColour ?? '#9b6842'
+      ? designId ? getDoorDesign(designId).color : '#9b6842'
         : materialKind === 'mainDoor'
-          ? '#5b3021'
+          ? designId ? getDoorDesign(designId).color : '#5b3021'
           : materialKind === 'grille'
             ? '#65727a'
             : '#283238';
@@ -56,7 +61,7 @@ function AssemblyBox({
 }
 
 export function ArchitecturalAssemblies({
-  doorColours = new Map(),
+  doorDesigns = new Map(),
   openingBoxes,
   safetyBoxes,
   shadowsEnabled,
@@ -64,7 +69,7 @@ export function ArchitecturalAssemblies({
   return (
     <group name="architectural-assemblies">
       {openingBoxes.map((box) => (
-        <AssemblyBox box={box} doorColour={doorColours.get(box.sourceOpeningId)} key={box.id} shadowsEnabled={shadowsEnabled} />
+        <AssemblyBox box={box} designId={doorDesigns.get(box.sourceOpeningId)} key={box.id} shadowsEnabled={shadowsEnabled} />
       ))}
       {safetyBoxes.map((box) => (
         <AssemblyBox box={box} key={box.id} shadowsEnabled={shadowsEnabled} />

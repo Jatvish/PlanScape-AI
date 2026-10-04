@@ -1,19 +1,18 @@
 import type { ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import {
-  CanvasTexture,
   DoubleSide,
-  LinearFilter,
   Plane,
-  RepeatWrapping,
   Vector3,
 } from 'three';
 
 import type { Wall } from '../domain/floorPlan';
+import { WallSurfaceMaterial } from './WallSurfaceMaterial';
 import { mmToWorld } from '../geometry/scale';
 import type { WallSolid } from '../geometry/wallSegmentation';
 import {
   createWallFinishPanels,
+  createWallFinishSurfaceGeometry,
   getWallLengthMm,
   getWallSolidSurfaceTransform,
   getWallSurfaceTransform,
@@ -23,7 +22,6 @@ import {
   getWallFinishDesign,
   type WallDivider,
   type WallDividerOrientation,
-  type WallFinishId,
   type WallFinishState,
   type WallFinishSurfaceBounds,
   type WallFinishTool,
@@ -40,6 +38,7 @@ interface WallCoordinateEvent {
 }
 
 interface WallFinishLayerProps {
+  readonly shadows?: boolean;
   readonly editing: boolean;
   readonly onArea: (
     event: WallCoordinateEvent,
@@ -78,115 +77,20 @@ function stopInteraction(event: ThreeEvent<PointerEvent>): void {
   event.nativeEvent.stopImmediatePropagation();
 }
 
-function createFinishTexture(finishId: WallFinishId): CanvasTexture {
-  const finish = getWallFinishDesign(finishId);
-  const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 128;
-  const context = canvas.getContext('2d');
-  if (!context) throw new Error('A 2D canvas is required for wall finishes.');
-  context.fillStyle = finish.primary;
-  context.fillRect(0, 0, 128, 128);
-  context.strokeStyle = finish.secondary;
-  context.fillStyle = finish.secondary;
-  context.lineWidth = 3;
-
-  if (finish.pattern === 'linen') {
-    context.globalAlpha = 0.38;
-    for (let line = 4; line < 128; line += 8) {
-      context.beginPath(); context.moveTo(line, 0); context.lineTo(line, 128); context.stroke();
-      context.beginPath(); context.moveTo(0, line); context.lineTo(128, line); context.stroke();
-    }
-  } else if (finish.pattern === 'geometric') {
-    context.lineWidth = 7;
-    for (let offset = -128; offset < 256; offset += 48) {
-      context.beginPath(); context.moveTo(offset, 128); context.lineTo(offset + 128, 0); context.stroke();
-    }
-  } else if (finish.pattern === 'botanical') {
-    context.globalAlpha = 0.58;
-    context.lineWidth = 4;
-    for (const origin of [18, 70, 122]) {
-      context.beginPath();
-      context.moveTo(origin, 138);
-      context.bezierCurveTo(origin - 20, 96, origin + 24, 58, origin - 4, -10);
-      context.stroke();
-      for (let y = 24; y < 118; y += 28) {
-        context.beginPath();
-        context.ellipse(origin + (y % 56 === 0 ? -10 : 10), y, 10, 5, y * 0.04, 0, Math.PI * 2);
-        context.fill();
-      }
-    }
-  } else if (finish.pattern === 'metal') {
-    const gradient = context.createLinearGradient(0, 0, 128, 0);
-    gradient.addColorStop(0, finish.primary);
-    gradient.addColorStop(0.32, finish.secondary);
-    gradient.addColorStop(0.5, finish.primary);
-    gradient.addColorStop(0.72, finish.secondary);
-    gradient.addColorStop(1, finish.primary);
-    context.globalAlpha = 0.88;
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 128, 128);
-  } else if (finish.pattern === 'quilted') {
-    context.globalAlpha = 0.48;
-    context.lineWidth = 3;
-    for (let offset = -128; offset < 256; offset += 32) {
-      context.beginPath(); context.moveTo(offset, 0); context.lineTo(offset + 128, 128); context.stroke();
-      context.beginPath(); context.moveTo(offset, 128); context.lineTo(offset + 128, 0); context.stroke();
-    }
-    for (let y = 16; y < 128; y += 32) {
-      for (let x = 16; x < 128; x += 32) {
-        context.beginPath(); context.arc(x, y, 2.5, 0, Math.PI * 2); context.fill();
-      }
-    }
-  } else if (finish.pattern === 'wood' || finish.pattern === 'fluted') {
-    const width = finish.pattern === 'fluted' ? 12 : 24;
-    for (let x = 0; x < 128; x += width) {
-      context.globalAlpha = x % (width * 2) === 0 ? 0.55 : 0.3;
-      context.fillRect(x, 0, Math.max(3, width / 4), 128);
-    }
-  } else if (finish.pattern === 'stone' || finish.pattern === 'marble' || finish.pattern === 'plaster') {
-    context.globalAlpha = finish.pattern === 'marble' ? 0.52 : 0.22;
-    for (let line = 0; line < 6; line += 1) {
-      context.beginPath();
-      context.moveTo(-20, 18 + line * 24);
-      context.bezierCurveTo(28, line * 17, 74, 52 + line * 11, 148, 20 + line * 18);
-      context.stroke();
-    }
-  }
-  context.globalAlpha = 1;
-  const texture = new CanvasTexture(canvas);
-  texture.wrapS = RepeatWrapping;
-  texture.wrapT = RepeatWrapping;
-  texture.minFilter = LinearFilter;
-  return texture;
-}
-
-function FinishPanel({ panel }: { readonly panel: ReturnType<typeof createWallFinishPanels>[number] }) {
+function FinishPanel({ panel, shadows }: { readonly panel: ReturnType<typeof createWallFinishPanels>[number]; readonly shadows: boolean }) {
   const finish = getWallFinishDesign(panel.finishId);
-  const texture = useMemo(() => {
-    const created = createFinishTexture(panel.finishId);
-    created.repeat.set(Math.max(1, panel.dimensions[0] / 0.7), Math.max(1, panel.dimensions[1] / 0.7));
-    return created;
-  }, [panel.dimensions, panel.finishId]);
-  useEffect(() => () => texture.dispose(), [texture]);
+  const geometry = useMemo(() => createWallFinishSurfaceGeometry(panel.dimensions[0], panel.dimensions[1], panel.side),
+    [panel.dimensions, panel.side]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
   return (
-    <group
-      name={panel.id}
-      position={panel.position}
-      rotation={[0, panel.rotationY, 0]}
-    >
-      <mesh raycast={() => null}>
-        <boxGeometry args={panel.dimensions} />
-        <meshStandardMaterial map={texture} roughness={0.74} />
+    <group name={panel.id} position={panel.position} rotation={[0, panel.rotationY, 0]}>
+      <mesh geometry={geometry} position={[0, 0, panel.side === 'left' ? 0.002 : -0.002]} raycast={() => null} receiveShadow={shadows}>
+        <WallSurfaceMaterial finishId={panel.finishId} width={panel.dimensions[0]} height={panel.dimensions[1]}
+          uStartMm={panel.uStartMm} vStartMm={panel.vStartMm} />
       </mesh>
       {finish.relief && (
-        <WallRelief
-          finish={finish}
-          height={panel.dimensions[1]}
-          outward={panel.side === 'left' ? 1 : -1}
-          surfaceDepth={panel.dimensions[2]}
-          width={panel.dimensions[0]}
-        />
+        <WallRelief finish={finish} height={panel.dimensions[1]} outward={panel.side === 'left' ? 1 : -1}
+          surfaceDepth={panel.dimensions[2]} width={panel.dimensions[0]} shadows={shadows} />
       )}
     </group>
   );
@@ -198,16 +102,19 @@ function WallRelief({
   outward,
   surfaceDepth,
   width,
+  shadows,
 }: {
   readonly finish: ReturnType<typeof getWallFinishDesign>;
   readonly height: number;
   readonly outward: 1 | -1;
   readonly surfaceDepth: number;
   readonly width: number;
+  readonly shadows: boolean;
 }) {
   const depth = 0.018;
   const z = outward * (surfaceDepth / 2 + depth / 2 + 0.001);
-  const material = (colour: string) => <meshStandardMaterial color={colour} roughness={0.68} />;
+  const material = (localWidth = 0.045, localHeight = height) => <WallSurfaceMaterial
+    finishId={finish.id} width={localWidth} height={localHeight} uStartMm={0} vStartMm={0} />;
 
   if (finish.relief === 'ribbed' || finish.relief === 'planked' || finish.relief === 'scalloped') {
     const targetSpacing = finish.relief === 'ribbed' ? 0.11 : finish.relief === 'scalloped' ? 0.18 : 0.28;
@@ -221,16 +128,16 @@ function WallRelief({
           const localDepth = finish.relief === 'planked' ? depth * (0.65 + (index % 3) * 0.22) : depth;
           if (finish.relief === 'scalloped') {
             return (
-              <mesh key={index} position={[x, 0, z]} raycast={() => null} scale={[spacing * 0.82, height, localDepth * 1.8]}>
+              <mesh key={index} position={[x, 0, z]} raycast={() => null} scale={[spacing * 0.82, height, localDepth * 1.8]} castShadow={shadows} receiveShadow={shadows}>
                 <cylinderGeometry args={[0.5, 0.5, 1, 18]} />
-                {material(index % 2 === 0 ? finish.secondary : finish.primary)}
+                {material(spacing * 0.82, height)}
               </mesh>
             );
           }
           return (
-            <mesh key={index} position={[x, 0, outward * (surfaceDepth / 2 + localDepth / 2 + 0.001)]} raycast={() => null}>
+            <mesh key={index} position={[x, 0, outward * (surfaceDepth / 2 + localDepth / 2 + 0.001)]} raycast={() => null} castShadow={shadows} receiveShadow={shadows}>
               <boxGeometry args={[spacing * variation, height * 0.96, localDepth]} />
-              {material(index % 2 === 0 ? finish.secondary : finish.primary)}
+              {material(spacing * variation, height * 0.96)}
             </mesh>
           );
         })}
@@ -246,13 +153,13 @@ function WallRelief({
         {Array.from({ length: columns + 1 }, (_, index) => (
           <mesh key={`v:${index}`} position={[-width / 2 + width * index / columns, 0, z]} raycast={() => null}>
             <boxGeometry args={[0.045, height, depth]} />
-            {material(finish.secondary)}
+            {material()}
           </mesh>
         ))}
         {Array.from({ length: rows + 1 }, (_, index) => (
           <mesh key={`h:${index}`} position={[0, -height / 2 + height * index / rows, z]} raycast={() => null}>
             <boxGeometry args={[width, 0.045, depth]} />
-            {material(finish.secondary)}
+            {material(width, 0.045)}
           </mesh>
         ))}
       </group>
@@ -275,7 +182,7 @@ function WallRelief({
             rotation={[0, 0, (column + row) % 2 === 0 ? 0.62 : -0.62]}
           >
             <boxGeometry args={[stripLength, 0.035, depth]} />
-            {material((column + row) % 2 === 0 ? finish.secondary : finish.primary)}
+            {material(stripLength, 0.035)}
           </mesh>
         )))}
       </group>
@@ -290,13 +197,13 @@ function WallRelief({
         {Array.from({ length: verticalCount }, (_, index) => (
           <mesh key={`v:${index}`} position={[-width / 2 + width * (index + 0.5) / verticalCount, 0, z]} raycast={() => null}>
             <boxGeometry args={[0.035, height * 0.98, depth]} />
-            {material(index % 2 === 0 ? finish.secondary : finish.primary)}
+            {material(0.035, height * 0.98)}
           </mesh>
         ))}
         {Array.from({ length: horizontalCount }, (_, index) => (
           <mesh key={`h:${index}`} position={[0, -height / 2 + height * (index + 0.5) / horizontalCount, z + outward * 0.008]} raycast={() => null}>
             <boxGeometry args={[width * 0.98, 0.035, depth]} />
-            {material(index % 2 === 0 ? finish.primary : finish.secondary)}
+            {material(width * 0.98, 0.035)}
           </mesh>
         ))}
       </group>
@@ -314,12 +221,12 @@ function WallRelief({
           <group key={index}>
             <mesh position={[x, height * 0.12, z]} raycast={() => null}>
               <torusGeometry args={[radius, 0.025, 8, 24, Math.PI]} />
-              {material(finish.secondary)}
+              {material(radius * Math.PI, 0.05)}
             </mesh>
             {([-radius, radius] as const).map((offset) => (
               <mesh key={offset} position={[x + offset, -height * 0.18, z]} raycast={() => null}>
                 <boxGeometry args={[0.045, height * 0.6, depth]} />
-                {material(finish.secondary)}
+                {material(0.045, height * 0.6)}
               </mesh>
             ))}
           </group>
@@ -402,6 +309,7 @@ function DividerGuide({
 }
 
 export function WallFinishLayer({
+  shadows = false,
   editing,
   onArea,
   onDividerAdd,
@@ -438,7 +346,7 @@ export function WallFinishLayer({
 
   return (
     <group name="wall-finish-layer">
-      {panels.map((panel) => <FinishPanel key={panel.id} panel={panel} />)}
+      {panels.map((panel) => <FinishPanel key={panel.id} panel={panel} shadows={shadows} />)}
 
       {editing && state.dividers.map((divider) => {
         const wall = wallsById.get(divider.wallId);

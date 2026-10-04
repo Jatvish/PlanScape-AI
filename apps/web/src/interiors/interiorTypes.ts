@@ -1,6 +1,8 @@
 import type { Point2D } from '../domain/floorPlan';
+import { DETAILED_ASSETS } from './detailedAssets';
 
 export const FURNITURE_KINDS = [
+  ...DETAILED_ASSETS.map(asset => asset.kind),
   'single_bed',
   'double_bed',
   'platform_bed',
@@ -263,6 +265,11 @@ export interface FurnitureCatalogEntry {
 }
 
 export const FURNITURE_CATALOG: readonly FurnitureCatalogEntry[] = [
+  ...DETAILED_ASSETS.map(asset => ({
+    category: asset.category, family: asset.family, kind: asset.kind,
+    label: asset.label, finishMode: 'fixed' as const,
+    defaultBounds: { width: asset.width, depth: asset.depth, height: asset.height },
+  })),
   {
     category: 'furniture',
     family: 'Beds',
@@ -465,6 +472,17 @@ function requirePositive(value: unknown, field: string): number {
   }
   return parsed;
 }
+
+/** Only the recently authored realism-collection sofas were rejected. The
+ * original sofa library, approved sourced sofas and their saved IDs stay. */
+const RETIRED_SOFA_KINDS: readonly string[] = [
+  'luxury_cloud_sofa', 'luxury_equal_sectional', 'luxury_crescent_sofa',
+  'luxury_tuxedo_sofa', 'luxury_chaise_sofa', 'luxury_linen_corner',
+  'luxury_leather_corner', 'luxury_low_corner', 'luxury_linen_two_seat',
+  'luxury_club_two_seat', 'luxury_linen_three_seat', 'luxury_track_three_seat',
+];
+export const AVAILABLE_FURNITURE_CATALOG = FURNITURE_CATALOG.filter(entry =>
+  !RETIRED_SOFA_KINDS.includes(entry.kind));
 
 export function getFurnitureCatalogEntry(
   kind: FurnitureKind,

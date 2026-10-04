@@ -9,6 +9,8 @@ import { createRoomShape } from '../geometry/roomGeometry';
 import { mmToWorld, worldToMm } from '../geometry/scale';
 import { getFurnitureCatalogEntry, getInteriorDesign, type FurnitureItem, type FurnitureKind, type InteriorDesignId } from './interiorTypes';
 import { isRoomFocusedPlacementAllowed } from './roomFocus';
+import { getDetailedAsset } from './detailedAssets';
+import { DetailedFurnitureModel } from './DetailedFurnitureModel';
 
 interface FurnitureLayerProps {
   readonly editable: boolean;
@@ -188,6 +190,8 @@ export function FurnitureShape({ kind, shadowsEnabled, designId = 'walnut-ribbed
     });
   }, [design, kind]);
   const shape = (() => {
+  const asset = getDetailedAsset(kind);
+  if (asset) return <DetailedFurnitureModel asset={asset} shadowsEnabled={shadowsEnabled} />;
   switch (kind) {
     case 'single_bed':
       return <Bed double={false} shadowsEnabled={shadowsEnabled} />;

@@ -23,11 +23,11 @@ describe('decorative interior layers', () => {
     expect(state.assignments).toEqual([{ doorId: 'door-1', designId: 'charcoal-modern' }]);
   });
 
-  it('offers four distinct premium designs for every ceiling family', () => {
-    expect(new Set(CEILING_FEATURES.map((feature) => feature.id)).size).toBe(12);
-    expect(CEILING_FEATURES.filter((feature) => feature.family === 'false_ceiling')).toHaveLength(4);
+  it('preserves legacy ceilings and offers four additional detailed false ceilings', () => {
+    expect(new Set(CEILING_FEATURES.map((feature) => feature.id)).size).toBe(20);
+    expect(CEILING_FEATURES.filter((feature) => feature.family === 'false_ceiling')).toHaveLength(8);
     expect(CEILING_FEATURES.filter((feature) => feature.family === 'fan')).toHaveLength(4);
-    expect(CEILING_FEATURES.filter((feature) => feature.family === 'chandelier')).toHaveLength(4);
+    expect(CEILING_FEATURES.filter((feature) => feature.family === 'chandelier')).toHaveLength(8);
     expect(CEILING_FEATURES.every((feature) => feature.description.length > 20)).toBe(true);
   });
 

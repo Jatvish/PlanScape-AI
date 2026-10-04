@@ -116,6 +116,9 @@ Phase 4A reports category-specific recall, false-positive candidates, exact/rota
 Phase 4B has a separate evaluation-only five-room Golden reconstruction benchmark. It reports ordered/rotated dimensions, median/max translation-aligned centroid error, median edge error, relative ordering, adjacency recall/false positives, canonical/shared wall defects, opening identity/parent topology, reachability, unresolved counts, and blocking counts. It intentionally has no aggregate score, and benchmark coordinates may never enter reconstruction input.
 
 ## Manual Demo Checklist
+
+- reopen the supplied Golden project at 12 ft and check the Drawing / Foyer wall-end and ceiling seams; bounded seals must preserve door/window/vent/pass-through clearance, rendering/collider parity and unchanged canonical dimensions
+- exercise gaps above 40 mm, diagonal joints, low walls and partially supported ceiling edges; unsupported repairs must not be applied automatically
 - app loads fixture without console errors
 - debug scale is visibly consistent with dimensions
 - walls join plausibly

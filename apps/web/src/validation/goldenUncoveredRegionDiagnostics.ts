@@ -344,7 +344,9 @@ export function createGoldenUncoveredRegionAudit(
 
   const layout = segmentFloorPlanWalls(floorPlan);
   const floorLevelWallSolids = layout.solids.filter(
-    (solid): solid is WallSolid => solid.kind !== 'header',
+    // This audit measures canonical source/slab omissions. A derived vertical
+    // junction seal is not new floor evidence and must not hide a missing slab.
+    (solid): solid is WallSolid => solid.kind !== 'header' && solid.kind !== 'junction',
   );
   const thresholds = createDoorThresholdTransforms(layout.doorways).filter(
     (threshold) =>

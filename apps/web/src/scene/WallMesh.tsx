@@ -1,4 +1,5 @@
 import type { WallSolid } from '../geometry/wallSegmentation';
+import { WallSurfaceMaterial } from '../interiors/WallSurfaceMaterial';
 
 interface WallMeshProps {
   readonly shadowsEnabled: boolean;
@@ -15,7 +16,8 @@ export function WallMesh({ shadowsEnabled, solid }: WallMeshProps) {
       rotation={[0, solid.rotationY, 0]}
     >
       <boxGeometry args={solid.dimensions} />
-      <meshStandardMaterial color="#d7d2c7" roughness={0.82} />
+      <WallSurfaceMaterial finishId="warm_ivory_paint" width={solid.dimensions[0]} height={solid.dimensions[1]}
+        uStartMm={0} vStartMm={0} />
     </mesh>
   );
 }

@@ -54,6 +54,11 @@ button {
 }
 
 .hud-card {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  scrollbar-color: #54745f #1b2a22;
+  scrollbar-width: thin;
+  box-sizing: border-box;
   position: absolute;
   z-index: 5;
   top: 24px;
@@ -624,9 +629,9 @@ h1 {
   right: 14px;
   left: 14px;
   display: grid;
-  grid-template-columns: minmax(210px, 0.7fr) minmax(360px, 1.3fr);
+  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 2fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   padding: 14px;
   border: 1px solid #466158;
   border-radius: 16px;
@@ -739,12 +744,24 @@ h1 {
 
 .interior-category-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .interior-category-tabs button {
-  min-height: 44px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.interiors-panel__toolbar h2 { font-size: 20px; }
+.interiors-panel__close { font-size: 12px; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .interiors-panel__toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .interiors-panel__toolbar > header { display: none; }
 }
 
 .interior-category-tabs button[aria-pressed="true"],
@@ -1043,6 +1060,28 @@ h1 {
   height: 12px;
   margin: -12px -14px 3px;
   color: initial;
+}
+
+.asset-load-notice {
+  display: grid;
+  gap: 0.5rem;
+  width: 180px;
+  padding: 0.7rem;
+  border: 1px solid #87ad9a;
+  border-radius: 8px;
+  background: #17201e;
+  color: #edf3ef;
+  font-size: 12px;
+  text-align: center;
+}
+
+.asset-load-notice button {
+  background: #365548;
+  color: #edf3ef;
+  border: 1px solid #87ad9a;
+  border-radius: 5px;
+  padding: 6px;
+  cursor: pointer;
 }
 
 .fixed-finish-card-banner {
@@ -3084,8 +3123,11 @@ h1 {
   }
 
   .interior-category-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    overflow-x: auto;
   }
+
+  .interior-category-tabs button { flex: 0 0 auto; }
 
   .interiors-panel__drawer,
   .interiors-panel__catalog {
@@ -3206,4 +3248,100 @@ h1 {
   .evidence-stat-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+/* Flooring owns its room-local surface controls, independently of wall painting. */
+.flooring-studio { display:grid; gap:18px; }
+.flooring-target,.flooring-categories,.flooring-presets,.flooring-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+.flooring-target { justify-content:space-between; }
+.flooring-target label { min-width:240px; }
+.flooring-studio label { display:grid; gap:7px; font-size:13px; color:#cddbd5; }
+.flooring-studio input,.flooring-studio select { width:100%; min-width:0; padding:10px; border:1px solid #587064; border-radius:8px; background:#1d2b25; color:#f3f5f2; box-sizing:border-box; }
+.flooring-studio input[type=color] { height:40px; padding:4px; }
+.flooring-studio button[aria-pressed=true] { border-color:#ccb979; background:#49412a; }
+.flooring-workbench { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr); gap:22px; align-items:start; }
+.flooring-preview { height:420px; border-radius:14px; overflow:hidden; border:1px solid #455d51; }
+.flooring-controls { display:grid; gap:14px; background:#19251f; border:1px solid #455d51; padding:18px; border-radius:14px; }
+.flooring-controls h4,.flooring-visual p { margin:0; }
+.flooring-controls small,.flooring-visual small { color:#acbcb2; line-height:1.5; }
+.flooring-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.flooring-current { display:grid; gap:6px; padding-bottom:12px; border-bottom:1px solid #3f5348; }
+.flooring-error { color:#ffc0ab; margin:0; }
+.flooring-material-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+.flooring-material-grid button { display:grid; gap:9px; text-align:left; padding:10px; min-width:0; }
+.flooring-material-grid small { color:#b8c8be; }
+.flooring-swatch { display:block; width:100%; height:100px; background-size:cover; border-radius:7px; }
+.interiors-panel.flooring-mode { position:fixed; z-index:6; left:24px; display:flex; flex-direction:column; gap:12px; padding:14px; background:#14211d; }
+.flooring-mode .interiors-panel__toolbar { position:static; flex-shrink:0; }
+.flooring-mode .interiors-panel__catalog { position:static; flex:1; min-height:0; }
+.flooring-mode .interior-category-tabs { flex-wrap:wrap; }
+.interiors-panel.flooring-mode--compact { left:auto; width:min(410px,calc(100vw - 32px)); }
+.door-studio { display:grid; gap:16px; min-width:0; }
+.door-studio-target { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(150px,1fr) auto; gap:12px; align-items:end; }
+.door-studio-target label { display:grid; gap:6px; min-width:0; font-size:0.85rem; color:#bed1c7; }
+.door-studio-target select { min-width:0; width:100%; }
+.door-live-preview { height:310px; border-radius:10px; overflow:hidden; background:radial-gradient(ellipse at center,#33483f,#17251f); }
+.door-studio-summary { display:grid; gap:6px; padding:14px; border:1px solid #3e584c; border-radius:10px; background:#18271f; overflow-wrap:anywhere; }
+.door-studio-summary small,.door-studio-note { color:#b0c2b8; font-size:0.82rem; line-height:1.5; }
+.door-finish-choices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; }
+.door-finish-choices button { display:flex; align-items:center; gap:10px; text-align:left; }
+.door-finish-choices button[aria-pressed="true"] { border-color:#d4b46f; background:#4a3c24; color:#f4dfae; }
+.door-finish-swatch { width:20px; height:32px; flex:none; border:1px solid #a1ac9e; border-radius:3px; }
+.door-open-control { display:flex; align-items:center; gap:8px; color:#dce7df; }
+.door-open-control input { width:auto; accent-color:#8bbba1; }
+.door-size-controls { display:grid; gap:12px; padding:16px; border:1px solid #40564a; border-radius:12px; background:#1c2822; }
+.door-size-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.door-size-fields label { display:grid; gap:6px; min-width:0; font-size:13px; color:#dce7df; }
+.door-size-fields input { width:100%; min-width:0; box-sizing:border-box; padding:10px; border:1px solid #587462; border-radius:7px; background:#15221b; color:#eef4ee; }
+.door-size-controls small { color:#b4c4ba; line-height:1.5; }
+.door-size-controls .interior-option-strip { display:flex; flex-wrap:wrap; overflow:visible; }
+.door-size-controls .interior-option-strip button { flex:1 1 130px; min-width:0; white-space:normal; }
+.door-size-error { margin:0; color:#ffb4a3; overflow-wrap:anywhere; }
+.flooring-mode--compact .door-studio-target { grid-template-columns:1fr; }
+.flooring-mode--compact .door-finish-choices { grid-template-columns:1fr 1fr; }
+@media(max-width:1050px) { .door-studio-target { grid-template-columns:1fr 1fr; } .door-finish-choices { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:650px) { .door-studio-target,.door-finish-choices { grid-template-columns:1fr; } }
+.flooring-mode--compact .interior-category-tabs,.flooring-mode--compact .interiors-catalog-heading { display:none; }
+.flooring-mode--compact .interiors-panel__toolbar { grid-template-columns:1fr auto; }
+.flooring-mode--compact .flooring-workbench { grid-template-columns:1fr; }
+.flooring-mode--compact .flooring-target { display:grid; }
+@media(max-width:1000px) { .flooring-workbench { grid-template-columns:1fr; } .flooring-preview { height:320px; } }
+.ceiling-placement-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.room-look-controls { margin-top:14px; border-top:1px solid #40564a; padding-top:12px; }
+.room-render-stats { position:absolute; right:24px; bottom:52px; padding:6px 9px; border-radius:6px; background:rgb(15 26 21 / 85%); color:#cbd9cf; font:11px/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.room-look-controls summary { cursor:pointer; font-weight:650; color:#e5eee8; font-size:13px; }
+.room-look-content { display:grid; gap:12px; padding-top:12px; }
+.room-look-content label { display:grid; grid-template-columns:1fr auto; gap:5px; font-size:12px; color:#c9d7ce; }
+.room-look-content output { color:#d9c58a; font-variant-numeric:tabular-nums; }
+.room-look-content input[type=range],.room-look-content select { grid-column:1/-1; width:100%; min-width:0; accent-color:#90bca3; }
+.room-look-content select { padding:8px; border:1px solid #536e5d; background:#1c2a23; color:#eef4ee; border-radius:7px; }
+.room-look-content .room-look-check { display:flex; align-items:center; gap:8px; }
+.room-look-content small { color:#aabcb1; font-size:11px; line-height:1.5; }
+.room-look-content button { font-size:12px; padding:8px; background:#24332b; color:#eef4ee; border:1px solid #587462; border-radius:7px; cursor:pointer; }
+
+.ceiling-placement-controls label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ceiling-placement-controls select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #50665b;
+  border-radius: 8px;
+  background: #1b2923;
+  color: #edf3ee;
+}
+
+@media (max-width: 700px) {
+  .ceiling-placement-controls { grid-template-columns: minmax(0, 1fr); }
 }

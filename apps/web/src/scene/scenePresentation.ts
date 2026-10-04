@@ -1,4 +1,5 @@
 import type { FloorPlan } from '../domain/floorPlan';
+import { parseRoomLook, type RoomLookSettings } from './roomLook';
 
 export const DEFAULT_SCENE_PRESENTATION: ScenePresentationSettings = {
   wallAndCeilingHeightMm: null,
@@ -13,6 +14,11 @@ export const MAXIMUM_DISPLAY_HEIGHT_MM = 6000;
  */
 export interface ScenePresentationSettings {
   readonly wallAndCeilingHeightMm: number | null;
+  /** Optional for backwards-compatible project files; enabled unless false. */
+  readonly materialLighting?: boolean;
+  /** Visual leaf/panel state, open by default in legacy project files. */
+  readonly doorsOpen?: boolean;
+  readonly roomLook?: RoomLookSettings;
 }
 
 export function parseScenePresentationSettings(value: unknown): ScenePresentationSettings {
@@ -21,8 +27,18 @@ export function parseScenePresentationSettings(value: unknown): ScenePresentatio
     throw new TypeError('Scene presentation settings must be an object.');
   }
 
-  const height = (value as Record<string, unknown>).wallAndCeilingHeightMm;
-  if (height === null || height === undefined) return DEFAULT_SCENE_PRESENTATION;
+  const record = value as Record<string, unknown>;
+  const lighting = record.materialLighting;
+  const doorsOpen = record.doorsOpen;
+  if (doorsOpen !== undefined && typeof doorsOpen !== 'boolean') throw new TypeError('Doors open must be a boolean.');
+  if (lighting !== undefined && typeof lighting !== 'boolean') throw new TypeError('Material lighting must be a boolean.');
+  const presentation = {
+    ...(doorsOpen === undefined ? {} : { doorsOpen }),
+    ...(lighting === undefined ? {} : { materialLighting: lighting }),
+    ...(record.roomLook === undefined ? {} : { roomLook: parseRoomLook(record.roomLook) }),
+  };
+  const height = record.wallAndCeilingHeightMm;
+  if (height === null || height === undefined) return { ...DEFAULT_SCENE_PRESENTATION, ...presentation };
   if (
     typeof height !== 'number' ||
     !Number.isFinite(height) ||
@@ -34,7 +50,7 @@ export function parseScenePresentationSettings(value: unknown): ScenePresentatio
     );
   }
 
-  return { wallAndCeilingHeightMm: Math.round(height * 1000) / 1000 };
+  return { wallAndCeilingHeightMm: Math.round(height * 1000) / 1000, ...presentation };
 }
 
 /** Returns a deterministic display copy; the canonical source plan is never mutated. */

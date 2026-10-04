@@ -20,7 +20,7 @@ export function RoomLabels({ rooms }: RoomLabelsProps) {
         ];
 
         return (
-          <Html center key={room.id} position={position}>
+          <Html center key={room.id} position={position} zIndexRange={[2, 1]} style={{pointerEvents:'none'}}>
             <span className="room-label">
               <strong>{room.name}</strong>
               <small>

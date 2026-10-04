@@ -1,9 +1,14 @@
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 import { Shape } from 'three';
 
 import type { FloorPlan } from '../domain/floorPlan';
 import { mmToWorld } from '../geometry/scale';
 import { getCeilingFeatureDesign, type CeilingFeatureId, type CeilingState } from './ceilingTypes';
+import { PremiumCeilingModel } from './PremiumCeilingModel';
+import { isDetailedCeiling } from './premiumCeilingGeometry';
+import { AssetBoundary } from './AssetBoundary';
+import { fitRoomCeilingToWalls } from '../geometry/surfaceSeams';
+import { getCeilingFeaturePositionY } from './ceilingPlacement';
 
 const IVORY = '#e9e2d4';
 const WARM_WHITE = '#fff1c2';
@@ -113,7 +118,10 @@ function ChandelierModel({ featureId }: { readonly featureId: CeilingFeatureId }
 }
 
 /** Shared model used by both catalog preview and placed scene geometry. */
-export function CeilingFeatureModel({ depth = 2.4, featureId, width = 3.2 }: { readonly depth?: number; readonly featureId: CeilingFeatureId; readonly width?: number }) {
+export function CeilingFeatureModel({ depth = 2.4, drop, featureId, width = 3.2 }: { readonly depth?: number; readonly drop?: number; readonly featureId: CeilingFeatureId; readonly width?: number }) {
+  if (isDetailedCeiling(featureId)) return <AssetBoundary fallback={null}><Suspense fallback={null}>
+    <PremiumCeilingModel depth={depth} drop={drop ?? mmToWorld(getCeilingFeatureDesign(featureId).defaultDropMm)} featureId={featureId} width={width} />
+  </Suspense></AssetBoundary>;
   const family = getCeilingFeatureDesign(featureId).family;
   if (family === 'false_ceiling') return <FalseCeilingModel depth={depth} featureId={featureId} width={width} />;
   if (family === 'fan') return <FanModel featureId={featureId} />;
@@ -122,12 +130,16 @@ export function CeilingFeatureModel({ depth = 2.4, featureId, width = 3.2 }: { r
 
 export function CeilingLayer({ floorPlan, state }: { readonly floorPlan: FloorPlan; readonly state: CeilingState }) {
   const rooms = useMemo(() => new Map(floorPlan.rooms.map((room) => [room.id, room])), [floorPlan.rooms]);
+  const fittedRooms = useMemo(() => new Map(floorPlan.rooms.map(room => [room.id,
+    fitRoomCeilingToWalls(room, floorPlan.walls, floorPlan.building.defaultCeilingHeight)])), [floorPlan]);
   return <group name="ceiling-feature-layer">{state.features.map((feature) => {
-    const room = rooms.get(feature.roomId);
-    if (!room) return null;
+    const originalRoom = rooms.get(feature.roomId);
+    if (!originalRoom) return null;
+    const room = getCeilingFeatureDesign(feature.featureId).family === 'false_ceiling'
+      ? fittedRooms.get(originalRoom.id)! : originalRoom;
     const bounds = room.polygon.reduce(([minX, minY, maxX, maxY], [x, y]) => [Math.min(minX, x), Math.min(minY, y), Math.max(maxX, x), Math.max(maxY, y)], [Infinity, Infinity, -Infinity, -Infinity]);
     const [minX, minY, maxX, maxY] = bounds;
-    const position: [number, number, number] = [mmToWorld((minX + maxX) / 2), mmToWorld((room.ceilingHeight ?? floorPlan.building.defaultCeilingHeight) - feature.dropMm), mmToWorld((minY + maxY) / 2)];
-    return <group key={feature.id} position={position}><CeilingFeatureModel depth={mmToWorld(maxY - minY)} featureId={feature.featureId} width={mmToWorld(maxX - minX)} /></group>;
+    const position: [number, number, number] = [mmToWorld((minX + maxX) / 2), getCeilingFeaturePositionY(room, floorPlan.building.defaultCeilingHeight, feature.featureId, feature.dropMm), mmToWorld((minY + maxY) / 2)];
+    return <group key={feature.id} position={position}><CeilingFeatureModel depth={mmToWorld(maxY - minY)} drop={mmToWorld(feature.dropMm)} featureId={feature.featureId} width={mmToWorld(maxX - minX)} /></group>;
   })}</group>;
 }

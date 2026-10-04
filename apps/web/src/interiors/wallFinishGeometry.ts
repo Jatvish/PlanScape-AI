@@ -1,4 +1,5 @@
 import type { Wall } from '../domain/floorPlan';
+import { PlaneGeometry } from 'three';
 import { mmToWorld, worldToMm } from '../geometry/scale';
 import type { WallSolid } from '../geometry/wallSegmentation';
 import type {
@@ -27,6 +28,8 @@ export interface WallSolidSurfaceTransform extends WallSurfaceTransform {
 }
 
 export interface WallFinishPanelTransform {
+  readonly uStartMm: number;
+  readonly vStartMm: number;
   readonly dimensions: readonly [width: number, height: number, depth: number];
   readonly finishId: WallFinishId;
   readonly id: string;
@@ -44,6 +47,17 @@ interface WallFrame {
   readonly normalX: number;
   readonly normalY: number;
   readonly rotationY: number;
+}
+
+/** Correct outward normals without mirroring wall-local texture coordinates. */
+export function createWallFinishSurfaceGeometry(width: number, height: number, side: WallSurfaceSide) {
+  const plane = new PlaneGeometry(width, height);
+  if (side === 'right') {
+    plane.rotateY(Math.PI);
+    const uv = plane.getAttribute('uv');
+    for (let i = 0; i < uv.count; i += 1) uv.setX(i, 1 - uv.getX(i));
+  }
+  return plane;
 }
 
 function getWallFrame(wall: Wall): WallFrame {
@@ -145,8 +159,13 @@ function panelForIntersection(
   solidIndex: number,
 ): WallFinishPanelTransform | null {
   const [solidUStart, solidUEnd, solidVStart, solidVEnd] = getWallSolidBoundsOnWall(wall, solid);
-  const uStart = Math.max(region.uStartMm, solidUStart);
-  const uEnd = Math.min(region.uEndMm, solidUEnd);
+  const length = getWallFrame(wall).lengthMm;
+  // Only a finish that actually reaches the canonical endpoint may continue
+  // over its bounded derived junction cap. Interior paint partitions stay put.
+  const regionStart = solid.kind === 'junction' && region.uStartMm <= 0.1 ? Math.min(region.uStartMm, solidUStart) : region.uStartMm;
+  const regionEnd = solid.kind === 'junction' && region.uEndMm >= length - 0.1 ? Math.max(region.uEndMm, solidUEnd) : region.uEndMm;
+  const uStart = Math.max(regionStart, solidUStart);
+  const uEnd = Math.min(regionEnd, solidUEnd);
   const vStart = Math.max(region.vStartMm, solidVStart);
   const vEnd = Math.min(region.vEndMm, solidVEnd);
   if (uEnd - uStart <= 0.1 || vEnd - vStart <= 0.1) return null;
@@ -161,6 +180,8 @@ function panelForIntersection(
     wallId: wall.id,
     side: region.side,
     finishId: region.finishId,
+    uStartMm: uStart,
+    vStartMm: vStart,
     dimensions: [mmToWorld(uEnd - uStart), mmToWorld(vEnd - vStart), 0.004],
     position: [
       mmToWorld(wall.start[0] + frame.directionX * uCentre + frame.normalX * surfaceOffsetMm),

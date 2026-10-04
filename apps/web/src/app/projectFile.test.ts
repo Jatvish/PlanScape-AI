@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { PromotionResult } from '../reconstruction/reconstructionTypes';
 import { createFurnitureItem } from '../interiors/interiorTypes';
 import { EMPTY_WALL_FINISH_STATE, fillWallPartition } from '../interiors/wallFinishTypes';
+import {assignFloorFinish,defaultFlooringConfig} from '../interiors/floorFinishTypes';
 import {
   createCatalogPlanProject,
   createPlanScapeProject,
@@ -26,6 +27,14 @@ const promotion: PromotionResult = {
 };
 
 describe('local PlanScape project files', () => {
+  it('preserves candidate architecture alongside fully configured room flooring',()=>{
+    const flooring=assignFloorFinish({assignments:[]},'room','wood-chevron',{...defaultFlooringConfig('wood-chevron'),rotation:180,units:'ft_in'});
+    const furniture=[createFurnitureItem('chair',[250,250],[])];
+    const project=createPlanScapeProject(promotion,furniture,undefined,undefined,undefined,flooring);
+    const parsed=parsePlanScapeProject(JSON.parse(JSON.stringify(project)));
+    expect(parsed.floorFinishes).toEqual(flooring);expect(parsed.interiors).toEqual(furniture);
+    expect('promotion' in parsed&&parsed.promotion).toEqual(promotion);
+  });
   it('round-trips a promoted candidate through a versioned envelope', () => {
     const furniture = [createFurnitureItem('sofa', [2500, 1800], [])];
     const wallFinishes = fillWallPartition(

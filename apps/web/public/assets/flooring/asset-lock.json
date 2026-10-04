@@ -1,0 +1,212 @@
+{
+  "assets": [
+    {
+      "id": "Wood049",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Wood049",
+      "download": "https://ambientcg.com/get?file=Wood049_2K-JPG.zip",
+      "archiveSha256": "a9dd578788a1e05434d126f5cb66b15520f98f5108ac535790145905fc176c54",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Wood049/color.jpg",
+          "bytes": 3643718,
+          "sha256": "447ca1455fa88d37465319638f1c99107f02f50fcf491d3c15314658d21e4d5e"
+        },
+        {
+          "path": "Wood049/normal.jpg",
+          "bytes": 6538352,
+          "sha256": "8f2d5697c79927c85a10e48e82701a7054df77166d4654a2931e650f7f4c77f6"
+        },
+        {
+          "path": "Wood049/roughness.jpg",
+          "bytes": 2988190,
+          "sha256": "bb20736bb4b18533cce8c1f36ea8fff7216653b3516ec60f1aedb83362151691"
+        }
+      ]
+    },
+    {
+      "id": "Wood048",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Wood048",
+      "download": "https://ambientcg.com/get?file=Wood048_2K-JPG.zip",
+      "archiveSha256": "386f612987368e3eced0de34cd37575bdc101d612784f55bec0d420612b47f3e",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Wood048/color.jpg",
+          "bytes": 4476150,
+          "sha256": "fc732354b3bc54d1222f51e0572a2354cacf8d35930726616cad47a514871adf"
+        },
+        {
+          "path": "Wood048/normal.jpg",
+          "bytes": 6768315,
+          "sha256": "d704034acf2b2dc34ce74646aae27e38037c42c38d0bcfe3c1c058e8ffad31f1"
+        },
+        {
+          "path": "Wood048/roughness.jpg",
+          "bytes": 2872803,
+          "sha256": "6cbdd00d311af52e23a37514500eb344f0716f3aad30211d3ecd98b5891df9d6"
+        }
+      ]
+    },
+    {
+      "id": "Marble012",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Marble012",
+      "download": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip",
+      "archiveSha256": "585c73d1e2dc8747074ef4fa4027795e3556fbe0fa43362c90c90b633f6956db",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Marble012/color.jpg",
+          "bytes": 5139092,
+          "sha256": "1e1ef2d556dcda237181590b4a7543a66ea49223ccf2d455000e05f37e8a8ec5"
+        },
+        {
+          "path": "Marble012/normal.jpg",
+          "bytes": 1418258,
+          "sha256": "0e295859c9e55ba2dd147aed37a674aba90decaf91d3622d5aa8386441020649"
+        },
+        {
+          "path": "Marble012/roughness.jpg",
+          "bytes": 2166701,
+          "sha256": "d4a906a9739f30f386914a8b8393e64100f340851dc50328e5b91e24fa95ce7a"
+        }
+      ]
+    },
+    {
+      "id": "Marble021",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Marble021",
+      "download": "https://ambientcg.com/get?file=Marble021_2K-JPG.zip",
+      "archiveSha256": "13a661f0d2ade59d43f97f92f5e9a56f06ebafb68d3671daaba2b4adb320ff41",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Marble021/color.jpg",
+          "bytes": 3687428,
+          "sha256": "8eae10b9fa829a88458a076cff1235da48aa2aaf3ab043535cce59ec5bce1fbf"
+        },
+        {
+          "path": "Marble021/normal.jpg",
+          "bytes": 1312696,
+          "sha256": "00ff3e14c44e35dfb05c171355c9b332364a0a94d7026ebd49e33bc8a75aa0bd"
+        },
+        {
+          "path": "Marble021/roughness.jpg",
+          "bytes": 1253588,
+          "sha256": "26287d257dd85cbab6b3828b609ea9df955ce84691d2898514f208cab3492489"
+        }
+      ]
+    },
+    {
+      "id": "Marble006",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Marble006",
+      "download": "https://ambientcg.com/get?file=Marble006_2K-JPG.zip",
+      "archiveSha256": "2a01b2068f8f5e05c4afcd964e3a7648b4b731e4e0b1c59c6f98e8421d729949",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Marble006/color.jpg",
+          "bytes": 5140918,
+          "sha256": "cdb95bab77e422c604bd73c2a723c13b617d406bb9dcd971015b839d9c4b4077"
+        },
+        {
+          "path": "Marble006/normal.jpg",
+          "bytes": 1438028,
+          "sha256": "e8b828cdcf3f58277219cf64a56bc69bebd09b96f43c5935c070b39d50948b02"
+        },
+        {
+          "path": "Marble006/roughness.jpg",
+          "bytes": 2096066,
+          "sha256": "7bc9c2f2067026d045542f1ce4b1b0c75cc0dbd63e6fbfa1b5e2c6ca54c65b5d"
+        }
+      ]
+    },
+    {
+      "id": "Travertine001",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Travertine001",
+      "download": "https://ambientcg.com/get?file=Travertine001_2K-JPG.zip",
+      "archiveSha256": "eb22b7ac1c146c01f26e53791509907044b25499fd87fb4a809989e65dcf2a73",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Travertine001/color.jpg",
+          "bytes": 3944954,
+          "sha256": "a0724b7e885e9bf91f5424d44d693ba32e77968db54b2f873f07b9a2ef401eb7"
+        },
+        {
+          "path": "Travertine001/normal.jpg",
+          "bytes": 1305470,
+          "sha256": "b70acbbd8def7825ec3c7ec339240e777dd1e31e70059e93e8f3560ebf94166b"
+        },
+        {
+          "path": "Travertine001/roughness.jpg",
+          "bytes": 1402400,
+          "sha256": "7cadf976abeae9be87304eb21fbb378c20d96b330a28bc7d6e8c64fbff7051d5"
+        }
+      ]
+    },
+    {
+      "id": "Terrazzo001",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Terrazzo001",
+      "download": "https://ambientcg.com/get?file=Terrazzo001_2K-JPG.zip",
+      "archiveSha256": "b5f07e28db0ce9d9460977d7495741b093c63011a7cc059e3b1863123f0504e0",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Terrazzo001/color.jpg",
+          "bytes": 4969428,
+          "sha256": "e075ccaaced9f10e4b9900a866e43e41f95c8d1a8f4a2e2f81895499951df355"
+        },
+        {
+          "path": "Terrazzo001/normal.jpg",
+          "bytes": 5627568,
+          "sha256": "f276a5c165b155744272a5f6903e645fd5c94dbcc05a6f83651c7e934cb43696"
+        },
+        {
+          "path": "Terrazzo001/roughness.jpg",
+          "bytes": 1936578,
+          "sha256": "d37b2befb5643c5b820c9fb1bf76709b33ca8dd6d3d8668866e9b1e96f124b34"
+        }
+      ]
+    },
+    {
+      "id": "Concrete034",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "source": "https://ambientcg.com/a/Concrete034",
+      "download": "https://ambientcg.com/get?file=Concrete034_2K-JPG.zip",
+      "archiveSha256": "fafd7cd3aee2b703abbb12b7810ef565ab76ac7ea3b1ea9a73b088e423e670b3",
+      "resolution": 2048,
+      "files": [
+        {
+          "path": "Concrete034/color.jpg",
+          "bytes": 1156573,
+          "sha256": "fa27982687596d7aa080db1e9b88c30f48a3c32eb3e50b27a2ea27c431e4cde9"
+        },
+        {
+          "path": "Concrete034/normal.jpg",
+          "bytes": 3325261,
+          "sha256": "b077dfe6b3b8fbe794d82b9014d030fa01984a25ab67d2e21310995e6ea5b881"
+        },
+        {
+          "path": "Concrete034/roughness.jpg",
+          "bytes": 879275,
+          "sha256": "fd39973b8ef8212d1c99d18b6665595db3ab96f1c124e062fea52b9bda4ffa63"
+        }
+      ]
+    }
+  ]
+}

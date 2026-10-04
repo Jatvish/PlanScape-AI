@@ -170,6 +170,9 @@ Displays geometry, materials, cameras, lights, debug layers, and UI. A safe Phas
 Controls player capsule/body, gravity, collision, spawn location, mouse look, and movement.
 
 ## Coordinate System
+
+Small construction seams are handled by `geometry/surfaceSeams.ts`, without modifying normalized source measurements. `segmentFloorPlanWalls` includes bounded orthogonal junction seals in its shared renderer/collider output; every seal is checked against structural apertures. Rectangular decorative ceilings fit only to nearby continuous, ceiling-height wall faces. Canonical floor-coverage audits exclude these vertical seals. The 40 mm tolerance and 2 mm overlap are construction-fit parameters, not inferred blueprint dimensions; unsupported larger/diagonal gaps remain review work. See `docs/SURFACE_SEAMS.md`.
+
 Define and document this once in code.
 
 Recommended:

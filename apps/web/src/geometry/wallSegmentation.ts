@@ -6,6 +6,7 @@ import type {
 } from '../domain/floorPlan';
 import { mmToWorld } from './scale';
 import { getWallTransform, type WallTransform } from './wallTransform';
+import { createWallJunctionCaps } from './surfaceSeams';
 
 export type StructuralOpeningKind = 'door' | 'wall_opening' | 'window' | 'vent';
 
@@ -13,7 +14,7 @@ export interface WallOpeningDescriptor extends WallOpening {
   readonly kind: StructuralOpeningKind;
 }
 
-export type WallSolidKind = 'full' | 'side' | 'sill' | 'header';
+export type WallSolidKind = 'full' | 'side' | 'sill' | 'header' | 'junction';
 
 export interface WallSolid extends WallTransform {
   readonly id: string;
@@ -21,6 +22,8 @@ export interface WallSolid extends WallTransform {
   readonly sourceDoorId?: string;
   readonly sourceOpeningId?: string;
   readonly wallId: string;
+  readonly junctionTargetWallId?: string;
+  readonly junctionGapMm?: number;
 }
 
 export interface StructuralOpeningTransform extends WallTransform {
@@ -379,5 +382,6 @@ export function segmentFloorPlanWalls(
     doorways.push(...segmented.doorways);
   }
 
-  return { doorways, openings: openingTransforms, solids };
+  return { doorways, openings: openingTransforms,
+    solids: [...solids, ...createWallJunctionCaps(floorPlan.walls, solids, openingTransforms)] };
 }

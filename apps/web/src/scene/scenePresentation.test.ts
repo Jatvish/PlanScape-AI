@@ -20,6 +20,11 @@ const plan: FloorPlan = {
 };
 
 describe('scene presentation settings', () => {
+  it('persists material lighting independently of the optional height override', () => {
+    expect(parseScenePresentationSettings({ materialLighting: false })).toEqual({ wallAndCeilingHeightMm: null, materialLighting: false });
+    expect(parseScenePresentationSettings({ materialLighting: true, wallAndCeilingHeightMm: 3600 })).toEqual({ wallAndCeilingHeightMm: 3600, materialLighting: true });
+    expect(() => parseScenePresentationSettings({ materialLighting: 'true' })).toThrow(/boolean/);
+  });
   it('uses the canonical plan unchanged when no display override is selected', () => {
     expect(applyScenePresentationSettings(plan, DEFAULT_SCENE_PRESENTATION)).toBe(plan);
   });

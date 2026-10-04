@@ -1,8 +1,9 @@
-import { Canvas } from '@react-three/fiber';
-import { useMemo, useState, type CSSProperties } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 
 import {
-  FURNITURE_CATALOG,
+  AVAILABLE_FURNITURE_CATALOG,
   getTelevisionBounds,
   getInteriorDesign,
   getFurnitureCatalogEntry,
@@ -17,6 +18,9 @@ import {
   type TelevisionScreenSizeInches,
 } from './interiorTypes';
 import { FurnitureShape } from './FurnitureLayer';
+import { detailedAssetCredit, getDetailedAsset } from './detailedAssets';
+import { MaterialEnvironment } from '../scene/MaterialEnvironment';
+import { wallSurfaceRecipe } from './wallSurfaceRecipe';
 import {
   formatInteriorMeasurement,
   interiorMeasurementUnitLabel,
@@ -27,17 +31,27 @@ import {
   WALL_FINISH_DESIGNS,
   getWallFinishDesign,
   type WallFinishId,
+  type WallFinishDesign,
   type WallFinishState,
   type WallFinishTool,
 } from './wallFinishTypes';
 import type { FloorPlan } from '../domain/floorPlan';
 import { CEILING_FEATURES, getCeilingFeatureDesign, type CeilingFeatureFamily, type CeilingFeatureId, type CeilingState } from './ceilingTypes';
 import { CeilingFeatureModel } from './CeilingLayer';
-import { FLOOR_FINISH_DESIGNS, type FloorFinishId, type FloorFinishState } from './floorFinishTypes';
-import { DOOR_DESIGNS, type DoorDesignId, type DoorDesignState } from './doorDesignTypes';
+import { isDetailedCeiling } from './premiumCeilingGeometry';
+import { type FlooringConfig, type FloorFinishId, type FloorFinishState } from './floorFinishTypes';
+import { FlooringStudio } from './FlooringStudio';
+import { type DoorDesignId, type DoorDesignState } from './doorDesignTypes';
+import { DoorStudio } from './DoorStudio';
 
-type InteriorCategory = 'ceiling' | 'decor' | 'furniture' | 'wall_finishes';
+type InteriorCategory = 'ceiling' | 'decor' | 'furniture' | 'wall_finishes' | 'flooring' | 'doors';
 type WallFinishWorkspaceMode = 'catalog' | 'paint' | 'view';
+
+function wallFinishPreviewStyle(finish: WallFinishDesign): CSSProperties {
+  const recipe = wallSurfaceRecipe(finish.id);
+  return { '--finish-primary': finish.primary, '--finish-secondary': finish.secondary,
+    ...(recipe.texture ? { backgroundImage: `url("${import.meta.env.BASE_URL}assets/flooring/${recipe.texture}/color.jpg")`, backgroundSize: 'cover' } : {}) } as CSSProperties;
+}
 
 const CATEGORY_OPTIONS: readonly {
   readonly description: string;
@@ -46,6 +60,8 @@ const CATEGORY_OPTIONS: readonly {
 }[] = [
   { id: 'furniture', label: 'Furniture', description: 'Furniture and appliances' },
   { id: 'wall_finishes', label: 'Wall finishes', description: 'Paint and wall designs' },
+  { id: 'flooring', label: 'Flooring', description: 'Room surfaces, natural materials and physical layouts' },
+  { id: 'doors', label: 'Doors', description: 'Interior door finishes' },
   { id: 'decor', label: 'Decor', description: 'Plants and decorative objects' },
   { id: 'ceiling', label: 'Ceiling', description: 'Ceiling features and lighting' },
 ];
@@ -112,43 +128,70 @@ function LiveFurniturePreview({
 }) {
   const bounds = getFurnitureCatalogEntry(kind).defaultBounds;
   const largestDimension = Math.max(bounds.width, bounds.depth, bounds.height);
-  const previewSize = 1.45;
+  const premiumTable = kind.startsWith('premium_') && getFurnitureCatalogEntry(kind).family === 'Tables';
+  const previewSize = premiumTable && kind.endsWith('_dining') && !compact ? 1.9 : 1.45;
   const scale: [number, number, number] = [
     previewSize * bounds.width / largestDimension,
     previewSize * bounds.height / largestDimension,
     previewSize * bounds.depth / largestDimension,
   ];
+  const referenceCorner = kind.startsWith('atelier_') && kind.endsWith('_corner');
+  const referenceModel = kind.startsWith('atelier_');
+  const target: [number, number, number] = [0, referenceModel || premiumTable ? -0.48 + scale[1] / 2 : 0.08, 0];
   return (
     <div className={`live-furniture-preview${compact ? ' live-furniture-preview--compact' : ''}`}>
       <Canvas
-        camera={{ fov: 32, position: [0.72, 0.78, -3.35] }}
+        key={referenceCorner ? 'reference-corner' : referenceModel ? 'reference-straight' : 'standard'}
+        camera={{ fov: 32, position: referenceCorner ? [-1.1, 0.85, -3.35] : [0.72, 0.78, -3.35] }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
-        onCreated={({ camera }) => camera.lookAt(0, 0.08, 0)}
+        onCreated={({ camera }) => camera.lookAt(...target)}
+        shadows
       >
-        <ambientLight intensity={1.35} />
-        <directionalLight intensity={1.75} position={[2.8, 4.2, 3.2]} />
+        <ambientLight intensity={0.35} />
+        <MaterialEnvironment intensity={0.85} />
+        <directionalLight castShadow intensity={2.5} position={[-2.8, 4.2, -3.2]}
+          shadow-mapSize={[1024, 1024]} shadow-bias={-0.0002} shadow-normalBias={0.01}
+          shadow-camera-left={-2} shadow-camera-right={2} shadow-camera-top={2} shadow-camera-bottom={-2} />
+        <directionalLight intensity={0.5} position={[3, 1, 2]} />
         <group position={[0, -0.48, 0]} scale={scale}>
-          <FurnitureShape designId={designId} kind={kind} shadowsEnabled={false} />
+          <FurnitureShape designId={designId} kind={kind} shadowsEnabled />
         </group>
+        <mesh receiveShadow position={[0, -0.482, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[4, 4]} /><shadowMaterial transparent opacity={0.22} />
+        </mesh>
+        {!compact && <OrbitControls enablePan={false} minDistance={2} maxDistance={6} target={target} />}
       </Canvas>
     </div>
   );
 }
 
+function CeilingPreviewCamera({ targetY }: { readonly targetY: number }) {
+  const camera = useThree((state) => state.camera);
+  useEffect(() => { camera.lookAt(0, targetY, 0); }, [camera, targetY]);
+  return null;
+}
+
 function LiveCeilingPreview({ featureId }: { readonly featureId: CeilingFeatureId }) {
-  const family = getCeilingFeatureDesign(featureId).family;
+  const design = getCeilingFeatureDesign(featureId);
+  const family = design.family;
+  const targetY = family === 'chandelier' && isDetailedCeiling(featureId) ? -design.defaultDropMm / 1000 * 1.45 / 2 : -0.16;
   return (
     <span className="live-ceiling-preview">
       <Canvas
         camera={{ fov: 34, position: family === 'false_ceiling' ? [2.5, -2.1, 3.4] : [2.1, -1.6, 3.2] }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
-        onCreated={({ camera }) => camera.lookAt(0, family === 'chandelier' ? -0.15 : 0, 0)}
+        onCreated={({ camera }) => camera.lookAt(0, targetY, 0)}
+        shadows
       >
-        <ambientLight intensity={1.25} />
-        <hemisphereLight args={['#fff4dd', '#26312e', 1.4]} />
-        <directionalLight intensity={2.2} position={[2.5, -1, 3]} />
+        <CeilingPreviewCamera targetY={targetY} />
+        <ambientLight intensity={0.25} />
+        <MaterialEnvironment intensity={0.65} />
+        <directionalLight castShadow intensity={1.8} position={[2.5, -3, 3]}
+          shadow-mapSize={[512, 512]} shadow-bias={-0.0001} shadow-normalBias={0.002}
+          shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} />
+        <directionalLight intensity={0.5} position={[-3, -1, -2]} />
         <group rotation={[0, -0.22, 0]} scale={family === 'false_ceiling' ? 0.72 : 1.45}>
           <CeilingFeatureModel featureId={featureId} />
         </group>
@@ -173,7 +216,7 @@ function CatalogCard({ entry, measurementUnit, onSelect }: CatalogCardProps) {
     >
       <span className="furniture-catalog-card__copy">
         {entry.finishMode === 'fixed' ? (
-          <span className="fixed-finish-card-banner">Authored fixed finish</span>
+          <span className="fixed-finish-card-banner">{getDetailedAsset(entry.kind) ? 'Detailed mesh · PBR materials' : 'Authored fixed finish'}</span>
         ) : (
           <span className="furniture-design-swatch" style={{ background: `linear-gradient(90deg, ${design.primary}, ${design.secondary}, ${design.accent})` }} />
         )}
@@ -193,14 +236,20 @@ function CatalogCard({ entry, measurementUnit, onSelect }: CatalogCardProps) {
 interface InteriorsPanelProps {
   readonly ceilingState: CeilingState;
   readonly doorDesignState: DoorDesignState;
+  readonly doorsOpen: boolean;
+  readonly onDoorsOpenChange: (open: boolean) => void;
   readonly floorFinishState: FloorFinishState;
   readonly floorPlan: FloorPlan;
+  readonly focusedRoomId: string | null;
+  readonly onViewFloorRoom: (roomId:string)=>void;
   readonly firstPerson: boolean;
   readonly items: readonly FurnitureItem[];
   readonly onAddKind: (kind: FurnitureKind | null, designId?: InteriorDesignId) => void;
   readonly onAddCeilingFeature: (roomId: string, featureId: CeilingFeatureId, dropMm: number) => void;
-  readonly onAssignDoorDesign: (doorId: string, designId: DoorDesignId) => void;
-  readonly onAssignFloorFinish: (roomId: string, finishId: FloorFinishId) => void;
+  readonly onAssignDoorDesign: (doorId: string, designId: DoorDesignId | null) => void;
+  readonly onResizeDoor: (doorId: string, widthMm: number, heightMm: number) => string | null;
+  readonly onResetDoorSize: (doorId: string) => string | null;
+  readonly onAssignFloorFinish: (roomId: string, finishId: FloorFinishId, config: FlooringConfig) => void;
   readonly onClose: () => void;
   readonly onDelete: (id: string) => void;
   readonly onDuplicate: (id: string) => void;
@@ -222,13 +271,19 @@ interface InteriorsPanelProps {
 export function InteriorsPanel({
   ceilingState,
   doorDesignState,
+  doorsOpen,
+  onDoorsOpenChange,
   floorFinishState,
   floorPlan,
+  focusedRoomId,
+  onViewFloorRoom,
   firstPerson,
   items,
   onAddKind,
   onAddCeilingFeature,
   onAssignDoorDesign,
+  onResizeDoor,
+  onResetDoorSize,
   onAssignFloorFinish,
   onClose,
   onDelete,
@@ -250,6 +305,8 @@ export function InteriorsPanel({
   const [catalogOpen, setCatalogOpen] = useState(true);
   const [activeCategory, setActiveCategory] =
     useState<InteriorCategory>('furniture');
+  const [flooringCompact,setFlooringCompact]=useState(false);
+  const [doorCompact, setDoorCompact] = useState(false);
   const [measurementUnit, setMeasurementUnit] =
     useState<InteriorMeasurementUnit>('mm');
   const [selectedFurnitureFamily, setSelectedFurnitureFamily] = useState('Beds');
@@ -269,11 +326,11 @@ export function InteriorsPanel({
   const activePlaceableKind = pendingKind ?? selected?.kind ?? null;
   const activePlaceableDesignId = pendingDesignId ?? selected?.designId;
   const furnitureEntries = useMemo(
-    () => FURNITURE_CATALOG.filter((entry) => entry.category === 'furniture'),
+    () => AVAILABLE_FURNITURE_CATALOG.filter((entry) => entry.category === 'furniture'),
     [],
   );
   const decorEntries = useMemo(
-    () => FURNITURE_CATALOG.filter((entry) => entry.category === 'decor'),
+    () => AVAILABLE_FURNITURE_CATALOG.filter((entry) => entry.category === 'decor'),
     [],
   );
   const furnitureFamilies = useMemo(
@@ -372,7 +429,7 @@ export function InteriorsPanel({
           <span
             data-pattern={selectedFinish.pattern}
             data-relief={selectedFinish.relief}
-            style={{ '--finish-primary': selectedFinish.primary, '--finish-secondary': selectedFinish.secondary } as CSSProperties}
+            style={wallFinishPreviewStyle(selectedFinish)}
           />
           <div>
             <strong>{selectedFinish.label}</strong>
@@ -414,7 +471,7 @@ export function InteriorsPanel({
               aria-pressed={wallFinishId === finish.id}
               key={finish.id}
               onClick={() => onWallFinishIdChange(finish.id)}
-              style={{ '--finish-primary': finish.primary, '--finish-secondary': finish.secondary } as CSSProperties}
+              style={wallFinishPreviewStyle(finish)}
               title={finish.label}
               type="button"
             />
@@ -466,9 +523,6 @@ export function InteriorsPanel({
                   : 'Edit interiors'}
             </h2>
           </div>
-          <button aria-label="Close interior editor" onClick={onClose} type="button">
-            Close
-          </button>
         </header>
 
         {activePlaceableKind && (
@@ -594,16 +648,13 @@ export function InteriorsPanel({
   }
 
   return (
-    <aside className="interiors-panel" aria-label="Interior design catalogue">
+    <aside className={`interiors-panel ${activeCategory==='flooring'?'flooring-mode':''} ${(activeCategory==='flooring'&&flooringCompact)||(activeCategory==='doors'&&doorCompact)?'flooring-mode--compact':''}`} aria-label="Interior design catalogue">
       <div className="interiors-panel__toolbar">
         <header>
           <div>
             <div className="eyebrow">Interior studio</div>
             <h2>Choose a design</h2>
           </div>
-          <button aria-label="Close interior editor" onClick={onClose} type="button">
-            Close
-          </button>
         </header>
         <nav className="interior-category-tabs" aria-label="Interior categories">
           {CATEGORY_OPTIONS.map((category) => (
@@ -618,6 +669,9 @@ export function InteriorsPanel({
             </button>
           ))}
         </nav>
+        <button className="interiors-panel__close" aria-label="Close interior editor" onClick={onClose} type="button">
+          Close
+        </button>
       </div>
 
       <section className="interiors-panel__catalog">
@@ -629,6 +683,8 @@ export function InteriorsPanel({
             <h3>{CATEGORY_OPTIONS.find((category) => category.id === activeCategory)?.label}</h3>
             <p>{activeCategory === 'wall_finishes'
               ? 'Choose a material and tool here, then select Paint this finish in 3D to reveal the apartment.'
+              : activeCategory === 'flooring' ? 'Choose a room and material, configure its physical layout, then apply it to that room.'
+              : activeCategory === 'doors' ? 'Select an existing door, preview its finish, then inspect it in the apartment. No new openings are created.'
               : 'Preview the available designs, then choose one to return to the apartment for placement.'}</p>
           </div>
           {(activeCategory === 'furniture' || activeCategory === 'decor') && (
@@ -673,9 +729,18 @@ export function InteriorsPanel({
               <div>
                 <span className="eyebrow">Live 3D preview</span>
                 <strong>{catalogPreviewEntry.label}</strong>
-                <small>{catalogPreviewEntry.finishMode === 'fixed'
+                <small>{getDetailedAsset(catalogPreview.kind)?.detail ?? (catalogPreviewEntry.finishMode === 'fixed'
                   ? 'Premium detailed model · Authored materials are fixed.'
-                  : `${getInteriorDesign(catalogPreview.designId).label} · This is the exact model and material that will be placed.`}</small>
+                  : `${getInteriorDesign(catalogPreview.designId).label} · This is the exact model and material that will be placed.`)}</small>
+                <small>Drag the preview to inspect. The same model is used in the apartment.</small>
+                {(() => {
+                  const asset = getDetailedAsset(catalogPreview.kind);
+                  if (!asset) return null;
+                  const credit = detailedAssetCredit(asset);
+                  return <small>Detailed 3D collection · fixed materials. Starting dimensions preserve model proportions, not a verified retail specification. {credit.url
+                    ? <a href={credit.url} target="_blank" rel="noreferrer">{credit.label}</a>
+                    : <span>{credit.label}</span>}</small>;
+                })()}
                 <button className="place-selected-furniture" onClick={() => choosePlaceable(catalogPreview.kind, catalogPreview.designId)} type="button">
                   Place this shape
                 </button>
@@ -692,7 +757,7 @@ export function InteriorsPanel({
                 >
                   <strong>{entry.label}</strong>
                   <small>{formatInteriorMeasurement(entry.defaultBounds.width, measurementUnit)} × {formatInteriorMeasurement(entry.defaultBounds.depth, measurementUnit)} {interiorMeasurementUnitLabel(measurementUnit)}</small>
-                  {entry.finishMode === 'fixed' && <span className="fixed-finish-badge">Fixed premium finish</span>}
+                  {entry.finishMode === 'fixed' && <span className="fixed-finish-badge">{getDetailedAsset(entry.kind) ? 'Detailed mesh · PBR materials' : 'Fixed premium finish'}</span>}
                 </button>
               ))}
             </div>
@@ -798,7 +863,7 @@ export function InteriorsPanel({
                   <span
                     data-pattern={finish.pattern}
                     data-relief={finish.relief}
-                    style={{ '--finish-primary': finish.primary, '--finish-secondary': finish.secondary } as CSSProperties}
+                    style={wallFinishPreviewStyle(finish)}
                   />
                   <strong>{finish.label}</strong>
                 </button>
@@ -825,35 +890,30 @@ export function InteriorsPanel({
           </div>
         )}
 
-        {activeCategory === 'wall_finishes' && (
-          <section className="interior-surface-extra">
-            <h3>Floor finishes</h3>
-            <p>Decorative room-floor overlays; room geometry and physics are unchanged.</p>
-            <label className="interior-room-target">Room
-              <select onChange={(event) => setSelectedRoomId(event.target.value)} value={selectedRoomId}>
-                <option value="">Choose a room</option>
-                {floorPlan.rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}
-              </select>
-            </label>
-            <div className="interior-option-strip">{FLOOR_FINISH_DESIGNS.map((finish) => <button disabled={!selectedRoomId} key={finish.id} onClick={() => selectedRoomId && onAssignFloorFinish(selectedRoomId, finish.id)} style={{ background: finish.color }} type="button">{finish.label}</button>)}</div>
-            <small>{floorFinishState.assignments.length} room floor finish(es) assigned.</small>
-            <h3>Interior door design</h3>
-            <p>Changes only the visual leaf finish of an existing validated structural door.</p>
-            <div className="door-design-grid">{floorPlan.doors.map((door) => <label key={door.id}>{door.code ?? door.id}<select onChange={(event) => onAssignDoorDesign(door.id, event.target.value as DoorDesignId)} value={doorDesignState.assignments.find((assignment) => assignment.doorId === door.id)?.designId ?? ''}><option value="">Default finish</option>{DOOR_DESIGNS.map((design) => <option key={design.id} value={design.id}>{design.label}</option>)}</select></label>)}</div>
-          </section>
+        {activeCategory === 'flooring' && <FlooringStudio floorPlan={floorPlan} state={floorFinishState} initialRoomId={focusedRoomId} onViewRoom={onViewFloorRoom} onApply={onAssignFloorFinish} compact={flooringCompact} onToggleView={()=>setFlooringCompact(!flooringCompact)}/>}
+        {activeCategory === 'doors' && (
+          <DoorStudio floorPlan={floorPlan} state={doorDesignState} doorsOpen={doorsOpen} onDoorsOpenChange={onDoorsOpenChange}
+            onAssign={onAssignDoorDesign} onResize={onResizeDoor} onResetSize={onResetDoorSize} compact={doorCompact} onToggleView={() => setDoorCompact(current => !current)} />
         )}
 
         {activeCategory === 'ceiling' && (
           <div className="planned-interior-options">
+            <div className="ceiling-placement-controls">
             <label className="interior-room-target">Target room
               <select onChange={(event) => setSelectedRoomId(event.target.value)} value={selectedRoomId}>
                 <option value="">Choose a room</option>
                 {floorPlan.rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}
               </select>
             </label>
-            <label className="interior-room-target">Feature drop below ceiling (mm)
-              <input inputMode="decimal" min="0" onChange={(event) => setCeilingDropMm(event.target.value)} type="number" value={ceilingDropMm} />
+            <label className="interior-room-target">Measurement units
+              <select aria-label="Ceiling measurement units" onChange={(event) => setMeasurementUnit(event.target.value as InteriorMeasurementUnit)} value={measurementUnit}>
+                <option value="mm">Millimetres (mm)</option>
+                <option value="ft_in">Feet and inches</option>
+              </select>
             </label>
+            <MeasurementField allowZero label="Feature drop below ceiling" onCommit={(value) => setCeilingDropMm(String(value))} unit={measurementUnit} value={Number(ceilingDropMm)} />
+            </div>
+            <small>Detailed designs keep their mount at the ceiling. Minimum physical depth: fans {formatInteriorMeasurement(240, measurementUnit)}, new false ceilings {formatInteriorMeasurement(90, measurementUnit)}, new chandeliers {formatInteriorMeasurement(550, measurementUnit)} {interiorMeasurementUnitLabel(measurementUnit)}. {measurementUnit === 'ft_in' ? 'Enter feet and inches, e.g. 2\u20326\u2033. ' : ''}Lights are visual; fans are stationary.</small>
             <div className="interior-option-strip" role="group" aria-label="Ceiling feature groups">
               {(Object.keys(CEILING_GROUPS) as (keyof typeof CEILING_GROUPS)[]).map((group) => (
                 <button
@@ -870,11 +930,13 @@ export function InteriorsPanel({
               ))}
             </div>
             <div className="ceiling-design-grid" role="group" aria-label={`${selectedCeilingGroup} designs`}>
-              {visibleCeilingFeatures.map((feature) => (
+              {visibleCeilingFeatures.map((feature, index) => (
                 <button
                   aria-pressed={selectedPlannedOption === feature.id}
                   className="ceiling-design-card"
-                  key={feature.id}
+                  // Preserve renderer slots between groups: remounting 8 + 8 canvases
+                  // briefly exceeds Chromium's context limit and evicts the apartment.
+                  key={`ceiling-preview-slot-${index}`}
                   onClick={() => {
                     setSelectedPlannedOption(feature.id);
                     setCeilingDropMm(String(feature.defaultDropMm));

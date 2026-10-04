@@ -38,7 +38,8 @@ export function RoomSurfaceMesh({
         onSelect(room.id);
       } : undefined}
       position={[0, getRoomSurfacePositionY(room, defaultCeilingHeight, surface), 0]}
-      receiveShadow={isFloor && shadowsEnabled}
+      receiveShadow={shadowsEnabled}
+      castShadow={!isFloor && shadowsEnabled}
       rotation={[getRoomSurfaceRotationX(surface), 0, 0]}
     >
       <shapeGeometry args={[shape]} />

@@ -569,6 +569,7 @@ export function createStructuralWallAudit(
   }
 
   const tinySolids = wallLayout.solids
+    .filter(solid => solid.kind !== 'junction') // explicit tolerance caps, not accidental canonical slivers
     .map((solid) => ({
       length: solid.dimensions[0] * 1000,
       solidId: solid.id,

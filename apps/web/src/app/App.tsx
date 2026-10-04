@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {readProjectAutosave,writeProjectAutosave} from './projectAutosave';
 
 import {
   PLAYER_MINIMUM_SPAWN_CLEARANCE_MM,
@@ -12,6 +13,7 @@ import {
   type PlanId,
 } from '../fixtures/planCatalog';
 import { PlanScene, type ViewerMode } from '../scene/PlanScene';
+import { RoomLookControls } from '../scene/RoomLookControls';
 import {
   DEFAULT_SHADOWS_ENABLED,
   getShadowConfiguration,
@@ -40,6 +42,7 @@ import {
   createPlanScapeProject,
   parsePlanScapeProject,
   projectFilename,
+  type PlanScapeProject,
 } from './projectFile';
 import type { UploadWorkspaceState } from './uploadWorkspace';
 import { InteriorsPanel } from '../interiors/InteriorsPanel';
@@ -79,6 +82,7 @@ import {
 import { EMPTY_FLOOR_FINISH_STATE, assignFloorFinish, validateFloorFinishState, type FloorFinishState } from '../interiors/floorFinishTypes';
 import { EMPTY_CEILING_STATE, setCeilingFeatureForRoom, validateCeilingState, type CeilingState } from '../interiors/ceilingTypes';
 import { EMPTY_DOOR_DESIGN_STATE, assignDoorDesign, validateDoorDesignState, type DoorDesignState } from '../interiors/doorDesignTypes';
+import { EMPTY_DOOR_OPENING_EDITS, applyDoorOpeningEdits, resizeDoorOpening, resetDoorOpening, type DoorOpeningEditState } from '../interiors/doorOpeningEdits';
 
 type SelectablePlanId = PlanId | 'candidate';
 
@@ -91,12 +95,13 @@ export function App() {
   const [showAssemblies, setShowAssemblies] = useState(true);
   const [showAxes, setShowAxes] = useState(true);
   const [showCeilings, setShowCeilings] = useState(false);
-  const [doorsOpen, setDoorsOpen] = useState(true);
   const [showRoomLabels, setShowRoomLabels] = useState(true);
   const [showOpenings, setShowOpenings] = useState(false);
   const [scenePresentation, setScenePresentation] = useState<ScenePresentationSettings>({
     wallAndCeilingHeightMm: 3657.6,
   });
+  const doorsOpen = scenePresentation.doorsOpen !== false;
+  const setDoorsOpen = (open: boolean) => setScenePresentation(current => ({ ...current, doorsOpen: open }));
   const [sceneHeightUnit, setSceneHeightUnit] = useState<InteriorMeasurementUnit>('ft_in');
   const [sceneHeightInput, setSceneHeightInput] = useState('12\u20320\u2033');
   const [sceneHeightError, setSceneHeightError] = useState<string | null>(null);
@@ -119,6 +124,8 @@ export function App() {
     null,
   );
   const [projectMessage, setProjectMessage] = useState<string | null>(null);
+  const [autosaveReady,setAutosaveReady]=useState(false);
+  const [autosaveMessage,setAutosaveMessage]=useState('Checking locally saved project…');
   const [uploadWorkspace, setUploadWorkspace] = useState<UploadWorkspaceState | null>(null);
   const [workspaceSessionKey, setWorkspaceSessionKey] = useState(0);
   const [furnitureItems, setFurnitureItems] = useState<readonly FurnitureItem[]>([]);
@@ -140,7 +147,9 @@ export function App() {
   const [floorFinishState, setFloorFinishState] = useState<FloorFinishState>(EMPTY_FLOOR_FINISH_STATE);
   const [ceilingState, setCeilingState] = useState<CeilingState>(EMPTY_CEILING_STATE);
   const [doorDesignState, setDoorDesignState] = useState<DoorDesignState>(EMPTY_DOOR_DESIGN_STATE);
-  const shadowConfiguration = getShadowConfiguration(shadowsEnabled);
+  const [doorOpeningEdits, setDoorOpeningEdits] = useState<DoorOpeningEditState>(EMPTY_DOOR_OPENING_EDITS);
+  const effectiveShadows = shadowsEnabled || scenePresentation.roomLook?.quality === 'presentation';
+  const shadowConfiguration = getShadowConfiguration(effectiveShadows);
   const candidatePlan = useMemo(
     () => promotedCandidate ? createCandidatePlanEntry(promotedCandidate) : null,
     [promotedCandidate],
@@ -148,10 +157,12 @@ export function App() {
   const selectedPlan = selectedPlanId === 'candidate'
     ? candidatePlan ?? PLAN_CATALOG[DEFAULT_PLAN_ID]
     : PLAN_CATALOG[selectedPlanId];
-  const effectiveFloorPlan = useMemo(
-    () => applyScenePresentationSettings(selectedPlan.floorPlan, scenePresentation),
-    [scenePresentation, selectedPlan.floorPlan],
+  const presentedSourcePlan = useMemo(
+    () => applyScenePresentationSettings(selectedPlan.floorPlan, { wallAndCeilingHeightMm: scenePresentation.wallAndCeilingHeightMm }),
+    [scenePresentation.wallAndCeilingHeightMm, selectedPlan.floorPlan],
   );
+  const effectiveFloorPlan = useMemo(() => applyDoorOpeningEdits(presentedSourcePlan,
+    interiorPlanId === selectedPlanId ? doorOpeningEdits : EMPTY_DOOR_OPENING_EDITS), [presentedSourcePlan, interiorPlanId, selectedPlanId, doorOpeningEdits]);
   const focusedRoom = useMemo(
     () => focusedRoomId
       ? effectiveFloorPlan.rooms.find((room) => room.id === focusedRoomId) ?? null
@@ -302,6 +313,7 @@ export function App() {
     setFloorFinishState(EMPTY_FLOOR_FINISH_STATE);
     setCeilingState(EMPTY_CEILING_STATE);
     setDoorDesignState(EMPTY_DOOR_DESIGN_STATE);
+    setDoorOpeningEdits(EMPTY_DOOR_OPENING_EDITS);
     setInteriorPlanId('candidate');
     setInteriorsOpen(false);
     setPendingFurnitureKind(null);
@@ -315,9 +327,9 @@ export function App() {
 
   const saveProject = useCallback(() => {
     const project = interiorPlanId === 'golden'
-      ? createCatalogPlanProject('golden', furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace)
+      ? createCatalogPlanProject('golden', furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace, doorOpeningEdits)
       : promotedCandidate
-      ? createPlanScapeProject(promotedCandidate, furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace)
+      ? createPlanScapeProject(promotedCandidate, furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace, doorOpeningEdits)
       : null;
     if (!project) return;
     downloadText({
@@ -328,7 +340,7 @@ export function App() {
       mediaType: 'application/json',
     });
     setProjectMessage('Project downloaded. Keep this file to reopen the editable interior layer later.');
-  }, [ceilingState, doorDesignState, floorFinishState, furnitureItems, interiorPlanId, promotedCandidate, scenePresentation, uploadWorkspace, wallFinishState]);
+  }, [ceilingState, doorDesignState, doorOpeningEdits, floorFinishState, furnitureItems, interiorPlanId, promotedCandidate, scenePresentation, uploadWorkspace, wallFinishState]);
 
   const downloadGoldenInteriorProject = useCallback(() => {
     const project = createCatalogPlanProject('golden');
@@ -340,10 +352,7 @@ export function App() {
     setProjectMessage('Golden interior project downloaded. Open it below to start furnishing a separate Golden overlay.');
   }, []);
 
-  const loadProject = useCallback(async (file: File | null) => {
-    if (!file) return;
-    try {
-      const project = parsePlanScapeProject(JSON.parse(await file.text()) as unknown);
+  const restoreProject = useCallback((project:PlanScapeProject) => {
       setFurnitureItems(project.interiors);
       setWallFinishState(validateWallFinishStateForWalls(
         project.wallFinishes,
@@ -357,6 +366,7 @@ export function App() {
       setFloorFinishState(validateFloorFinishState(project.floorFinishes, planForInteriors.rooms));
       setCeilingState(validateCeilingState(project.ceilings, planForInteriors.rooms));
       setDoorDesignState(validateDoorDesignState(project.doorDesigns, planForInteriors.doors));
+      setDoorOpeningEdits(project.doorOpeningEdits);
       setScenePresentation(project.scenePresentation);
       setUploadWorkspace(project.uploadWorkspace);
       setWorkspaceSessionKey((current) => current + 1);
@@ -392,12 +402,43 @@ export function App() {
           ? 'Loaded Golden interior project. Edit interiors is available in Overview and after releasing the cursor in First person.'
           : `Loaded ${project.promotion.candidate.building.name}.`,
       );
+  }, [sceneHeightUnit]);
+
+  const loadProject = useCallback(async (file: File | null) => {
+    if (!file) return;
+    try {
+      restoreProject(parsePlanScapeProject(JSON.parse(await file.text()) as unknown));
     } catch (caught) {
       setProjectMessage(caught instanceof Error ? caught.message : 'Could not load this project file.');
     } finally {
       if (projectFileInput.current) projectFileInput.current.value = '';
     }
-  }, [sceneHeightUnit]);
+  }, [restoreProject]);
+
+  const initialRestore=useRef(restoreProject);
+  useEffect(()=>{
+    let active=true;
+    void readProjectAutosave().then(project=>{
+      if(!active)return;
+      if(project)initialRestore.current(project);
+      setAutosaveMessage(project?'Restored local project.':'Local autosave ready.');
+    }).catch(()=>{if(active)setAutosaveMessage('Local recovery unavailable. Use Save project for a backup.');})
+      .finally(()=>{if(active)setAutosaveReady(true);});
+    return()=>{active=false;};
+  },[]);
+
+  useEffect(()=>{
+    if(!autosaveReady)return;
+    const project=interiorPlanId==='golden'
+      ?createCatalogPlanProject('golden',furnitureItems,undefined,wallFinishState,scenePresentation,floorFinishState,ceilingState,doorDesignState,uploadWorkspace,doorOpeningEdits)
+      :interiorPlanId==='candidate'&&promotedCandidate
+      ?createPlanScapeProject(promotedCandidate,furnitureItems,undefined,wallFinishState,scenePresentation,floorFinishState,ceilingState,doorDesignState,uploadWorkspace,doorOpeningEdits):null;
+    if(!project)return;
+    let active=true;
+    void writeProjectAutosave(project).then(()=>{if(active)setAutosaveMessage('Project saved locally · use Save project for a portable backup.');})
+      .catch(()=>{if(active)setAutosaveMessage('Local autosave failed (storage may be full). Please use Save project.');});
+    return()=>{active=false;};
+  },[autosaveReady,interiorPlanId,promotedCandidate,furnitureItems,wallFinishState,scenePresentation,floorFinishState,ceilingState,doorDesignState,doorOpeningEdits,uploadWorkspace]);
 
   const applySceneHeight = useCallback(() => {
     const value = parseInteriorMeasurement(sceneHeightInput, sceneHeightUnit);
@@ -405,16 +446,22 @@ export function App() {
       setSceneHeightError('Enter a height from 2100 to 6000 mm (about 6\u203211\u2033 to 19\u20328\u2033).');
       return;
     }
-    setScenePresentation({ wallAndCeilingHeightMm: value });
+    try {
+      if (interiorPlanId === selectedPlanId) applyDoorOpeningEdits(applyScenePresentationSettings(selectedPlan.floorPlan, { wallAndCeilingHeightMm: value }), doorOpeningEdits);
+    } catch (error) { setSceneHeightError(error instanceof Error ? error.message : 'Edited door does not fit this wall height.'); return; }
+    setScenePresentation(current => ({ ...current, wallAndCeilingHeightMm: value }));
     setSceneHeightInput(formatInteriorMeasurement(value, sceneHeightUnit));
     setSceneHeightError(null);
-  }, [sceneHeightInput, sceneHeightUnit]);
+  }, [sceneHeightInput, sceneHeightUnit, selectedPlan.floorPlan, selectedPlanId, interiorPlanId, doorOpeningEdits]);
 
   const usePlanHeight = useCallback(() => {
-    setScenePresentation(DEFAULT_SCENE_PRESENTATION);
+    try {
+      if (interiorPlanId === selectedPlanId) applyDoorOpeningEdits(selectedPlan.floorPlan, doorOpeningEdits);
+    } catch (error) { setSceneHeightError(error instanceof Error ? error.message : 'Edited door does not fit the source wall height.'); return; }
+    setScenePresentation(current => ({ ...current, ...DEFAULT_SCENE_PRESENTATION }));
     setSceneHeightInput(formatInteriorMeasurement(selectedPlan.floorPlan.building.defaultCeilingHeight, sceneHeightUnit));
     setSceneHeightError(null);
-  }, [sceneHeightUnit, selectedPlan.floorPlan.building.defaultCeilingHeight]);
+  }, [sceneHeightUnit, selectedPlan.floorPlan, selectedPlanId, interiorPlanId, doorOpeningEdits]);
 
   const addFurniture = useCallback((
     kind: FurnitureKind,
@@ -531,11 +578,13 @@ export function App() {
         <Canvas
           camera={{ far: 200, fov: 48, near: 0.05, position: [13, 11, 14] }}
           shadows={shadowConfiguration.rendererEnabled}
-          dpr={[1, 2]}
+          dpr={[1, scenePresentation.roomLook?.quality === 'presentation' ? 1.75 : 1.25]}
           gl={{ antialias: true }}
         >
           <Suspense fallback={null}>
             <PlanScene
+              roomLook={scenePresentation.roomLook}
+              materialLighting={scenePresentation.materialLighting !== false}
               ceilingState={activeCeilingState}
               doorDesignState={activeDoorDesignState}
               doorsOpen={doorsOpen}
@@ -595,8 +644,8 @@ export function App() {
               showCeilings={showCeilings}
               showGrid={showGrid}
               showOpenings={showOpenings}
-              showRoomLabels={showRoomLabels && !interiorsOpen}
-              shadowsEnabled={shadowsEnabled}
+              showRoomLabels={showRoomLabels}
+              shadowsEnabled={effectiveShadows}
               spawnSelectionActive={spawnSelectionActive}
               traversalSupports={selectedPlan.traversalSupports}
               wallFinishEditing={
@@ -738,6 +787,7 @@ export function App() {
           </button>
         )}
         {projectMessage && <p className="interaction-hint">{projectMessage}</p>}
+        <p className="interaction-hint" role="status">{autosaveMessage}</p>
 
         {spawnSelectionActive && spatialStartPlan && mode === 'overview' && (
           <div
@@ -786,12 +836,17 @@ export function App() {
         )}
 
         <button
-          aria-pressed={shadowsEnabled}
+          aria-pressed={effectiveShadows}
           className="shadow-toggle"
-          onClick={() => setShadowsEnabled((enabled) => !enabled)}
+          onClick={() => {
+            if (scenePresentation.roomLook?.quality === 'presentation') {
+              setScenePresentation(current => ({ ...current, roomLook: { ...current.roomLook!, quality: 'editing' } }));
+              setShadowsEnabled(false);
+            } else setShadowsEnabled(enabled => !enabled);
+          }}
           type="button"
         >
-          Shadows: {shadowsEnabled ? 'On' : 'Off'}
+          Shadows: {effectiveShadows ? 'On' : 'Off'}
         </button>
 
         {mode === 'overview' ? (
@@ -853,6 +908,11 @@ export function App() {
                   type="checkbox"
                 />
                 Doors open
+              </label>
+              <label title="HDR material lighting and reflections. Enable Shadows above for contact shadows in the apartment.">
+                <input type="checkbox" checked={scenePresentation.materialLighting !== false}
+                  onChange={event => setScenePresentation(current => ({ ...current, materialLighting: event.target.checked }))} />
+                Material lighting
               </label>
               <div className="scene-height-control">
                 <strong>Wall &amp; ceiling height</strong>
@@ -953,15 +1013,21 @@ export function App() {
             )}
           </div>
         )}
+        <RoomLookControls value={scenePresentation.roomLook}
+          onChange={roomLook => setScenePresentation(current => ({ ...current, roomLook }))} />
       </header>
 
       {interiorsAvailable && interiorsOpen && (
         <InteriorsPanel
           ceilingState={activeCeilingState}
           doorDesignState={activeDoorDesignState}
+          doorsOpen={doorsOpen}
+          onDoorsOpenChange={setDoorsOpen}
           floorFinishState={activeFloorFinishState}
           floorPlan={effectiveFloorPlan}
           firstPerson={mode === 'firstPerson'}
+          focusedRoomId={focusedRoomId}
+          onViewFloorRoom={(roomId)=>{selectOverview();setFocusedRoomId(roomId);setRoomFocusPicking(false);}}
           items={activeFurnitureItems}
           onAddKind={(kind, designId) => {
             setPendingFurnitureKind(kind);
@@ -972,7 +1038,15 @@ export function App() {
             setCeilingState((current) => setCeilingFeatureForRoom(current, roomId, featureId, dropMm));
           }}
           onAssignDoorDesign={(doorId, designId) => setDoorDesignState((current) => assignDoorDesign(current, doorId, designId))}
-          onAssignFloorFinish={(roomId, finishId) => setFloorFinishState((current) => assignFloorFinish(current, roomId, finishId))}
+          onResizeDoor={(doorId, widthMm, heightMm) => {
+            try { setDoorOpeningEdits(resizeDoorOpening(presentedSourcePlan, doorOpeningEdits, doorId, widthMm, heightMm)); return null; }
+            catch (error) { return error instanceof Error ? error.message : 'Invalid door size.'; }
+          }}
+          onResetDoorSize={doorId => {
+            try { setDoorOpeningEdits(resetDoorOpening(presentedSourcePlan, doorOpeningEdits, doorId)); return null; }
+            catch (error) { return error instanceof Error ? error.message : 'Cannot restore source door size.'; }
+          }}
+          onAssignFloorFinish={(roomId, finishId, config) => setFloorFinishState((current) => assignFloorFinish(current, roomId, finishId, config))}
           onClose={() => {
             setInteriorsOpen(false);
             setPendingFurnitureKind(null);

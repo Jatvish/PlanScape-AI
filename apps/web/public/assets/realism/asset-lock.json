@@ -1,0 +1,2561 @@
+{
+  "resolution": "1k",
+  "assets": [
+    {
+      "id": "GothicBed_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/GothicBed_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "GothicBed_01/GothicBed_01_1k.gltf",
+          "bytes": 2683,
+          "sha256": "67df189dd3a645936827f3cc123fb9e97ca9d2201d1e4090762bf477cab82fc0",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicBed_01/GothicBed_01_1k.gltf"
+        },
+        {
+          "path": "GothicBed_01/textures/GothicBed_01_diff_1k.jpg",
+          "bytes": 116672,
+          "sha256": "f7e8611a731a87a42a35d92e59f78b848ac20475827b79cb8aa34df0dd5bcbd5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicBed_01/GothicBed_01_diff_1k.jpg"
+        },
+        {
+          "path": "GothicBed_01/textures/GothicBed_01_nor_gl_1k.jpg",
+          "bytes": 196568,
+          "sha256": "27533a33617689035cf9880803ed19af45550864442734ee9898697933b7319f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicBed_01/GothicBed_01_nor_gl_1k.jpg"
+        },
+        {
+          "path": "GothicBed_01/GothicBed_01.bin",
+          "bytes": 658648,
+          "sha256": "2276e86480c49dfb63a4671a9637621f88727708cf83342156c157a1d89f747b",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GothicBed_01/GothicBed_01.bin"
+        },
+        {
+          "path": "GothicBed_01/textures/GothicBed_01_arm_1k.jpg",
+          "bytes": 180642,
+          "sha256": "049014a0bb54fd3da3b555d90966b63cad7e35feb5470b578524a7b1cec8506a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicBed_01/GothicBed_01_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sofa_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/sofa_02",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "sofa_02/sofa_02_1k.gltf",
+          "bytes": 4183,
+          "sha256": "5df114209f9b956ccd4831eaeef469a81339ab371d0056eb6d5d29eee08eb431",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/sofa_02/sofa_02_1k.gltf"
+        },
+        {
+          "path": "sofa_02/textures/sofa_02_diff_1k.jpg",
+          "bytes": 86514,
+          "sha256": "4ff65c782578b52eee89cb96cc4e258ce1b6848e1a7655019af1f7207c749840",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sofa_02/sofa_02_diff_1k.jpg"
+        },
+        {
+          "path": "sofa_02/textures/sofa_02_arm_1k.jpg",
+          "bytes": 121752,
+          "sha256": "f2813f32cd9ec42a9080590d0953ac9e272d9baa0b22fdb5910bf325157393c6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sofa_02/sofa_02_arm_1k.jpg"
+        },
+        {
+          "path": "sofa_02/textures/sofa_02_nor_gl_1k.jpg",
+          "bytes": 139858,
+          "sha256": "c97a359703a8ce1cee62cbd9dc4013b611d821afb7769810983b464ebc5d0cfe",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sofa_02/sofa_02_nor_gl_1k.jpg"
+        },
+        {
+          "path": "sofa_02/sofa_02.bin",
+          "bytes": 74864,
+          "sha256": "cb337e03211be0309afa1ded2b6cbb2d402c0f794aaf8828fba559d27a42d3f5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/sofa_02/sofa_02.bin"
+        }
+      ]
+    },
+    {
+      "id": "sofa_03",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/sofa_03",
+      "authors": {
+        "Fran Calvente": "All"
+      },
+      "files": [
+        {
+          "path": "sofa_03/sofa_03_1k.gltf",
+          "bytes": 4465,
+          "sha256": "123f491bef4e9bda153bda770a5d12810bfc9b87ce56aa5973aed041ea17fd92",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/sofa_03/sofa_03_1k.gltf"
+        },
+        {
+          "path": "sofa_03/textures/sofa_03_rough_1k.jpg",
+          "bytes": 170206,
+          "sha256": "b03b45c92365cddf787db158d7499915d6ba0d67ec51947453f6598f51361e47",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sofa_03/sofa_03_rough_1k.jpg"
+        },
+        {
+          "path": "sofa_03/sofa_03.bin",
+          "bytes": 228984,
+          "sha256": "e524350933d3d2a84c28f13bc042888a4768adeef88d630111015caede1c2e98",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/sofa_03/sofa_03.bin"
+        },
+        {
+          "path": "sofa_03/textures/sofa_03_diff_1k.jpg",
+          "bytes": 151815,
+          "sha256": "c0bc221e4cacc3de75aff7744dab1600d008bcf70b5c67fb10ad6847b695a84e",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sofa_03/sofa_03_diff_1k.jpg"
+        },
+        {
+          "path": "sofa_03/textures/sofa_03_nor_gl_1k.jpg",
+          "bytes": 112563,
+          "sha256": "b961f9e9f38233bd58cdc5275614d3a1b37d5304f5ab86fd19d110657d386025",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/sofa_03/sofa_03_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "modern_arm_chair_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modern_arm_chair_01",
+      "authors": {
+        "Vibrant Nordic": "All"
+      },
+      "files": [
+        {
+          "path": "modern_arm_chair_01/modern_arm_chair_01_1k.gltf",
+          "bytes": 5121,
+          "sha256": "d31be520add2603447b43acedbdacf9516866f7c89e9ea9230c9edbac9cc6e6a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_arm_chair_01/modern_arm_chair_01_1k.gltf"
+        },
+        {
+          "path": "modern_arm_chair_01/textures/modern_arm_chair_01_pillow_nor_gl_1k.jpg",
+          "bytes": 302377,
+          "sha256": "2717b9d22e1d3533e3c7436a0230b00b1d25bf396246679825c8db08edaba0a8",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_nor_gl_1k.jpg"
+        },
+        {
+          "path": "modern_arm_chair_01/textures/modern_arm_chair_01_legs_nor_gl_1k.jpg",
+          "bytes": 560864,
+          "sha256": "af328e8530884907cf0d38a675338bb4e2b03c56ed2d21eb5abf505bb67c11de",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_nor_gl_1k.jpg"
+        },
+        {
+          "path": "modern_arm_chair_01/textures/modern_arm_chair_01_pillow_arm_1k.jpg",
+          "bytes": 321223,
+          "sha256": "fec333290ddfd70e78428251874d30d5410d6d0a956dd84922b0d3f3596e4b7a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_arm_1k.jpg"
+        },
+        {
+          "path": "modern_arm_chair_01/textures/modern_arm_chair_01_legs_diff_1k.jpg",
+          "bytes": 460937,
+          "sha256": "6291421a8db6cd9bbbc8c141aa087465d698427249f813d24c6e5ccdbf0bf536",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_diff_1k.jpg"
+        },
+        {
+          "path": "modern_arm_chair_01/textures/modern_arm_chair_01_legs_arm_1k.jpg",
+          "bytes": 577931,
+          "sha256": "c76b65200a52cf649a865baf7f879dc34277b923edaac7ec8164eaf7c51c935d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_arm_1k.jpg"
+        },
+        {
+          "path": "modern_arm_chair_01/modern_arm_chair_01.bin",
+          "bytes": 240728,
+          "sha256": "8755f2f498c0bb165660379d1b045465751c16bbeaf553c8dd76bb14c16d1ff6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_arm_chair_01/modern_arm_chair_01.bin"
+        },
+        {
+          "path": "modern_arm_chair_01/textures/modern_arm_chair_01_pillow_diff_1k.jpg",
+          "bytes": 228851,
+          "sha256": "f1935436b460ad5c03ac7ff9d1e1b4aaedcdc9a503d79c257beb8cdac2e9e1f7",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "modern_coffee_table_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modern_coffee_table_01",
+      "authors": {
+        "Amin": "All"
+      },
+      "files": [
+        {
+          "path": "modern_coffee_table_01/modern_coffee_table_01_1k.gltf",
+          "bytes": 2771,
+          "sha256": "a35d811da4c174d0c888f23353dda21501763dbf5505c66f57fef4b3f613e50c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_coffee_table_01/modern_coffee_table_01_1k.gltf"
+        },
+        {
+          "path": "modern_coffee_table_01/modern_coffee_table_01.bin",
+          "bytes": 154864,
+          "sha256": "b8fe0d49041b879a5d5962685a39e3daf009679f7b6a88ced1347e6dc6c0851e",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_coffee_table_01/modern_coffee_table_01.bin"
+        },
+        {
+          "path": "modern_coffee_table_01/textures/modern_coffee_table_01_rough_1k.jpg",
+          "bytes": 403959,
+          "sha256": "8013b48b0ebb845907f840afcae9cbc915a5205ac82ed99cbba31771febacb0f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_01/modern_coffee_table_01_rough_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_01/textures/modern_coffee_table_01_diff_1k.jpg",
+          "bytes": 410569,
+          "sha256": "069b89dd3ef03ddcbb7b2e6a124b1903aa7848394509121aa19f87bd0ef0218c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_01/modern_coffee_table_01_diff_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_01/textures/modern_coffee_table_01_nor_gl_1k.jpg",
+          "bytes": 359134,
+          "sha256": "43e0d317d0f8418b130c0058c645225ee83b808b1dc0e5e7236bead3bdd77139",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_01/modern_coffee_table_01_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "modern_wooden_cabinet",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modern_wooden_cabinet",
+      "authors": {
+        "Patrik Pangerl": "All"
+      },
+      "files": [
+        {
+          "path": "modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf",
+          "bytes": 10960,
+          "sha256": "9c0765063297018e854d11bc27da3cbab3c33904a3be2f5c15f46635df7e857f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf"
+        },
+        {
+          "path": "modern_wooden_cabinet/modern_wooden_cabinet.bin",
+          "bytes": 1170136,
+          "sha256": "04e664a95f52c48d0caa8c3148ab7e4ad4a0554b37a2a5c0e39dc6ed6c46cafe",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_wooden_cabinet/modern_wooden_cabinet.bin"
+        },
+        {
+          "path": "modern_wooden_cabinet/textures/modern_wooden_cabinet_nor_gl_1k.jpg",
+          "bytes": 430053,
+          "sha256": "f08b3d0619a60e2eac19c9d9c0d7dc0e3eb75af2692d84b32ddfd12d857c15ab",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_wooden_cabinet/modern_wooden_cabinet_nor_gl_1k.jpg"
+        },
+        {
+          "path": "modern_wooden_cabinet/textures/modern_wooden_cabinet_arm_1k.jpg",
+          "bytes": 574020,
+          "sha256": "fad6df227ec6d431387b10bd244a0d087e89e6dce0b1c732df5c87f0a1def3f5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_wooden_cabinet/modern_wooden_cabinet_arm_1k.jpg"
+        },
+        {
+          "path": "modern_wooden_cabinet/textures/modern_wooden_cabinet_diff_1k.jpg",
+          "bytes": 670353,
+          "sha256": "e494b67439da73775413d6aaea369ae05a8ebd7705be8df08dbcd2ee4fd545e4",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_wooden_cabinet/modern_wooden_cabinet_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "Ottoman_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/Ottoman_01",
+      "authors": {
+        "Caspian Fortune": "All"
+      },
+      "files": [
+        {
+          "path": "Ottoman_01/Ottoman_01_1k.gltf",
+          "bytes": 2656,
+          "sha256": "cb515553924d7ca85b94807aba7d7d5110fafa0fedf7132573b105ac8b900584",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Ottoman_01/Ottoman_01_1k.gltf"
+        },
+        {
+          "path": "Ottoman_01/textures/Ottoman_01_arm_1k.jpg",
+          "bytes": 155704,
+          "sha256": "e894458d15a90e22e4290198929c8fb76e872526fe1f0bdf6d395a91d438bc7c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ottoman_01/Ottoman_01_arm_1k.jpg"
+        },
+        {
+          "path": "Ottoman_01/Ottoman_01.bin",
+          "bytes": 115200,
+          "sha256": "ca62a1ee87a30c69142ff15f1bca216842448f57d5b3d64de1d627014b347117",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Ottoman_01/Ottoman_01.bin"
+        },
+        {
+          "path": "Ottoman_01/textures/Ottoman_01_diff_1k.jpg",
+          "bytes": 141622,
+          "sha256": "03f05a4a2e54ea1e6829a7d1b43dcfad5d2873078bd72534dc46e692c01f97a5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ottoman_01/Ottoman_01_diff_1k.jpg"
+        },
+        {
+          "path": "Ottoman_01/textures/Ottoman_01_nor_gl_1k.jpg",
+          "bytes": 236930,
+          "sha256": "3220215de4173c81c4128619a0000ce5368a3d125409f5e7d64e1269e258d923",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ottoman_01/Ottoman_01_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wicker_basket_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/wicker_basket_01",
+      "authors": {
+        "Kuutti Siitonen": "All"
+      },
+      "files": [
+        {
+          "path": "wicker_basket_01/wicker_basket_01_1k.gltf",
+          "bytes": 2792,
+          "sha256": "9ad86c33f00f46a18c9bc8bfc28c0036090ee819f7270d0028ec408512c04094",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wicker_basket_01/wicker_basket_01_1k.gltf"
+        },
+        {
+          "path": "wicker_basket_01/textures/wicker_basket_01_arm_1k.jpg",
+          "bytes": 874111,
+          "sha256": "5150638cbcd8f1bc07b76af3b60b31a4c5e7d38ce66ac8906b9c3192f3283b9a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_arm_1k.jpg"
+        },
+        {
+          "path": "wicker_basket_01/textures/wicker_basket_01_nor_gl_1k.jpg",
+          "bytes": 549218,
+          "sha256": "d06024a37ef330d05bf128b8488f72769af05e72d266ffbc810d7f09ea2b32f9",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_nor_gl_1k.jpg"
+        },
+        {
+          "path": "wicker_basket_01/textures/wicker_basket_01_diff_1k.jpg",
+          "bytes": 679110,
+          "sha256": "15156c7855d5642f6bb594edfad5bcdcfe11f87f3e109956cb9e8fdb15fef921",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_diff_1k.jpg"
+        },
+        {
+          "path": "wicker_basket_01/wicker_basket_01.bin",
+          "bytes": 624920,
+          "sha256": "8e96025ffcdc64a7e75d1aa980f2491b1219912a4554272cd1e192a966c399f8",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wicker_basket_01/wicker_basket_01.bin"
+        }
+      ]
+    },
+    {
+      "id": "potted_plant_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/potted_plant_01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "files": [
+        {
+          "path": "potted_plant_01/potted_plant_01_1k.gltf",
+          "bytes": 7969,
+          "sha256": "23b30294407684b02f14800d6685bd8938da5d2111e17753ac8dd3c37d8c88a0",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf"
+        },
+        {
+          "path": "potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg",
+          "bytes": 173192,
+          "sha256": "1256199fe3a88a0534bcd4c8bf141cfa9a28b68fce3f286193d0713796fd8561",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg"
+        },
+        {
+          "path": "potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg",
+          "bytes": 177105,
+          "sha256": "2faa756e0ee2b8341c752b283b93599157bf56f4083a9f61b825cdfa0c7138ff",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg"
+        },
+        {
+          "path": "potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg",
+          "bytes": 204900,
+          "sha256": "51c9d80e8abe585bd3dbcebe7cba1d3ed1a22b137c7cb66baf0e462c08dca312",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg"
+        },
+        {
+          "path": "potted_plant_01/potted_plant_01.bin",
+          "bytes": 5345188,
+          "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin"
+        },
+        {
+          "path": "potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg",
+          "bytes": 91706,
+          "sha256": "765e3bd1bfdad39dd0d1cd755eafd1f9f1d46cbbb6013988cbfd1197de27a1f9",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg"
+        },
+        {
+          "path": "potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg",
+          "bytes": 200349,
+          "sha256": "ec02e51751e0822d229d48bea1373b06e2675c3725ff04fd1f87ac516719e620",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg"
+        },
+        {
+          "path": "potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg",
+          "bytes": 124730,
+          "sha256": "b73891a0a606e139d0fcdd9e6fe503cd1210be3fc9c55fbd033941288231ccaa",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "studio_small_09",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/studio_small_09",
+      "files": [
+        {
+          "path": "studio_small_09_1k.hdr",
+          "bytes": 1615248,
+          "sha256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+          "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr"
+        }
+      ]
+    },
+    {
+      "id": "mid_century_lounge_chair",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/mid_century_lounge_chair",
+      "authors": {
+        "Kuutti Siitonen": "All"
+      },
+      "files": [
+        {
+          "path": "mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
+          "bytes": 2884,
+          "sha256": "47c5769ee4dfa350e2506a6a76d8ef58a1e1060344acda35c503ddff46645d26",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf"
+        },
+        {
+          "path": "mid_century_lounge_chair/textures/mid_century_lounge_chair_nor_gl_1k.jpg",
+          "bytes": 648960,
+          "sha256": "4bb4b325e4478f5d9063e4e061cf34bc6ccc3067abda608c1548c4a367f50397",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_nor_gl_1k.jpg"
+        },
+        {
+          "path": "mid_century_lounge_chair/textures/mid_century_lounge_chair_diff_1k.jpg",
+          "bytes": 627298,
+          "sha256": "ae1f80e964426b49f70b402403c444a655bdaa363d8d43fee5b57fcb3b492c54",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_diff_1k.jpg"
+        },
+        {
+          "path": "mid_century_lounge_chair/textures/mid_century_lounge_chair_arm_1k.jpg",
+          "bytes": 636493,
+          "sha256": "9fa5fa4af5306576a3a27886767feec5431f41d94df9119f2ccced8f0b024f1a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_arm_1k.jpg"
+        },
+        {
+          "path": "mid_century_lounge_chair/mid_century_lounge_chair.bin",
+          "bytes": 171384,
+          "sha256": "26346cdc548ad74b1b6db5734c8c231c3c740656b012de2cc3bbc2b3b975200c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mid_century_lounge_chair/mid_century_lounge_chair.bin"
+        }
+      ]
+    },
+    {
+      "id": "ArmChair_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/ArmChair_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "ArmChair_01/ArmChair_01_1k.gltf",
+          "bytes": 2643,
+          "sha256": "91e39d5b35f36c8074b7b6432f6fd77f5f1a257c4d6af3924c0b263eb674286b",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ArmChair_01/ArmChair_01_1k.gltf"
+        },
+        {
+          "path": "ArmChair_01/textures/Armchair_01_diff_1k.jpg",
+          "bytes": 184246,
+          "sha256": "db30fc9ab61ac50c91ab7573583d2855a2910df1ecade02b89e3e8ab8d4e4c2d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_diff_1k.jpg"
+        },
+        {
+          "path": "ArmChair_01/ArmChair_01.bin",
+          "bytes": 154012,
+          "sha256": "42a4206ea8bb3f7c3c1500ca3e408e084e8687cd3cc9cbf095b3344e215e0db6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ArmChair_01/ArmChair_01.bin"
+        },
+        {
+          "path": "ArmChair_01/textures/Armchair_01_nor_gl_1k.jpg",
+          "bytes": 289916,
+          "sha256": "f5e4a43a12e79537e53e27c2bd4c5296b3e191cd6b301afce9fafd9d38238dde",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_nor_gl_1k.jpg"
+        },
+        {
+          "path": "ArmChair_01/textures/Armchair_01_arm_1k.jpg",
+          "bytes": 138327,
+          "sha256": "d272c68e8180f2a381314ac0cef5a9165d15d951a0558cb40a17af71cf6a51c6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "dining_chair_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/dining_chair_02",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "files": [
+        {
+          "path": "dining_chair_02/dining_chair_02_1k.gltf",
+          "bytes": 2723,
+          "sha256": "88352a44a17319846f61fe03ce75c79fb1849aa508b6a262366c149c1bbd06b8",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dining_chair_02/dining_chair_02_1k.gltf"
+        },
+        {
+          "path": "dining_chair_02/dining_chair_02.bin",
+          "bytes": 544592,
+          "sha256": "c7f1ef858f73815176d2ab304472a69ccf6097e971e5258eb924a75f841d4af5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dining_chair_02/dining_chair_02.bin"
+        },
+        {
+          "path": "dining_chair_02/textures/dining_chair_02_nor_gl_1k.jpg",
+          "bytes": 119612,
+          "sha256": "348703512ca1215f8389e9108419c2d1a46537663db25f423c3ef900d20cfe61",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_nor_gl_1k.jpg"
+        },
+        {
+          "path": "dining_chair_02/textures/dining_chair_02_diff_1k.jpg",
+          "bytes": 91518,
+          "sha256": "343990f764790da1149485a422dee2bc6797945a6af06a37d02d7a7de041acf5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_diff_1k.jpg"
+        },
+        {
+          "path": "dining_chair_02/textures/dining_chair_02_arm_1k.jpg",
+          "bytes": 162630,
+          "sha256": "0a81c0c886baa1e65d94fb6fb90ab4751bee319888ecf1c428ae62042d8a5b15",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bar_chair_round_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/bar_chair_round_01",
+      "authors": {
+        "Dairon Sanchez": "All"
+      },
+      "files": [
+        {
+          "path": "bar_chair_round_01/bar_chair_round_01_1k.gltf",
+          "bytes": 2833,
+          "sha256": "6a8f92123245268cbb69fc96f305ee710b32a7a06761b143d3049eaabfcbdd32",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bar_chair_round_01/bar_chair_round_01_1k.gltf"
+        },
+        {
+          "path": "bar_chair_round_01/textures/bar_chair_round_01_arm_1k.jpg",
+          "bytes": 751149,
+          "sha256": "9f34b279bdd1527ec19fc3a3bb0ce374f0c0ba2dc05dfbd58f561bc317bd36c7",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bar_chair_round_01/bar_chair_round_01_arm_1k.jpg"
+        },
+        {
+          "path": "bar_chair_round_01/bar_chair_round_01.bin",
+          "bytes": 1017152,
+          "sha256": "2bda85d89beb91097998b25293f10e72686b972aecffd2c14d1b5412cc1da276",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/bar_chair_round_01/bar_chair_round_01.bin"
+        },
+        {
+          "path": "bar_chair_round_01/textures/bar_chair_round_01_diff_1k.jpg",
+          "bytes": 599006,
+          "sha256": "1b3912fe1102b4082d7421aeb2e2717d3ebe914d261700f8710c0fdb7d7463bb",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bar_chair_round_01/bar_chair_round_01_diff_1k.jpg"
+        },
+        {
+          "path": "bar_chair_round_01/textures/bar_chair_round_01_nor_gl_1k.jpg",
+          "bytes": 442193,
+          "sha256": "91e4310863002228003d100be83e0524832e532d05f27ef8ed62675b116f0bd1",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bar_chair_round_01/bar_chair_round_01_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "modern_coffee_table_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modern_coffee_table_02",
+      "authors": {
+        "Amin": "All"
+      },
+      "files": [
+        {
+          "path": "modern_coffee_table_02/modern_coffee_table_02_1k.gltf",
+          "bytes": 4979,
+          "sha256": "59acb8abec936a74d52d83f9208aa0314accc4363586b5b94f89ab2d8b85ad76",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_coffee_table_02/modern_coffee_table_02_1k.gltf"
+        },
+        {
+          "path": "modern_coffee_table_02/textures/modern_coffee_table_02_base_nor_gl_1k.jpg",
+          "bytes": 119341,
+          "sha256": "ade042c3569e7f6bc43b80b2ebf99959a60628f64cec5712c402c01fcee78bfd",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_02/modern_coffee_table_02_base_nor_gl_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_02/textures/modern_coffee_table_02_wood_nor_gl_1k.jpg",
+          "bytes": 340139,
+          "sha256": "99f6ceeb329280464f27bd246a926021df9ab3ce33512d70eb2f6c7a55a4963f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_02/modern_coffee_table_02_wood_nor_gl_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_02/textures/modern_coffee_table_02_base_rough_1k.jpg",
+          "bytes": 220354,
+          "sha256": "2f9b6626c474b8a6205bdd49f0312a914e3dd2eadba4e94d5273cd0c29750ea7",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_02/modern_coffee_table_02_base_rough_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_02/modern_coffee_table_02.bin",
+          "bytes": 882992,
+          "sha256": "548427547069b51ef667ef34278d767fe529f383c1b62dbfb1cff97697bd974c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_coffee_table_02/modern_coffee_table_02.bin"
+        },
+        {
+          "path": "modern_coffee_table_02/textures/modern_coffee_table_02_wood_diff_1k.jpg",
+          "bytes": 710960,
+          "sha256": "305e52392c98f226e5a5c543258c45052061a1caf154a47d5fe21c9e4c69b216",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_02/modern_coffee_table_02_wood_diff_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_02/textures/modern_coffee_table_02_base_diff_1k.jpg",
+          "bytes": 153120,
+          "sha256": "51a59d991f668466126e43abae9f8572e907df55ac6de3ce36ce0580aebb92d4",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_02/modern_coffee_table_02_base_diff_1k.jpg"
+        },
+        {
+          "path": "modern_coffee_table_02/textures/modern_coffee_table_02_wood_rough_1k.jpg",
+          "bytes": 523840,
+          "sha256": "11de733bd4e7564aeec8e9d5c65fd878fe0e82add127fd358ecc6b0bf02b3ba3",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_02/modern_coffee_table_02_wood_rough_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "coffee_table_round_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/coffee_table_round_01",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "files": [
+        {
+          "path": "coffee_table_round_01/coffee_table_round_01_1k.gltf",
+          "bytes": 2776,
+          "sha256": "58fe785584f8999f760e590b04ce74f83962d42c9440ab9415910f63a31165dc",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/coffee_table_round_01/coffee_table_round_01_1k.gltf"
+        },
+        {
+          "path": "coffee_table_round_01/textures/coffee_table_round_01_diff_1k.jpg",
+          "bytes": 447037,
+          "sha256": "422b4a24a4459e1fd6d121aae4f1097dd3e467c7a8036bb1d003f955302f1d28",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coffee_table_round_01/coffee_table_round_01_diff_1k.jpg"
+        },
+        {
+          "path": "coffee_table_round_01/textures/coffee_table_round_01_arm_1k.jpg",
+          "bytes": 721708,
+          "sha256": "7221b03af475555092abd650798facbb945bf4acf02e48f8697f012d8515bf52",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coffee_table_round_01/coffee_table_round_01_arm_1k.jpg"
+        },
+        {
+          "path": "coffee_table_round_01/coffee_table_round_01.bin",
+          "bytes": 131112,
+          "sha256": "9605a0c156bff4ec87e8717a79978d85d4e750d21b3193a3d08bed16e8666035",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coffee_table_round_01/coffee_table_round_01.bin"
+        },
+        {
+          "path": "coffee_table_round_01/textures/coffee_table_round_01_nor_gl_1k.jpg",
+          "bytes": 260520,
+          "sha256": "a5912db1918b1ec925efb19179675cafc8832b082f80b2ea35c3a58b45e1aec4",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/coffee_table_round_01/coffee_table_round_01_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "round_wooden_table_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/round_wooden_table_02",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "files": [
+        {
+          "path": "round_wooden_table_02/round_wooden_table_02_1k.gltf",
+          "bytes": 2851,
+          "sha256": "df65c35148280a06efcc06bfa75432bb13f29318e869597fc94f364ce2b55974",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/round_wooden_table_02/round_wooden_table_02_1k.gltf"
+        },
+        {
+          "path": "round_wooden_table_02/textures/round_wooden_table_02_nor_gl_1k.jpg",
+          "bytes": 635637,
+          "sha256": "34989b9a15753b964a4d9d6b2673c048ff2c14feedbe4e6adbeb4bf32be8bc8c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_nor_gl_1k.jpg"
+        },
+        {
+          "path": "round_wooden_table_02/textures/round_wooden_table_02_diff_1k.jpg",
+          "bytes": 470007,
+          "sha256": "9872acedc6be92ef232c581c8e9ce435e4aa0d8f5c4b75e4ce445995a3ef8c28",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_diff_1k.jpg"
+        },
+        {
+          "path": "round_wooden_table_02/textures/round_wooden_table_02_arm_1k.jpg",
+          "bytes": 677385,
+          "sha256": "613d051b4c4e093c5e65eec37d39f6f48ac5476e2cb1b59c4b034f308ef1a7ee",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_arm_1k.jpg"
+        },
+        {
+          "path": "round_wooden_table_02/round_wooden_table_02.bin",
+          "bytes": 135412,
+          "sha256": "fa9a0ed80be31d9160207913762cedc5de21d1cb37b01a5ae6caa23ce7a741b6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/round_wooden_table_02/round_wooden_table_02.bin"
+        }
+      ]
+    },
+    {
+      "id": "chinese_console_table",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/chinese_console_table",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "chinese_console_table/chinese_console_table_1k.gltf",
+          "bytes": 2861,
+          "sha256": "d028085b14277ce3772445d5991572c95e8c80630bcb401f90129d3c972c5425",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_console_table/chinese_console_table_1k.gltf"
+        },
+        {
+          "path": "chinese_console_table/textures/chinese_console_table_arm_1k.jpg",
+          "bytes": 851730,
+          "sha256": "c819a43214165b1241392a599f5f3076263569e1aaad54ef92a57ba52e34e47e",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_arm_1k.jpg"
+        },
+        {
+          "path": "chinese_console_table/textures/chinese_console_table_diff_1k.jpg",
+          "bytes": 731482,
+          "sha256": "82ecf04fa7793ffa6a5b11993944bf9a8f9a7179777ffaa63ef70295b044d4a4",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_diff_1k.jpg"
+        },
+        {
+          "path": "chinese_console_table/textures/chinese_console_table_nor_gl_1k.jpg",
+          "bytes": 700938,
+          "sha256": "d07e9efc41896c4a77bc91f003341c4e0a64be05320862bf2457817220c3f86b",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_nor_gl_1k.jpg"
+        },
+        {
+          "path": "chinese_console_table/chinese_console_table.bin",
+          "bytes": 505184,
+          "sha256": "70be61585b2b44f8496116cb3665a0f2d121dd2dddac6778aec1c01d2ca9d338",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_console_table/chinese_console_table.bin"
+        }
+      ]
+    },
+    {
+      "id": "chinese_tea_table",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/chinese_tea_table",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "chinese_tea_table/chinese_tea_table_1k.gltf",
+          "bytes": 2793,
+          "sha256": "4c1987aa1978c4fe1dfd0f5f10739df399346fc4c9373315d8d4b0cc798d8b01",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_tea_table/chinese_tea_table_1k.gltf"
+        },
+        {
+          "path": "chinese_tea_table/textures/chinese_tea_table_arm_1k.jpg",
+          "bytes": 504125,
+          "sha256": "5d93474de9d0560d8a9a46a498fc6f64fb030f9cec6e6eb8f95c36dfc8e09e94",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_arm_1k.jpg"
+        },
+        {
+          "path": "chinese_tea_table/chinese_tea_table.bin",
+          "bytes": 78792,
+          "sha256": "e584dbcf8d654c662ef849ef6111b11dc9f87e9a7ea8dc98c7d32dbfe10b7e52",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_tea_table/chinese_tea_table.bin"
+        },
+        {
+          "path": "chinese_tea_table/textures/chinese_tea_table_nor_gl_1k.jpg",
+          "bytes": 548449,
+          "sha256": "4b6eea9bbf344912313a1046fd3e5183970a907b6dbd55d1ef465e27dd2d0859",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_nor_gl_1k.jpg"
+        },
+        {
+          "path": "chinese_tea_table/textures/chinese_tea_table_diff_1k.jpg",
+          "bytes": 447131,
+          "sha256": "beaff8984d8fd498b7cfecc2e5decd4db3ba6c87583acc41d18767326cb3ae3c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "chinese_cabinet",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/chinese_cabinet",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "chinese_cabinet/chinese_cabinet_1k.gltf",
+          "bytes": 8975,
+          "sha256": "f7875e583eb73798eed01e1b466bb4c3bc76a46c6bbade39091a01e5ba561293",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_cabinet/chinese_cabinet_1k.gltf"
+        },
+        {
+          "path": "chinese_cabinet/textures/chinese_cabinet_diff_1k.jpg",
+          "bytes": 613915,
+          "sha256": "7552eb37f049d86d0ae210c43da5639265614466d3636682eb9d9b103e5fe07b",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_cabinet/chinese_cabinet_diff_1k.jpg"
+        },
+        {
+          "path": "chinese_cabinet/textures/chinese_cabinet_nor_gl_1k.jpg",
+          "bytes": 511060,
+          "sha256": "6c583a8eaf4d78561bbbb0107a85231173eb9290cc6c233dcf9877e3175017c2",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_cabinet/chinese_cabinet_nor_gl_1k.jpg"
+        },
+        {
+          "path": "chinese_cabinet/textures/chinese_cabinet_arm_1k.jpg",
+          "bytes": 714153,
+          "sha256": "c017dcd80a4a25535ac96c2f8a115a87be3f6b89d5ad153bd72e3a705f96107d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_cabinet/chinese_cabinet_arm_1k.jpg"
+        },
+        {
+          "path": "chinese_cabinet/chinese_cabinet.bin",
+          "bytes": 492960,
+          "sha256": "e0fa721a1536b426e70d2427f5068cd6b7467aac77cea92617862d05d981918f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_cabinet/chinese_cabinet.bin"
+        }
+      ]
+    },
+    {
+      "id": "chinese_commode",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/chinese_commode",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "chinese_commode/chinese_commode_1k.gltf",
+          "bytes": 7067,
+          "sha256": "40319d26c1bde03d4f3cd42908541aee9cfc3b918a2e74609d0ce9d523e23a16",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_commode/chinese_commode_1k.gltf"
+        },
+        {
+          "path": "chinese_commode/textures/chinese_commode_diff_1k.jpg",
+          "bytes": 556671,
+          "sha256": "82470211ad5479cd4a8950962752e41910bff8b37c3f1525d5b75cafe9970131",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_commode/chinese_commode_diff_1k.jpg"
+        },
+        {
+          "path": "chinese_commode/textures/chinese_commode_nor_gl_1k.jpg",
+          "bytes": 472627,
+          "sha256": "961b96433dac5be681358f987c8097612cbe9743d38b361b8cfcfff6283a338d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_commode/chinese_commode_nor_gl_1k.jpg"
+        },
+        {
+          "path": "chinese_commode/chinese_commode.bin",
+          "bytes": 215792,
+          "sha256": "90d1bd352c559418fc070546d02dafeee9f14889bc7538abbfd517ab28b81b9a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_commode/chinese_commode.bin"
+        },
+        {
+          "path": "chinese_commode/textures/chinese_commode_arm_1k.jpg",
+          "bytes": 658096,
+          "sha256": "fb8989f9949b0dd3dc965f7bec92b37606b08f630807ba18ea10d7682733eef0",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_commode/chinese_commode_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ClassicNightstand_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/ClassicNightstand_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+          "bytes": 2754,
+          "sha256": "e8218ceead6c07d2641a0bd54974a67b13dd7ebc110e07e9738e17c206c7b892",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ClassicNightstand_01/ClassicNightstand_01_1k.gltf"
+        },
+        {
+          "path": "ClassicNightstand_01/textures/ClassicNightstand_01_arm_1k.jpg",
+          "bytes": 111670,
+          "sha256": "2a2ba3094e6baedebdddc1660684f42aa8556e405ef8e540f08ffa5a083adbf3",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_arm_1k.jpg"
+        },
+        {
+          "path": "ClassicNightstand_01/ClassicNightstand_01.bin",
+          "bytes": 68684,
+          "sha256": "1ac0f3065df040e5a85c3807fa07947de7185ad40ed064f3399fa9fc93387a7f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ClassicNightstand_01/ClassicNightstand_01.bin"
+        },
+        {
+          "path": "ClassicNightstand_01/textures/ClassicNightstand_01_nor_gl_1k.jpg",
+          "bytes": 154306,
+          "sha256": "42692b8c2645559db4803135c9e3b1e1f11bd8b2022bbe0b750f4c3e5d65c225",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_nor_gl_1k.jpg"
+        },
+        {
+          "path": "ClassicNightstand_01/textures/ClassicNightstand_01_diff_1k.jpg",
+          "bytes": 107526,
+          "sha256": "aa841a5dcea9154bb1a26eb1be37d6b69fc8b2777f3dfcc3f7c7880c7048a5c6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ornate_mirror_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/ornate_mirror_01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "files": [
+        {
+          "path": "ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "bytes": 2697,
+          "sha256": "2d9bb949df65d6470395959fb7976af6fcc1b3ad7d85084918ad543ee71850f6",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ornate_mirror_01/ornate_mirror_01_1k.gltf"
+        },
+        {
+          "path": "ornate_mirror_01/textures/ornate_mirror_01_arm_1k.jpg",
+          "bytes": 126947,
+          "sha256": "0efbcf5ffae8afbcea89c3fdd7f82951f03067abe6236388303713273ea44752",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ornate_mirror_01/ornate_mirror_01_arm_1k.jpg"
+        },
+        {
+          "path": "ornate_mirror_01/ornate_mirror_01.bin",
+          "bytes": 372772,
+          "sha256": "31ce7eadeb57ffa0d302ea36e4d5de64db91f9a823f1ede8158b45d9ec863a4a",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ornate_mirror_01/ornate_mirror_01.bin"
+        },
+        {
+          "path": "ornate_mirror_01/textures/ornate_mirror_01_diff_1k.jpg",
+          "bytes": 115752,
+          "sha256": "7b131a08fcf21cb823d7c4914829c2c35215612cdadb241387c20657d6b25a62",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ornate_mirror_01/ornate_mirror_01_diff_1k.jpg"
+        },
+        {
+          "path": "ornate_mirror_01/textures/ornate_mirror_01_nor_gl_1k.jpg",
+          "bytes": 59073,
+          "sha256": "bfa3a35070f0c5f4fa8e7127ffe536001cc6f65c3896e377d7a2a38f9358d3be",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ornate_mirror_01/ornate_mirror_01_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "brass_vase_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/brass_vase_01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "files": [
+        {
+          "path": "brass_vase_01/brass_vase_01_1k.gltf",
+          "bytes": 2693,
+          "sha256": "becf6d52678c63d7321c8ab51fb1a03a80d8dd61feb183977867069cdd470f9d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_vase_01/brass_vase_01_1k.gltf"
+        },
+        {
+          "path": "brass_vase_01/brass_vase_01.bin",
+          "bytes": 498240,
+          "sha256": "acc32719ee7c42c5b5fd07507a3dd7779e95445754759876bdbc133cebefa8ff",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/brass_vase_01/brass_vase_01.bin"
+        },
+        {
+          "path": "brass_vase_01/textures/brass_vase_01_arm_1k.jpg",
+          "bytes": 112273,
+          "sha256": "b17e947af6e5d2b1f62a3e4953f075ddd6a48f1c11596811fb55ff6b3aab2855",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_vase_01/brass_vase_01_arm_1k.jpg"
+        },
+        {
+          "path": "brass_vase_01/textures/brass_vase_01_diff_1k.jpg",
+          "bytes": 150797,
+          "sha256": "346bb95aeb7aaac89ff368c050e511f2e444d7636d1e135f8433a012423474dd",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_vase_01/brass_vase_01_diff_1k.jpg"
+        },
+        {
+          "path": "brass_vase_01/textures/brass_vase_01_nor_gl_1k.jpg",
+          "bytes": 78223,
+          "sha256": "dac5267183a708234e2640f89cde45df76c3927bbd5d2b280cb61fd7a4bd63ea",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_vase_01/brass_vase_01_nor_gl_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ceramic_vase_03",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/ceramic_vase_03",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "files": [
+        {
+          "path": "ceramic_vase_03/ceramic_vase_03_1k.gltf",
+          "bytes": 2690,
+          "sha256": "72ea418ae3a761a651ea6bc4ce6daced649a2bd6c1c570227ba73af9e25d07f4",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_03/ceramic_vase_03_1k.gltf"
+        },
+        {
+          "path": "ceramic_vase_03/textures/ceramic_vase_03_rough_1k.jpg",
+          "bytes": 154214,
+          "sha256": "5db8b7b46da1c0354aec3ace7c3c0234c35211614d4cc82b5d1dd6257d11ada3",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_03/ceramic_vase_03_rough_1k.jpg"
+        },
+        {
+          "path": "ceramic_vase_03/textures/ceramic_vase_03_nor_gl_1k.jpg",
+          "bytes": 181966,
+          "sha256": "bf5afd92bcf977af46f2f279d8fc025ce1dd5f69f4205dc6ac2a97df1759d426",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_03/ceramic_vase_03_nor_gl_1k.jpg"
+        },
+        {
+          "path": "ceramic_vase_03/ceramic_vase_03.bin",
+          "bytes": 299232,
+          "sha256": "19ced3c9a4231e0e0f0d2693661e40db15590ad99b3c84feecaa19067311fa6b",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ceramic_vase_03/ceramic_vase_03.bin"
+        },
+        {
+          "path": "ceramic_vase_03/textures/ceramic_vase_03_diff_1k.jpg",
+          "bytes": 127057,
+          "sha256": "a939cd965fa2a3b5240e2c2a3cecdd404ae66542abb967d1ebcbdfa9657a0212",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_03/ceramic_vase_03_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "potted_plant_04",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/potted_plant_04",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "files": [
+        {
+          "path": "potted_plant_04/potted_plant_04_1k.gltf",
+          "bytes": 7081,
+          "sha256": "b3a3bc3e97da75844999c4da07b7104b6c023f729a7c045979929b9504184339",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_04/potted_plant_04_1k.gltf"
+        },
+        {
+          "path": "potted_plant_04/potted_plant_04.bin",
+          "bytes": 241800,
+          "sha256": "158c1d27503d4845eb3573f00c01ae3f4f77f1d6ca8754c67bf1762745946f7f",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_04/potted_plant_04.bin"
+        },
+        {
+          "path": "potted_plant_04/textures/potted_plant_04_nor_gl_1k.jpg",
+          "bytes": 817786,
+          "sha256": "66e4627f6691a2d8104a6c53a39b41daddbd5bad8103e73f372c39166a3dcb07",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_nor_gl_1k.jpg"
+        },
+        {
+          "path": "potted_plant_04/textures/potted_plant_04_arm_1k.jpg",
+          "bytes": 478413,
+          "sha256": "7f3288345570ef700c851ea382ed267490ffc8c901ccc31f2ec5507e4d098e48",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_arm_1k.jpg"
+        },
+        {
+          "path": "potted_plant_04/textures/potted_plant_04_diff_1k.jpg",
+          "bytes": 577545,
+          "sha256": "8693a971557fbafb12a24a2e23c1a04ab6b04ecdc4d26808c5ad3516a4971f24",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "material_leather_white",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/leather_white",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "files": [
+        {
+          "path": "materials/leather_white/diffuse.jpg",
+          "bytes": 728363,
+          "sha256": "4d916dfe89c9d2b88bf52e0c70c6a9798a5c29c8c2fcb6ba1ab7b7ded9ef3ed5",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_diff_1k.jpg"
+        },
+        {
+          "path": "materials/leather_white/normal.jpg",
+          "bytes": 670610,
+          "sha256": "51bdac4b76da70dc54c288cffea4ecaf837ebb6ed9264664bf5c9a1fc79aa074",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_nor_gl_1k.jpg"
+        },
+        {
+          "path": "materials/leather_white/arm.jpg",
+          "bytes": 899257,
+          "sha256": "e5fdcd8010a5a881229ec06fbc116974bdedd36464d20c6bef20ad4d42259542",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "material_denim_fabric_05",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/denim_fabric_05",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "files": [
+        {
+          "path": "materials/denim_fabric_05/diffuse.jpg",
+          "bytes": 802296,
+          "sha256": "38a33838172801f4be45fa107278f15b32eb84ca671eb923cb6de462bb687f9d",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric_05/denim_fabric_05_diff_1k.jpg"
+        },
+        {
+          "path": "materials/denim_fabric_05/normal.jpg",
+          "bytes": 1038846,
+          "sha256": "7ee9ec3f1ed43665c446df0cb25f0bf66c20a22376d872384104a027c5c3e01e",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric_05/denim_fabric_05_nor_gl_1k.jpg"
+        },
+        {
+          "path": "materials/denim_fabric_05/arm.jpg",
+          "bytes": 937998,
+          "sha256": "4c346d93fd434026f49fbc56050a75e530c09a7b09fc32cde0e30d3f4c1d34ed",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric_05/denim_fabric_05_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "material_fine_grained_wood",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/fine_grained_wood",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "files": [
+        {
+          "path": "materials/fine_grained_wood/diffuse.jpg",
+          "bytes": 336305,
+          "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_col_1k.jpg"
+        },
+        {
+          "path": "materials/fine_grained_wood/normal.jpg",
+          "bytes": 193626,
+          "sha256": "ba95eadc009818e161d0f753191f1bacc3fc861e593be0bc6d82b437f9ec8044",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_nor_gl_1k.jpg"
+        },
+        {
+          "path": "materials/fine_grained_wood/arm.jpg",
+          "bytes": 247999,
+          "sha256": "3928796cc98b380cd254dc67e9246e60027ef349edb5f75033cc6f3b34572450",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fine_grained_wood/fine_grained_wood_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "material_marble_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/marble_01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "files": [
+        {
+          "path": "materials/marble_01/diffuse.jpg",
+          "bytes": 305029,
+          "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg"
+        },
+        {
+          "path": "materials/marble_01/normal.jpg",
+          "bytes": 110230,
+          "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_nor_gl_1k.jpg"
+        },
+        {
+          "path": "materials/marble_01/arm.jpg",
+          "bytes": 54740,
+          "sha256": "84b1516c27b4393230e77e0aa525186b4a8a415169661a4385f02dcb10c14104",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "luxury_cloud_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_cloud_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_cloud_bed/luxury_cloud_bed.bin",
+          "bytes": 1586720,
+          "sha256": "6c37002c6e6966df2f47d661f08ee4aee11c06d02942a9859339484abd5c5fe0",
+          "source": "planscape:authored/luxury_cloud_bed"
+        },
+        {
+          "path": "luxury_cloud_bed/luxury_cloud_bed_1k.gltf",
+          "bytes": 17246,
+          "sha256": "4c6710c86c53fe4c5e0a8c329a709dc4adb6b89e5227e9520b4884dfaa46d8a3",
+          "source": "planscape:authored/luxury_cloud_bed"
+        }
+      ]
+    },
+    {
+      "id": "luxury_wing_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_wing_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "luxury_wing_bed/luxury_wing_bed.bin",
+          "bytes": 1329568,
+          "sha256": "adcb12091e2ac83c3b9b0ba5e103a0b41d10c8729ec854e1d360357133816565",
+          "source": "planscape:authored/luxury_wing_bed"
+        },
+        {
+          "path": "luxury_wing_bed/luxury_wing_bed_1k.gltf",
+          "bytes": 27941,
+          "sha256": "ebf9f3450111ffbcf879d6d1d95bb2e98c179f5397f09e450ab519db051986be",
+          "source": "planscape:authored/luxury_wing_bed"
+        }
+      ]
+    },
+    {
+      "id": "luxury_cane_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_cane_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "luxury_cane_bed/luxury_cane_bed.bin",
+          "bytes": 919712,
+          "sha256": "2ec5bf327c5009bd6e4f156a21caea93c92fb04c06d423fa4fc5431e06cce275",
+          "source": "planscape:authored/luxury_cane_bed"
+        },
+        {
+          "path": "luxury_cane_bed/luxury_cane_bed_1k.gltf",
+          "bytes": 26312,
+          "sha256": "ffb2db2c5f01fc6502cbba9c1d1c6260818eb71d66e246af2c7ed322871d3162",
+          "source": "planscape:authored/luxury_cane_bed"
+        }
+      ]
+    },
+    {
+      "id": "luxury_arch_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_arch_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "luxury_arch_bed/luxury_arch_bed.bin",
+          "bytes": 649056,
+          "sha256": "e736bf1976820b356280fe1b1016e4b9f441103330f7248aec51ad0396f28275",
+          "source": "planscape:authored/luxury_arch_bed"
+        },
+        {
+          "path": "luxury_arch_bed/luxury_arch_bed_1k.gltf",
+          "bytes": 15308,
+          "sha256": "8b349287b0457334404341e51013482330f8ea9b2f0c10ae10d049d45fd21ee7",
+          "source": "planscape:authored/luxury_arch_bed"
+        }
+      ]
+    },
+    {
+      "id": "luxury_canopy_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_canopy_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "luxury_canopy_bed/luxury_canopy_bed.bin",
+          "bytes": 2761088,
+          "sha256": "54abb3fd9a9594c07de91e857c1019069cffe33d811365cdabb2d49c540c26ab",
+          "source": "planscape:authored/luxury_canopy_bed"
+        },
+        {
+          "path": "luxury_canopy_bed/luxury_canopy_bed_1k.gltf",
+          "bytes": 76871,
+          "sha256": "d7ba0841bfb126afaa2717ba07684cd501956fe6a715b91b45eb5d331ac19574",
+          "source": "planscape:authored/luxury_canopy_bed"
+        }
+      ]
+    },
+    {
+      "id": "luxury_cloud_sofa",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_cloud_sofa",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_cloud_sofa/luxury_cloud_sofa.bin",
+          "bytes": 1549376,
+          "sha256": "5bfdbec3dd4cb1799bcc123a72615158fb37fa9029e0aa23e737b61f77534468",
+          "source": "planscape:authored/luxury_cloud_sofa"
+        },
+        {
+          "path": "luxury_cloud_sofa/luxury_cloud_sofa_1k.gltf",
+          "bytes": 19551,
+          "sha256": "cec25583967b1ede43d8b0a2c45aaac72de90814fe120dfe9777b58603ea94f3",
+          "source": "planscape:authored/luxury_cloud_sofa"
+        }
+      ]
+    },
+    {
+      "id": "luxury_equal_sectional",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_equal_sectional",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_equal_sectional/luxury_equal_sectional.bin",
+          "bytes": 2725440,
+          "sha256": "51d32ebedf4c901295095f46e3ca66c434f90acc9c65e70abedeb6f1ce36b5dd",
+          "source": "planscape:authored/luxury_equal_sectional"
+        },
+        {
+          "path": "luxury_equal_sectional/luxury_equal_sectional_1k.gltf",
+          "bytes": 29977,
+          "sha256": "64a8a3410f8af676fe270d1f91e57b55e677c070a2a4c4a7b3ec4b148f47fbdc",
+          "source": "planscape:authored/luxury_equal_sectional"
+        }
+      ]
+    },
+    {
+      "id": "luxury_crescent_sofa",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_crescent_sofa",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_crescent_sofa/luxury_crescent_sofa.bin",
+          "bytes": 795744,
+          "sha256": "a868f24e3b79921ac9cfbf52432e4aeea42a1141189ab48b5c37b1078580f397",
+          "source": "planscape:authored/luxury_crescent_sofa"
+        },
+        {
+          "path": "luxury_crescent_sofa/luxury_crescent_sofa_1k.gltf",
+          "bytes": 8804,
+          "sha256": "7ebec5fed5fb0547a1817d9e5f6ebfad72facc22faea43502bd58f104be315f6",
+          "source": "planscape:authored/luxury_crescent_sofa"
+        }
+      ]
+    },
+    {
+      "id": "luxury_tuxedo_sofa",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_tuxedo_sofa",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_tuxedo_sofa/luxury_tuxedo_sofa.bin",
+          "bytes": 5119136,
+          "sha256": "9cfe279e5f37d71318f2532aa48c438dd94b30a937075cef5977b64300bfd0a1",
+          "source": "planscape:authored/luxury_tuxedo_sofa"
+        },
+        {
+          "path": "luxury_tuxedo_sofa/luxury_tuxedo_sofa_1k.gltf",
+          "bytes": 47794,
+          "sha256": "ff8a5593863b624b7d7df02ea1a71979a6d6ab3701e6713993f71fe3bea36d94",
+          "source": "planscape:authored/luxury_tuxedo_sofa"
+        }
+      ]
+    },
+    {
+      "id": "luxury_chaise_sofa",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_chaise_sofa",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_chaise_sofa/luxury_chaise_sofa.bin",
+          "bytes": 1549376,
+          "sha256": "21ef4654b36f8f010151ff8187f91513c25fd4b9b823c5693aaecdf686b7d2f4",
+          "source": "planscape:authored/luxury_chaise_sofa"
+        },
+        {
+          "path": "luxury_chaise_sofa/luxury_chaise_sofa_1k.gltf",
+          "bytes": 19448,
+          "sha256": "efbee237fc0554d4c84b10bbf55a9f205bc84bebd08ba3c277e6ca39ecb23b48",
+          "source": "planscape:authored/luxury_chaise_sofa"
+        }
+      ]
+    },
+    {
+      "id": "luxury_boucle_swivel",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_boucle_swivel",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_boucle_swivel/luxury_boucle_swivel.bin",
+          "bytes": 474016,
+          "sha256": "f4ab6ff500fe805eef8df1cd2deca9106d17ea84b27df506cbcee9547f43626a",
+          "source": "planscape:authored/luxury_boucle_swivel"
+        },
+        {
+          "path": "luxury_boucle_swivel/luxury_boucle_swivel_1k.gltf",
+          "bytes": 6140,
+          "sha256": "40d3e298615de7924cf2f4155e39355acac79cff81689d5f1db53562d0f20dbd",
+          "source": "planscape:authored/luxury_boucle_swivel"
+        }
+      ]
+    },
+    {
+      "id": "luxury_smoked_wardrobe",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_smoked_wardrobe",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_smoked_wardrobe/luxury_smoked_wardrobe.bin",
+          "bytes": 1351104,
+          "sha256": "c3df433b46cd9cb40e62f9ec8433bf07dabdbc3485c0bae9a110a8ab7991030c",
+          "source": "planscape:authored/luxury_smoked_wardrobe"
+        },
+        {
+          "path": "luxury_smoked_wardrobe/luxury_smoked_wardrobe_1k.gltf",
+          "bytes": 43333,
+          "sha256": "be83ee03e179843c909856261bb5a28d682992b4e28dce7d578e6c750a124bfb",
+          "source": "planscape:authored/luxury_smoked_wardrobe"
+        }
+      ]
+    },
+    {
+      "id": "luxury_reeded_credenza",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_reeded_credenza",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_reeded_credenza/luxury_reeded_credenza.bin",
+          "bytes": 805312,
+          "sha256": "97074fbaa16bb5beb1610c939e5f3e25c4906580b00c383de74bb212e7e40f92",
+          "source": "planscape:authored/luxury_reeded_credenza"
+        },
+        {
+          "path": "luxury_reeded_credenza/luxury_reeded_credenza_1k.gltf",
+          "bytes": 70675,
+          "sha256": "302dad651aad54aba31e3ea000bcbfe0892a77cfcf078c2a9d3231057cca29af",
+          "source": "planscape:authored/luxury_reeded_credenza"
+        }
+      ]
+    },
+    {
+      "id": "luxury_induction_range",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_induction_range",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_induction_range/luxury_induction_range.bin",
+          "bytes": 1282592,
+          "sha256": "f0f51e81a7e2f67ef596c17c85a28dfb2c19dde532a668be053540007baed7d4",
+          "source": "planscape:authored/luxury_induction_range"
+        },
+        {
+          "path": "luxury_induction_range/luxury_induction_range_1k.gltf",
+          "bytes": 54244,
+          "sha256": "59eed151762c19d18588f0811b5882a708289abc665c5a5d6ce6f2fce2c048d8",
+          "source": "planscape:authored/luxury_induction_range"
+        }
+      ]
+    },
+    {
+      "id": "luxury_column_fridge",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_column_fridge",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_column_fridge/luxury_column_fridge.bin",
+          "bytes": 964224,
+          "sha256": "f10790ff0ccea51aa9a963090b1f7e366c4a4622e8cb618c38d55ce283a71843",
+          "source": "planscape:authored/luxury_column_fridge"
+        },
+        {
+          "path": "luxury_column_fridge/luxury_column_fridge_1k.gltf",
+          "bytes": 24514,
+          "sha256": "df9c60cfa72727ec19dd5fc5e8efc0a57722362459abf0a3f3c2e6587aca6e19",
+          "source": "planscape:authored/luxury_column_fridge"
+        }
+      ]
+    },
+    {
+      "id": "luxury_coffee_station",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_coffee_station",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_coffee_station/luxury_coffee_station.bin",
+          "bytes": 904960,
+          "sha256": "0dc520ded504f9f79854a0b73a0e2adacf6f19b303f45c72124a14552e0090df",
+          "source": "planscape:authored/luxury_coffee_station"
+        },
+        {
+          "path": "luxury_coffee_station/luxury_coffee_station_1k.gltf",
+          "bytes": 27868,
+          "sha256": "87a08a073e0c883fe11832f44e9dd7a042a27ed514010652204a6dc4dd4300cd",
+          "source": "planscape:authored/luxury_coffee_station"
+        }
+      ]
+    },
+    {
+      "id": "luxury_combination_oven",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_combination_oven",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_combination_oven/luxury_combination_oven.bin",
+          "bytes": 1615840,
+          "sha256": "66503c3b2fe855a888b1bd7e4bb69492ea084d6f96c5275fdf4ae46e378449a6",
+          "source": "planscape:authored/luxury_combination_oven"
+        },
+        {
+          "path": "luxury_combination_oven/luxury_combination_oven_1k.gltf",
+          "bytes": 43715,
+          "sha256": "395e0c57b16d346bc2fa2f41e9eb045152f52b2bf904985902fd75e4825bfcb1",
+          "source": "planscape:authored/luxury_combination_oven"
+        }
+      ]
+    },
+    {
+      "id": "luxury_downdraft_island",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_downdraft_island",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_downdraft_island/luxury_downdraft_island.bin",
+          "bytes": 1211264,
+          "sha256": "0e0b1c50d7ad005e44be856663d13f8eb12f11ac8057a4bf29ca2d81b00f0deb",
+          "source": "planscape:authored/luxury_downdraft_island"
+        },
+        {
+          "path": "luxury_downdraft_island/luxury_downdraft_island_1k.gltf",
+          "bytes": 75182,
+          "sha256": "865fee077d5eb3a38aec5350f47fce2d2fbb2e8d82588bbe0d330512209e9fc3",
+          "source": "planscape:authored/luxury_downdraft_island"
+        }
+      ]
+    },
+    {
+      "id": "luxury_oval_bath",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_oval_bath",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_oval_bath/luxury_oval_bath.bin",
+          "bytes": 89472,
+          "sha256": "9faec5fa896ec72d53c2911094abde31ac2a0cc60cbc431a342030312b412809",
+          "source": "planscape:authored/luxury_oval_bath"
+        },
+        {
+          "path": "luxury_oval_bath/luxury_oval_bath_1k.gltf",
+          "bytes": 6175,
+          "sha256": "3712f28827259de1465525f35fdf6117b53911675a8e1264ef97fc661e12532c",
+          "source": "planscape:authored/luxury_oval_bath"
+        }
+      ]
+    },
+    {
+      "id": "luxury_fluted_vanity",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_fluted_vanity",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_fluted_vanity/luxury_fluted_vanity.bin",
+          "bytes": 706240,
+          "sha256": "c841aa97d07ebf5c8078b652a7c2be221c9677e9fdd71cc1b820cfe3a83f30cb",
+          "source": "planscape:authored/luxury_fluted_vanity"
+        },
+        {
+          "path": "luxury_fluted_vanity/luxury_fluted_vanity_1k.gltf",
+          "bytes": 61216,
+          "sha256": "1c7623d98cd8eafa48bfd9afd11f2edd212d8a5bfdd86525beebd33b94a720ca",
+          "source": "planscape:authored/luxury_fluted_vanity"
+        }
+      ]
+    },
+    {
+      "id": "luxury_walkin_shower",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_walkin_shower",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_walkin_shower/luxury_walkin_shower.bin",
+          "bytes": 3239296,
+          "sha256": "789a8b795f96e3b5cedb697a441b814425de6dd5f0297e2626a5fecce3b6a373",
+          "source": "planscape:authored/luxury_walkin_shower"
+        },
+        {
+          "path": "luxury_walkin_shower/luxury_walkin_shower_1k.gltf",
+          "bytes": 94372,
+          "sha256": "51c06832f381727a7c8dcf2641a86a36a52589f7445cff6a263fb4405efe420b",
+          "source": "planscape:authored/luxury_walkin_shower"
+        }
+      ]
+    },
+    {
+      "id": "luxury_smart_toilet",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_smart_toilet",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_smart_toilet/luxury_smart_toilet.bin",
+          "bytes": 244160,
+          "sha256": "839310af747e07083d6123b7e7387b2b6b38aab056ae555c2ab9c734668a9dc4",
+          "source": "planscape:authored/luxury_smart_toilet"
+        },
+        {
+          "path": "luxury_smart_toilet/luxury_smart_toilet_1k.gltf",
+          "bytes": 8702,
+          "sha256": "1e807ac8ce32f682cd87cb46d86b0e7a7b1fd5690153227574c0cb87e4e162ed",
+          "source": "planscape:authored/luxury_smart_toilet"
+        }
+      ]
+    },
+    {
+      "id": "luxury_pedestal_bowl",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_pedestal_bowl",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_pedestal_bowl/luxury_pedestal_bowl.bin",
+          "bytes": 100096,
+          "sha256": "051219ba10882803c88ff5d2319f3bbd79a84b793d0740485c231569bf5aa005",
+          "source": "planscape:authored/luxury_pedestal_bowl"
+        },
+        {
+          "path": "luxury_pedestal_bowl/luxury_pedestal_bowl_1k.gltf",
+          "bytes": 6965,
+          "sha256": "2efa0b6632a2ffdf1b2de766ee34c4babd9939656f51bab76e438e29ad795cb2",
+          "source": "planscape:authored/luxury_pedestal_bowl"
+        }
+      ]
+    },
+    {
+      "id": "luxury_end_bench",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_end_bench",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_end_bench/luxury_end_bench.bin",
+          "bytes": 683232,
+          "sha256": "ba802089a627b521dfd1f63c5d648d997b0ab4b1f72b4bbef47abfe393badab7",
+          "source": "planscape:authored/luxury_end_bench"
+        },
+        {
+          "path": "luxury_end_bench/luxury_end_bench_1k.gltf",
+          "bytes": 15122,
+          "sha256": "c34f7acd829e7d2622a7be9ae2ef6e993050eaf0787d305d9b692cd0267bdb14",
+          "source": "planscape:authored/luxury_end_bench"
+        }
+      ]
+    },
+    {
+      "id": "luxury_round_pouf",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_round_pouf",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_round_pouf/luxury_round_pouf.bin",
+          "bytes": 203392,
+          "sha256": "58764ef5ea793326af87f8c02792aa4de9ef7cc895f88bb5e028450fdfc741f1",
+          "source": "planscape:authored/luxury_round_pouf"
+        },
+        {
+          "path": "luxury_round_pouf/luxury_round_pouf_1k.gltf",
+          "bytes": 14365,
+          "sha256": "7e4153ff41a00e93479b80f3a4aec2b948e6ea5256b1d6ee8a60e4c8aee60eea",
+          "source": "planscape:authored/luxury_round_pouf"
+        }
+      ]
+    },
+    {
+      "id": "luxury_bar_trolley",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_bar_trolley",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_bar_trolley/luxury_bar_trolley.bin",
+          "bytes": 405824,
+          "sha256": "1b88ca8a2a94862c7884b1d8e6b5bfe95798d0ce04f8dfa6853662589e7d7309",
+          "source": "planscape:authored/luxury_bar_trolley"
+        },
+        {
+          "path": "luxury_bar_trolley/luxury_bar_trolley_1k.gltf",
+          "bytes": 16733,
+          "sha256": "c3872b01766e203292d499cf9c41b43a27d7f659acd384aa54735c94c70a5f49",
+          "source": "planscape:authored/luxury_bar_trolley"
+        }
+      ]
+    },
+    {
+      "id": "luxury_dressing_mirror",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_dressing_mirror",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_dressing_mirror/luxury_dressing_mirror.bin",
+          "bytes": 94752,
+          "sha256": "791867e4b3fe4e754bb1f99b450192d2696a77668a4b2d702d7119d16d287ef6",
+          "source": "planscape:authored/luxury_dressing_mirror"
+        },
+        {
+          "path": "luxury_dressing_mirror/luxury_dressing_mirror_1k.gltf",
+          "bytes": 3615,
+          "sha256": "1baa1a4770bf2991fdb0ab51468cac5a33488a282aff645889346056925134b5",
+          "source": "planscape:authored/luxury_dressing_mirror"
+        }
+      ]
+    },
+    {
+      "id": "luxury_coat_tree",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_coat_tree",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_coat_tree/luxury_coat_tree.bin",
+          "bytes": 340768,
+          "sha256": "0630f4fb8ee607694104fbd05841f8d02f63b94bfabf783de5a6892d4f9727e1",
+          "source": "planscape:authored/luxury_coat_tree"
+        },
+        {
+          "path": "luxury_coat_tree/luxury_coat_tree_1k.gltf",
+          "bytes": 17554,
+          "sha256": "ef4ce22825404db553d5f58f7c76ea699e5b27b8fd4c586f67f52b621f457e2f",
+          "source": "planscape:authored/luxury_coat_tree"
+        }
+      ]
+    },
+    {
+      "id": "luxury_arc_lamp",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_arc_lamp",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_arc_lamp/luxury_arc_lamp.bin",
+          "bytes": 492288,
+          "sha256": "988787b997aab69d67c31875ebeaa894bc7cb1e6bfbe9b5f25ecd0e0dca2a44c",
+          "source": "planscape:authored/luxury_arc_lamp"
+        },
+        {
+          "path": "luxury_arc_lamp/luxury_arc_lamp_1k.gltf",
+          "bytes": 48255,
+          "sha256": "6b44b8e0f50c7abe5e7c3496f7c6d709750ec96270e9d3ffa2d2445ba31ff43d",
+          "source": "planscape:authored/luxury_arc_lamp"
+        }
+      ]
+    },
+    {
+      "id": "luxury_linen_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_linen_corner",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_linen_corner/luxury_linen_corner.bin",
+          "bytes": 2715456,
+          "sha256": "4d008a65664450de2a830b1f269a50bdd52cc2c6e689a23da33a95d34e3ecf33",
+          "source": "planscape:authored/luxury_linen_corner"
+        },
+        {
+          "path": "luxury_linen_corner/luxury_linen_corner_1k.gltf",
+          "bytes": 38357,
+          "sha256": "5fb19f77cdeaf28032db625d0c66aa7bb3f66ce82991ec7f085214198482968d",
+          "source": "planscape:authored/luxury_linen_corner"
+        }
+      ]
+    },
+    {
+      "id": "luxury_leather_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_leather_corner",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_leather_corner/luxury_leather_corner.bin",
+          "bytes": 3417920,
+          "sha256": "83e42c3775bf65f5c9bbd47b84c64dbaf7ec55b17cdf81c192aea54df97bb133",
+          "source": "planscape:authored/luxury_leather_corner"
+        },
+        {
+          "path": "luxury_leather_corner/luxury_leather_corner_1k.gltf",
+          "bytes": 57107,
+          "sha256": "c9053697d96cd95021a57c6365f2a376c5dd76a930812c8f47f3eee82f97de46",
+          "source": "planscape:authored/luxury_leather_corner"
+        }
+      ]
+    },
+    {
+      "id": "luxury_low_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_low_corner",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_low_corner/luxury_low_corner.bin",
+          "bytes": 2697920,
+          "sha256": "4a54256c5a42b877f12a17110ab4f41403f2198efdafcbd21702fdb086035d29",
+          "source": "planscape:authored/luxury_low_corner"
+        },
+        {
+          "path": "luxury_low_corner/luxury_low_corner_1k.gltf",
+          "bytes": 36090,
+          "sha256": "21818ec02c4d6ebbca4eb57f721c0252e1579fd34322bceaad0f59d9e7d796ae",
+          "source": "planscape:authored/luxury_low_corner"
+        }
+      ]
+    },
+    {
+      "id": "luxury_linen_two_seat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_linen_two_seat",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_linen_two_seat/luxury_linen_two_seat.bin",
+          "bytes": 1098368,
+          "sha256": "c0177ab718c8bb38b36ddf568fd779e60946be7ddbc52ca7b1e2ad460899eaba",
+          "source": "planscape:authored/luxury_linen_two_seat"
+        },
+        {
+          "path": "luxury_linen_two_seat/luxury_linen_two_seat_1k.gltf",
+          "bytes": 17758,
+          "sha256": "fea14b03a5a4e134fda0b6a5cc5776c9c402b01c37cc4f21e72cbcf1990e807a",
+          "source": "planscape:authored/luxury_linen_two_seat"
+        }
+      ]
+    },
+    {
+      "id": "luxury_club_two_seat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_club_two_seat",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_club_two_seat/luxury_club_two_seat.bin",
+          "bytes": 1254304,
+          "sha256": "186c64d2aaee6bf60e7e57362fc7974f570a72135423f510faf60015e2016e2d",
+          "source": "planscape:authored/luxury_club_two_seat"
+        },
+        {
+          "path": "luxury_club_two_seat/luxury_club_two_seat_1k.gltf",
+          "bytes": 29714,
+          "sha256": "d4eb7774373a8fd44bb304079ba37089bde1d061caa514629adf18407c25fea2",
+          "source": "planscape:authored/luxury_club_two_seat"
+        }
+      ]
+    },
+    {
+      "id": "luxury_linen_three_seat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_linen_three_seat",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_linen_three_seat/luxury_linen_three_seat.bin",
+          "bytes": 1574336,
+          "sha256": "a8dfeda772f7b33f7a6c562f2c9a97647e4cba22c12c781d4dd15e41bef1fd7d",
+          "source": "planscape:authored/luxury_linen_three_seat"
+        },
+        {
+          "path": "luxury_linen_three_seat/luxury_linen_three_seat_1k.gltf",
+          "bytes": 21494,
+          "sha256": "dc45507af0f6d575f01479688d41c6be17ffdec7709bbf87f37a6c82697a8f56",
+          "source": "planscape:authored/luxury_linen_three_seat"
+        }
+      ]
+    },
+    {
+      "id": "luxury_track_three_seat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_track_three_seat",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_track_three_seat/luxury_track_three_seat.bin",
+          "bytes": 1902400,
+          "sha256": "b4e4e05cd95f6e8fc801d8e47b767f95b2e55b964414872a8498bc988e8bca7e",
+          "source": "planscape:authored/luxury_track_three_seat"
+        },
+        {
+          "path": "luxury_track_three_seat/luxury_track_three_seat_1k.gltf",
+          "bytes": 29336,
+          "sha256": "c3afd0f328531155d1d10e591592241a24a500342fda3dfa02879428d10b07fa",
+          "source": "planscape:authored/luxury_track_three_seat"
+        }
+      ]
+    },
+    {
+      "id": "luxury_ergonomic_office",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_ergonomic_office",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_ergonomic_office/luxury_ergonomic_office.bin",
+          "bytes": 939328,
+          "sha256": "2da9cbc3631abcd3d832551eced868a32598f6fe583e7004627e4e72c195ed5b",
+          "source": "planscape:authored/luxury_ergonomic_office"
+        },
+        {
+          "path": "luxury_ergonomic_office/luxury_ergonomic_office_1k.gltf",
+          "bytes": 83511,
+          "sha256": "ba5ed82c99800d4e3bca3a1e69d0dfb29bf0e815b78a6e1e94a5559697e0f5e5",
+          "source": "planscape:authored/luxury_ergonomic_office"
+        }
+      ]
+    },
+    {
+      "id": "luxury_white_study_desk",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/luxury_white_study_desk",
+      "authors": {
+        "PlanScape": "Original mesh authoring"
+      },
+      "files": [
+        {
+          "path": "luxury_white_study_desk/luxury_white_study_desk.bin",
+          "bytes": 442688,
+          "sha256": "f29151ec4a56bb19880a122f40fbae933bc7b8f3c1ca306067c04d98f0d0474e",
+          "source": "planscape:authored/luxury_white_study_desk"
+        },
+        {
+          "path": "luxury_white_study_desk/luxury_white_study_desk_1k.gltf",
+          "bytes": 16502,
+          "sha256": "214c11316a4d58d146d52ba4e692140ff4bacc29ea08d121e9783a25a6eeab85",
+          "source": "planscape:authored/luxury_white_study_desk"
+        }
+      ]
+    },
+    {
+      "id": "Sofa_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/Sofa_01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "Sofa_01/Sofa_01_1k.gltf",
+          "bytes": 2636,
+          "sha256": "dc9d331a24fc8994606ae5a283826cb28feb3166782f59d006d0f10cc92cc830",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Sofa_01/Sofa_01_1k.gltf"
+        },
+        {
+          "path": "Sofa_01/textures/Sofa_01_diff_1k.jpg",
+          "bytes": 134925,
+          "sha256": "1772047e7887a9ec44878e0720eda0829abfa744dec6ca03b492a31c4dc51cab",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_diff_1k.jpg"
+        },
+        {
+          "path": "Sofa_01/textures/Sofa_01_nor_gl_1k.jpg",
+          "bytes": 154517,
+          "sha256": "1d89009f9fba3b6967d63cb718606b3049d2423bc031da12ee228718a0571e84",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_nor_gl_1k.jpg"
+        },
+        {
+          "path": "Sofa_01/Sofa_01.bin",
+          "bytes": 111264,
+          "sha256": "c8af86de6db09a6d49703e0e51cf8acafa23fb2ee945e66a48225dced3a154e1",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Sofa_01/Sofa_01.bin"
+        },
+        {
+          "path": "Sofa_01/textures/Sofa_01_arm_1k.jpg",
+          "bytes": 114593,
+          "sha256": "fc5db69e4cf5cf9f881b2d134fae69c4e3b1a96378f131752ef48060bf0c5e39",
+          "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_arm_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "GlamVelvetSofa",
+      "license": "CC-BY-4.0",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/blob/f36bfdabd1031c3cf6689a50570b8cdf3678b49c/Models/GlamVelvetSofa/README.md",
+      "authors": {
+        "Wayfair, LLC": "Copyright 2021",
+        "Eric Chadwick": "Model and material authoring"
+      },
+      "changes": "Demo light removed; original champagne variant selected instead of default navy; dimensions normalized per instance.",
+      "files": [
+        {
+          "path": "GlamVelvetSofa/GlamVelvetSofa.bin",
+          "bytes": 124952,
+          "sha256": "89ddbaa02fbc247729e296f6a60f8430d8d142b506771e2bafd3ec3c8228fd86",
+          "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/f36bfdabd1031c3cf6689a50570b8cdf3678b49c/Models/GlamVelvetSofa/glTF/GlamVelvetSofa.bin"
+        },
+        {
+          "path": "GlamVelvetSofa/GlamVelvetSofa_occlusion.png",
+          "bytes": 530651,
+          "sha256": "b5b8d4a01869827bbb1dd43ced8116444e84f87902a1a7e822e9560980e6f8d5",
+          "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/f36bfdabd1031c3cf6689a50570b8cdf3678b49c/Models/GlamVelvetSofa/glTF/GlamVelvetSofa_occlusion.png"
+        },
+        {
+          "path": "GlamVelvetSofa/GlamVelvetSofa_normal.png",
+          "bytes": 2487826,
+          "sha256": "a498a58575791eebad0eedb9b27a672ece39a3047423481f38c55b04b2d00af2",
+          "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/f36bfdabd1031c3cf6689a50570b8cdf3678b49c/Models/GlamVelvetSofa/glTF/GlamVelvetSofa_normal.png"
+        },
+        {
+          "path": "GlamVelvetSofa/GlamVelvetSofa_1k.gltf",
+          "bytes": 6526,
+          "sha256": "e334cec48e7cef913c195db98100114d557f17b79977bc77c3251d7fa493c964",
+          "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/f36bfdabd1031c3cf6689a50570b8cdf3678b49c/Models/GlamVelvetSofa/glTF/GlamVelvetSofa.gltf"
+        },
+        {
+          "path": "GlamVelvetSofa/SOURCE_README.md",
+          "bytes": 7428,
+          "sha256": "3c96b73fb52169fc1b79873dd70b4b783c3b04204f3033fe949247077fd59652",
+          "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/f36bfdabd1031c3cf6689a50570b8cdf3678b49c/Models/GlamVelvetSofa/README.md"
+        },
+        {
+          "path": "GlamVelvetSofa/LICENSE.txt",
+          "bytes": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "source": "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+        }
+      ]
+    },
+    {
+      "id": "refined_oak_platform_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/refined_oak_platform_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "refined_oak_platform_bed/refined_oak_platform_bed.bin",
+          "bytes": 935136,
+          "sha256": "d1af44a5b173ffca7cd2c55796d3b5b40021b12d1a4af20fb210c9f6593c7bc3",
+          "source": "planscape:authored/refined_oak_platform_bed"
+        },
+        {
+          "path": "refined_oak_platform_bed/refined_oak_platform_bed_1k.gltf",
+          "bytes": 11761,
+          "sha256": "98d9ea5ec9ac09dfe7dc86eef6b0d2a65091028063bf4c33dd76d1441ebf63f0",
+          "source": "planscape:authored/refined_oak_platform_bed"
+        }
+      ]
+    },
+    {
+      "id": "refined_upholstered_divan_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/refined_upholstered_divan_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "refined_upholstered_divan_bed/refined_upholstered_divan_bed.bin",
+          "bytes": 2092544,
+          "sha256": "7df6f4d3cdd0043072f11b3608475fc8277713e4090b4b685b3fb5d4974c5e11",
+          "source": "planscape:authored/refined_upholstered_divan_bed"
+        },
+        {
+          "path": "refined_upholstered_divan_bed/refined_upholstered_divan_bed_1k.gltf",
+          "bytes": 24480,
+          "sha256": "e92bf875374d0ea32a0b152f16d3f850ab741e7614fc1207316ecc78bf0e6f2d",
+          "source": "planscape:authored/refined_upholstered_divan_bed"
+        }
+      ]
+    },
+    {
+      "id": "refined_low_walnut_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/refined_low_walnut_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "refined_low_walnut_bed/refined_low_walnut_bed.bin",
+          "bytes": 1500544,
+          "sha256": "7f6ccc1083c749ec8c3d2a1dd72570c42246288481db4c7b8065d8dfd4d4d45c",
+          "source": "planscape:authored/refined_low_walnut_bed"
+        },
+        {
+          "path": "refined_low_walnut_bed/refined_low_walnut_bed_1k.gltf",
+          "bytes": 27762,
+          "sha256": "61d1d25444834abcef4b1c8d5b3e458bbce720b08b0335e9452c70e9f0aa8914",
+          "source": "planscape:authored/refined_low_walnut_bed"
+        }
+      ]
+    },
+    {
+      "id": "refined_low_channel_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/refined_low_channel_bed",
+      "authors": {
+        "PlanScape": "Original mesh authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Folded linen geometry and UV textures",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "refined_low_channel_bed/refined_low_channel_bed.bin",
+          "bytes": 2342208,
+          "sha256": "0f2aa6344b4d13949bba2b2858aea3ea7170c6453693c439d252366f0599ee53",
+          "source": "planscape:authored/refined_low_channel_bed"
+        },
+        {
+          "path": "refined_low_channel_bed/refined_low_channel_bed_1k.gltf",
+          "bytes": 13395,
+          "sha256": "6071fb026054806ef536ae166efa769dcbf39ab93013bc0ab08926e6908c7e7a",
+          "source": "planscape:authored/refined_low_channel_bed"
+        }
+      ]
+    },
+    {
+      "id": "atelier_ivory_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_ivory_corner",
+      "authors": {
+        "PlanScape": "Original reference-inspired upholstery"
+      },
+      "files": [
+        {
+          "path": "atelier_ivory_corner/atelier_ivory_corner.bin",
+          "bytes": 1742120,
+          "sha256": "dc2736ee1cc2fcb5e61ec8a319f44750aaf0ac61124a1b0b28087ffae6f5ce33",
+          "source": "planscape:authored/atelier_ivory_corner"
+        },
+        {
+          "path": "atelier_ivory_corner/atelier_ivory_corner_1k.gltf",
+          "bytes": 43177,
+          "sha256": "a0af3a970672759064c9cfd43af03f553f16bf8c5c2065130929317e53575998",
+          "source": "planscape:authored/atelier_ivory_corner"
+        }
+      ]
+    },
+    {
+      "id": "atelier_grey_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_grey_corner",
+      "authors": {
+        "PlanScape": "Original reference-inspired upholstery"
+      },
+      "files": [
+        {
+          "path": "atelier_grey_corner/atelier_grey_corner.bin",
+          "bytes": 1754488,
+          "sha256": "8c37d9d208ae9823ca5776aa2d2bf6020c161f22a2abcc868c738c54a251fec6",
+          "source": "planscape:authored/atelier_grey_corner"
+        },
+        {
+          "path": "atelier_grey_corner/atelier_grey_corner_1k.gltf",
+          "bytes": 49881,
+          "sha256": "425aed4bbb9c1132ab481b4d5cf628db5ac0ecc4d317782ec424dd9bc32cd994",
+          "source": "planscape:authored/atelier_grey_corner"
+        }
+      ]
+    },
+    {
+      "id": "atelier_grey_two_seat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_grey_two_seat",
+      "authors": {
+        "PlanScape": "Original reference-inspired upholstery"
+      },
+      "files": [
+        {
+          "path": "atelier_grey_two_seat/atelier_grey_two_seat.bin",
+          "bytes": 913680,
+          "sha256": "420da42ea709812d660628ae42eb1e39638a9d1ce2c2d7494342028467318f4d",
+          "source": "planscape:authored/atelier_grey_two_seat"
+        },
+        {
+          "path": "atelier_grey_two_seat/atelier_grey_two_seat_1k.gltf",
+          "bytes": 28513,
+          "sha256": "c47e3b3d5bc175d0ce423a9b720ebb9eb49f6734c721ccf7953045e7a4550a05",
+          "source": "planscape:authored/atelier_grey_two_seat"
+        }
+      ]
+    },
+    {
+      "id": "atelier_grey_three_seat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_grey_three_seat",
+      "authors": {
+        "PlanScape": "Original reference-inspired upholstery"
+      },
+      "files": [
+        {
+          "path": "atelier_grey_three_seat/atelier_grey_three_seat.bin",
+          "bytes": 1200240,
+          "sha256": "78f5e0692695918d7521c0a5da448d9fa3264a805920006612138efc9c076511",
+          "source": "planscape:authored/atelier_grey_three_seat"
+        },
+        {
+          "path": "atelier_grey_three_seat/atelier_grey_three_seat_1k.gltf",
+          "bytes": 33000,
+          "sha256": "d008f1ccc1abad6051066fdbdea439ce9dca89c8281ce2c86c4d05890ae3d094",
+          "source": "planscape:authored/atelier_grey_three_seat"
+        }
+      ]
+    },
+    {
+      "id": "atelier_brown_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_brown_corner",
+      "authors": {
+        "PlanScape": "Original reference-inspired upholstery"
+      },
+      "files": [
+        {
+          "path": "atelier_brown_corner/atelier_brown_corner_1k.gltf",
+          "bytes": 49937,
+          "sha256": "ffe0ba55a0d66da5fa7d90e162e84f9de73f28adc78430bacf14f8f7154c000f",
+          "source": "planscape:authored/atelier_brown_corner"
+        }
+      ]
+    },
+    {
+      "id": "atelier_navy_corner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_navy_corner",
+      "authors": {
+        "PlanScape": "Original reference-inspired upholstery"
+      },
+      "files": [
+        {
+          "path": "atelier_navy_corner/atelier_navy_corner_1k.gltf",
+          "bytes": 49943,
+          "sha256": "31c190e83e153672c6fd3fbae21f434e8716b587676cc3dc2d23e4e75becb31c",
+          "source": "planscape:authored/atelier_navy_corner"
+        }
+      ]
+    },
+    {
+      "id": "table_surface_Marble012",
+      "license": "CC0-1.0",
+      "source": "https://ambientcg.com/a/Marble012",
+      "authors": {
+        "ambientCG": "Continuous PBR stone surface"
+      },
+      "files": [
+        {
+          "path": "table-surfaces/Marble012/color.jpg",
+          "bytes": 276569,
+          "sha256": "413ca0cbc8314ac83db54dd2ce4023b48dcb36790f7be3a9ef28e358d27ca89b",
+          "source": "https://ambientcg.com/a/Marble012"
+        },
+        {
+          "path": "table-surfaces/Marble012/normal.jpg",
+          "bytes": 1805,
+          "sha256": "ac3ca8511be9587c3822484afb13835676bf93d63bf2a384f587270b655cdfc3",
+          "source": "https://ambientcg.com/a/Marble012"
+        },
+        {
+          "path": "table-surfaces/Marble012/roughness.jpg",
+          "bytes": 37290,
+          "sha256": "334259390be4c35e1115be73b72baf34693a235dba9e06765d96c41e8389f42f",
+          "source": "https://ambientcg.com/a/Marble012"
+        }
+      ]
+    },
+    {
+      "id": "table_surface_Marble021",
+      "license": "CC0-1.0",
+      "source": "https://ambientcg.com/a/Marble021",
+      "authors": {
+        "ambientCG": "Continuous PBR stone surface"
+      },
+      "files": [
+        {
+          "path": "table-surfaces/Marble021/color.jpg",
+          "bytes": 151000,
+          "sha256": "433d9fea1554fc36b0532fc654e20fcfa453fb4e058eeb1bd6a898ba5eb43782",
+          "source": "https://ambientcg.com/a/Marble021"
+        },
+        {
+          "path": "table-surfaces/Marble021/normal.jpg",
+          "bytes": 1805,
+          "sha256": "ac3ca8511be9587c3822484afb13835676bf93d63bf2a384f587270b655cdfc3",
+          "source": "https://ambientcg.com/a/Marble021"
+        },
+        {
+          "path": "table-surfaces/Marble021/roughness.jpg",
+          "bytes": 20484,
+          "sha256": "0ab7494cbcf18b34677d63d4c83e46f02c546017af97fd844cd0a78b8d21ca14",
+          "source": "https://ambientcg.com/a/Marble021"
+        }
+      ]
+    },
+    {
+      "id": "premium_grey_marble_dining",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/premium_grey_marble_dining",
+      "authors": {
+        "PlanScape": "Original furniture mesh"
+      },
+      "files": [
+        {
+          "path": "premium_grey_marble_dining/premium_grey_marble_dining.bin",
+          "bytes": 488768,
+          "sha256": "2cb907b7f2eca7fd93f28a5f2d4267611cad893841388904c8da3fc58de3d839",
+          "source": "planscape:authored/premium_grey_marble_dining"
+        },
+        {
+          "path": "premium_grey_marble_dining/premium_grey_marble_dining_1k.gltf",
+          "bytes": 8997,
+          "sha256": "5a575c79f7dad0c8bc12cc6ffaf3e4173343c7db898a6abe5755306d1f6b4da2",
+          "source": "planscape:authored/premium_grey_marble_dining"
+        }
+      ]
+    },
+    {
+      "id": "premium_cream_marble_dining",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/premium_cream_marble_dining",
+      "authors": {
+        "PlanScape": "Original furniture mesh"
+      },
+      "files": [
+        {
+          "path": "premium_cream_marble_dining/premium_cream_marble_dining.bin",
+          "bytes": 478272,
+          "sha256": "e60f47ff8104d82c4cdcdc2da8588ca8c45e51d2445153262ba643bd2f111d64",
+          "source": "planscape:authored/premium_cream_marble_dining"
+        },
+        {
+          "path": "premium_cream_marble_dining/premium_cream_marble_dining_1k.gltf",
+          "bytes": 8255,
+          "sha256": "ec012266cde627d2f72dd1e11e3841ff72a7bf8a07d7b85c7ea0524c95e0dadf",
+          "source": "planscape:authored/premium_cream_marble_dining"
+        }
+      ]
+    },
+    {
+      "id": "premium_clear_glass_dining",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/premium_clear_glass_dining",
+      "authors": {
+        "PlanScape": "Original furniture mesh"
+      },
+      "files": [
+        {
+          "path": "premium_clear_glass_dining/premium_clear_glass_dining.bin",
+          "bytes": 439776,
+          "sha256": "fec7b182161981f9d95c3818c15cc3789caf6fc9b3523b843813e2128fc8b051",
+          "source": "planscape:authored/premium_clear_glass_dining"
+        },
+        {
+          "path": "premium_clear_glass_dining/premium_clear_glass_dining_1k.gltf",
+          "bytes": 13456,
+          "sha256": "563c77228b1a2becb00327f5d6b322232adacd29e72ab4d471fa7810a8cc4322",
+          "source": "planscape:authored/premium_clear_glass_dining"
+        }
+      ]
+    },
+    {
+      "id": "premium_walnut_bedside",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/premium_walnut_bedside",
+      "authors": {
+        "PlanScape": "Original furniture mesh"
+      },
+      "files": [
+        {
+          "path": "premium_walnut_bedside/premium_walnut_bedside.bin",
+          "bytes": 500352,
+          "sha256": "6f1ec22958bb329113bf2eda12c81eab5487fcae9e89ecf80c11a34c8e7f40b7",
+          "source": "planscape:authored/premium_walnut_bedside"
+        },
+        {
+          "path": "premium_walnut_bedside/premium_walnut_bedside_1k.gltf",
+          "bytes": 18830,
+          "sha256": "f4c0909a30b9048c3e85d77c64daf6dc9452e2f888ba9e7ae7f3a30d5d6598f4",
+          "source": "planscape:authored/premium_walnut_bedside"
+        }
+      ]
+    },
+    {
+      "id": "premium_stone_bedside",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/premium_stone_bedside",
+      "authors": {
+        "PlanScape": "Original furniture mesh"
+      },
+      "files": [
+        {
+          "path": "premium_stone_bedside/premium_stone_bedside.bin",
+          "bytes": 469344,
+          "sha256": "993a9ca7b64eb5850ca2598c6828483c210f48705770a3ea1d7afcc26c1e3e85",
+          "source": "planscape:authored/premium_stone_bedside"
+        },
+        {
+          "path": "premium_stone_bedside/premium_stone_bedside_1k.gltf",
+          "bytes": 5461,
+          "sha256": "5af69cb3a18f79675557dd8d4dd9e96e870b978aafcf41c2978e6cd9f3bd837b",
+          "source": "planscape:authored/premium_stone_bedside"
+        }
+      ]
+    },
+    {
+      "id": "premium_espresso_recliner",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/premium_espresso_recliner",
+      "authors": {
+        "PlanScape": "Original recliner geometry"
+      },
+      "files": [
+        {
+          "path": "premium_espresso_recliner/premium_espresso_recliner.bin",
+          "bytes": 1564504,
+          "sha256": "a72dcf4b7da153711b9393af70977234bef91da54db7f273d4e023f8f093cc53",
+          "source": "planscape:authored/premium_espresso_recliner"
+        },
+        {
+          "path": "premium_espresso_recliner/premium_espresso_recliner_1k.gltf",
+          "bytes": 46193,
+          "sha256": "20f2092dc44e1d5dfa98a30d79b98873a932c543ba528f6184645cd5f1a0637d",
+          "source": "planscape:authored/premium_espresso_recliner"
+        }
+      ]
+    }
+  ]
+}

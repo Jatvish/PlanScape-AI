@@ -2,6 +2,10 @@ import { OrbitControls } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import { useEffect, useMemo } from 'react';
+import { RoomLighting } from './RoomLighting';
+import { DEFAULT_ROOM_LOOK, type RoomLookSettings } from './roomLook';
+import { SkirtingLayer } from './SkirtingLayer';
+import { RoomRenderStats } from './RoomRenderStats';
 
 import { FirstPersonPlayer } from '../controls/FirstPersonPlayer';
 import {
@@ -20,7 +24,6 @@ import { segmentFloorPlanWalls } from '../geometry/wallSegmentation';
 import { BuildingColliders } from '../physics/BuildingColliders';
 import { BuildingStructure } from './BuildingStructure';
 import { RoomLabels } from './RoomLabels';
-import { getShadowConfiguration } from './shadowSettings';
 import { getFloorPlanBounds } from '../geometry/planBounds';
 import { mmToWorld } from '../geometry/scale';
 import type { Point2D } from '../domain/floorPlan';
@@ -58,11 +61,12 @@ import { getRoomFocusBounds } from '../interiors/roomFocus';
 import type { CeilingState } from '../interiors/ceilingTypes';
 import type { FloorFinishState } from '../interiors/floorFinishTypes';
 import type { DoorDesignState } from '../interiors/doorDesignTypes';
-import { getDoorDesign } from '../interiors/doorDesignTypes';
 
 export type ViewerMode = 'overview' | 'firstPerson';
 
 interface PlanSceneProps {
+  readonly roomLook?: RoomLookSettings;
+  readonly materialLighting?: boolean;
   readonly ceilingState: CeilingState;
   readonly doorDesignState: DoorDesignState;
   readonly doorsOpen: boolean;
@@ -166,6 +170,7 @@ function OverviewControls({ centreX, centreZ, enabled, focused, span }: Overview
 }
 
 export function PlanScene({
+  roomLook = DEFAULT_ROOM_LOOK,
   ceilingState,
   doorDesignState,
   doorsOpen,
@@ -205,13 +210,13 @@ export function PlanScene({
   showOpenings,
   showRoomLabels,
   shadowsEnabled,
+  materialLighting = false,
   spawnSelectionActive,
   traversalSupports,
   wallFinishEditing,
   wallFinishState,
   wallFinishTool,
 }: PlanSceneProps) {
-  const shadowConfiguration = getShadowConfiguration(shadowsEnabled);
   const wallLayout = useMemo(
     () => segmentFloorPlanWalls(floorPlan),
     [floorPlan],
@@ -220,8 +225,8 @@ export function PlanScene({
     () => createArchitecturalAssemblyLayout(wallLayout.openings, { doorsOpen }),
     [doorsOpen, wallLayout],
   );
-  const doorColours = useMemo(
-    () => new Map(doorDesignState.assignments.map((assignment) => [assignment.doorId, getDoorDesign(assignment.designId).color])),
+  const doorDesigns = useMemo(
+    () => new Map(doorDesignState.assignments.map((assignment) => [assignment.doorId, assignment.designId])),
     [doorDesignState.assignments],
   );
   const safetyAssemblies = useMemo(
@@ -294,6 +299,7 @@ export function PlanScene({
   return (
     <>
       <color attach="background" args={['#17201e']} />
+      {roomLook.quality === 'presentation' && <RoomRenderStats />}
       <fog attach="fog" args={['#17201e', span * 1.2, span * 3.5]} />
 
       {mode === 'overview' && (
@@ -306,15 +312,9 @@ export function PlanScene({
         />
       )}
 
-      <ambientLight intensity={0.85} />
-      <hemisphereLight args={['#d9eeff', '#5d4934', 1.25]} />
-      <directionalLight
-        castShadow={shadowConfiguration.directionalLightCastShadow}
-        intensity={2.1}
-        position={[centreX + span * 0.5, span, centreZ + span * 0.35]}
-        shadow-mapSize-height={shadowsEnabled ? 2048 : undefined}
-        shadow-mapSize-width={shadowsEnabled ? 2048 : undefined}
-      />
+      <RoomLighting settings={roomLook} materialLighting={materialLighting} shadows={shadowsEnabled}
+        centreX={viewCentreX} centreZ={viewCentreZ} span={viewSpan} plan={floorPlan} focusedRoomId={focusedRoomId} />
+      {roomLook.skirting && <SkirtingLayer plan={floorPlan} solids={wallLayout.solids} shadows={shadowsEnabled} />}
 
       {mode === 'overview' && showRoomLabels && (
         <RoomLabels rooms={floorPlan.rooms} />
@@ -334,10 +334,10 @@ export function PlanScene({
       <BuildingStructure
         assemblyBoxes={assemblyLayout.boxes}
         ceilingState={ceilingState}
-        doorColours={doorColours}
+        doorDesigns={doorDesigns}
         floorPlan={floorPlan}
         floorFinishState={floorFinishState}
-        focusedRoomId={focusedRoomId}
+        focusedRoomId={roomLook.quality === 'presentation' ? null : focusedRoomId}
         onRoomFocusPick={roomFocusPicking ? onRoomFocusPick : null}
         shadowsEnabled={shadowsEnabled}
         safetyBoxes={safetyAssemblies.flatMap((assembly) => assembly.visualBoxes)}
@@ -349,6 +349,7 @@ export function PlanScene({
       />
 
       <WallFinishLayer
+        shadows={shadowsEnabled}
         editing={wallFinishEditing}
         onArea={(event, end) => onWallFinishArea(event.wall, event.side, [event.uMm, event.vMm], end)}
         onDividerAdd={(event, orientation) => onWallFinishDividerAdd(

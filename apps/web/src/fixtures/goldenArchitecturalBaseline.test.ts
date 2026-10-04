@@ -54,8 +54,11 @@ describe('frozen Golden architectural baseline', () => {
       goldenExteriorEdgeInventory,
     );
 
-    expect(assemblies.boxes).toHaveLength(119);
+    // New decorative jambs do not change any accepted legacy assembly count.
+    expect(assemblies.boxes.filter(box => box.assemblyKind !== 'doorFrame')).toHaveLength(119);
+    expect(assemblies.boxes.filter(box => box.assemblyKind === 'doorFrame')).toHaveLength(48);
     expect(assemblyKindCounts).toEqual({
+      doorFrame: 48,
       doorLeaf: 16,
       slidingFrame: 12,
       slidingPanel: 6,

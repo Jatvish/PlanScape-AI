@@ -86,7 +86,7 @@ describe('interior furniture domain', () => {
       'lacquer_pocket_wardrobe',
       'open_dressing_wardrobe',
     ]));
-    expect(bathroomFixtures).toHaveLength(8);
+    expect(bathroomFixtures).toHaveLength(13);
     expect(bathroomFixtures.every((entry) => entry.finishMode === 'fixed')).toBe(true);
     expect(bathroomFixtures.map((entry) => entry.kind)).toEqual(expect.arrayContaining([
       'smart_wc',

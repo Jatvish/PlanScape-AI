@@ -11,6 +11,7 @@ export type AssemblyMaterialKind =
   | 'safety';
 
 export type ArchitecturalAssemblyKind =
+  | 'doorFrame'
   | 'doorLeaf'
   | 'slidingFrame'
   | 'slidingPanel'
@@ -185,9 +186,10 @@ function createHingedDoorLeaf(
   opening: StructuralOpeningTransform,
   doorsOpen: boolean,
 ): ArchitecturalAssemblyBox {
-  const edgeClearance = mmToWorld(35);
+  const edgeClearance = Math.min(mmToWorld(35), opening.dimensions[0] * 0.1);
+  const topClearance = Math.min(mmToWorld(50), opening.dimensions[1] * 0.05);
   const leafWidth = opening.dimensions[0] - 2 * edgeClearance;
-  const leafHeight = opening.dimensions[1] - mmToWorld(50);
+  const leafHeight = opening.dimensions[1] - topClearance;
   const swingRadians = doorsOpen
     ? -(PHASE_3B_DOOR_OPEN_ANGLE_DEGREES * Math.PI) / 180
     : 0;
@@ -200,12 +202,27 @@ function createHingedDoorLeaf(
     id: 'doorLeaf',
     localPosition: [
       hingeX + centreDistance * Math.cos(swingRadians),
-      -mmToWorld(25),
+      -topClearance / 2,
       -centreDistance * Math.sin(swingRadians),
     ],
     materialKind: opening.code === 'MDG' ? 'mainDoor' : 'door',
     rotationOffset: swingRadians,
   });
+}
+
+/** Three-part visual jamb; no threshold across a traversable doorway. */
+function createHingedDoorFrame(opening: StructuralOpeningTransform): readonly ArchitecturalAssemblyBox[] {
+  const [width, height, wallDepth] = opening.dimensions;
+  const side = Math.min(mmToWorld(35), width * 0.1);
+  const top = Math.min(mmToWorld(50), height * 0.05);
+  const depth = wallDepth + mmToWorld(10);
+  const materialKind = opening.code === 'MDG' ? 'mainDoor' : 'door';
+  return [
+    ...([-1, 1] as const).map(sign => createBox(opening, { assemblyKind: 'doorFrame', id: `doorFrame:${sign}`,
+      dimensions: [side, height, depth], localPosition: [sign * (width - side) / 2, 0, 0], materialKind })),
+    createBox(opening, { assemblyKind: 'doorFrame', id: 'doorFrame:top', dimensions: [width - 2 * side, top, depth],
+      localPosition: [0, (height - top) / 2, 0], materialKind }),
+  ];
 }
 
 function createSlidingAssembly(
@@ -279,6 +296,7 @@ export function createArchitecturalAssemblyLayout(
       boxes.push(...sliding.boxes);
       slidingClearIntervals.push(...sliding.slidingClearIntervals);
     } else if (opening.code !== 'OPEN') {
+      boxes.push(...createHingedDoorFrame(opening));
       boxes.push(createHingedDoorLeaf(opening, doorsOpen));
     }
   }
