@@ -225,10 +225,11 @@ export interface ReviewedRoomAddition {
 }
 
 export interface ReviewedOpeningAddition {
+  readonly sourceOpeningCandidateId?: string | null;
   readonly code: string | null;
   readonly heightMm: number;
   readonly id: string;
-  readonly kind: 'door' | 'wall_opening' | 'window' | 'vent';
+  readonly kind: 'door' | 'sliding_door' | 'wall_opening' | 'window' | 'vent';
   readonly offsetMm: number;
   readonly sillHeightMm: number;
   readonly wallId: string;

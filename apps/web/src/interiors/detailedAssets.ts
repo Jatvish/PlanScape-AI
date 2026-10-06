@@ -35,7 +35,8 @@ export function detailedAssetUrl(asset: DetailedAsset): string {
   const beddingRevision = asset.kind.startsWith('refined_') ||
     ['luxury_wing_bed', 'luxury_cane_bed', 'luxury_arch_bed', 'luxury_canopy_bed'].includes(asset.kind);
   const tableRevision = ['premium_grey_marble_dining', 'premium_cream_marble_dining'].includes(asset.kind);
-  return `${REALISM_ASSET_ROOT}${asset.assetId}/${asset.assetId}_1k.gltf${beddingRevision ? '?v=bedding2' : tableRevision ? '?v=rectangle4legs' : ''}`;
+  const reclinerRevision = asset.kind === 'premium_espresso_recliner';
+  return `${REALISM_ASSET_ROOT}${asset.assetId}/${asset.assetId}_1k.gltf${beddingRevision ? '?v=bedding2' : tableRevision ? '?v=rectangle4legs' : reclinerRevision ? '?v=cinema2' : ''}`;
 }
 export function detailedAssetCredit(asset: DetailedAsset): { label: string; url?: string } {
   if ('provider' in asset && asset.provider === 'khronos') {

@@ -1,6 +1,6 @@
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 import {
   AVAILABLE_FURNITURE_CATALOG,
@@ -36,13 +36,17 @@ import {
   type WallFinishTool,
 } from './wallFinishTypes';
 import type { FloorPlan } from '../domain/floorPlan';
-import { CEILING_FEATURES, getCeilingFeatureDesign, type CeilingFeatureFamily, type CeilingFeatureId, type CeilingState } from './ceilingTypes';
+import { getCeilingFeatureDesign, type CeilingFeature, type CeilingFeatureId, type CeilingState } from './ceilingTypes';
+import { CeilingStudio } from './CeilingStudio';
+import type { CeilingScenePlacement } from './ceilingScenePlacement';
 import { CeilingFeatureModel } from './CeilingLayer';
 import { isDetailedCeiling } from './premiumCeilingGeometry';
 import { type FlooringConfig, type FloorFinishId, type FloorFinishState } from './floorFinishTypes';
 import { FlooringStudio } from './FlooringStudio';
 import { type DoorDesignId, type DoorDesignState } from './doorDesignTypes';
 import { DoorStudio } from './DoorStudio';
+import { InteriorEditToolbar, type InteriorEditToolbarProps } from './InteriorEditToolbar';
+import { interiorCommandForKey, isInteriorTypingTarget } from './interiorShortcuts';
 
 type InteriorCategory = 'ceiling' | 'decor' | 'furniture' | 'wall_finishes' | 'flooring' | 'doors';
 type WallFinishWorkspaceMode = 'catalog' | 'paint' | 'view';
@@ -65,12 +69,6 @@ const CATEGORY_OPTIONS: readonly {
   { id: 'decor', label: 'Decor', description: 'Plants and decorative objects' },
   { id: 'ceiling', label: 'Ceiling', description: 'Ceiling features and lighting' },
 ];
-
-const CEILING_GROUPS = {
-  'False ceilings': 'false_ceiling',
-  Fans: 'fan',
-  Chandeliers: 'chandelier',
-} as const satisfies Readonly<Record<string, CeilingFeatureFamily>>;
 
 interface MeasurementFieldProps {
   readonly allowNegative?: boolean;
@@ -234,7 +232,15 @@ function CatalogCard({ entry, measurementUnit, onSelect }: CatalogCardProps) {
 }
 
 interface InteriorsPanelProps {
+  readonly editingTools: InteriorEditToolbarProps;
+  readonly onBeginObjectEdit: (label: string) => void;
+  readonly onEndObjectEdit: () => void;
   readonly ceilingState: CeilingState;
+  readonly pendingCeilingPlacement: CeilingScenePlacement | null;
+  readonly onPlaceCeilingInScene: (placement: CeilingScenePlacement) => void;
+  readonly onCancelCeilingPlacement: () => void;
+  readonly onSelectCeilingFixture: (id: string | null) => void;
+  readonly activeLightIds: readonly string[]; readonly lightLimit: number;
   readonly doorDesignState: DoorDesignState;
   readonly doorsOpen: boolean;
   readonly onDoorsOpenChange: (open: boolean) => void;
@@ -245,7 +251,12 @@ interface InteriorsPanelProps {
   readonly firstPerson: boolean;
   readonly items: readonly FurnitureItem[];
   readonly onAddKind: (kind: FurnitureKind | null, designId?: InteriorDesignId) => void;
-  readonly onAddCeilingFeature: (roomId: string, featureId: CeilingFeatureId, dropMm: number) => void;
+  readonly onAddCeilingFeature: (roomId: string, featureId: CeilingFeatureId, dropMm: number, position: readonly [number, number]) => string | null;
+  readonly onUpdateCeilingFeature: (feature: CeilingFeature) => string | null;
+  readonly onDuplicateCeilingFeature: (id: string) => string | null;
+  readonly onDeleteCeilingFeature: (id: string) => void;
+  readonly selectedCeilingId: string | null;
+  readonly onClearCeilingSelection: () => void;
   readonly onAssignDoorDesign: (doorId: string, designId: DoorDesignId | null) => void;
   readonly onResizeDoor: (doorId: string, widthMm: number, heightMm: number) => string | null;
   readonly onResetDoorSize: (doorId: string) => string | null;
@@ -269,7 +280,16 @@ interface InteriorsPanelProps {
 }
 
 export function InteriorsPanel({
+  editingTools,
+  onBeginObjectEdit,
+  onEndObjectEdit,
   ceilingState,
+  pendingCeilingPlacement,
+  onPlaceCeilingInScene,
+  onCancelCeilingPlacement,
+  onSelectCeilingFixture,
+  activeLightIds,
+  lightLimit,
   doorDesignState,
   doorsOpen,
   onDoorsOpenChange,
@@ -281,6 +301,11 @@ export function InteriorsPanel({
   items,
   onAddKind,
   onAddCeilingFeature,
+  onUpdateCeilingFeature,
+  onDuplicateCeilingFeature,
+  onDeleteCeilingFeature,
+  selectedCeilingId,
+  onClearCeilingSelection,
   onAssignDoorDesign,
   onResizeDoor,
   onResetDoorSize,
@@ -302,20 +327,20 @@ export function InteriorsPanel({
   onWallFinishIdChange,
   onWallFinishToolChange,
 }: InteriorsPanelProps) {
-  const [catalogOpen, setCatalogOpen] = useState(true);
+  const [catalogOpen, setCatalogOpen] = useState(() => items.length === 0);
   const [activeCategory, setActiveCategory] =
     useState<InteriorCategory>('furniture');
   const [flooringCompact,setFlooringCompact]=useState(false);
   const [doorCompact, setDoorCompact] = useState(false);
+  const [ceilingCompact, setCeilingCompact] = useState(false);
+  const [ceilingDraft, setCeilingDraft] = useState<CeilingScenePlacement | null>(null);
+  const catalogRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (ceilingCompact && catalogRef.current) catalogRef.current.scrollTop = 0;
+  }, [ceilingCompact]);
   const [measurementUnit, setMeasurementUnit] =
     useState<InteriorMeasurementUnit>('mm');
   const [selectedFurnitureFamily, setSelectedFurnitureFamily] = useState('Beds');
-  const [selectedCeilingGroup, setSelectedCeilingGroup] =
-    useState<keyof typeof CEILING_GROUPS>('False ceilings');
-  const [selectedPlannedOption, setSelectedPlannedOption] =
-    useState<string | null>(null);
-  const [selectedRoomId, setSelectedRoomId] = useState('');
-  const [ceilingDropMm, setCeilingDropMm] = useState('250');
   const [wallFinishWorkspaceMode, setWallFinishWorkspaceMode] =
     useState<WallFinishWorkspaceMode>('catalog');
   const [catalogPreview, setCatalogPreview] = useState<{
@@ -323,6 +348,21 @@ export function InteriorsPanel({
     readonly kind: FurnitureKind;
   }>({ designId: INTERIOR_DESIGNS[0].id, kind: 'single_bed' });
   const selected = items.find((item) => item.id === selectedId) ?? null;
+  const objectEditingActive = !!selected || !!selectedCeilingId || !!pendingCeilingPlacement ||
+    activeCategory === 'furniture' || activeCategory === 'decor' || activeCategory === 'ceiling';
+  const onCommand = editingTools.onCommand;
+  useEffect(() => {
+    if (!objectEditingActive) return;
+    const shortcut = (event: KeyboardEvent) => {
+      if (event.composedPath().some(isInteriorTypingTarget)) return;
+      const command = interiorCommandForKey(event);
+      if (!command || (command === 'copy' && window.getSelection()?.isCollapsed === false)) return;
+      if (onCommand(command)) event.preventDefault();
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, [objectEditingActive, onCommand]);
+  const editingToolbar = objectEditingActive ? <InteriorEditToolbar {...editingTools} /> : null;
   const activePlaceableKind = pendingKind ?? selected?.kind ?? null;
   const activePlaceableDesignId = pendingDesignId ?? selected?.designId;
   const furnitureEntries = useMemo(
@@ -341,9 +381,6 @@ export function InteriorsPanel({
     (entry) => entry.family === selectedFurnitureFamily,
   );
   const catalogPreviewEntry = getFurnitureCatalogEntry(catalogPreview.kind);
-  const visibleCeilingFeatures = CEILING_FEATURES.filter(
-    (feature) => feature.family === CEILING_GROUPS[selectedCeilingGroup],
-  );
 
   const choosePlaceable = (kind: FurnitureKind, designId: InteriorDesignId) => {
     onWallFinishEditingChange(false);
@@ -351,9 +388,19 @@ export function InteriorsPanel({
     onAddKind(kind, designId);
     setCatalogOpen(false);
   };
+  const editExistingObjects = () => {
+    onClearCeilingSelection();
+    onCancelCeilingPlacement();
+    onAddKind(null);
+    onWallFinishEditingChange(false);
+    onWallFinishToolChange('navigate');
+    setCatalogOpen(false);
+    setCeilingCompact(false);
+    setActiveCategory('furniture');
+  };
   const switchCategory = (category: InteriorCategory) => {
     setActiveCategory(category);
-    setSelectedPlannedOption(null);
+    onClearCeilingSelection();
     onAddKind(null);
     onWallFinishEditingChange(false);
     if (category === 'wall_finishes') setWallFinishWorkspaceMode('catalog');
@@ -390,6 +437,39 @@ export function InteriorsPanel({
     setWallFinishWorkspaceMode('paint');
     onWallFinishEditingChange(true);
   };
+
+  const ceilingEditor = <CeilingStudio plan={floorPlan} state={ceilingState} items={items}
+    onBeginObjectEdit={onBeginObjectEdit} onEndObjectEdit={onEndObjectEdit}
+    showReturnAction={!catalogOpen || activeCategory !== 'ceiling' || !ceilingCompact}
+    selectedId={selectedCeilingId} onSelect={onSelectCeilingFixture} initialDraft={ceilingDraft}
+    initialView={ceilingCompact ? 'overhead' : selectedCeilingId ? 'scene' : 'designs'}
+    onPlaceInScene={placement => { setCeilingDraft(placement); onPlaceCeilingInScene(placement); setCatalogOpen(false); setCeilingCompact(false); }}
+    activeLightIds={activeLightIds} lightLimit={lightLimit}
+    firstPerson={firstPerson} unit={measurementUnit} onUnitChange={setMeasurementUnit}
+    onAdd={onAddCeilingFeature} onUpdate={onUpdateCeilingFeature} onDuplicate={onDuplicateCeilingFeature} onDelete={onDeleteCeilingFeature}
+    renderPreview={featureId => <LiveCeilingPreview featureId={featureId} />}
+    renderMeasurement={props => <MeasurementField {...props} unit={measurementUnit} />}
+    onCompactChange={compact => {
+      setCeilingCompact(compact);
+      if (!compact && selectedCeilingId) {
+        onClearCeilingSelection(); setCatalogOpen(true); setActiveCategory('ceiling');
+      }
+    }} onReturn={editExistingObjects} />;
+
+  if (selectedCeilingId && (!catalogOpen || activeCategory !== 'ceiling' || !ceilingCompact)) return <aside className="interiors-placement-panel" aria-label="Edit selected ceiling fixture">
+    {editingToolbar}
+    {ceilingEditor}
+  </aside>;
+
+  if (pendingCeilingPlacement && !catalogOpen) return <aside className="interiors-placement-panel" aria-label="Place ceiling fixture in main scene">
+    <header><div><span className="eyebrow">Ceiling studio</span><h2>Place in main scene</h2></div><button aria-label="Close interior editor" onClick={onClose} type="button">Close</button></header>
+    {editingToolbar}
+    <strong>{getCeilingFeatureDesign(pendingCeilingPlacement.featureId).label}</strong>
+    <p role="status">{firstPerson ? 'With the cursor released (Esc), point upward and click the ceiling.' : 'Click the room floor below the mounting point.'} The fixture mounts to that room’s ceiling. You can then drag it directly.</p>
+    <button onClick={editExistingObjects} type="button">Cancel placement</button>
+    <button onClick={() => { onCancelCeilingPlacement(); setCatalogOpen(true); setActiveCategory('ceiling'); }} type="button">Browse ceiling designs</button>
+    <small>{firstPerson ? 'Esc cancels placement. Close the editor and click the scene to resume mouse-look.' : 'Drag empty space to orbit without placing. Esc cancels placement.'}</small>
+  </aside>;
 
   if (activeCategory === 'wall_finishes' && wallFinishWorkspaceMode === 'view') {
     return (
@@ -509,7 +589,7 @@ export function InteriorsPanel({
     );
   }
 
-  if (!catalogOpen) {
+  if (!catalogOpen || selected) {
     return (
       <aside className="interiors-placement-panel" aria-label="Interior placement and measurements">
         <header>
@@ -523,8 +603,10 @@ export function InteriorsPanel({
                   : 'Edit interiors'}
             </h2>
           </div>
+          <button aria-label="Close interior editor" onClick={onClose} type="button">Close</button>
         </header>
 
+        {editingToolbar}
         {activePlaceableKind && (
           <div className="placement-design-summary">
             <LiveFurniturePreview compact designId={activePlaceableDesignId ?? INTERIOR_DESIGNS[0].id} kind={activePlaceableKind} />
@@ -635,7 +717,9 @@ export function InteriorsPanel({
           </section>
         ) : (
           <p className="interior-empty-selection">
-            Measurements appear here after the item is placed. Its starting measurements come from the selected design.
+            {pendingKind
+              ? 'Place the new item to edit its measurements, or click an existing object to edit it instead.'
+              : `${firstPerson ? 'With the cursor released (Esc), click' : 'Click'} furniture or a ceiling fixture to select it, then drag to move it. Its measurements appear here.`}
           </p>
         )}
 
@@ -648,12 +732,12 @@ export function InteriorsPanel({
   }
 
   return (
-    <aside className={`interiors-panel ${activeCategory==='flooring'?'flooring-mode':''} ${(activeCategory==='flooring'&&flooringCompact)||(activeCategory==='doors'&&doorCompact)?'flooring-mode--compact':''}`} aria-label="Interior design catalogue">
+    <aside className={`interiors-panel ${activeCategory==='flooring'||(activeCategory==='ceiling'&&ceilingCompact)?'flooring-mode':''} ${(activeCategory==='flooring'&&flooringCompact)||(activeCategory==='doors'&&doorCompact)||(activeCategory==='ceiling'&&ceilingCompact)?'flooring-mode--compact':''}`} aria-label="Interior design catalogue">
       <div className="interiors-panel__toolbar">
         <header>
           <div>
             <div className="eyebrow">Interior studio</div>
-            <h2>Choose a design</h2>
+            <h2>{activeCategory === 'ceiling' && ceilingCompact ? 'Edit ceiling fixtures' : 'Choose a design'}</h2>
           </div>
         </header>
         <nav className="interior-category-tabs" aria-label="Interior categories">
@@ -669,12 +753,14 @@ export function InteriorsPanel({
             </button>
           ))}
         </nav>
+        <button className="studio-edit-shortcut" onClick={editExistingObjects} type="button">Back to editing interiors</button>
         <button className="interiors-panel__close" aria-label="Close interior editor" onClick={onClose} type="button">
           Close
         </button>
       </div>
 
-      <section className="interiors-panel__catalog">
+      {editingToolbar}
+      <section className="interiors-panel__catalog" ref={catalogRef}>
         <div className="interiors-catalog-heading">
           <div>
             <span className="eyebrow">
@@ -896,77 +982,7 @@ export function InteriorsPanel({
             onAssign={onAssignDoorDesign} onResize={onResizeDoor} onResetSize={onResetDoorSize} compact={doorCompact} onToggleView={() => setDoorCompact(current => !current)} />
         )}
 
-        {activeCategory === 'ceiling' && (
-          <div className="planned-interior-options">
-            <div className="ceiling-placement-controls">
-            <label className="interior-room-target">Target room
-              <select onChange={(event) => setSelectedRoomId(event.target.value)} value={selectedRoomId}>
-                <option value="">Choose a room</option>
-                {floorPlan.rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}
-              </select>
-            </label>
-            <label className="interior-room-target">Measurement units
-              <select aria-label="Ceiling measurement units" onChange={(event) => setMeasurementUnit(event.target.value as InteriorMeasurementUnit)} value={measurementUnit}>
-                <option value="mm">Millimetres (mm)</option>
-                <option value="ft_in">Feet and inches</option>
-              </select>
-            </label>
-            <MeasurementField allowZero label="Feature drop below ceiling" onCommit={(value) => setCeilingDropMm(String(value))} unit={measurementUnit} value={Number(ceilingDropMm)} />
-            </div>
-            <small>Detailed designs keep their mount at the ceiling. Minimum physical depth: fans {formatInteriorMeasurement(240, measurementUnit)}, new false ceilings {formatInteriorMeasurement(90, measurementUnit)}, new chandeliers {formatInteriorMeasurement(550, measurementUnit)} {interiorMeasurementUnitLabel(measurementUnit)}. {measurementUnit === 'ft_in' ? 'Enter feet and inches, e.g. 2\u20326\u2033. ' : ''}Lights are visual; fans are stationary.</small>
-            <div className="interior-option-strip" role="group" aria-label="Ceiling feature groups">
-              {(Object.keys(CEILING_GROUPS) as (keyof typeof CEILING_GROUPS)[]).map((group) => (
-                <button
-                  aria-pressed={selectedCeilingGroup === group}
-                  key={group}
-                  onClick={() => {
-                    setSelectedCeilingGroup(group);
-                    setSelectedPlannedOption(null);
-                  }}
-                  type="button"
-                >
-                  {group}
-                </button>
-              ))}
-            </div>
-            <div className="ceiling-design-grid" role="group" aria-label={`${selectedCeilingGroup} designs`}>
-              {visibleCeilingFeatures.map((feature, index) => (
-                <button
-                  aria-pressed={selectedPlannedOption === feature.id}
-                  className="ceiling-design-card"
-                  // Preserve renderer slots between groups: remounting 8 + 8 canvases
-                  // briefly exceeds Chromium's context limit and evicts the apartment.
-                  key={`ceiling-preview-slot-${index}`}
-                  onClick={() => {
-                    setSelectedPlannedOption(feature.id);
-                    setCeilingDropMm(String(feature.defaultDropMm));
-                  }}
-                  type="button"
-                >
-                  <LiveCeilingPreview featureId={feature.id} />
-                  <div className="ceiling-design-card__copy">
-                    <strong>{feature.label}</strong>
-                    <small>{feature.description}</small>
-                  </div>
-                </button>
-              ))}
-            </div>
-            <button
-              className="ceiling-place-action"
-              disabled={!selectedRoomId || !selectedPlannedOption}
-              onClick={() => {
-                const dropMm = Number(ceilingDropMm);
-                if (selectedRoomId && selectedPlannedOption && Number.isFinite(dropMm) && dropMm >= 0) {
-                  onAddCeilingFeature(selectedRoomId, selectedPlannedOption as CeilingFeatureId, dropMm);
-                }
-              }}
-              type="button"
-            >
-              Apply selected ceiling design to room
-            </button>
-            <p>{selectedRoomId ? `${ceilingState.features.filter((feature) => feature.roomId === selectedRoomId).length} ceiling feature(s) in the selected room.` : 'Choose a room, then select a ceiling feature to place it at the room centre.'}</p>
-          </div>
-        )}
+        {activeCategory === 'ceiling' && ceilingEditor}
       </section>
     </aside>
   );

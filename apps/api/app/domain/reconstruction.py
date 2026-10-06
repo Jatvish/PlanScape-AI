@@ -387,7 +387,8 @@ class ReviewedRoomAddition(ProposalModel):
 
 class ReviewedOpeningAddition(ProposalModel):
     id: str = Field(min_length=1)
-    kind: Literal["door", "wall_opening", "window", "vent"]
+    kind: Literal["door", "sliding_door", "wall_opening", "window", "vent"]
+    source_opening_candidate_id: str | None = Field(default=None, min_length=1)
     code: str | None = None
     wall_id: str = Field(min_length=1)
     offset_mm: Annotated[float, Field(ge=0)]
@@ -563,3 +564,7 @@ class ProposalReviewRequest(ProposalModel):
 
 class ProposalPromotionRequest(ProposalReviewRequest):
     pass
+
+
+class ProposalPreviewRequest(ProposalReviewRequest):
+    walls_only: bool = False

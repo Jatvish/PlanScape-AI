@@ -1,0 +1,66 @@
+{
+  "format": "PlanScapeProject",
+  "version": "1.0",
+  "savedAt": "2026-10-05T00:00:00Z",
+  "interiors": [
+    {
+      "id": "furniture-003",
+      "kind": "asset_inlay_coffee_table",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 1202,
+        "depth": 600,
+        "height": 390
+      },
+      "elevation": 75,
+      "position": [
+        11670,
+        2745
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    }
+  ],
+  "wallFinishes": {
+    "regions": [],
+    "dividers": []
+  },
+  "floorFinishes": {
+    "assignments": []
+  },
+  "ceilings": {
+    "features": [
+      {
+        "id": "ceiling-room_drawing-fixture-1",
+        "roomId": "room_drawing",
+        "featureId": "camellia-petal",
+        "position": [
+          11670,
+          2745
+        ],
+        "rotationDegrees": 90,
+        "dropMm": 650
+      }
+    ]
+  },
+  "doorDesigns": {
+    "assignments": []
+  },
+  "doorOpeningEdits": {
+    "assignments": []
+  },
+  "uploadWorkspace": null,
+  "scenePresentation": {
+    "wallAndCeilingHeightMm": 3000,
+    "materialLighting": true,
+    "roomLook": {
+      "quality": "editing",
+      "exposure": 1,
+      "sunAzimuthDegrees": 220,
+      "sunElevationDegrees": 38,
+      "daylight": true,
+      "skirting": true
+    }
+  },
+  "catalogPlanId": "golden"
+}

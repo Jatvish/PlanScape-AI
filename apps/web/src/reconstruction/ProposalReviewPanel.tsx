@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { FloorPlan } from '../domain/floorPlan';
 import type { ArchitecturalEvidence } from '../evidence/evidenceTypes';
@@ -15,6 +15,7 @@ import {
   createProposalSummary,
   createReconstructionReview,
   downloadStableJson,
+  restoreOpeningReviewValues,
   type OpeningReviewValues,
   type RoomReviewPlacement,
 } from './reconstructionPresentation';
@@ -36,6 +37,7 @@ import type { ReconstructionWorkspaceState } from './reconstructionWorkspace';
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
 interface ProposalReviewPanelProps {
+  readonly sourceImage?: File | null;
   readonly evidence: ArchitecturalEvidence;
   readonly onCandidatePromoted: (result: PromotionResult) => void;
   readonly initialWorkspace?: ReconstructionWorkspaceState | null;
@@ -71,31 +73,15 @@ async function apiError(response: Response): Promise<string> {
   return `Reconstruction request failed with HTTP ${response.status}.`;
 }
 
-function initialOpeningValues(
-  proposal: ReconstructionProposal,
-): Record<string, OpeningReviewValues> {
-  return Object.fromEntries(
-    proposal.openings
-      .filter((opening) => opening.requiredForPromotion)
-      .map((opening) => [
-        opening.id,
-        {
-          offsetMm: opening.offsetMm.value?.toString() ?? '',
-          widthMm: opening.widthMm.value?.toString() ?? '',
-          heightMm: opening.heightMm.value?.toString() ?? '',
-          sillHeightMm: opening.sillHeightMm.value?.toString() ?? '',
-        },
-      ]),
-  );
-}
-
 export function ProposalReviewPanel({
+  sourceImage = null,
   evidence,
   onCandidatePromoted,
   initialWorkspace = null,
   onWorkspaceChange,
 }: ProposalReviewPanelProps) {
   const [proposal, setProposal] = useState<ReconstructionProposal | null>(initialWorkspace?.proposal ?? null);
+  const reviewRevision = useRef(0);
   const [status, setStatus] = useState<ProposalRequestStatus>(initialWorkspace ? 'success' : 'idle');
   const [error, setError] = useState<string | null>(null);
   const [showPreview, setShowPreview] = useState(false);
@@ -111,15 +97,7 @@ export function ProposalReviewPanel({
   const [acceptWallEstimates, setAcceptWallEstimates] = useState(initialDecisions.some((item) => item.id === 'accept-wall-defaults'));
   const [openingValues, setOpeningValues] = useState<
     Record<string, OpeningReviewValues>
-  >(() => {
-    const values = initialWorkspace ? initialOpeningValues(initialWorkspace.proposal) : {};
-    initialDecisions.filter((item) => item.kind === 'OVERRIDE_NUMERIC' && item.targetEntityId && item.targetField && typeof item.numericValue === 'number').forEach((item) => {
-      if (item.targetField === 'offsetMm' || item.targetField === 'widthMm' || item.targetField === 'heightMm' || item.targetField === 'sillHeightMm') {
-        values[item.targetEntityId!] = { ...values[item.targetEntityId!], [item.targetField]: item.numericValue!.toString() } as OpeningReviewValues;
-      }
-    });
-    return values;
-  });
+  >(() => initialWorkspace ? restoreOpeningReviewValues(initialWorkspace.proposal, initialDecisions) : {});
   const [roomPlacements, setRoomPlacements] = useState<
     Record<string, RoomReviewPlacement>
   >(() => Object.fromEntries(Object.entries(
@@ -190,18 +168,12 @@ export function ProposalReviewPanel({
       exteriorEdgeAdditions,
     ],
   );
-  const needsSpatialReview = useMemo(
-    () =>
-      proposal !== null &&
-      proposal.coordinateSystem.originAnchorRoomId === null,
-    [proposal],
-  );
-
   useEffect(() => {
     onWorkspaceChange?.(proposal && review ? { proposal, review } : null);
   }, [onWorkspaceChange, proposal, review]);
 
   const invalidateReview = (preservePreviewFloorPlan = false) => {
+    reviewRevision.current += 1;
     setReviewResult(null);
     setPromotionResult(null);
     setPreviewError(null);
@@ -210,6 +182,7 @@ export function ProposalReviewPanel({
   };
 
   const generateProposal = async () => {
+    reviewRevision.current += 1;
     setStatus('processing');
     setError(null);
     setEvaluation(null);
@@ -232,7 +205,7 @@ export function ProposalReviewPanel({
       }
       const parsed = parseReconstructionProposal(await response.json() as unknown);
       setProposal(parsed);
-      setOpeningValues(initialOpeningValues(parsed));
+      setOpeningValues(restoreOpeningReviewValues(parsed, []));
       setRoomPlacements({});
       setRoomAdditions([]);
       setOpeningAdditions([]);
@@ -256,11 +229,7 @@ export function ProposalReviewPanel({
 
   const generateReviewedPreview = async (showAfterGeneration: boolean) => {
     if (!proposal || !review) return;
-    if (!needsSpatialReview) {
-      setReviewedPreviewFloorPlan(null);
-      setShowPreview(showAfterGeneration);
-      return;
-    }
+    const revision = reviewRevision.current;
     setError(null);
     setPreviewError(null);
     setPreviewStatus('processing');
@@ -270,11 +239,12 @@ export function ProposalReviewPanel({
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ proposal, review }),
+          body: JSON.stringify({ proposal, review, wallsOnly: !showAfterGeneration }),
         },
       );
       if (!response.ok) throw new Error(await apiError(response));
       const parsed = parseReviewedProposalPreview(await response.json() as unknown);
+      if (reviewRevision.current !== revision) return;
       setReviewedPreviewFloorPlan(parsed.floorPlan);
       setShowPreview(showAfterGeneration);
       if (showAfterGeneration) {
@@ -285,6 +255,7 @@ export function ProposalReviewPanel({
         }, 0);
       }
     } catch (caught) {
+      if (reviewRevision.current !== revision) return;
       const message = caught instanceof Error
         ? caught.message
         : 'Reviewed preview generation failed.';
@@ -367,7 +338,7 @@ export function ProposalReviewPanel({
     field: keyof OpeningReviewValues,
     value: string,
   ) => {
-    invalidateReview();
+    invalidateReview(true);
     setOpeningValues((current) => ({
       ...current,
       [openingId]: {
@@ -378,7 +349,7 @@ export function ProposalReviewPanel({
   };
 
   const toggleRejected = (id: string) => {
-    invalidateReview();
+    invalidateReview(true);
     setRejectedCandidateIds((current) => {
       const next = new Set(current);
       if (next.has(id)) next.delete(id);
@@ -391,19 +362,19 @@ export function ProposalReviewPanel({
     <section className="proposal-workspace" aria-label="Reconstruction proposal">
       <div className="proposal-workspace__intro">
         <div>
-          <div className="eyebrow">Phase 4B · deterministic reconciliation</div>
-          <h2>Reconstruction proposal</h2>
+          <div className="eyebrow">Build from your plan</div>
+          <h2>Review the plan before building</h2>
           <p>
-            This is a proposed reconstruction and may be incomplete. It remains
-            separate from Sample, Golden, and normalized accepted geometry.
+            Check the suggested layout on your drawing, correct anything missing,
+            then preview and build your reviewed 3D model.
           </p>
         </div>
         <button disabled={status === 'processing'} onClick={generateProposal} type="button">
           {status === 'processing'
-            ? 'Generating proposal…'
+            ? 'Finding the layout…'
             : proposal
-              ? 'Regenerate reconstruction proposal'
-              : 'Generate reconstruction proposal'}
+              ? 'Start a new layout review'
+              : 'Find the layout'}
         </button>
       </div>
 
@@ -413,23 +384,18 @@ export function ProposalReviewPanel({
         <div className="proposal-results">
           <section className="proposal-summary-card">
             <div>
-              <strong>{proposal.metadata.proposalId}</strong>
+              <strong>{proposal.metadata.sourceFilename}</strong>
               <span className={`proposal-status proposal-status--${proposal.status.toLowerCase()}`}>
-                {proposal.status}
+                {summary.blockingDiagnosticCount ? 'Needs review' : 'Ready to review'}
               </span>
             </div>
-            <p>
-              Unit {proposal.unitReconciliation.canonicalUnit ?? 'unresolved'} · anchor{' '}
-              {proposal.coordinateSystem.originAnchorRoomId ?? 'unresolved'}
-            </p>
-            <p>{proposal.coordinateSystem.originDescription}</p>
             <dl className="evidence-stat-grid">
               <div><dt>Resolved rooms</dt><dd>{summary.resolvedRoomCount}</dd></div>
               <div><dt>Unresolved rooms</dt><dd>{summary.unresolvedRoomCount}</dd></div>
               <div><dt>Walls</dt><dd>{summary.wallCount}</dd></div>
               <div><dt>Openings</dt><dd>{summary.openingCount}</dd></div>
               <div><dt>Required openings</dt><dd>{summary.requiredOpeningCount}</dd></div>
-              <div><dt>Blocking diagnostics</dt><dd>{summary.blockingDiagnosticCount}</dd></div>
+              <div><dt>Checks to resolve</dt><dd>{summary.blockingDiagnosticCount}</dd></div>
             </dl>
             <div className="proposal-actions">
               <button
@@ -441,29 +407,20 @@ export function ProposalReviewPanel({
                   ? 'Generating reviewed preview…'
                   : showPreview
                     ? 'Close proposal preview'
-                    : needsSpatialReview
-                      ? 'Open reviewed 3D preview'
-                      : 'Open proposal preview'}
+                    : 'Preview reviewed model in 3D'}
               </button>
-              <button onClick={evaluateGolden} type="button">Run Golden proposal evaluation</button>
-              {needsSpatialReview && (
+              {(
                 <button
                   onClick={() =>
                     document
-                      .getElementById('reviewed-structural-openings')
+                      .getElementById('reviewed-room-footprints')
                       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }
                   type="button"
                 >
-                  Add doors, windows &amp; vents
+                  Review drawing &amp; openings
                 </button>
               )}
-              <button
-                onClick={() => downloadStableJson(`${proposal.metadata.proposalId}.json`, proposal)}
-                type="button"
-              >
-                Export proposal JSON
-              </button>
             </div>
           </section>
 
@@ -476,20 +433,12 @@ export function ProposalReviewPanel({
             </div>
           )}
 
-          <ProposalInspection
-            evaluation={evaluation}
-            onToggleRejected={toggleRejected}
-            proposal={proposal}
-            rejectedCandidateIds={rejectedCandidateIds}
-          />
-
           <section className="evidence-list-card proposal-review-card">
-            <h3>Human review overlay</h3>
+            <h3>Check your plan</h3>
             <p>
-              Decisions are stored separately. Raw evidence and the original
-              proposal are not changed by these controls.
+              Work on the drawing below. Your corrections are saved with the project.
             </p>
-            {needsSpatialReview && (
+            {(
               <nav className="review-workflow-links" aria-label="Human review sections">
                 <button
                   onClick={() =>
@@ -504,7 +453,7 @@ export function ProposalReviewPanel({
                 <button
                   onClick={() =>
                     document
-                      .getElementById('reviewed-structural-openings')
+                      .getElementById('reviewed-room-footprints')
                       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }
                   type="button"
@@ -523,9 +472,19 @@ export function ProposalReviewPanel({
                 </button>
               </nav>
             )}
-            {needsSpatialReview && (
+            {(
               <SpatialRoomPlacementEditor
                 key={proposal.metadata.proposalId}
+                sourceImage={sourceImage}
+                openingEvidence={evidence.openings}
+                openingSuggestions={proposal.openings}
+                sourcePages={evidence.source.pages}
+                rejectedIds={rejectedCandidateIds}
+                onToggleRejected={toggleRejected}
+                onOpeningsChange={(openings) => { invalidateReview(true); setOpeningAdditions([...openings]); }}
+                onBeginOpeningPlacement={(request) => { setOpeningPlacement(request); document.getElementById('blueprint-spatial-canvas')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}
+                onPrepareWalls={() => { setOpeningPlacement(null); void generateReviewedPreview(false); }}
+                preparingWalls={previewStatus === 'processing'}
                 onPlacementsChange={(placements) => {
                   invalidateReview();
                   setRoomPlacements({ ...placements });
@@ -548,14 +507,9 @@ export function ProposalReviewPanel({
                   if ('classification' in opening) {
                     setExteriorEdgeAdditions((current) => [...current, opening]);
                   } else {
-                    setOpeningAdditions((current) => [...current, opening]);
+                    setOpeningAdditions((current) => [...current.filter((item) => item.id !== opening.id && (!opening.sourceOpeningCandidateId || item.sourceOpeningCandidateId !== opening.sourceOpeningCandidateId)), opening]);
                   }
                   setOpeningPlacement(null);
-                  window.setTimeout(() => {
-                    document
-                      .getElementById('reviewed-structural-openings')
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }, 0);
                 }}
                 openingAdditions={openingAdditions}
                 openingPlacement={openingPlacement}
@@ -565,7 +519,7 @@ export function ProposalReviewPanel({
                 rooms={proposal.rooms}
               />
             )}
-            {needsSpatialReview && (
+            <details className="drawing-review-advanced"><summary>Advanced walls &amp; balcony edges</summary>
               <ReviewedStructureEditor
                 onOpenPreview={() => void generateReviewedPreview(true)}
                 onWallsChange={(walls) => {
@@ -576,8 +530,8 @@ export function ProposalReviewPanel({
                 }}
                 walls={wallAdditions}
               />
-            )}
-            {needsSpatialReview && (
+            </details>
+            <details className="drawing-review-advanced"><summary>Add a missing opening or balcony railing</summary>
               <ReviewedOpeningEditor
                 activePlacement={openingPlacement}
                 floorPlan={reviewedPreviewFloorPlan}
@@ -609,9 +563,10 @@ export function ProposalReviewPanel({
                 openings={openingAdditions}
                 previewError={previewError}
               />
-            )}
+            </details>
+            <details className="drawing-review-advanced"><summary>Advanced opening measurements</summary>
             {proposal.openings
-              .filter((opening) => opening.requiredForPromotion)
+              .filter((opening) => opening.requiredForPromotion && !openingAdditions.some((item) => item.sourceOpeningCandidateId === opening.id))
               .map((opening) => (
                 <fieldset key={opening.id}>
                   <legend>{opening.code ?? opening.id} opening overrides (mm)</legend>
@@ -636,11 +591,12 @@ export function ProposalReviewPanel({
                   ))}
                 </fieldset>
               ))}
+            </details>
             <label>
               <input
                 checked={acceptWallEstimates}
                 onChange={(event) => {
-                  invalidateReview();
+                  invalidateReview(true);
                   setAcceptWallEstimates(event.target.checked);
                 }}
                 type="checkbox"
@@ -651,15 +607,15 @@ export function ProposalReviewPanel({
               <input
                 checked={acceptProposal}
                 onChange={(event) => {
-                  invalidateReview();
+                  invalidateReview(true);
                   setAcceptProposal(event.target.checked);
                 }}
                 type="checkbox"
               />
-              Explicitly accept this reviewed proposal
+              I have checked this layout against my drawing
             </label>
             <div className="proposal-actions">
-              <button onClick={submitReview} type="button">Validate review overlay</button>
+              <button onClick={submitReview} type="button">Check for building issues</button>
               {review && (
                 <button
                   onClick={() => downloadStableJson(`${review.reviewId}.json`, review)}
@@ -673,7 +629,7 @@ export function ProposalReviewPanel({
                 onClick={promote}
                 type="button"
               >
-                Promote to new candidate FloorPlan
+                Build reviewed 3D model
               </button>
             </div>
             {reviewResult && (
@@ -681,8 +637,8 @@ export function ProposalReviewPanel({
                 <strong>{reviewResult.effectiveStatus}</strong>
                 <span>
                   {reviewResult.promotionReady
-                    ? 'Zero review blockers; candidate promotion is enabled.'
-                    : `${reviewResult.diagnostics.length} review blocker(s) remain.`}
+                    ? 'Your review passed. You can build the 3D model.'
+                    : `${reviewResult.diagnostics.length} issue(s) still need attention.`}
                 </span>
                 {reviewResult.diagnostics.map((diagnostic) => (
                   <p key={`${diagnostic.code}-${diagnostic.entityId ?? 'proposal'}`}>
@@ -692,6 +648,12 @@ export function ProposalReviewPanel({
               </div>
             )}
           </section>
+          <details className="drawing-review-advanced">
+            <summary>Technical details &amp; exports</summary>
+            <p>{proposal.coordinateSystem.originDescription}</p>
+            <div className="proposal-actions"><button onClick={evaluateGolden} type="button">Run Golden proposal evaluation</button><button onClick={() => downloadStableJson(`${proposal.metadata.proposalId}.json`, proposal)} type="button">Export proposal JSON</button></div>
+            <ProposalInspection evaluation={evaluation} onToggleRejected={toggleRejected} proposal={proposal} rejectedCandidateIds={rejectedCandidateIds} />
+          </details>
 
           {promotionResult && (
             <section className="evidence-list-card candidate-success-card">

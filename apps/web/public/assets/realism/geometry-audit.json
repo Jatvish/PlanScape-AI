@@ -1976,28 +1976,30 @@
   {
     "id": "premium_espresso_recliner",
     "min": [
-      -0.5001176385887635,
-      -2.5910810302898213e-9,
-      -0.9239769724613723
+      -0.5025024718288046,
+      2.1484181274289416e-10,
+      -0.9284371422617534
     ],
     "max": [
-      0.5098823614112364,
-      1.0799999974089187,
-      0.49602302753862737
+      0.5074975281711953,
+      1.0800000002148418,
+      0.4915628577382465
     ],
     "boundsMm": {
       "width": 1010,
       "depth": 1420,
       "height": 1080
     },
-    "triangles": 30964,
-    "upperMeanZ": 0.35798537813653847,
+    "triangles": 66120,
+    "upperMeanZ": 0.3208981484764621,
     "materials": [
-      "espresso_grained_leather",
       "blackened_steel_mechanism",
+      "charcoal_leather_shell",
       "rubber_floor_glides",
-      "tonal_leather_welt",
-      "brushed_nickel_controls"
+      "graphite_grained_leather",
+      "tonal_attached_leather_welt",
+      "anodised_cup_wells",
+      "satin_metal_controls"
     ]
   }
 ]

@@ -47,6 +47,33 @@ export interface ReviewDraft {
   readonly wallAdditions?: readonly ReviewedWallAddition[];
 }
 
+export function restoreOpeningReviewValues(
+  proposal: ReconstructionProposal,
+  decisions: readonly ReviewDecision[],
+): Record<string, OpeningReviewValues> {
+  const values: Record<string, OpeningReviewValues> = {};
+  for (const opening of proposal.openings) {
+    if (!opening.requiredForPromotion) continue;
+    values[opening.id] = {
+      offsetMm: opening.offsetMm.value?.toString() ?? '',
+      widthMm: opening.widthMm.value?.toString() ?? '',
+      heightMm: opening.heightMm.value?.toString() ?? '',
+      sillHeightMm: opening.sillHeightMm.value?.toString() ?? '',
+    };
+  }
+  for (const decision of decisions) {
+    const id = decision.targetEntityId;
+    const field = decision.targetField;
+    if (decision.kind !== 'OVERRIDE_NUMERIC' || !id
+      || !proposal.openings.some((opening) => opening.id === id)
+      || typeof decision.numericValue !== 'number' || !Number.isFinite(decision.numericValue)
+      || (field !== 'offsetMm' && field !== 'widthMm' && field !== 'heightMm' && field !== 'sillHeightMm')) continue;
+    const current = values[id] ?? { offsetMm: '', widthMm: '', heightMm: '', sillHeightMm: '' };
+    values[id] = { ...current, [field]: decision.numericValue.toString() };
+  }
+  return values;
+}
+
 export function createProposalSummary(
   proposal: ReconstructionProposal,
 ): ProposalSummary {
@@ -203,7 +230,7 @@ export function createProposalPreviewFloorPlan(
 }
 
 function parseReviewNumber(value: string): number | null {
-  if (value.trim() === '') {
+  if (typeof value !== 'string' || value.trim() === '') {
     return null;
   }
   const parsed = Number(value);

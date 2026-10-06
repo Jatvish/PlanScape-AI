@@ -35,6 +35,7 @@ from app.domain.manual_import import (
 from app.domain.reconstruction import (
     PromotionResult,
     ProposalCreateRequest,
+    ProposalPreviewRequest,
     ProposalPromotionRequest,
     ProposalReviewRequest,
     ReconstructionProposal,
@@ -494,13 +495,14 @@ def create_app(
         response_model=ReviewedProposalPreview,
     )
     async def preview_reviewed_reconstruction_proposal(
-        request: ProposalReviewRequest,
+        request: ProposalPreviewRequest,
     ) -> ReviewedProposalPreview:
         try:
             return await run_in_threadpool(
                 create_reviewed_proposal_preview,
                 request.proposal,
                 request.review,
+                request.walls_only,
             )
         except ValueError as error:
             raise HTTPException(

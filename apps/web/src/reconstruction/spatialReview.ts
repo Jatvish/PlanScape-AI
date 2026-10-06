@@ -180,6 +180,7 @@ export function calculateMillimetresPerPixel(
   knownLengthMm: number,
 ): number | null {
   if (
+    ![first.x, first.y, second.x, second.y].every((value) => Number.isFinite(value) && value >= 0 && value <= 1) ||
     !Number.isFinite(knownLengthMm) ||
     knownLengthMm <= 0 ||
     !Number.isFinite(imageSize.width) ||
@@ -193,7 +194,8 @@ export function calculateMillimetresPerPixel(
     (second.x - first.x) * imageSize.width,
     (second.y - first.y) * imageSize.height,
   );
-  return pixelDistance > 0 ? knownLengthMm / pixelDistance : null;
+  const scale = knownLengthMm / pixelDistance;
+  return pixelDistance >= 5 && Number.isFinite(scale) ? scale : null;
 }
 
 export function roomSizeForRotation(

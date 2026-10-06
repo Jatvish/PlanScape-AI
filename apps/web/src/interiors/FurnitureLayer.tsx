@@ -1479,24 +1479,38 @@ export function FurnitureLayer({
         }
       }
     };
-    const endFurnitureDrag = (event: PointerEvent) => {
+    const cancelFurnitureDrag = () => {
       const active = activeDrag.current;
-      if (!active || active.pointerId !== event.pointerId) return;
-      if (gl.domElement.hasPointerCapture(event.pointerId)) {
-        gl.domElement.releasePointerCapture(event.pointerId);
-      }
+      if (!active) return;
       activeDrag.current = null;
+      if (gl.domElement.hasPointerCapture(active.pointerId)) {
+        gl.domElement.releasePointerCapture(active.pointerId);
+      }
       onDragEndRef.current();
+    };
+    const endFurnitureDrag = (event: PointerEvent) => {
+      if (activeDrag.current?.pointerId === event.pointerId) cancelFurnitureDrag();
     };
     window.addEventListener('pointermove', moveDraggedFurniture, true);
     window.addEventListener('pointerup', endFurnitureDrag, true);
     window.addEventListener('pointercancel', endFurnitureDrag, true);
+    window.addEventListener('blur', cancelFurnitureDrag);
+    gl.domElement.addEventListener('lostpointercapture', endFurnitureDrag);
     return () => {
       window.removeEventListener('pointermove', moveDraggedFurniture, true);
       window.removeEventListener('pointerup', endFurnitureDrag, true);
       window.removeEventListener('pointercancel', endFurnitureDrag, true);
+      window.removeEventListener('blur', cancelFurnitureDrag);
+      gl.domElement.removeEventListener('lostpointercapture', endFurnitureDrag);
+      cancelFurnitureDrag();
     };
   }, [camera, dragPlane, dragPointer, focusedRoom, gl, intersection, raycaster]);
+  useEffect(() => {
+    const active = activeDrag.current;
+    if (!active || (editable && items.some(item => item.id === active.id))) return;
+    if (gl.domElement.hasPointerCapture(active.pointerId)) gl.domElement.releasePointerCapture(active.pointerId);
+    activeDrag.current = null; onDragEndRef.current();
+  }, [editable, gl, items]);
   const centreX = mmToWorld((planBounds.minX + planBounds.maxX) / 2);
   const centreZ = mmToWorld((planBounds.minY + planBounds.maxY) / 2);
   const planeWidth = Math.max(mmToWorld(planBounds.width), 1);
@@ -1512,7 +1526,7 @@ export function FurnitureLayer({
         <group
           key={item.id}
           onPointerDown={(event) => {
-            if (!editable || !isRoomFocusedPlacementAllowed(item.position, focusedRoom)) return;
+            if (!editable || event.button !== 0 || !isRoomFocusedPlacementAllowed(item.position, focusedRoom)) return;
             stopFurnitureInteraction(event);
             dragPlane.constant = -(0.025 + mmToWorld(item.elevation));
             gl.domElement.setPointerCapture(event.pointerId);

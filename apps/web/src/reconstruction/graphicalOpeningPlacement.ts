@@ -13,6 +13,8 @@ export interface OpeningVerticalExtent {
 }
 
 export interface OpeningPlacementRequest extends OpeningVerticalExtent {
+  readonly reviewedOpeningId?: string;
+  readonly sourceOpeningCandidateId?: string;
   readonly code: string | null;
   readonly kind: BlueprintStructuralKind;
 }
@@ -28,6 +30,7 @@ const DEFAULT_VERTICAL_EXTENTS: Readonly<
   Record<ReviewedOpeningKind, OpeningVerticalExtent>
 > = {
   door: { bottomMm: 0, topMm: 2100 },
+  sliding_door: { bottomMm: 0, topMm: 2100 },
   wall_opening: { bottomMm: 0, topMm: 2100 },
   window: { bottomMm: 900, topMm: 2100 },
   vent: { bottomMm: 2100, topMm: 2600 },
@@ -121,7 +124,10 @@ export function openingFromWallSpan(
     return { id, wallId: first.wallId, spaceName: request.code ?? 'Balcony railing', classification: 'EXPOSED_EDGE', accessOpeningId: null, curbHeightMm: Math.max(150, request.bottomMm), railingHeightMm: request.topMm };
   }
   return {
-    id,
+    id: request.reviewedOpeningId ?? id,
+    ...(request.sourceOpeningCandidateId
+      ? { sourceOpeningCandidateId: request.sourceOpeningCandidateId }
+      : {}),
     kind: request.kind,
     code: request.code,
     wallId: first.wallId,

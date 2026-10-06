@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>PlanScape cinema recliner review</title>
+<style>body{margin:0;background:#17251f;color:#e7ede9;font:16px system-ui}header{padding:20px 28px}h1{margin:0 0 8px;font-size:24px}p{margin:0;color:#afc5b9}button{margin:12px 8px 0 0;padding:8px 18px;color:#e7ede9;background:#334b40;border:1px solid #738c80;border-radius:6px}#stage{height:calc(100vh - 155px)}canvas{display:block}#status{position:absolute;bottom:18px;left:28px;color:#afc5b9}</style>
+<header><h1>Premiere cinema recliner</h1><p>Actual bundled PlanScape model · graphite leather · recessed cup holders · attached upholstery edging</p><button id="front">Front</button><button id="side">Side</button><button id="back">Back</button></header>
+<div id="stage"></div><div id="status">Loading actual model…</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { normalizeInteriorAsset } from './src/interiors/assetNormalization.ts';
+const stage=document.getElementById('stage'),renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#21332a');
+const camera=new THREE.PerspectiveCamera(32,1,.01,30);camera.position.set(2,1.7,-3.4);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.54,0);controls.enablePan=false;controls.update();
+scene.add(new THREE.AmbientLight('white',.35));
+const key=new THREE.DirectionalLight('white',2.5);key.position.set(-2.8,4.2,-3.2);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);key.shadow.normalBias=.01;key.shadow.bias=-.0002;Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2});scene.add(key);
+const fill=new THREE.DirectionalLight('white',.5);fill.position.set(3,1,2);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:'#758176',roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.002;floor.receiveShadow=true;scene.add(floor);
+const env=await new HDRLoader().loadAsync('/assets/realism/studio_small_09_1k.hdr');env.mapping=THREE.EquirectangularReflectionMapping;scene.environment=env;scene.environmentIntensity=.85;
+const {scene:source}=await new GLTFLoader().loadAsync('/assets/realism/premium_espresso_recliner/premium_espresso_recliner_1k.gltf?v=cinema2');
+const model=new THREE.Group();model.scale.set(1.01,1.08,1.42);model.add(normalizeInteriorAsset(source,0,true));scene.add(model);
+document.getElementById('status').textContent='1010 × 1420 × 1080 mm · fixed cinema lounge pose · drag to inspect';
+for(const [id,position] of [['front',[2,1.7,-3.4]],['side',[3.6,1.4,.1]],['back',[-2,1.6,3.4]]])document.getElementById(id).onclick=()=>{camera.position.set(...position);controls.update();};
+function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();}resize();window.addEventListener('resize',resize);
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script></html>

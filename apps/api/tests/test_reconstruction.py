@@ -1032,3 +1032,123 @@ def test_reviewed_spatial_preview_endpoint_reports_incomplete_placement(
     assert response.status_code == 409
     assert response.json()["detail"]["code"] == "REVIEW_PREVIEW_UNAVAILABLE"
     assert "ROOM_PLACEMENT_REVIEW_REQUIRED" in response.json()["detail"]["message"]
+
+
+def test_wall_only_preview_allows_opening_review_without_bypassing_promotion(
+    client: TestClient,
+) -> None:
+    proposal = create_reconstruction_proposal(golden_evidence(client))
+    original = proposal.model_dump_json()
+    opening = next(item for item in proposal.openings if item.required_for_promotion)
+    review = accepted_review(proposal.metadata.proposal_id, opening.id)
+    review = review.model_copy(update={"decisions": review.decisions[:2]}, deep=True)
+    original_review = review.model_dump_json()
+    body = {
+        "proposal": proposal.model_dump(mode="json", by_alias=True),
+        "review": review.model_dump(mode="json", by_alias=True),
+        "wallsOnly": True,
+    }
+    response = client.post("/api/plans/reconstruction-proposals/review-preview", json=body)
+    assert response.status_code == 200
+    assert response.json()["floorPlan"]["walls"]
+    assert response.json()["floorPlan"]["doors"] == []
+    assert response.json()["floorPlan"]["windows"] == []
+    assert not review_proposal(proposal, review).promotion_ready
+    with pytest.raises(ValueError, match="OPENING_DIMENSIONS_UNRESOLVED"):
+        promote_proposal(proposal, review)
+    body["wallsOnly"] = False
+    assert (
+        client.post("/api/plans/reconstruction-proposals/review-preview", json=body).status_code
+        == 409
+    )
+    assert proposal.model_dump_json() == original
+    assert review.model_dump_json() == original_review
+
+
+def linked_opening_review(
+    client: TestClient,
+) -> tuple[ReconstructionProposal, ReconstructionReview]:
+    proposal = create_reconstruction_proposal(golden_evidence(client))
+    opening = next(item for item in proposal.openings if item.required_for_promotion)
+    assert opening.selected_parent_wall_id is not None
+    review = accepted_review(proposal.metadata.proposal_id, opening.id)
+    review = review.model_copy(
+        update={
+            "decisions": review.decisions[:2],
+            "opening_additions": [
+                ReviewedOpeningAddition(
+                    id="measured-door",
+                    kind="door",
+                    code=opening.code,
+                    source_opening_candidate_id=opening.id,
+                    wall_id=opening.selected_parent_wall_id,
+                    offset_mm=200,
+                    width_mm=900,
+                    height_mm=2100,
+                    sill_height_mm=0,
+                )
+            ],
+        },
+        deep=True,
+    )
+    return proposal, review
+
+
+def test_measured_suggestion_replaces_required_opening_once_and_roundtrips(
+    client: TestClient,
+) -> None:
+    proposal, review = linked_opening_review(client)
+    original = proposal.model_dump_json()
+    restored = ReconstructionReview.model_validate_json(review.model_dump_json())
+    assert review_proposal(proposal, restored).promotion_ready
+    promoted = promote_proposal(proposal, restored)
+    preview = create_reviewed_proposal_preview(proposal, restored)
+    assert [door.id for door in promoted.candidate.doors] == ["measured-door"]
+    assert promoted.candidate.doors == preview.floor_plan.doors
+    assert proposal.model_dump_json() == original
+    assert proposal.openings[0].offset_mm.value is None
+
+
+@pytest.mark.parametrize("problem", ["unknown", "duplicate", "kind", "wall", "width", "height"])
+def test_bad_measured_suggestion_cannot_resolve_required_opening(
+    client: TestClient, problem: str
+) -> None:
+    proposal, review = linked_opening_review(client)
+    opening = review.opening_additions[0]
+    cases: dict[str, dict[str, object]] = {
+        "unknown": {"source_opening_candidate_id": "missing"},
+        "kind": {"kind": "window"},
+        "wall": {"wall_id": "missing"},
+        "width": {"width_mm": 100000},
+        "height": {"height_mm": 100000},
+    }
+    updates = cases.get(problem, {})
+    additions = [opening.model_copy(update=updates)]
+    if problem == "duplicate":
+        additions.append(opening.model_copy(update={"id": "second", "offset_mm": 1500}))
+    review = review.model_copy(update={"opening_additions": additions})
+    assert not review_proposal(proposal, review).promotion_ready
+    with pytest.raises(ValueError):
+        promote_proposal(proposal, review)
+
+
+def test_added_opening_overlapping_original_numeric_review_blocks_build(
+    client: TestClient,
+) -> None:
+    proposal, linked = linked_opening_review(client)
+    source_id = linked.opening_additions[0].source_opening_candidate_id
+    assert source_id is not None
+    review = accepted_review(proposal.metadata.proposal_id, source_id)
+    review = review.model_copy(update={"opening_additions": [
+        linked.opening_additions[0].model_copy(update={"source_opening_candidate_id": None})
+    ]})
+    result = review_proposal(proposal, review)
+    assert not result.promotion_ready
+    assert "REVIEWED_OPENINGS_OVERLAP" in {item.code for item in result.diagnostics}
+
+
+def test_wall_only_preview_still_requires_valid_room_placement(client: TestClient) -> None:
+    proposal = unplaced_dimensioned_proposal(client)
+    review = spatial_review(proposal.metadata.proposal_id, {})
+    with pytest.raises(ValueError, match="ROOM_PLACEMENT_REVIEW_REQUIRED"):
+        create_reviewed_proposal_preview(proposal, review, walls_only=True)

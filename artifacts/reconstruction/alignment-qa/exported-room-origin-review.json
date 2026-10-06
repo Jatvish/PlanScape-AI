@@ -1,0 +1,106 @@
+{
+  "decisions": [
+    {
+      "id": "override-room-p0-qa-bedroom-xMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 4000,
+      "targetEntityId": "room-p0-qa-bedroom",
+      "targetField": "xMm"
+    },
+    {
+      "id": "override-room-p0-qa-bedroom-yMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 0,
+      "targetEntityId": "room-p0-qa-bedroom",
+      "targetField": "yMm"
+    },
+    {
+      "id": "override-room-p0-qa-bedroom-widthMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 4000,
+      "targetEntityId": "room-p0-qa-bedroom",
+      "targetField": "widthMm"
+    },
+    {
+      "id": "override-room-p0-qa-bedroom-depthMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 4000,
+      "targetEntityId": "room-p0-qa-bedroom",
+      "targetField": "depthMm"
+    },
+    {
+      "id": "override-room-p0-qa-bedroom-rotationDegrees",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 0,
+      "targetEntityId": "room-p0-qa-bedroom",
+      "targetField": "rotationDegrees"
+    },
+    {
+      "id": "override-room-p0-qa-living-xMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 0,
+      "targetEntityId": "room-p0-qa-living",
+      "targetField": "xMm"
+    },
+    {
+      "id": "override-room-p0-qa-living-yMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 0,
+      "targetEntityId": "room-p0-qa-living",
+      "targetField": "yMm"
+    },
+    {
+      "id": "override-room-p0-qa-living-widthMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 4000,
+      "targetEntityId": "room-p0-qa-living",
+      "targetField": "widthMm"
+    },
+    {
+      "id": "override-room-p0-qa-living-depthMm",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 4000,
+      "targetEntityId": "room-p0-qa-living",
+      "targetField": "depthMm"
+    },
+    {
+      "id": "override-room-p0-qa-living-rotationDegrees",
+      "kind": "OVERRIDE_NUMERIC",
+      "note": "Human-reviewed spatial placement; not treated as extracted source evidence.",
+      "numericValue": 0,
+      "targetEntityId": "room-p0-qa-living",
+      "targetField": "rotationDegrees"
+    }
+  ],
+  "exteriorEdgeAdditions": [],
+  "openingAdditions": [
+    {
+      "code": "D1",
+      "heightMm": 2100,
+      "id": "manual-opening-001",
+      "kind": "door",
+      "offsetMm": 1502.0205481592056,
+      "sillHeightMm": 0,
+      "sourceOpeningCandidateId": "opening-qa-door",
+      "wallId": "wall-006",
+      "widthMm": 897.5310065787398
+    }
+  ],
+  "proposalId": "proposal-228923dc8d63d573",
+  "reviewedAt": "2026-10-06T00:00:00Z",
+  "reviewer": "local-developer-reviewer",
+  "reviewId": "review-proposal-228923dc8d63d573",
+  "roomAdditions": [],
+  "status": "DRAFT",
+  "version": "1.0",
+  "wallAdditions": []
+}

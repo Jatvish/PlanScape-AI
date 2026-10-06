@@ -1,12 +1,12 @@
 # PlanScape — new-chat handoff
 
-Updated: 5 October 2026. This summarizes recent work from the conversation and repository notes; it is not a claim that every feature has received final visual acceptance or that every change was made within an audited seven-day period.
+Updated: 6 October 2026. This summarizes recent work from the conversation and repository notes; it is not a claim that every feature has received final visual acceptance or that every change was made within an audited seven-day period.
 
 ## 1. Start here
 
 Workspace: `C:\Projects\planscape-ai`. Windows / PowerShell. Current branch at handoff: `main`.
 
-There are **many modified and untracked files**, including recent source, assets, authoring scripts and documentation. The recent upgrades are present locally; do not assume they are all committed or pushed to GitHub. Preserve the working tree. Never reset, clean, overwrite or discard unrelated changes. Inspect `git status --short` before editing. Do not commit/push without a new user request.
+The working tree was clean at the start of the 5 October direct-editing/free-fixture task. That task now adds modified and untracked frontend files, documentation and disposable QA evidence. Earlier upgrades were already committed locally; do not assume any commit was pushed to GitHub. Preserve the working tree. Never reset, clean, overwrite or discard unrelated changes. Inspect `git status --short` before editing. Do not commit/push without a new user request.
 
 Read `AGENTS.md` and the relevant feature notes before changing code. Before architectural changes also read `PROJECT_SPEC.md`, `ARCHITECTURE.md`, `FLOOR_PLAN_SCHEMA.md`, `IMPLEMENTATION_PLAN.md`, and `TESTING_STRATEGY.md`.
 
@@ -41,6 +41,9 @@ Most current feature work is under `apps/web`; the ingestion/reconstruction API 
 - MM and feet/inches entry should be supported consistently. TV screen size is a separate diagonal-inches control, default 65 inches, only for TV types.
 - Doors open by default. Global wall/ceiling height belongs in the main menu, is adjustable, and must not be limited to a hard-coded 12-foot preset.
 - Keep the task list in `docs/NEXT_TASKS.md` updated, show it after completed implementation tasks, and keep **Doors** and **Ceiling fans** as separate pending items.
+- Maintain `docs/MANUAL_CHECKS.md` for every new user-facing change. Add dated, concrete steps with stable MC IDs. Only strike off a manual check after the user explicitly says it passed and record the confirmation date; agent checks/test passes do not count. This preference is also recorded in `AGENTS.md`.
+- Treat editing as a public-product workflow: place/drag ceiling fixtures in the main scene and whole-plan map with automatic room assignment; keep placement/edit buttons at the top and **Back to editing interiors** visible beside Choose a design. Never require placing another object just to edit existing furnishings.
+- The user prefers to run the local frontend/backend servers themselves. Do not automatically restart servers or open a persistent Codex browser tab. A temporary background visual check may reuse their already running preview. On 6 October the user explicitly allowed agent browser cross-checks for the shortcut task; its temporary preview was stopped afterward. This is not a request to leave servers running.
 
 ## 4. Existing structural and editing foundation
 
@@ -59,6 +62,20 @@ The protected Golden fixture is the Vue 3735 apartment: 27 spaces, 54 canonical 
 
 ## 5. Recent work delivered
 
+Latest implementation (6 October, after interior shortcuts): **drawing-based opening review**. The user prefers proposals directly on the plan and finds the technical building page confusing. Review now appears before expandable extraction/technical tables. A responsive drawing/control workspace shows selectable numbered opening symbol markers (only when validated source regions exist on the selected page), code/type/room names, linked two-edge measured placement, editable position/width/height, redraw with stable IDs, removal and explicit same-type height reuse. Missing vertical measurements stay blank; symbol bounds are never measured aperture widths. Manual JSON without regions has a list but no invented marker. PNG/JPEG uploads can be reused; PDFs still need a supplied rendered page. Image reattachment now preserves reviewed measurements; image/calibration/page selection remain session-only.
+
+The review overlay adds optional `sourceOpeningCandidateId` and sliding-door support. Validated one-to-one replacements can resolve required opening candidates without altering evidence/proposal or duplicating canonical apertures. Invalid/rejected/duplicate links, mismatched known types, wall overflow/height and horizontal overlap block final promotion. The preview endpoint adds `wallsOnly` (default false) for an ephemeral wall guide before openings are resolved; normal promotion does not accept that flag and all final gates remain. This is additive review work, not a reconstruction rewrite or new automated detector/schedule reader.
+
+549 frontend tests / 66 files, 209 backend tests, frontend type/lint/build, Ruff and mypy pass. The user explicitly authorized a temporary preview after an initial automatic approval rejection citing the older stop-server preference. Codex checked synthetic-plan import, calibration, room placement, wall preparation, door/window measurement, invalid width, redraw/remove/replacement, actual 3D preview and promotion, downloaded project reopening, reattachment/recalibration and 600 px stacked controls. Repaired a saved-review crash caused by room-width overrides being restored as opening values, and opaque room overlays. Both temporary servers (5175/8001) were stopped and their ports verified closed; the QA tab was closed. Evidence is under `artifacts/reconstruction/drawing-review-qa/`. User acceptance remains MC-17 through MC-22; these checks are not struck off by agent QA. See `BLUEPRINT_OPENING_REVIEW.md`.
+
+Latest implementation (6 October, following the drawing review): **focused reconstruction accuracy diagnostics**. Added explicit source-image registration by reviewed room or drawing-corner origin, an optional second printed-length screen, clipped-room warnings and source-ID-based opening coverage counts. Registration changes only the drawing overlay and remains session-local; saved model coordinates and source measurements stay unchanged. Corrected reviewed room topology and one-to-one measured opening links clear only the stale diagnostics they prove repaired, while unknown units, unresolved required openings, new overlaps and unsupported constraints remain blocking. Six synthetic backend cases and labelled frontend fixtures cover deterministic proposal/review parity; 570 frontend tests / 68 files and 224 backend tests pass with lint/type/build, Ruff and mypy. Browser QA used a mock API and synthetic room-origin plan; ports 5175/8001 were stopped and the temporary tab closed. This is not a real-plan accuracy score. User acceptance is MC-23 through MC-27. See `RECONSTRUCTION_ACCURACY_QA.md`.
+
+Latest implementation (6 October): furniture/ceiling undo/redo and clearer selection feedback are complete. Delete removes the selected item; Ctrl+Z, Ctrl+Y/Ctrl+Shift+Z and internal Ctrl+C/V are supported with matching visible controls. One scene/map drag or fixture-light slider gesture creates one undo step. Copy preserves custom bounds, TV metadata, elevation, rotation, drop and lighting, generates fresh IDs and remains usable after deleting the source. Native text/measurement inputs and captured-cursor walkthrough controls retain their keys. Session history is capped at 50 changes, survives studio/mode changes, and resets on refresh, plan switch or project import/promotion. Current-document saves keep the existing format. See `INTERIOR_EDITING_SHORTCUTS.md`.
+
+All 538 frontend tests / 65 files, 199 backend tests, lint/type/build and Ruff/mypy pass. A user-authorized temporary Codex preview checked selection, Delete/undo/redo, copy/paste buttons, one-step furniture/map/light drags, measurement typing, released-cursor first-person redo and 600px catalogue controls. Test edits were undone and the preview server stopped; API was not started. Actual Ctrl+C/V are intercepted by browser automation and remain manual; downloaded import/refresh acceptance and final user approval remain pending. Evidence is under `artifacts/interiors/shortcut-qa/`. Existing uncommitted work is preserved; no commit/push or reconstruction rewrite.
+
+The user requested a separate ongoing manual checklist: `MANUAL_CHECKS.md` now contains MC-01 through MC-27 for the current and earlier pending acceptance. Only the user can confirm these checks complete. The next recommended implementation is representative real-plan reconstruction fixtures and evaluation, not another registration implementation.
+
 ### A. Detailed interior assets and collection curation
 
 See `docs/INTERIOR_REALISM.md` for provenance, maintenance scripts and historical releases.
@@ -72,7 +89,7 @@ See `docs/INTERIOR_REALISM.md` for provenance, maintenance scripts and historica
 - Added fixed dark beige/taupe and midnight navy-grey variants of the Mayfair L, sharing its mesh buffer and using matching pillow materials. Original grey stays.
 - White study desk / mesh office chair remain. Their earlier companion authored sofas are not all still offered—use the retirement list rather than restoring rejected shapes accidentally.
 - Added grey marble, cream marble/walnut and clear glass dining tables plus two distinct bedside tables: walnut drawers and sculpted grey stone pedestal.
-- Revised Grigio and Crema marble dining tables to **rectangular tops with four corner legs**, preserving saved IDs. Added an Espresso leather lounge recliner in Sofas, with detailed mechanism/upholstery and a fixed reclined pose, not animated reclining.
+- Revised Grigio and Crema marble dining tables to **rectangular tops with four corner legs**, preserving saved IDs. The initial Espresso single recliner was replaced on 5 October by **Premiere cinema recliner**, with graphite upholstery, headrest/lumbar support, broad arms, open cup recesses and an extended calf rest. Existing `premium_espresso_recliner` kind/asset IDs and default dimensions stay compatible. Welts follow the actual rounded upholstery; the neighbouring sourced lounge chair is preserved. Fixed pose, not animated reclining; see `INTERIOR_REALISM.md` and `artifacts/interiors/recliner-qa/`.
 - Keep asset credits/locks under `apps/web/public/assets/realism/`. Old documentation counts may predate table/recliner releases; manifests/tests are the current authority. Do not rerun import/build scripts casually: they can rewrite asset packages.
 
 ### B. Flooring Studio redesign
@@ -97,7 +114,7 @@ See the ceiling sections of `docs/INTERIOR_REALISM.md` and `premiumCeilingGeomet
 - Preview and placement share models; room ceiling is the mounting plane. Drop adjusts suspension/relief rather than stretching manufactured shades, crystals or fan blades.
 - Feature-drop entry now supports **mm and feet/inches** (live checked 2 ft 6 in = 762 mm), with minimum physical depths explained in the UI.
 - Reused preview renderer slots across category switches to avoid exhausting Chromium WebGL contexts and blanking the apartment.
-- Fans are stationary. Automatic fan/ceiling clearance and active fixture illumination are not complete. Emissive lenses do not constitute real room lighting/GI.
+- Fans are stationary. Automatic fan/ceiling clearance remains advisory. Bounded illumination for chandeliers and light-equipped fans is implemented; false-ceiling lenses remain visual and GI is not implemented.
 
 ### D. First room-realism / lighting pass
 
@@ -146,6 +163,63 @@ See `docs/DOOR_STUDIO.md`.
 
 ## 6. Files and fixtures to consult
 
+Latest follow-up (5 October): **bounded ceiling-fixture illumination is implemented**.
+See `docs/FIXTURE_LIGHTING.md`. All eight chandeliers and two light-equipped fans
+provide capped downward direct lighting with saved on/off, brightness and colour.
+Editing supports two fixture lights, Presentation four; focus/player room and
+edited fixtures guide selection. Shadow occlusion stays active independently of
+sun/daylight shadows. Legacy projects default to no active fixture lighting;
+duplication/import/recovery retain settings. False-ceiling lenses remain visual.
+Live synthetic-room controls, reload recovery and stationary first-person
+rendering checked; full project round trips pass. Human visual approval,
+normal-browser traversal and full-apartment/device performance remain pending.
+At that point the user deferred manual cross-checks; scoped interior undo/redo
+and selection feedback were next (implemented on 6 October). No architectural/reconstruction rewrite,
+commit or push was made. Preserve all existing uncommitted changes.
+
+Latest user follow-up (5 October): the user confirmed that lighting works
+properly and the recent editing/fixture changes work fine. Record this as
+functional acceptance, not completion of every traversal/GPU or individual-model
+appearance check. Replaced the rejected single recliner with Premiere cinema
+recliner and repaired detached welt geometry; old placed items keep their kind,
+dimensions, position/elevation and rotation. Four regressions check saved
+placement, surface contact, true cup recesses and closed mesh/triangle budget.
+Actual catalogue and front/side/back mesh views inspected; the new appearance
+still needs user approval. No servers started; temporary Codex review tabs were
+closed. Existing unrelated changes are preserved. At that point furniture/ceiling
+undo/redo and selection feedback were next (now implemented). All 521 frontend tests
+/ 62 files, 199 backend tests, lint/type/build, Ruff and strict mypy pass. Existing
+build-size and Starlette/httpx warnings remain; no commit or push was made.
+
+Earlier editing UX follow-up (5 October): **visible studio return and free fixture
+placement/editing in both views are implemented**. Back to editing interiors is
+in the header across categories; main-scene placement, Place from above and Edit
+placed fixtures stay at the top while browsing. The overhead map has Whole plan
+and Room detail. Both views share selection and automatically assign the room
+from the mounting point, retaining fixture ID/drop/rotation/light and adapting
+mount elevation. Walls/gaps/outside points are rejected; false ceilings remain
+room-fitted. Live two-room placement, cross-room 3D/map dragging, furniture editing
+without new placement, refresh recovery and 1280/600px control visibility checked.
+Eleven new regressions bring frontend checks to 517 tests / 61 files; backend
+199 tests and Ruff/mypy/type/lint/build pass. See `CEILING_FIXTURE_PLACEMENT.md`
+and `artifacts/interiors/fixture-editing-qa/`. Normal-browser downloaded exports,
+pointer-lock traversal and human visual acceptance remain deferred. Existing
+uncommitted work is preserved; no commit or push. The subsequently recommended undo/redo task is now implemented.
+
+Earlier follow-up (5 October): **direct existing-object editing and free ceiling
+fixture placement are implemented**. Furnished projects open the compact editor;
+the catalogue can return directly without a new object. Golden shares drag/orbit
+gating. Ceiling now provides an overhead room map with furniture footprints,
+multiple independent fans/chandeliers, X/Y, quarter rotation, duplicate/delete,
+mm/feet drop and advisory clearances. Existing fixtures are also selectable in 3D.
+Legacy centred saves and room-fitted false ceilings remain; FloorPlan/reconstruction
+are unchanged. Stationary first-person map/return retained identical scene pixels
+and player coordinates. Live candidate/Golden imports, object drags and refresh
+recovery passed; full JSON round trips pass. Actual new browser download capture,
+real pointer-lock traversal and appearance approval remain pending. See
+`docs/CEILING_FIXTURE_PLACEMENT.md` and `artifacts/interiors/fixture-placement-qa/`.
+No commit or push was made by this task.
+
 Latest focused fan follow-up (5 October): see `docs/CEILING_FAN_QA.md`. All four
 existing designs were checked in the synthetic furnished benchmark in overview
 and stationary first person, with actual downloaded exports reopened. Fixed
@@ -164,9 +238,9 @@ Project source:
 - `DetailedFurnitureModel.tsx`, `assetNormalization.ts`, `AssetBoundary.tsx`
 - `FlooringStudio.tsx`, `floorCatalogue.ts`, `floorFinishTypes.ts`, `floorPattern.ts`, `FlooringMaterial.tsx`, `FloorFinishLayer.tsx`
 - `WallSurfaceMaterial.tsx`, `wallSurfaceRecipe.ts`, `WallFinishLayer.tsx`, `wallFinishGeometry.ts`
-- `PremiumCeilingModel.tsx`, `premiumCeilingGeometry.ts`, `ceilingTypes.ts`, `CeilingLayer.tsx`
+- `PremiumCeilingModel.tsx`, `premiumCeilingGeometry.ts`, `ceilingTypes.ts`, `CeilingLayer.tsx`, `CeilingStudio.tsx`, `CeilingPlanView.tsx`, `ceilingEditing.ts`, `ceilingFootprint.ts`, `fixtureLightSettings.ts`, `FixtureLightControls.tsx`
 - `DoorStudio.tsx`, `DoorLeafModel.tsx`, `doorLeafGeometry.ts`, `doorDesignTypes.ts`, `doorOpeningEdits.ts`, `doorOpeningEdits.test.ts`
-- `apps/web/src/scene/PlanScene.tsx`, `BuildingStructure.tsx`, `ArchitecturalAssemblies.tsx`, `RoomLighting.tsx`, `RoomLookControls.tsx`, `roomLook.ts`, `SkirtingLayer.tsx`, `roomRealismGeometry.ts`, `scenePresentation.ts`
+- `apps/web/src/scene/PlanScene.tsx`, `BuildingStructure.tsx`, `ArchitecturalAssemblies.tsx`, `RoomLighting.tsx`, `RoomLookControls.tsx`, `roomLook.ts`, `SkirtingLayer.tsx`, `roomRealismGeometry.ts`, `scenePresentation.ts`, `fixtureLighting.ts`, `FixtureLights.tsx`, `fixtureLighting.test.ts`
 - `apps/web/src/geometry/surfaceSeams.ts`, `wallSegmentation.ts`, `architecturalAssemblies.ts`
 - `apps/web/scripts/`, `apps/web/public/assets/realism/`, `apps/web/public/assets/flooring/`
 
@@ -176,9 +250,9 @@ Evidence screenshots: `artifacts/interiors/door-studio.png`, `door-size-and-labe
 
 ## 7. Latest checks and how to run
 
-Latest complete source-code checks, 4 October 2026 (door pass):
+Latest complete source-code checks, 5 October 2026 (visible editing/main-scene and whole-plan fixtures):
 
-- Frontend lint passed; **457 tests / 58 files** passed; TypeScript checking and production build passed.
+- Frontend lint passed; **517 tests / 61 files** passed; TypeScript checking and production build passed. Used `npm test -- --pool=threads` to avoid Windows sandbox temporary-cache rename permissions; normal-host default tests remain supported.
 - Backend Ruff passed; strict mypy passed across 45 files; **199 tests** passed.
 - `git diff --check` passed, with ordinary Windows CRLF notices.
 - Existing warnings: large frontend JS bundle; Starlette/httpx test-client deprecation. The build warning is not resolved production performance.
@@ -225,15 +299,15 @@ Documentation-only handoff creation after these checks did not change applicatio
 
 1. **Doors**: user appearance/alignment approval and normal-browser traversal checks. Individual interaction/animation/physical blocking is separate future work.
 2. **Ceiling fans — recommended next acceptance phase**: focused construction/placement and stationary furnished-room QA is complete; see `CEILING_FAN_QA.md`. Obtain human appearance approval and check normal Chrome/Edge mouse-look/traversal, fandelier GPU cost and false-ceiling clearance. Actual downloaded save/reopen and changed drop/height were checked. Animation optional later.
-3. **False ceilings and chandeliers**: user visual acceptance across room sizes, placement/clearance, save/reopen. Preserve legacy choices. Emissive-only fixtures need bounded actual illumination later.
-4. **Room lighting**: user furnished-room approval, controlled room-scoped fixture illumination, better occlusion/reflections and presentation/export controls.
+3. **False ceilings and chandeliers — manual acceptance deferred**: free placement is implemented; see `CEILING_FIXTURE_PLACEMENT.md`. Obtain user appearance approval across room sizes and edited heights/drops; inspect actual fan/ceiling/body clearance and normal-browser downloaded save/reopen plus pointer-lock walkthrough. Preserve legacy choices. Bounded chandelier/light-equipped-fan illumination is implemented; false-ceiling lenses remain visual. Manual acceptance is deferred by the user.
+4. **Room lighting**: user confirmed lighting works properly on 5 October. Broader coverage/occlusion and light priorities, better reflections, presentation/export and device/full-apartment performance remain.
 5. **Structural/balcony cross-check**: candidate authoring, exterior-edge classification, curb/rail/access-opening/collider parity against representative uploaded plans; larger/diagonal gaps remain explicit review.
 6. **Interior realism approval**: preview and placed furniture, bedding, references, materials and stress/performance acceptance; don't assume tests equal visual approval.
-7. **Editing usability**: reliable save/reopen across all layers, better selection/placement feedback and scoped undo/redo.
-8. **Plan-import/reconstruction accuracy QA**: representative deterministic fixtures and useful blockers/provenance diagnostics.
+7. **Interior keyboard/history acceptance**: implementation is complete; use MC-01 through MC-09 in `MANUAL_CHECKS.md` for native clipboard keys, history order/gesture grouping, typing, first-person use, save/reopen and control visibility. Do not strike checks off based on agent QA.
+8. **Plan-import/reconstruction accuracy evaluation — next recommended implementation**: representative real-plan fixtures with documented source facts, broader room/wall/opening/exterior/floor coverage metrics, then evidence-backed schedule and jamb proposals.
 9. **Multi-storey/stairs**, after single-level structural QA and a deliberate schema design.
 10. **Hosted persistence**, only when required: keep JSON as portable import/export; later auth/database plus object storage. Not started as part of realism.
 11. **Production hardening**: code splitting, GPU/texture/asset budgets, ordinary laptop/mobile tests, compression/LOD/instancing, loading/errors, accessibility, security/backups/deployment.
 12. **Non-rectangular room polygons: deferred by user**, not the next task.
 
-The user has requested a handoff, **not automatic execution of all these tasks or creation of a new chat**. When they resume, read this file and the backlog, inspect the working tree, and follow their new instruction. If they say to continue the established next phase, start with the focused ceiling-fan acceptance/placement pass, keeping architectural boundaries intact.
+This handoff is context, **not authorization to execute the entire backlog or create a new chat**. When the user resumes, read this file, `NEXT_TASKS.md` and `MANUAL_CHECKS.md`, inspect the working tree and follow their new instruction. The next recommended implementation phase is representative real-plan reconstruction accuracy evaluation with documented source facts. User manual acceptance is tracked separately and only closes on explicit confirmation. Door, fan, chandelier/false-ceiling, room-lighting, shortcut and drawing-review acceptance stay separate pending items. Existing-object editing, the visible header return, main-scene/whole-plan fixture placement, bounded illumination, furniture/ceiling history and focused registration diagnostics no longer need reimplementation.

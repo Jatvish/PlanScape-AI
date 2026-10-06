@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type SetStateAction } from 'react';
 import {readProjectAutosave,writeProjectAutosave} from './projectAutosave';
 
 import {
@@ -48,6 +48,7 @@ import type { UploadWorkspaceState } from './uploadWorkspace';
 import { InteriorsPanel } from '../interiors/InteriorsPanel';
 import {
   createFurnitureItem,
+  getFurnitureCatalogEntry,
   type FurnitureItem,
   type FurnitureKind,
   type InteriorDesignId,
@@ -80,7 +81,13 @@ import {
   type WallSurfaceSide,
 } from '../interiors/wallFinishTypes';
 import { EMPTY_FLOOR_FINISH_STATE, assignFloorFinish, validateFloorFinishState, type FloorFinishState } from '../interiors/floorFinishTypes';
-import { EMPTY_CEILING_STATE, setCeilingFeatureForRoom, validateCeilingState, type CeilingState } from '../interiors/ceilingTypes';
+import { EMPTY_CEILING_STATE, getCeilingFeatureDesign, validateCeilingState, type CeilingState } from '../interiors/ceilingTypes';
+import { addCeilingFixture, addCeilingFixtureAtPoint, updateCeilingFixtureAtPoint, duplicateCeilingFixture } from '../interiors/ceilingEditing';
+import type { CeilingScenePlacement } from '../interiors/ceilingScenePlacement';
+import { createInteriorHistory, interiorHistoryReducer, type InteriorDocument, type InteriorSelection } from '../interiors/interiorHistory';
+import { copyInteriorSelection, pasteInteriorClipboard, type InteriorClipboard } from '../interiors/interiorClipboard';
+import type { InteriorCommand } from '../interiors/interiorShortcuts';
+import { createFixtureRoomLights, FIXTURE_LIGHT_LIMITS } from '../scene/fixtureLighting';
 import { EMPTY_DOOR_DESIGN_STATE, assignDoorDesign, validateDoorDesignState, type DoorDesignState } from '../interiors/doorDesignTypes';
 import { EMPTY_DOOR_OPENING_EDITS, applyDoorOpeningEdits, resizeDoorOpening, resetDoorOpening, type DoorOpeningEditState } from '../interiors/doorOpeningEdits';
 
@@ -128,13 +135,30 @@ export function App() {
   const [autosaveMessage,setAutosaveMessage]=useState('Checking locally saved project…');
   const [uploadWorkspace, setUploadWorkspace] = useState<UploadWorkspaceState | null>(null);
   const [workspaceSessionKey, setWorkspaceSessionKey] = useState(0);
-  const [furnitureItems, setFurnitureItems] = useState<readonly FurnitureItem[]>([]);
+  const [editHistory, dispatchEditHistory] = useReducer(interiorHistoryReducer, undefined, () => createInteriorHistory());
+  const { furnitureItems, ceilingState, selection } = editHistory.present;
+  const selectedFurnitureId = selection?.kind === 'furniture' ? selection.id : null;
+  const selectedCeilingId = selection?.kind === 'ceiling' ? selection.id : null;
+  const [interiorClipboard, setInteriorClipboard] = useState<InteriorClipboard | null>(null);
+  const [interiorFeedback, setInteriorFeedback] = useState<string | null>(null);
+  const setFurnitureItems = useCallback((update: SetStateAction<readonly FurnitureItem[]>, label = 'Edit furniture', selection?: InteriorSelection) => {
+    dispatchEditHistory({ type: 'furniture', update, label, selection });
+  }, []);
+  const setCeilingState = useCallback((update: SetStateAction<CeilingState>, label = 'Edit ceiling', selection?: InteriorSelection) => {
+    dispatchEditHistory({ type: 'ceiling', update, label, selection });
+  }, []);
+  const setSelectedFurnitureId = useCallback((id: SetStateAction<string | null>) => dispatchEditHistory({ type: 'select', kind: 'furniture', id }), []);
+  const setSelectedCeilingId = useCallback((id: SetStateAction<string | null>) => dispatchEditHistory({ type: 'select', kind: 'ceiling', id }), []);
+  const resetInteriors = useCallback((document: InteriorDocument) => {
+    dispatchEditHistory({ type: 'reset', document }); setInteriorClipboard(null); setInteriorFeedback(null);
+  }, []);
+  const beginObjectEdit = useCallback((label: string) => dispatchEditHistory({ type: 'begin', label }), []);
+  const endObjectEdit = useCallback(() => dispatchEditHistory({ type: 'end' }), []);
   const [interiorsOpen, setInteriorsOpen] = useState(false);
   const [pendingFurnitureKind, setPendingFurnitureKind] =
     useState<FurnitureKind | null>(null);
   const [pendingFurnitureDesignId, setPendingFurnitureDesignId] =
     useState<InteriorDesignId | null>(null);
-  const [selectedFurnitureId, setSelectedFurnitureId] = useState<string | null>(null);
   const [draggingFurnitureId, setDraggingFurnitureId] = useState<string | null>(null);
   const [interiorPlanId, setInteriorPlanId] =
     useState<SelectablePlanId | null>(null);
@@ -145,11 +169,12 @@ export function App() {
   const [wallFinishId, setWallFinishId] = useState<WallFinishId>(WALL_FINISH_DESIGNS[0].id);
   const [wallFinishEditing, setWallFinishEditing] = useState(false);
   const [floorFinishState, setFloorFinishState] = useState<FloorFinishState>(EMPTY_FLOOR_FINISH_STATE);
-  const [ceilingState, setCeilingState] = useState<CeilingState>(EMPTY_CEILING_STATE);
+  const [draggingCeilingId, setDraggingCeilingId] = useState<string | null>(null);
+  const [pendingCeilingPlacement, setPendingCeilingPlacement] = useState<CeilingScenePlacement | null>(null);
+  const [editedCeilingLightId, setEditedCeilingLightId] = useState<string | null>(null);
   const [doorDesignState, setDoorDesignState] = useState<DoorDesignState>(EMPTY_DOOR_DESIGN_STATE);
   const [doorOpeningEdits, setDoorOpeningEdits] = useState<DoorOpeningEditState>(EMPTY_DOOR_OPENING_EDITS);
   const effectiveShadows = shadowsEnabled || scenePresentation.roomLook?.quality === 'presentation';
-  const shadowConfiguration = getShadowConfiguration(effectiveShadows);
   const candidatePlan = useMemo(
     () => promotedCandidate ? createCandidatePlanEntry(promotedCandidate) : null,
     [promotedCandidate],
@@ -202,7 +227,31 @@ export function App() {
     : EMPTY_WALL_FINISH_STATE;
   const activeFloorFinishState = interiorPlanId === selectedPlanId ? floorFinishState : EMPTY_FLOOR_FINISH_STATE;
   const activeCeilingState = interiorPlanId === selectedPlanId ? ceilingState : EMPTY_CEILING_STATE;
+  const lightQuality = scenePresentation.roomLook?.quality ?? 'editing';
+  const fixtureLights = useMemo(() => createFixtureRoomLights(effectiveFloorPlan, activeCeilingState, {
+    quality: lightQuality, focusedRoomId,
+    viewerPoint: mode === 'firstPerson' ? playerPosition ? [playerPosition.x * 1000, playerPosition.z * 1000] : playerSpawn?.point : null,
+    selectedId: interiorsOpen ? selectedCeilingId ?? editedCeilingLightId : null,
+  }), [effectiveFloorPlan, activeCeilingState, lightQuality, focusedRoomId, mode, playerPosition, playerSpawn, selectedCeilingId, interiorsOpen, editedCeilingLightId]);
+  const shadowConfiguration = getShadowConfiguration(effectiveShadows || fixtureLights.length > 0);
   const activeDoorDesignState = interiorPlanId === selectedPlanId ? doorDesignState : EMPTY_DOOR_DESIGN_STATE;
+
+  useEffect(() => {
+    if (!pendingCeilingPlacement && !pendingFurnitureKind) return;
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setPendingCeilingPlacement(null); setPendingFurnitureKind(null); setPendingFurnitureDesignId(null); }
+    };
+    window.addEventListener('keydown', cancel);
+    return () => window.removeEventListener('keydown', cancel);
+  }, [pendingCeilingPlacement, pendingFurnitureKind]);
+
+  useEffect(() => {
+    const finish = () => endObjectEdit();
+    window.addEventListener('blur', finish);
+    return () => {
+      window.removeEventListener('blur', finish);
+    };
+  }, [endObjectEdit]);
 
   const selectOverview = useCallback(() => {
     if (document.pointerLockElement) {
@@ -221,8 +270,10 @@ export function App() {
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
     setInteriorsOpen(false);
-    setPendingFurnitureKind(null);
+    setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
     setSelectedFurnitureId(null);
+    setSelectedCeilingId(null);
+    setDraggingCeilingId(null);
     setDraggingFurnitureId(null);
     setWallFinishEditing(false);
     setWallFinishTool('navigate');
@@ -239,7 +290,7 @@ export function App() {
       return;
     }
     setSampleMode('firstPerson');
-  }, [candidatePlan?.firstPersonEnabled, selectedPlanId]);
+  }, [candidatePlan?.firstPersonEnabled, selectedPlanId, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const enterFirstPerson = useCallback(() => {
     setGoldenViewer((current) => confirmGoldenStart(current));
@@ -271,6 +322,9 @@ export function App() {
   }, []);
 
   const selectPlan = useCallback((nextPlanId: SelectablePlanId) => {
+    if (nextPlanId !== selectedPlanId) {
+      dispatchEditHistory({ type: 'clear' }); setInteriorClipboard(null); setInteriorFeedback(null);
+    }
     if (document.pointerLockElement) {
       document.exitPointerLock();
     }
@@ -280,14 +334,16 @@ export function App() {
     setGoldenViewer(resetGoldenViewerState());
     setSelectedPlanId(nextPlanId);
     setInteriorsOpen(false);
-    setPendingFurnitureKind(null);
+    setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
     setSelectedFurnitureId(null);
+    setSelectedCeilingId(null);
+    setDraggingCeilingId(null);
     setDraggingFurnitureId(null);
     setWallFinishEditing(false);
     setWallFinishTool('navigate');
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
-  }, []);
+  }, [selectedPlanId, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const openEvidenceWorkspace = useCallback(() => {
     if (document.pointerLockElement) {
@@ -298,32 +354,35 @@ export function App() {
     setSampleMode('overview');
     setGoldenViewer(returnGoldenOverview());
     setInteriorsOpen(false);
-    setPendingFurnitureKind(null);
+    setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
     setSelectedFurnitureId(null);
+    setSelectedCeilingId(null);
+    setDraggingCeilingId(null);
     setDraggingFurnitureId(null);
     setWorkspaceMode('evidence');
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
-  }, []);
+  }, [setSelectedFurnitureId, setSelectedCeilingId]);
 
   const promoteCandidate = useCallback((promotion: PromotionResult) => {
     setPromotedCandidate(promotion);
-    setFurnitureItems([]);
+    resetInteriors({ furnitureItems: [], ceilingState: EMPTY_CEILING_STATE });
     setWallFinishState(EMPTY_WALL_FINISH_STATE);
     setFloorFinishState(EMPTY_FLOOR_FINISH_STATE);
-    setCeilingState(EMPTY_CEILING_STATE);
     setDoorDesignState(EMPTY_DOOR_DESIGN_STATE);
     setDoorOpeningEdits(EMPTY_DOOR_OPENING_EDITS);
     setInteriorPlanId('candidate');
     setInteriorsOpen(false);
-    setPendingFurnitureKind(null);
+    setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
     setSelectedFurnitureId(null);
+    setSelectedCeilingId(null);
+    setDraggingCeilingId(null);
     setDraggingFurnitureId(null);
     setWallFinishEditing(false);
     setWallFinishTool('navigate');
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
-  }, []);
+  }, [resetInteriors, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const saveProject = useCallback(() => {
     const project = interiorPlanId === 'golden'
@@ -353,7 +412,6 @@ export function App() {
   }, []);
 
   const restoreProject = useCallback((project:PlanScapeProject) => {
-      setFurnitureItems(project.interiors);
       setWallFinishState(validateWallFinishStateForWalls(
         project.wallFinishes,
         'catalogPlanId' in project
@@ -364,7 +422,7 @@ export function App() {
         ? PLAN_CATALOG[project.catalogPlanId].floorPlan
         : project.promotion.candidate;
       setFloorFinishState(validateFloorFinishState(project.floorFinishes, planForInteriors.rooms));
-      setCeilingState(validateCeilingState(project.ceilings, planForInteriors.rooms));
+      resetInteriors({ furnitureItems: project.interiors, ceilingState: validateCeilingState(project.ceilings, planForInteriors.rooms) });
       setDoorDesignState(validateDoorDesignState(project.doorDesigns, planForInteriors.doors));
       setDoorOpeningEdits(project.doorOpeningEdits);
       setScenePresentation(project.scenePresentation);
@@ -390,8 +448,10 @@ export function App() {
       setWorkspaceMode('viewer');
       setGoldenViewer(resetGoldenViewerState());
       setInteriorsOpen(false);
-      setPendingFurnitureKind(null);
+      setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
       setSelectedFurnitureId(null);
+      setSelectedCeilingId(null);
+      setDraggingCeilingId(null);
       setDraggingFurnitureId(null);
       setWallFinishEditing(false);
       setWallFinishTool('navigate');
@@ -402,7 +462,7 @@ export function App() {
           ? 'Loaded Golden interior project. Edit interiors is available in Overview and after releasing the cursor in First person.'
           : `Loaded ${project.promotion.candidate.building.name}.`,
       );
-  }, [sceneHeightUnit]);
+  }, [sceneHeightUnit, resetInteriors, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const loadProject = useCallback(async (file: File | null) => {
     if (!file) return;
@@ -474,11 +534,11 @@ export function App() {
       furnitureItems,
       designId,
     );
-    setFurnitureItems([...furnitureItems, item]);
-    setSelectedFurnitureId(item.id);
-    setPendingFurnitureKind(null);
+    setFurnitureItems([...furnitureItems, item], `Place ${getFurnitureCatalogEntry(kind).label}`, { kind: 'furniture', id: item.id });
+    setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
     setPendingFurnitureDesignId(null);
-  }, [furnitureItems]);
+    setInteriorFeedback(`Placed ${getFurnitureCatalogEntry(kind).label}. Drag it to adjust its position.`);
+  }, [furnitureItems, setFurnitureItems]);
 
   const moveFurniture = useCallback((
     id: string,
@@ -488,37 +548,71 @@ export function App() {
       item.id === id
         ? { ...item, position: [Math.round(position[0]), Math.round(position[1])] }
         : item,
-    ));
-  }, []);
+    ), 'Move furniture');
+  }, [setFurnitureItems]);
 
   const updateFurniture = useCallback((updated: FurnitureItem) => {
     setFurnitureItems((current) => current.map((item) =>
       item.id === updated.id ? updated : item,
-    ));
-  }, []);
+    ), `Edit ${getFurnitureCatalogEntry(updated.kind).label}`);
+  }, [setFurnitureItems]);
 
   const deleteFurniture = useCallback((id: string) => {
-    setFurnitureItems((current) => current.filter((item) => item.id !== id));
+    setFurnitureItems((current) => current.filter((item) => item.id !== id), 'Delete furniture');
     setSelectedFurnitureId((selected) => selected === id ? null : selected);
-  }, []);
+    setInteriorFeedback('Furniture removed. Undo restores it.');
+  }, [setFurnitureItems, setSelectedFurnitureId]);
 
   const duplicateFurniture = useCallback((id: string) => {
     const source = furnitureItems.find((item) => item.id === id);
     if (!source) return;
-    const duplicate = {
-      ...createFurnitureItem(
-        source.kind,
-        [source.position[0] + 250, source.position[1] + 250],
-        furnitureItems,
-      ),
-      bounds: { ...source.bounds },
-      designId: source.designId,
-      elevation: source.elevation,
-      rotationDegrees: source.rotationDegrees,
-    };
-    setFurnitureItems([...furnitureItems, duplicate]);
-    setSelectedFurnitureId(duplicate.id);
-  }, [furnitureItems]);
+    const copied = copyInteriorSelection({ ...editHistory.present, selection: { kind: 'furniture', id } }, effectiveFloorPlan.rooms)!;
+    const pasted = pasteInteriorClipboard(editHistory.present, copied, effectiveFloorPlan.rooms);
+    setFurnitureItems(pasted.document.furnitureItems, `Duplicate ${getFurnitureCatalogEntry(source.kind).label}`, pasted.selection);
+    setInteriorFeedback(`Duplicated ${getFurnitureCatalogEntry(source.kind).label}. The copy is selected.`);
+  }, [furnitureItems, editHistory.present, effectiveFloorPlan.rooms, setFurnitureItems]);
+
+  const deleteCeilingFeature = useCallback((id: string) => {
+    setCeilingState(current => ({ features: current.features.filter(item => item.id !== id) }), 'Delete ceiling fixture');
+    setInteriorFeedback('Ceiling fixture removed. Undo restores it.');
+  }, [setCeilingState]);
+
+  const objectEditingBusy = !!editHistory.transaction || !!draggingFurnitureId || !!draggingCeilingId;
+  const handleInteriorCommand = useCallback((command: InteriorCommand): boolean => {
+    if (objectEditingBusy || isPointerLocked || document.pointerLockElement || spawnSelectionActive || !interiorsAvailable) return false;
+    if (command === 'undo' || command === 'redo') {
+      const change = (command === 'undo' ? editHistory.past : editHistory.future).at(-1);
+      if (!change) return false;
+      setPendingFurnitureKind(null); setPendingFurnitureDesignId(null); setPendingCeilingPlacement(null);
+      dispatchEditHistory({ type: command });
+      setInteriorFeedback(`${command === 'undo' ? 'Undid' : 'Redid'}: ${change.label}.`);
+      return true;
+    }
+    if (command === 'delete') {
+      if (selectedFurnitureId) deleteFurniture(selectedFurnitureId);
+      else if (selectedCeilingId) deleteCeilingFeature(selectedCeilingId);
+      else return false;
+      return true;
+    }
+    if (command === 'copy') {
+      const copied = copyInteriorSelection(editHistory.present, effectiveFloorPlan.rooms);
+      if (!copied) return false;
+      setInteriorClipboard(copied);
+      setInteriorFeedback(`Copied ${copied.kind === 'furniture' ? getFurnitureCatalogEntry(copied.item.kind).label : getCeilingFeatureDesign(copied.feature.featureId).label}. Paste creates a new selected copy.`);
+      return true;
+    }
+    if (!interiorClipboard) return false;
+    try {
+      const pasted = pasteInteriorClipboard(editHistory.present, interiorClipboard, effectiveFloorPlan.rooms);
+      if (interiorClipboard.kind === 'furniture') setFurnitureItems(pasted.document.furnitureItems, pasted.label, pasted.selection);
+      else setCeilingState(pasted.document.ceilingState, pasted.label, pasted.selection);
+      setInteriorClipboard(pasted.clipboard);
+      setPendingFurnitureKind(null); setPendingFurnitureDesignId(null); setPendingCeilingPlacement(null);
+      setInteriorFeedback(`${pasted.label}. The new copy is selected.`);
+    } catch (error) { setInteriorFeedback(error instanceof Error ? error.message : 'Could not paste the copied fixture.'); }
+    return true;
+  }, [objectEditingBusy, isPointerLocked, spawnSelectionActive, interiorsAvailable, editHistory, selectedFurnitureId, selectedCeilingId,
+    deleteFurniture, deleteCeilingFeature, effectiveFloorPlan.rooms, interiorClipboard, setFurnitureItems, setCeilingState]);
 
   const fillWallFinish = useCallback((
     wall: Wall,
@@ -572,6 +666,7 @@ export function App() {
         className="scene-panel"
         aria-label="3D floor plan viewer"
         data-furniture-placing={Boolean(pendingFurnitureKind)}
+        data-ceiling-placing={Boolean(pendingCeilingPlacement)}
         data-room-focus-picking={roomFocusPicking}
         data-spawn-selecting={spawnSelectionActive}
       >
@@ -586,6 +681,29 @@ export function App() {
               roomLook={scenePresentation.roomLook}
               materialLighting={scenePresentation.materialLighting !== false}
               ceilingState={activeCeilingState}
+              fixtureLights={fixtureLights}
+              ceilingDraggingId={draggingCeilingId}
+              ceilingInteraction={{ enabled: interiorsAvailable && interiorsOpen && !spawnSelectionActive && !isPointerLocked,
+                selectedId: selectedCeilingId,
+                placement: pendingCeilingPlacement, placementSurface: mode === 'firstPerson' ? 'ceiling' : 'floor',
+                onPlace: position => {
+                  if (!pendingCeilingPlacement) return;
+                  try {
+                    const next = addCeilingFixtureAtPoint(activeCeilingState, effectiveFloorPlan.rooms,
+                      pendingCeilingPlacement.featureId, pendingCeilingPlacement.dropMm, position);
+                    const feature = next.features.find(item => !activeCeilingState.features.some(previous => previous.id === item.id))!;
+                    setCeilingState(next, `Place ${getCeilingFeatureDesign(feature.featureId).label}`, { kind: 'ceiling', id: feature.id }); setPendingCeilingPlacement(null);
+                    setProjectMessage(`Placed ${getCeilingFeatureDesign(feature.featureId).label} in ${effectiveFloorPlan.rooms.find(room => room.id === feature.roomId)?.name}. Drag it to adjust its position.`);
+                  } catch (error) { setProjectMessage(error instanceof Error ? error.message : 'Choose a point inside a room.'); }
+                },
+                onSelect: id => { setSelectedCeilingId(id); setSelectedFurnitureId(null); setPendingFurnitureKind(null); setPendingCeilingPlacement(null); setPendingFurnitureDesignId(null); setWallFinishEditing(false); setWallFinishTool('navigate'); setProjectMessage(null); },
+                onMove: (id, position) => {
+                  const feature = activeCeilingState.features.find(item => item.id === id);
+                  if (!feature) return;
+                  try { setCeilingState(updateCeilingFixtureAtPoint(activeCeilingState, { ...feature, position }, effectiveFloorPlan.rooms), 'Move ceiling fixture'); } catch { /* Wall/outside points retain the last accepted mounting point. */ }
+                },
+                onDragStart: id => { setDraggingCeilingId(id); beginObjectEdit('Move ceiling fixture'); },
+                onDragEnd: () => { setDraggingCeilingId(null); endObjectEdit(); } }}
               doorDesignState={activeDoorDesignState}
               doorsOpen={doorsOpen}
               environmentGround={selectedPlan.environmentGround}
@@ -594,11 +712,12 @@ export function App() {
               floorFinishState={activeFloorFinishState}
               focusedRoomId={focusedRoomId}
               furnitureDraggingId={
-                selectedPlanId === 'candidate' ? draggingFurnitureId : null
+                interiorsAvailable ? draggingFurnitureId : null
               }
               furnitureEditable={
                 interiorsAvailable &&
                 interiorsOpen &&
+                !pendingCeilingPlacement &&
                 !spawnSelectionActive &&
                 !isPointerLocked
               }
@@ -617,10 +736,16 @@ export function App() {
               mode={mode}
               roomFocusPicking={roomFocusPicking}
               onFurnitureAdd={addFurniture}
-              onFurnitureDragEnd={() => setDraggingFurnitureId(null)}
-              onFurnitureDragStart={setDraggingFurnitureId}
+              onFurnitureDragEnd={() => { setDraggingFurnitureId(null); endObjectEdit(); }}
+              onFurnitureDragStart={id => { setDraggingFurnitureId(id); beginObjectEdit('Move furniture'); }}
               onFurnitureMove={moveFurniture}
-              onFurnitureSelect={setSelectedFurnitureId}
+              onFurnitureSelect={(id) => {
+                setInteriorFeedback(null);
+                setSelectedCeilingId(null);
+                setSelectedFurnitureId(id);
+                setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
+                setPendingFurnitureDesignId(null);
+              }}
               onRoomFocusPick={(roomId) => {
                 setFocusedRoomId(roomId);
                 setRoomFocusPicking(false);
@@ -771,8 +896,10 @@ export function App() {
               if (document.pointerLockElement) document.exitPointerLock();
               setIsPointerLocked(false);
               setInteriorsOpen((open) => !open);
-              setPendingFurnitureKind(null);
+              setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
               setSelectedFurnitureId(null);
+              setSelectedCeilingId(null);
+              setDraggingCeilingId(null);
               setDraggingFurnitureId(null);
               setWallFinishEditing(false);
               setWallFinishTool('navigate');
@@ -846,7 +973,7 @@ export function App() {
           }}
           type="button"
         >
-          Shadows: {effectiveShadows ? 'On' : 'Off'}
+          Sun/daylight shadows: {effectiveShadows ? 'On' : 'Off'}
         </button>
 
         {mode === 'overview' ? (
@@ -968,9 +1095,11 @@ export function App() {
                     aria-pressed={roomFocusPicking}
                     onClick={() => {
                       setRoomFocusPicking((active) => !active);
-                      setPendingFurnitureKind(null);
+                      setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
                       setPendingFurnitureDesignId(null);
                       setSelectedFurnitureId(null);
+                      setSelectedCeilingId(null);
+                      setDraggingCeilingId(null);
                       setDraggingFurnitureId(null);
                       setWallFinishEditing(false);
                       setWallFinishTool('navigate');
@@ -1019,7 +1148,30 @@ export function App() {
 
       {interiorsAvailable && interiorsOpen && (
         <InteriorsPanel
+          editingTools={{
+            undoLabel: editHistory.past.at(-1)?.label ?? null, redoLabel: editHistory.future.at(-1)?.label ?? null,
+            busy: objectEditingBusy || isPointerLocked || spawnSelectionActive,
+            canCopy: !!selection && (selection.kind === 'furniture' || getCeilingFeatureDesign(activeCeilingState.features.find(item => item.id === selection.id)!.featureId).family !== 'false_ceiling'),
+            canPaste: !!interiorClipboard, canDelete: !!selection,
+            status: pendingFurnitureKind ? `Placing: ${getFurnitureCatalogEntry(pendingFurnitureKind).label}. Click a floor surface; Esc cancels.`
+              : pendingCeilingPlacement ? `Placing: ${getCeilingFeatureDesign(pendingCeilingPlacement.featureId).label}. Click a room; Esc cancels.`
+              : selection ? `${objectEditingBusy ? 'Moving / editing' : 'Selected'}: ${selection.kind === 'furniture'
+                ? getFurnitureCatalogEntry(activeFurnitureItems.find(item => item.id === selection.id)!.kind).label
+                : getCeilingFeatureDesign(activeCeilingState.features.find(item => item.id === selection.id)!.featureId).label}. Drag in the scene to move it.`
+              : 'Select furniture or a ceiling fixture in the scene to edit it.',
+            feedback: interiorFeedback, onCommand: handleInteriorCommand,
+          }}
+          onBeginObjectEdit={beginObjectEdit} onEndObjectEdit={endObjectEdit}
           ceilingState={activeCeilingState}
+          pendingCeilingPlacement={pendingCeilingPlacement}
+          onCancelCeilingPlacement={() => setPendingCeilingPlacement(null)}
+          onPlaceCeilingInScene={placement => {
+            setPendingFurnitureKind(null); setPendingFurnitureDesignId(null); setSelectedFurnitureId(null);
+            setSelectedCeilingId(null); setDraggingCeilingId(null); setWallFinishEditing(false); setWallFinishTool('navigate');
+            setRoomFocusPicking(false); setFocusedRoomId(null); setPendingCeilingPlacement(placement); setProjectMessage(null);
+          }}
+          onSelectCeilingFixture={id => { setSelectedCeilingId(id); setPendingCeilingPlacement(null); setPendingFurnitureKind(null); setPendingFurnitureDesignId(null); setSelectedFurnitureId(null); setProjectMessage(null); }}
+          activeLightIds={fixtureLights.map(light => light.id)} lightLimit={FIXTURE_LIGHT_LIMITS[lightQuality]}
           doorDesignState={activeDoorDesignState}
           doorsOpen={doorsOpen}
           onDoorsOpenChange={setDoorsOpen}
@@ -1030,13 +1182,43 @@ export function App() {
           onViewFloorRoom={(roomId)=>{selectOverview();setFocusedRoomId(roomId);setRoomFocusPicking(false);}}
           items={activeFurnitureItems}
           onAddKind={(kind, designId) => {
+            setPendingCeilingPlacement(null);
             setPendingFurnitureKind(kind);
             setPendingFurnitureDesignId(designId ?? null);
             setSelectedFurnitureId(null);
+            setSelectedCeilingId(null);
+            setDraggingCeilingId(null);
           }}
-          onAddCeilingFeature={(roomId, featureId, dropMm) => {
-            setCeilingState((current) => setCeilingFeatureForRoom(current, roomId, featureId, dropMm));
+          selectedCeilingId={selectedCeilingId}
+          onClearCeilingSelection={() => setSelectedCeilingId(null)}
+          onAddCeilingFeature={(roomId, featureId, dropMm, position) => {
+            const room = effectiveFloorPlan.rooms.find(item => item.id === roomId);
+            if (!room) return 'Choose an existing room.';
+            try {
+              const next = addCeilingFixture(activeCeilingState, room, featureId, dropMm, position);
+              const added = next.features.find(item => !activeCeilingState.features.some(previous => previous.id === item.id));
+              setCeilingState(next, `Place ${getCeilingFeatureDesign(featureId).label}`,
+                getCeilingFeatureDesign(featureId).family !== 'false_ceiling' && added ? { kind: 'ceiling', id: added.id } : null);
+              return null;
+            }
+            catch (error) { return error instanceof Error ? error.message : 'Invalid ceiling fixture.'; }
           }}
+          onUpdateCeilingFeature={feature => {
+            try { setCeilingState(updateCeilingFixtureAtPoint(activeCeilingState, feature, effectiveFloorPlan.rooms), `Edit ${getCeilingFeatureDesign(feature.featureId).label}`); setEditedCeilingLightId(feature.id); return null; }
+            catch (error) { return error instanceof Error ? error.message : 'Invalid ceiling fixture.'; }
+          }}
+          onDuplicateCeilingFeature={id => {
+            const feature = activeCeilingState.features.find(item => item.id === id);
+            const room = effectiveFloorPlan.rooms.find(item => item.id === feature?.roomId);
+            if (!feature || !room) return 'Select an existing fixture.';
+            try {
+              const next = duplicateCeilingFixture(activeCeilingState, feature, room);
+              const added = next.features.find(item => !activeCeilingState.features.some(previous => previous.id === item.id))!;
+              setCeilingState(next, `Duplicate ${getCeilingFeatureDesign(feature.featureId).label}`, { kind: 'ceiling', id: added.id }); return null;
+            }
+            catch (error) { return error instanceof Error ? error.message : 'Cannot duplicate fixture.'; }
+          }}
+          onDeleteCeilingFeature={deleteCeilingFeature}
           onAssignDoorDesign={(doorId, designId) => setDoorDesignState((current) => assignDoorDesign(current, doorId, designId))}
           onResizeDoor={(doorId, widthMm, heightMm) => {
             try { setDoorOpeningEdits(resizeDoorOpening(presentedSourcePlan, doorOpeningEdits, doorId, widthMm, heightMm)); return null; }
@@ -1049,8 +1231,11 @@ export function App() {
           onAssignFloorFinish={(roomId, finishId, config) => setFloorFinishState((current) => assignFloorFinish(current, roomId, finishId, config))}
           onClose={() => {
             setInteriorsOpen(false);
-            setPendingFurnitureKind(null);
+            setPendingFurnitureKind(null); setPendingCeilingPlacement(null);
+            setPendingFurnitureDesignId(null);
             setSelectedFurnitureId(null);
+            setSelectedCeilingId(null);
+            setDraggingCeilingId(null);
             setDraggingFurnitureId(null);
             setWallFinishEditing(false);
             setWallFinishTool('navigate');

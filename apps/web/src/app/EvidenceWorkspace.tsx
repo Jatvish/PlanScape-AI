@@ -320,6 +320,15 @@ export function EvidenceWorkspace({
 
       {response && summary && (
         <div className="evidence-results">
+          <ProposalReviewPanel
+            evidence={response.evidence}
+            sourceImage={selectedFile && selectedFile.name === response.evidence.source.filename && selectedFile.type.startsWith('image/') ? selectedFile : null}
+            key={`${response.evidence.source.filename}-${response.evidence.extractionMetadata.modelIdentifier}`}
+            initialWorkspace={reconstruction}
+            onCandidatePromoted={onCandidatePromoted}
+            onWorkspaceChange={setReconstruction}
+          />
+          <details className="drawing-review-advanced"><summary>Extraction details &amp; source evidence</summary>
           <section className="evidence-summary-card">
             <div>
               <div className="eyebrow">Extraction summary</div>
@@ -500,13 +509,7 @@ export function EvidenceWorkspace({
             </section>
           )}
 
-          <ProposalReviewPanel
-            evidence={response.evidence}
-            key={`${response.evidence.source.filename}-${response.evidence.extractionMetadata.modelIdentifier}`}
-            initialWorkspace={reconstruction}
-            onCandidatePromoted={onCandidatePromoted}
-            onWorkspaceChange={setReconstruction}
-          />
+          </details>
         </div>
       )}
     </main>

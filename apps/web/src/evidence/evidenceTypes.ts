@@ -33,6 +33,12 @@ export type OpeningKind =
   | 'window';
 
 export interface OpeningEvidence {
+  readonly approximateRegion?: {
+    readonly x: number;
+    readonly y: number;
+    readonly width: number;
+    readonly height: number;
+  } | null;
   readonly confidence: number;
   readonly id: string;
   readonly kind: OpeningKind;

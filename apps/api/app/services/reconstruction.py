@@ -1905,6 +1905,44 @@ def _reviewed_opening_addition_diagnostics(
     return diagnostics
 
 
+def _reviewed_opening_link_diagnostics(
+    proposal: ReconstructionProposal, review: ReconstructionReview
+) -> tuple[set[str], list[ProposalDiagnostic]]:
+    """A measured replacement resolves one suggestion without altering source evidence."""
+    candidates = {opening.id: opening for opening in proposal.openings}
+    linked: set[str] = set()
+    diagnostics: list[ProposalDiagnostic] = []
+    rejected = {
+        item.target_entity_id
+        for item in review.decisions
+        if item.kind == ReviewDecisionKind.REJECT_CANDIDATE
+    }
+    for addition in review.opening_additions:
+        source_id = addition.source_opening_candidate_id
+        if source_id is None:
+            continue
+        candidate = candidates.get(source_id)
+        if candidate is None or source_id in linked or source_id in rejected:
+            message = "Choose one existing, non-rejected suggestion per measured opening."
+        elif (
+            candidate.kind != OpeningKind.UNKNOWN_OPENING
+            and addition.kind != candidate.kind.value
+        ):
+            message = "Measured opening type must match its detected suggestion."
+        else:
+            linked.add(source_id)
+            continue
+        diagnostics.append(
+            ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING,
+                code="INVALID_REVIEWED_OPENING_LINK",
+                message=message,
+                entity_id=addition.id,
+            )
+        )
+    return linked, diagnostics
+
+
 def review_proposal(proposal: ReconstructionProposal, review: ReconstructionReview) -> ReviewResult:
     diagnostics = [
         diagnostic
@@ -2007,6 +2045,37 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
     )
     diagnostics.extend(room_diagnostics)
     diagnostics.extend(_reviewed_room_geometry_diagnostics(effective_rooms))
+    # Source constraint statuses describe approximate proposal placement, not the review.
+    # Recheck only supported hard relations whose participating rooms are present/resolved.
+    by_room_id = {room.id: room for room in effective_rooms if room.required_for_promotion}
+    rechecked_constraints: set[str] = set()
+    for constraint in proposal.constraints:
+        if constraint.strength != ConstraintStrength.HARD or constraint.kind not in {
+            ConstraintKind.NO_OVERLAP, ConstraintKind.ADJACENT, ConstraintKind.CONNECTED_BY_OPENING
+        } or len(constraint.entity_ids) != 2:
+            continue
+        left_room = by_room_id.get(constraint.entity_ids[0])
+        right_room = by_room_id.get(constraint.entity_ids[1])
+        left = _rect(left_room) if left_room else None
+        right = _rect(right_room) if right_room else None
+        if left is None or right is None:
+            continue
+        rechecked_constraints.add(constraint.id)
+        if constraint.kind == ConstraintKind.NO_OVERLAP:
+            # All reviewed room overlaps, including newly introduced ones, are checked above.
+            continue
+        if not _rectangles_adjacent(left, right):
+            diagnostics.append(ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING, code="REVIEWED_ADJACENCY_VIOLATION",
+                message=("Reviewed rooms no longer share the required boundary. "
+                         "Check room placement."),
+                entity_id=constraint.id,
+            ))
+    diagnostics = [
+        item for item in diagnostics
+        if not (item.code == "HARD_CONSTRAINT_VIOLATION"
+                and item.entity_id in rechecked_constraints)
+    ]
     effective_walls, reviewed_wall_diagnostics = _effective_reviewed_walls(
         effective_rooms, review
     )
@@ -2025,6 +2094,13 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
             reserved_addition_ids,
         )
     )
+    linked_opening_ids, link_diagnostics = _reviewed_opening_link_diagnostics(proposal, review)
+    diagnostics = [
+        item for item in diagnostics
+        if not (item.code == "OPENING_PARENT_UNRESOLVED"
+                and item.entity_id in linked_opening_ids)
+    ]
+    diagnostics.extend(link_diagnostics)
     diagnostics.extend(
         _reviewed_exterior_edge_diagnostics(
             review.exterior_edge_additions,
@@ -2063,7 +2139,7 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
                 )
             )
             continue
-        if not opening.required_for_promotion:
+        if opening.id in linked_opening_ids or not opening.required_for_promotion:
             continue
         if opening.selected_parent_wall_id is None:
             diagnostics.append(
@@ -2136,6 +2212,37 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
                             code="OPENING_EXCEEDS_WALL_HEIGHT",
                             message="Opening sill plus height exceeds its parent wall height.",
                             entity_id=opening.id,
+                        )
+                    )
+    intervals: defaultdict[str, list[tuple[float, float, str]]] = defaultdict(list)
+    for addition in review.opening_additions:
+        intervals[addition.wall_id].append(
+            (addition.offset_mm, addition.offset_mm + addition.width_mm, addition.id)
+        )
+    for opening in proposal.openings:
+        if (
+            not opening.required_for_promotion
+            or opening.id in linked_opening_ids
+            or opening.selected_parent_wall_id is None
+        ):
+            continue
+        offset = overrides.get((opening.id, "offsetMm"), opening.offset_mm.value)
+        width = overrides.get((opening.id, "widthMm"), opening.width_mm.value)
+        if offset is not None and width is not None:
+            intervals[opening.selected_parent_wall_id].append((offset, offset + width, opening.id))
+    for wall_intervals in intervals.values():
+        ordered = sorted(wall_intervals)
+        for index, (start, end, opening_id) in enumerate(ordered):
+            for other_start, other_end, other_id in ordered[index + 1 :]:
+                if other_start >= end:
+                    break
+                if min(end, other_end) > max(start, other_start):
+                    diagnostics.append(
+                        ProposalDiagnostic(
+                            severity=DiagnosticSeverity.BLOCKING,
+                            code="REVIEWED_OPENINGS_OVERLAP",
+                            message=f"Opening overlaps {other_id} on the same wall.",
+                            entity_id=opening_id,
                         )
                     )
     diagnostics = _deduplicate_diagnostics(diagnostics)
@@ -2225,8 +2332,13 @@ def promote_proposal(
     ]
     opening_groups: dict[OpeningKind, list[CandidateOpening]] = defaultdict(list)
     wall_openings: list[CandidateOpening] = []
+    linked_opening_ids, _ = _reviewed_opening_link_diagnostics(proposal, review)
     for opening in proposal.openings:
-        if not opening.required_for_promotion or opening.id in rejected:
+        if (
+            not opening.required_for_promotion
+            or opening.id in rejected
+            or opening.id in linked_opening_ids
+        ):
             continue
         parent = opening.selected_parent_wall_id
         if parent is None:
@@ -2372,7 +2484,27 @@ def promote_proposal(
 def create_reviewed_proposal_preview(
     proposal: ReconstructionProposal,
     review: ReconstructionReview,
+    walls_only: bool = False,
 ) -> ReviewedProposalPreview:
+    if walls_only:
+        # Prepare walls for drawing review before opening measurements exist.
+        # This temporary subset never participates in candidate promotion.
+        opening_ids = {opening.id for opening in proposal.openings}
+        proposal = proposal.model_copy(update={
+            "openings": [],
+            "diagnostics": [item for item in proposal.diagnostics
+                            if item.entity_id not in opening_ids],
+        }, deep=True)
+        review = review.model_copy(
+            update={
+                "decisions": [
+                    item for item in review.decisions if item.target_entity_id not in opening_ids
+                ],
+                "opening_additions": [],
+                "exterior_edge_additions": [],
+            },
+            deep=True,
+        )
     decisions = list(review.decisions)
     if not any(item.kind == ReviewDecisionKind.ACCEPT_PROPOSAL for item in decisions):
         decisions.append(
@@ -2419,7 +2551,9 @@ def create_reviewed_proposal_preview(
                     severity="warning",
                     code="UNVALIDATED_REVIEWED_SPATIAL_PREVIEW",
                     message=(
-                        "Room placement comes from the current human review draft; "
+                        "Wall-only drawing guide; openings and balcony edges require review."
+                        if walls_only
+                        else "Room placement comes from the current human review draft; "
                         "this preview has not been promoted."
                     ),
                 )

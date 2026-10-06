@@ -1,0 +1,971 @@
+{
+  "format": "PlanScapeProject",
+  "version": "1.0",
+  "catalogPlanId": "golden",
+  "savedAt": "2026-10-06T00:00:00+00:00",
+  "interiors": [],
+  "wallFinishes": {
+    "dividers": [],
+    "regions": []
+  },
+  "floorFinishes": {
+    "assignments": []
+  },
+  "ceilings": {
+    "features": []
+  },
+  "doorDesigns": {
+    "assignments": []
+  },
+  "scenePresentation": {
+    "wallAndCeilingHeightMm": null,
+    "materialLighting": true
+  },
+  "uploadWorkspace": {
+    "evidenceResponse": {
+      "evidence": {
+        "version": "1.0",
+        "source": {
+          "filename": "synthetic-plan.png",
+          "sourceType": "png",
+          "pages": [
+            {
+              "pageIndex": 0,
+              "imageWidth": 1000,
+              "imageHeight": 700,
+              "sourceType": "png",
+              "preprocessing": {
+                "originalWidth": 1000,
+                "originalHeight": 700,
+                "processedWidth": 1000,
+                "processedHeight": 700,
+                "scaleFactor": 1.0,
+                "appliedTransformations": [
+                  "format_normalized_to_png"
+                ]
+              }
+            }
+          ]
+        },
+        "drawing": {
+          "title": "Synthetic drawing QA",
+          "orientationEvidence": "Plan sheet is presented upright; no north arrow is used as global-coordinate authority.",
+          "scaleAnnotations": [
+            "Authored synthetic measurements"
+          ],
+          "confidence": 0.98,
+          "uncertaintyReasons": []
+        },
+        "units": {
+          "detectedUnit": "mm",
+          "confidence": 0.99,
+          "sourceEvidenceDescription": "Room dimension labels show explicit millimetre values alongside imperial equivalents.",
+          "alternativeCandidates": [
+            "ft_in"
+          ],
+          "uncertaintyReasons": []
+        },
+        "rooms": [
+          {
+            "id": "qa-living",
+            "pageIndex": 0,
+            "confidence": 1.0,
+            "evidenceBasis": [
+              "VISIBLE_TEXT"
+            ],
+            "uncertaintyReasons": [],
+            "notes": null,
+            "rawLabel": "Living QA",
+            "normalizedLabel": "Living QA",
+            "approximateRegion": null,
+            "printedDimensions": {
+              "raw": "4000 x 4000 mm",
+              "width": 4000.0,
+              "depth": 4000.0,
+              "units": "mm",
+              "parseConfidence": 1.0
+            },
+            "possibleDuplicateOf": []
+          },
+          {
+            "id": "qa-bedroom",
+            "pageIndex": 0,
+            "confidence": 1.0,
+            "evidenceBasis": [
+              "VISIBLE_TEXT"
+            ],
+            "uncertaintyReasons": [],
+            "notes": null,
+            "rawLabel": "Bedroom QA",
+            "normalizedLabel": "Bedroom QA",
+            "approximateRegion": null,
+            "printedDimensions": {
+              "raw": "4000 x 4000 mm",
+              "width": 4000.0,
+              "depth": 4000.0,
+              "units": "mm",
+              "parseConfidence": 1.0
+            },
+            "possibleDuplicateOf": []
+          }
+        ],
+        "dimensions": [],
+        "openings": [
+          {
+            "id": "qa-door",
+            "pageIndex": 0,
+            "confidence": 1.0,
+            "evidenceBasis": [
+              "VISIBLE_SYMBOL"
+            ],
+            "uncertaintyReasons": [],
+            "notes": null,
+            "rawArchitecturalCode": "D1",
+            "normalizedCode": "D1",
+            "kind": "door",
+            "approximateRegion": {
+              "x": 0.47,
+              "y": 0.35714285714285715,
+              "width": 0.13,
+              "height": 0.12857142857142856
+            },
+            "associatedRoomIds": [
+              "qa-living",
+              "qa-bedroom"
+            ],
+            "probableAdjacencyCandidates": [],
+            "visibleSwingEvidence": null
+          },
+          {
+            "id": "qa-window",
+            "pageIndex": 0,
+            "confidence": 1.0,
+            "evidenceBasis": [
+              "VISIBLE_SYMBOL"
+            ],
+            "uncertaintyReasons": [],
+            "notes": null,
+            "rawArchitecturalCode": "W1",
+            "normalizedCode": "W1",
+            "kind": "window",
+            "approximateRegion": {
+              "x": 0.25,
+              "y": 0.12,
+              "width": 0.12,
+              "height": 0.05
+            },
+            "associatedRoomIds": [
+              "qa-living"
+            ],
+            "probableAdjacencyCandidates": [],
+            "visibleSwingEvidence": null
+          }
+        ],
+        "adjacencyCandidates": [],
+        "annotations": [],
+        "warnings": [],
+        "extractionMetadata": {
+          "provider": "manual_json",
+          "modelIdentifier": "authored-synthetic-qa",
+          "evidenceSchemaVersion": "1.0",
+          "promptVersion": "architectural-evidence-v1",
+          "extractionTimestamp": "2026-10-06T00:00:00Z",
+          "pagesExtracted": 1,
+          "mergeStrategy": "page-namespaced conservative merge with duplicate warnings"
+        }
+      },
+      "evaluation": null,
+      "warnings": [],
+      "savedOutputPath": null
+    },
+    "reconstruction": {
+      "proposal": {
+        "version": "1.0",
+        "metadata": {
+          "proposalId": "proposal-228923dc8d63d573",
+          "proposalSchemaVersion": "1.0",
+          "generatedAt": "2026-10-06T00:00:00Z",
+          "algorithmVersion": "phase-4b-deterministic-1",
+          "sourceEvidenceVersion": "1.0",
+          "sourceFilename": "synthetic-plan.png"
+        },
+        "sourceEvidenceSummary": {
+          "rooms": 2,
+          "dimensions": 0,
+          "openings": 2,
+          "adjacencies": 0,
+          "sourceFilename": "synthetic-plan.png",
+          "evidenceUnitConfidence": 0.99
+        },
+        "unitReconciliation": {
+          "selectedSourceUnit": "mm",
+          "canonicalUnit": "mm",
+          "conversionFactorToMm": 1.0,
+          "supportingCandidates": [
+            "mm"
+          ],
+          "rejectedCandidates": [
+            "ft_in"
+          ],
+          "confidence": 0.99,
+          "warnings": [],
+          "provenance": {
+            "sourceEvidenceIds": [],
+            "derivationKind": "DIRECT_EVIDENCE",
+            "confidence": 0.99,
+            "reasoningSummary": "Selected the reported primary unit and its exact supported conversion to millimetres.",
+            "assumptionIds": [],
+            "humanOverrideStatus": "NONE",
+            "warnings": []
+          }
+        },
+        "coordinateSystem": {
+          "imageSpace": "NORMALIZED_PAGE",
+          "planUnit": null,
+          "originAnchorRoomId": null,
+          "originDescription": "Unresolved: no reconstructable anchor room.",
+          "xAxis": "IMAGE_RIGHT",
+          "yAxis": "IMAGE_DOWN",
+          "pageIndex": 0,
+          "provisionalScaleXMmPerNormalizedUnit": {
+            "value": null,
+            "resolved": false,
+            "alternatives": [],
+            "provenance": {
+              "sourceEvidenceIds": [],
+              "derivationKind": "UNRESOLVED",
+              "confidence": 0.0,
+              "reasoningSummary": "No room combined metric dimensions with normalized image-space bounds.",
+              "assumptionIds": [],
+              "humanOverrideStatus": "NONE",
+              "warnings": []
+            }
+          },
+          "provisionalScaleYMmPerNormalizedUnit": {
+            "value": null,
+            "resolved": false,
+            "alternatives": [],
+            "provenance": {
+              "sourceEvidenceIds": [],
+              "derivationKind": "UNRESOLVED",
+              "confidence": 0.0,
+              "reasoningSummary": "No room combined metric dimensions with normalized image-space bounds.",
+              "assumptionIds": [],
+              "humanOverrideStatus": "NONE",
+              "warnings": []
+            }
+          },
+          "warnings": [
+            "Metric plan placement is unavailable."
+          ],
+          "provenance": {
+            "sourceEvidenceIds": [],
+            "derivationKind": "UNRESOLVED",
+            "confidence": 0.0,
+            "reasoningSummary": "The coordinate system remains partial because scale constraints are absent.",
+            "assumptionIds": [],
+            "humanOverrideStatus": "NONE",
+            "warnings": []
+          }
+        },
+        "rooms": [
+          {
+            "id": "room-p0-qa-living",
+            "sourceEvidenceIds": [
+              "qa-living"
+            ],
+            "rawLabels": [
+              "Living QA"
+            ],
+            "normalizedLabel": {
+              "value": "living_qa",
+              "resolved": true,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-living"
+                ],
+                "derivationKind": "NORMALIZED_TEXT",
+                "confidence": 1.0,
+                "reasoningSummary": "Applied the documented conservative room-label normalization rules.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "alternativeIdentityCandidates": [],
+            "identityWarnings": [],
+            "possibleDuplicateOf": [],
+            "imageRegion": null,
+            "dimensions": {
+              "sideAMm": {
+                "value": 4000.0,
+                "resolved": true,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "DIRECT_EVIDENCE",
+                  "confidence": 1.0,
+                  "reasoningSummary": "Converted the visible printed dimension pair to canonical millimetres.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "sideBMm": {
+                "value": 4000.0,
+                "resolved": true,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "DIRECT_EVIDENCE",
+                  "confidence": 1.0,
+                  "reasoningSummary": "Converted the visible printed dimension pair to canonical millimetres.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "selectedWidthMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [
+                  {
+                    "value": 4000.0,
+                    "label": "side A on plan X",
+                    "confidence": 0.5
+                  },
+                  {
+                    "value": 4000.0,
+                    "label": "side B on plan X",
+                    "confidence": 0.5
+                  }
+                ],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "The pair is known but its plan-axis orientation is unresolved without a region.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "selectedDepthMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "The pair is known but its plan-axis orientation is unresolved without a region.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "orientationResolved": false,
+              "rawEvidence": [
+                "4000 x 4000 mm"
+              ]
+            },
+            "placement": {
+              "xMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "Global plan placement has not yet been derived.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "yMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "Global plan placement has not yet been derived.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "rotationDegrees": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-living"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "Global plan placement has not yet been derived.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "alternatives": []
+            },
+            "confidence": 1.0,
+            "status": "UNRESOLVED",
+            "requiredForPromotion": false
+          },
+          {
+            "id": "room-p0-qa-bedroom",
+            "sourceEvidenceIds": [
+              "qa-bedroom"
+            ],
+            "rawLabels": [
+              "Bedroom QA"
+            ],
+            "normalizedLabel": {
+              "value": "bedroom_qa",
+              "resolved": true,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-bedroom"
+                ],
+                "derivationKind": "NORMALIZED_TEXT",
+                "confidence": 1.0,
+                "reasoningSummary": "Applied the documented conservative room-label normalization rules.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "alternativeIdentityCandidates": [],
+            "identityWarnings": [],
+            "possibleDuplicateOf": [],
+            "imageRegion": null,
+            "dimensions": {
+              "sideAMm": {
+                "value": 4000.0,
+                "resolved": true,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "DIRECT_EVIDENCE",
+                  "confidence": 1.0,
+                  "reasoningSummary": "Converted the visible printed dimension pair to canonical millimetres.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "sideBMm": {
+                "value": 4000.0,
+                "resolved": true,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "DIRECT_EVIDENCE",
+                  "confidence": 1.0,
+                  "reasoningSummary": "Converted the visible printed dimension pair to canonical millimetres.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "selectedWidthMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [
+                  {
+                    "value": 4000.0,
+                    "label": "side A on plan X",
+                    "confidence": 0.5
+                  },
+                  {
+                    "value": 4000.0,
+                    "label": "side B on plan X",
+                    "confidence": 0.5
+                  }
+                ],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "The pair is known but its plan-axis orientation is unresolved without a region.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "selectedDepthMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "The pair is known but its plan-axis orientation is unresolved without a region.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "orientationResolved": false,
+              "rawEvidence": [
+                "4000 x 4000 mm"
+              ]
+            },
+            "placement": {
+              "xMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "Global plan placement has not yet been derived.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "yMm": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "Global plan placement has not yet been derived.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "rotationDegrees": {
+                "value": null,
+                "resolved": false,
+                "alternatives": [],
+                "provenance": {
+                  "sourceEvidenceIds": [
+                    "qa-bedroom"
+                  ],
+                  "derivationKind": "UNRESOLVED",
+                  "confidence": 0.0,
+                  "reasoningSummary": "Global plan placement has not yet been derived.",
+                  "assumptionIds": [],
+                  "humanOverrideStatus": "NONE",
+                  "warnings": []
+                }
+              },
+              "alternatives": []
+            },
+            "confidence": 1.0,
+            "status": "UNRESOLVED",
+            "requiredForPromotion": false
+          }
+        ],
+        "circulationCandidates": [],
+        "constraints": [
+          {
+            "id": "constraint-dimension-room-p0-qa-living",
+            "kind": "ROOM_DIMENSION",
+            "entityIds": [
+              "room-p0-qa-living"
+            ],
+            "strength": "HARD",
+            "confidence": 1.0,
+            "status": "UNRESOLVED",
+            "violationMm": null,
+            "provenance": {
+              "sourceEvidenceIds": [
+                "qa-living"
+              ],
+              "derivationKind": "UNRESOLVED",
+              "confidence": 0.0,
+              "reasoningSummary": "Room dimension constraint reflects the reconciled visible dimension pair.",
+              "assumptionIds": [],
+              "humanOverrideStatus": "NONE",
+              "warnings": []
+            }
+          },
+          {
+            "id": "constraint-dimension-room-p0-qa-bedroom",
+            "kind": "ROOM_DIMENSION",
+            "entityIds": [
+              "room-p0-qa-bedroom"
+            ],
+            "strength": "HARD",
+            "confidence": 1.0,
+            "status": "UNRESOLVED",
+            "violationMm": null,
+            "provenance": {
+              "sourceEvidenceIds": [
+                "qa-bedroom"
+              ],
+              "derivationKind": "UNRESOLVED",
+              "confidence": 0.0,
+              "reasoningSummary": "Room dimension constraint reflects the reconciled visible dimension pair.",
+              "assumptionIds": [],
+              "humanOverrideStatus": "NONE",
+              "warnings": []
+            }
+          }
+        ],
+        "walls": [],
+        "openings": [
+          {
+            "id": "opening-qa-door",
+            "sourceEvidenceIds": [
+              "qa-door"
+            ],
+            "code": "D1",
+            "kind": "door",
+            "associatedRoomCandidateIds": [
+              "room-p0-qa-bedroom",
+              "room-p0-qa-living"
+            ],
+            "parentWallCandidates": [],
+            "selectedParentWallId": null,
+            "offsetMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-door"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "widthMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-door"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "heightMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-door"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "sillHeightMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-door"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "confidence": 1.0,
+            "status": "UNRESOLVED",
+            "requiredForPromotion": false,
+            "provenance": {
+              "sourceEvidenceIds": [
+                "qa-door"
+              ],
+              "derivationKind": "DERIVED_FROM_OPENING",
+              "confidence": 1.0,
+              "reasoningSummary": "Retained visible opening identity and ranked geometric parent walls without inventing dimensions.",
+              "assumptionIds": [],
+              "humanOverrideStatus": "NONE",
+              "warnings": [
+                "Opening dimensions remain null until an explicit review override.",
+                "Parent wall remains unresolved because ranking was not uniquely strong."
+              ]
+            },
+            "warnings": [
+              "Opening dimensions remain null until an explicit review override.",
+              "Parent wall remains unresolved because ranking was not uniquely strong."
+            ]
+          },
+          {
+            "id": "opening-qa-window",
+            "sourceEvidenceIds": [
+              "qa-window"
+            ],
+            "code": "W1",
+            "kind": "window",
+            "associatedRoomCandidateIds": [
+              "room-p0-qa-living"
+            ],
+            "parentWallCandidates": [],
+            "selectedParentWallId": null,
+            "offsetMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-window"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "widthMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-window"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "heightMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-window"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "sillHeightMm": {
+              "value": null,
+              "resolved": false,
+              "alternatives": [],
+              "provenance": {
+                "sourceEvidenceIds": [
+                  "qa-window"
+                ],
+                "derivationKind": "UNRESOLVED",
+                "confidence": 0.0,
+                "reasoningSummary": "No source-exact opening dimension was present; schedule codes do not imply dimensions.",
+                "assumptionIds": [],
+                "humanOverrideStatus": "NONE",
+                "warnings": []
+              }
+            },
+            "confidence": 1.0,
+            "status": "UNRESOLVED",
+            "requiredForPromotion": false,
+            "provenance": {
+              "sourceEvidenceIds": [
+                "qa-window"
+              ],
+              "derivationKind": "DERIVED_FROM_OPENING",
+              "confidence": 1.0,
+              "reasoningSummary": "Retained visible opening identity and ranked geometric parent walls without inventing dimensions.",
+              "assumptionIds": [],
+              "humanOverrideStatus": "NONE",
+              "warnings": [
+                "Opening dimensions remain null until an explicit review override.",
+                "Parent wall remains unresolved because ranking was not uniquely strong."
+              ]
+            },
+            "warnings": [
+              "Opening dimensions remain null until an explicit review override.",
+              "Parent wall remains unresolved because ranking was not uniquely strong."
+            ]
+          }
+        ],
+        "adjacencies": [],
+        "diagnostics": [
+          {
+            "severity": "BLOCKING",
+            "code": "NO_RECONSTRUCTABLE_ROOMS",
+            "message": "Room dimensions were resolved, but no defensible placement is available; normalized image regions or human-reviewed coordinates are required.",
+            "entityId": null
+          },
+          {
+            "severity": "WARNING",
+            "code": "UNRESOLVED_ROOM_CANDIDATES",
+            "message": "2 room candidates remain explicitly unresolved.",
+            "entityId": null
+          }
+        ],
+        "status": "REVIEW_REQUIRED"
+      },
+      "review": {
+        "version": "1.0",
+        "reviewId": "synthetic-review",
+        "proposalId": "proposal-228923dc8d63d573",
+        "status": "DRAFT",
+        "reviewer": "synthetic-qa",
+        "reviewedAt": "2026-10-06T00:00:00Z",
+        "decisions": [
+          {
+            "id": "override-room-p0-qa-living-xMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-living",
+            "targetField": "xMm",
+            "numericValue": 1000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-living-yMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-living",
+            "targetField": "yMm",
+            "numericValue": 1000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-living-widthMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-living",
+            "targetField": "widthMm",
+            "numericValue": 4000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-living-depthMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-living",
+            "targetField": "depthMm",
+            "numericValue": 4000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-living-rotationDegrees",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-living",
+            "targetField": "rotationDegrees",
+            "numericValue": 0.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-bedroom-xMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-bedroom",
+            "targetField": "xMm",
+            "numericValue": 5000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-bedroom-yMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-bedroom",
+            "targetField": "yMm",
+            "numericValue": 1000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-bedroom-widthMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-bedroom",
+            "targetField": "widthMm",
+            "numericValue": 4000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-bedroom-depthMm",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-bedroom",
+            "targetField": "depthMm",
+            "numericValue": 4000.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          },
+          {
+            "id": "override-room-p0-qa-bedroom-rotationDegrees",
+            "kind": "OVERRIDE_NUMERIC",
+            "targetEntityId": "room-p0-qa-bedroom",
+            "targetField": "rotationDegrees",
+            "numericValue": 0.0,
+            "selectedAlternativeId": null,
+            "note": "Authored synthetic QA placement"
+          }
+        ],
+        "roomAdditions": [],
+        "openingAdditions": [],
+        "wallAdditions": [],
+        "exteriorEdgeAdditions": []
+      }
+    }
+  }
+}

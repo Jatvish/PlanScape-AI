@@ -1,0 +1,8 @@
+{
+  "description": "Authored synthetic pixel/measurement cases. No real-plan extraction accuracy is implied.",
+  "cases": [
+    {"name": "sheet margins / room origin", "image": {"width": 1000, "height": 1000}, "calibration": [{"x": 0.2, "y": 0.8}, {"x": 0.6, "y": 0.8}], "known": "4000 mm", "corner": {"x": 0.2, "y": 0.1}, "planCorner": {"x": 0, "y": 0}, "point": {"x": 0.3, "y": 0.1}, "expected": {"x": 1000, "y": 0}},
+    {"name": "resized landscape image", "image": {"width": 2000, "height": 1000}, "calibration": [{"x": 0.2, "y": 0.8}, {"x": 0.6, "y": 0.8}], "known": "4000 mm", "corner": {"x": 0.3, "y": 0.2}, "planCorner": {"x": 500, "y": 700}, "point": {"x": 0.4, "y": 0.4}, "expected": {"x": 1500, "y": 1700}},
+    {"name": "imperial printed line", "image": {"width": 1000, "height": 1000}, "calibration": [{"x": 0.1, "y": 0.8}, {"x": 0.4, "y": 0.8}], "known": "12′0″", "corner": {"x": 0.2, "y": 0.2}, "planCorner": {"x": 0, "y": 0}, "point": {"x": 0.3, "y": 0.2}, "expected": {"x": 1219.2, "y": 0}}
+  ]
+}

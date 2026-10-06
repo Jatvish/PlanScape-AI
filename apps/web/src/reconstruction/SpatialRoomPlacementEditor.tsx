@@ -10,6 +10,11 @@ import {
 } from 'react';
 
 import type { FloorPlan, Point2D } from '../domain/floorPlan';
+import type { OpeningEvidence } from '../evidence/evidenceTypes';
+import { OpeningSuggestionReview } from './OpeningSuggestionReview';
+import { measuredOpeningMarker, openingEvidenceRegion, openingPlacementError, openingSuggestionName } from './blueprintOpeningReview';
+import { alignDrawingPoint, checkDrawingScale, drawingRegistration, effectiveRoomPlacement, imagePointToPlan, outsideDrawing, planPointToImage } from './drawingRegistration';
+import { openingCoverage } from './openingCoverage';
 import {
   openingFromWallSpan,
   pointAtWallOffset,
@@ -21,6 +26,7 @@ import {
 import type { RoomReviewPlacement } from './reconstructionPresentation';
 import type {
   ProposalRoom,
+  ProposalOpening,
   ReviewedExteriorEdgeAddition,
   ReviewedOpeningAddition,
   ReviewedRoomAddition,
@@ -33,7 +39,6 @@ import {
   millimetresToFeetAndInchesParts,
   nextDeterministicReviewId,
   parseArchitecturalLengthInput,
-  placementFromNormalizedPoint,
   rectangleFromPlanPoints,
   resolvedRoomSides,
   roomSizeForRotation,
@@ -43,6 +48,16 @@ import {
 } from './spatialReview';
 
 interface SpatialRoomPlacementEditorProps {
+  readonly sourceImage?: File | null;
+  readonly openingEvidence: readonly OpeningEvidence[];
+  readonly openingSuggestions: readonly ProposalOpening[];
+  readonly sourcePages: readonly { readonly pageIndex: number }[];
+  readonly rejectedIds: ReadonlySet<string>;
+  readonly onToggleRejected: (id: string) => void;
+  readonly onOpeningsChange: (openings: readonly ReviewedOpeningAddition[]) => void;
+  readonly onBeginOpeningPlacement: (request: OpeningPlacementRequest) => void;
+  readonly onPrepareWalls: () => void;
+  readonly preparingWalls: boolean;
   readonly onOpeningPlacementCancel: () => void;
   readonly onOpeningPlacementComplete: (
     opening: ReviewedOpeningAddition | ReviewedExteriorEdgeAddition,
@@ -84,12 +99,13 @@ interface RoomDrawState {
 }
 
 interface OpeningSnapState {
+  readonly registrationKey: string;
   readonly request: OpeningPlacementRequest;
   readonly snap: WallSnap;
 }
 
 function displayedRoomName(room: ProposalRoom, index: number): string {
-  return `${room.normalizedLabel.value ?? room.rawLabels[0] ?? room.id} #${index + 1}`;
+  return `${room.rawLabels[0] ?? room.normalizedLabel.value ?? room.id} #${index + 1}`;
 }
 
 function initialCalibrationUnit(rooms: readonly ProposalRoom[]): CalibrationUnit {
@@ -113,6 +129,16 @@ function targetKey(target: PlacementTarget): string {
 }
 
 export function SpatialRoomPlacementEditor({
+  sourceImage = null,
+  openingEvidence,
+  openingSuggestions,
+  sourcePages,
+  rejectedIds,
+  onToggleRejected,
+  onOpeningsChange,
+  onBeginOpeningPlacement,
+  onPrepareWalls,
+  preparingWalls,
   onOpeningPlacementCancel,
   onOpeningPlacementComplete,
   onPlacementsChange,
@@ -128,7 +154,7 @@ export function SpatialRoomPlacementEditor({
     () => rooms.filter((room) => resolvedRoomSides(room) !== null),
     [rooms],
   );
-  const firstSideMm = resolvedRoomSides(dimensionedRooms[0])?.[0] ?? 0;
+  const firstSideMm = dimensionedRooms[0] ? resolvedRoomSides(dimensionedRooms[0])?.[0] ?? 0 : 0;
   const firstImperial = millimetresToFeetAndInchesParts(firstSideMm) ?? [0, 0];
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const dragStateRef = useRef<RoomDragState | null>(null);
@@ -143,7 +169,9 @@ export function SpatialRoomPlacementEditor({
     useState<OpeningSnapState | null>(null);
   const [newRoomName, setNewRoomName] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(() => sourceImage ? URL.createObjectURL(sourceImage) : null);
+  const [pageIndex, setPageIndex] = useState(sourcePages[0]?.pageIndex ?? 0);
+  const [selectedOpeningId, setSelectedOpeningId] = useState<string | null>(openingSuggestions[0]?.id ?? null);
   const [imageSize, setImageSize] = useState<SourceImageSize | null>(null);
   const [calibrationPoints, setCalibrationPoints] = useState<
     readonly SpatialPoint[]
@@ -165,6 +193,10 @@ export function SpatialRoomPlacementEditor({
   );
   const [rotation, setRotation] =
     useState<RoomReviewPlacement['rotationDegrees']>(0);
+  const [alignment, setAlignment] = useState<{ readonly key: string; readonly offset: SpatialPoint; readonly anchorId?: string; readonly anchorPoint?: SpatialPoint } | null>(null);
+  const [drawingMode, setDrawingMode] = useState<'align' | 'check' | null>(null);
+  const [checkLength, setCheckLength] = useState('');
+  const [checkPoints, setCheckPoints] = useState<{ readonly key: string; readonly points: readonly SpatialPoint[] } | null>(null);
 
   useEffect(
     () => () => {
@@ -172,15 +204,6 @@ export function SpatialRoomPlacementEditor({
     },
     [imageUrl],
   );
-
-  const firstOpeningSnap =
-    firstOpeningState?.request === openingPlacement
-      ? firstOpeningState.snap
-      : null;
-  const hoveredOpeningSnap =
-    hoveredOpeningState?.request === openingPlacement
-      ? hoveredOpeningState.snap
-      : null;
 
   const knownLengthMm = useMemo(
     () =>
@@ -215,6 +238,27 @@ export function SpatialRoomPlacementEditor({
       ? imageSize.height * millimetresPerPixel
       : null;
 
+  const calibrationKey = JSON.stringify([imageUrl, pageIndex, imageSize, calibrationPoints, millimetresPerPixel]);
+  const anchorRoom = rooms.find((room) => room.id === alignment?.anchorId);
+  const anchorPlacement = anchorRoom ? effectiveRoomPlacement(anchorRoom, placements) : null;
+  const anchorUnchanged = !alignment?.anchorId || (anchorPlacement?.xMm === alignment.anchorPoint?.x && anchorPlacement?.yMm === alignment.anchorPoint?.y);
+  const registration = imageSize && alignment?.key === calibrationKey && anchorUnchanged
+    ? drawingRegistration(imageSize, millimetresPerPixel, alignment.offset) : null;
+  const currentCheckPoints = checkPoints?.key === calibrationKey ? checkPoints.points : [];
+  const scaleCheck = imageSize && millimetresPerPixel && currentCheckPoints.length === 2
+    ? checkDrawingScale(currentCheckPoints[0], currentCheckPoints[1], imageSize, millimetresPerPixel, parseArchitecturalLengthInput(checkLength) ?? 0) : null;
+  const drawingReady = registration !== null && (currentCheckPoints.length !== 2 || scaleCheck?.consistent === true);
+  const selectedAnchor = rooms.find((room) => room.id === selectedRoomId);
+  const selectedAnchorPlacement = selectedAnchor ? effectiveRoomPlacement(selectedAnchor, placements) : null;
+  const coverage = openingCoverage(openingSuggestions, openingEvidence, openingAdditions, rejectedIds, pageIndex);
+  const clippedRoomCount = registration ? rooms.filter((room) => {
+    const placement = effectiveRoomPlacement(room, placements);
+    return placement && outsideDrawing(placement, registration);
+  }).length + roomAdditions.filter((room) => outsideDrawing(asPlacement(room), registration)).length : 0;
+  const normalizedPlanPoint = (point: Point2D) => registration ? planPointToImage({ x: point[0], y: point[1] }, registration) : null;
+  const firstOpeningSnap = drawingReady && firstOpeningState?.request === openingPlacement && firstOpeningState.registrationKey === calibrationKey ? firstOpeningState.snap : null;
+  const hoveredOpeningSnap = drawingReady && hoveredOpeningState?.request === openingPlacement && hoveredOpeningState.registrationKey === calibrationKey ? hoveredOpeningState.snap : null;
+
   const replaceDragState = (next: RoomDragState | null) => {
     dragStateRef.current = next;
     setDragState(next);
@@ -230,6 +274,10 @@ export function SpatialRoomPlacementEditor({
     replaceDragState(null);
     replaceDrawState(null);
     setDrawTarget(null);
+    setAlignment(null);
+    setDrawingMode(null);
+    setCheckPoints(null);
+    onOpeningPlacementCancel();
   };
 
   const selectBlueprint = (event: ChangeEvent<HTMLInputElement>) => {
@@ -237,9 +285,19 @@ export function SpatialRoomPlacementEditor({
     setImageUrl(file ? URL.createObjectURL(file) : null);
     setImageSize(null);
     resetCalibrationPoints();
-    onPlacementsChange({});
-    onRoomAdditionsChange([]);
     onOpeningPlacementCancel();
+  };
+
+  const beginDrawingMode = (mode: 'align' | 'check') => {
+    onOpeningPlacementCancel();
+    replaceDragState(null);
+    replaceDrawState(null);
+    setDrawTarget(null);
+    setInputError(null);
+    if (mode === 'align') setAlignment(null);
+    else setCheckPoints(null);
+    setDrawingMode(mode);
+    canvasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   const normalizedPointFromClient = (
@@ -261,13 +319,10 @@ export function SpatialRoomPlacementEditor({
     clientY: number,
   ): SpatialPoint | null => {
     const normalized = normalizedPointFromClient(clientX, clientY);
-    if (!normalized || totalWidthMm === null || totalHeightMm === null) {
+    if (!normalized || !registration || !drawingReady || drawingMode) {
       return null;
     }
-    return {
-      x: normalized.x * totalWidthMm,
-      y: normalized.y * totalHeightMm,
-    };
+    return imagePointToPlan(normalized, registration);
   };
 
   const selectRoom = (roomId: string) => {
@@ -289,6 +344,24 @@ export function SpatialRoomPlacementEditor({
       setCalibrationPoints([...calibrationPoints, point]);
       return;
     }
+    if (drawingMode === 'align' && selectedAnchorPlacement && imageSize && millimetresPerPixel) {
+      const anchorPoint = { x: selectedAnchorPlacement.xMm, y: selectedAnchorPlacement.yMm };
+      const offset = alignDrawingPoint(point, anchorPoint, imageSize, millimetresPerPixel);
+      if (offset) setAlignment({ key: calibrationKey, offset, anchorId: selectedRoomId, anchorPoint });
+      setDrawingMode(null);
+      setInputError(null);
+      return;
+    }
+    if (drawingMode === 'check') {
+      const nextPoints = [...currentCheckPoints, point];
+      setCheckPoints({ key: calibrationKey, points: nextPoints });
+      if (nextPoints.length === 2) setDrawingMode(null);
+      return;
+    }
+    if (!drawingReady) {
+      setInputError(scaleCheck?.consistent === false ? 'The two known lengths disagree. Recheck the scale before placing objects.' : 'Align the drawing before placing rooms or openings.');
+      return;
+    }
     if (openingPlacement && reviewedFloorPlan && millimetresPerPixel) {
       const planPoint = planPointFromClient(event.clientX, event.clientY);
       if (!planPoint) return;
@@ -304,8 +377,8 @@ export function SpatialRoomPlacementEditor({
           setInputError('Click closer to one of the highlighted generated walls.');
           return;
         }
-        setFirstOpeningState({ request: openingPlacement, snap });
-        setHoveredOpeningState({ request: openingPlacement, snap });
+        setFirstOpeningState({ request: openingPlacement, snap, registrationKey: calibrationKey });
+        setHoveredOpeningState({ request: openingPlacement, snap, registrationKey: calibrationKey });
         setInputError(null);
         return;
       }
@@ -330,6 +403,11 @@ export function SpatialRoomPlacementEditor({
         setInputError('Opening endpoints must be at least 100 mm apart on one wall.');
         return;
       }
+      if (!('classification' in opening)) {
+        const problem = openingPlacementError(opening, reviewedFloorPlan, openingAdditions);
+        if (problem) { setInputError(problem); return; }
+        setSelectedOpeningId(opening.sourceOpeningCandidateId ?? opening.id);
+      }
       setFirstOpeningState(null);
       setHoveredOpeningState(null);
       setInputError(null);
@@ -343,15 +421,13 @@ export function SpatialRoomPlacementEditor({
       setInputError('This room needs a footprint drawn because two dimensions are not available.');
       return;
     }
-    const placement = placementFromNormalizedPoint(
-      point,
-      imageSize,
-      millimetresPerPixel,
-      rotation,
-      size[0],
-      size[1],
-    );
-    if (!placement) return;
+    if (!registration) return;
+    const planPoint = imagePointToPlan(point, registration);
+    if (planPoint.x < 0 || planPoint.y < 0) {
+      setInputError('Reviewed placements require non-negative model coordinates. Check alignment or start a new layout using the drawing corner as origin.');
+      return;
+    }
+    const placement: RoomReviewPlacement = { xMm: Math.round(planPoint.x * 1000) / 1000, yMm: Math.round(planPoint.y * 1000) / 1000, widthMm: size[0], depthMm: size[1], rotationDegrees: rotation };
     onPlacementsChange({ ...placements, [selectedRoomId]: placement });
   };
 
@@ -374,6 +450,10 @@ export function SpatialRoomPlacementEditor({
     target: PlacementTarget,
     placement: RoomReviewPlacement,
   ) => {
+    if (placement.xMm < 0 || placement.yMm < 0) {
+      setInputError('Reviewed placements require non-negative model coordinates. Check drawing alignment before moving this room.');
+      return;
+    }
     if (target.kind === 'proposal') {
       updatePlacement(target.id, placement);
     } else {
@@ -477,7 +557,7 @@ export function SpatialRoomPlacementEditor({
     placement: RoomReviewPlacement,
   ) => {
     const pointer = planPointFromClient(event.clientX, event.clientY);
-    if (!pointer || totalWidthMm === null || totalHeightMm === null) return;
+    if (!pointer || totalWidthMm === null || totalHeightMm === null || !registration) return;
     event.preventDefault();
     event.stopPropagation();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -497,16 +577,16 @@ export function SpatialRoomPlacementEditor({
     const current = dragStateRef.current;
     if (!current || current.pointerId !== event.pointerId) return;
     const pointer = planPointFromClient(event.clientX, event.clientY);
-    if (!pointer || totalWidthMm === null || totalHeightMm === null) return;
+    if (!pointer || totalWidthMm === null || totalHeightMm === null || !registration) return;
     event.preventDefault();
     const placement = draggedRoomPlacement(
-      pointer,
+      { x: pointer.x - registration.offsetMm.x, y: pointer.y - registration.offsetMm.y },
       current.offsetMm,
       [current.placement.widthMm, current.placement.depthMm],
       { width: totalWidthMm, height: totalHeightMm },
       current.placement.rotationDegrees,
     );
-    if (placement) replaceDragState({ ...current, placement });
+    if (placement) replaceDragState({ ...current, placement: { ...placement, xMm: placement.xMm + registration.offsetMm.x, yMm: placement.yMm + registration.offsetMm.y } });
   };
 
   const finishDragging = (event: PointerEvent<HTMLButtonElement>) => {
@@ -518,6 +598,7 @@ export function SpatialRoomPlacementEditor({
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
     replaceDragState(null);
+    if (!drawingReady || drawingMode) return;
     updateTargetPlacement(current.target, current.placement);
   };
 
@@ -562,18 +643,14 @@ export function SpatialRoomPlacementEditor({
         (candidate) => candidate.id === firstOpeningSnap.wallId,
       );
       const snap = wall ? snapPointToWall(point, wall, toleranceMm) : null;
-      setHoveredOpeningState(
-        snap ? { request: openingPlacement, snap } : null,
-      );
+      setHoveredOpeningState(snap ? { request: openingPlacement, snap, registrationKey: calibrationKey } : null);
     } else {
       const snap = snapPointToWalls(
         point,
         reviewedFloorPlan.walls,
         toleranceMm,
       );
-      setHoveredOpeningState(
-        snap ? { request: openingPlacement, snap } : null,
-      );
+      setHoveredOpeningState(snap ? { request: openingPlacement, snap, registrationKey: calibrationKey } : null);
     }
   };
 
@@ -586,6 +663,10 @@ export function SpatialRoomPlacementEditor({
     target: DrawTarget,
     rectangle: PlanRectangle,
   ) => {
+    if (rectangle.xMm < 0 || rectangle.yMm < 0) {
+      setInputError('Reviewed placements require non-negative model coordinates. Choose a drawing origin that includes this space before drawing it.');
+      return;
+    }
     if (target.kind === 'proposal') {
       const placement: RoomReviewPlacement = {
         ...rectangle,
@@ -618,10 +699,14 @@ export function SpatialRoomPlacementEditor({
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+    if (!drawingReady || drawingMode) {
+      replaceDrawState(null);
+      return;
+    }
     const point = planPointFromClient(event.clientX, event.clientY) ?? current.current;
     const rectangle =
-      totalWidthMm !== null && totalHeightMm !== null
-        ? rectangleFromPlanPoints(current.start, point, {
+      totalWidthMm !== null && totalHeightMm !== null && registration
+        ? rectangleFromPlanPoints({ x: current.start.x - registration.offsetMm.x, y: current.start.y - registration.offsetMm.y }, { x: point.x - registration.offsetMm.x, y: point.y - registration.offsetMm.y }, {
             width: totalWidthMm,
             height: totalHeightMm,
           })
@@ -633,15 +718,15 @@ export function SpatialRoomPlacementEditor({
       return;
     }
     setInputError(null);
-    commitDrawnRectangle(current.target, rectangle);
+    commitDrawnRectangle(current.target, { ...rectangle, xMm: rectangle.xMm + (registration?.offsetMm.x ?? 0), yMm: rectangle.yMm + (registration?.offsetMm.y ?? 0) });
     setDrawTarget(null);
   };
 
   const drawPreview =
-    drawState && totalWidthMm !== null && totalHeightMm !== null
+    drawState && totalWidthMm !== null && totalHeightMm !== null && registration
       ? rectangleFromPlanPoints(
-          drawState.start,
-          drawState.current,
+          { x: drawState.start.x - registration.offsetMm.x, y: drawState.start.y - registration.offsetMm.y },
+          { x: drawState.current.x - registration.offsetMm.x, y: drawState.current.y - registration.offsetMm.y },
           { width: totalWidthMm, height: totalHeightMm },
           0.001,
         )
@@ -652,7 +737,7 @@ export function SpatialRoomPlacementEditor({
     label: string,
     savedPlacement: RoomReviewPlacement,
   ) => {
-    if (totalWidthMm === null || totalHeightMm === null) return null;
+    if (totalWidthMm === null || totalHeightMm === null || !registration) return null;
     const placement =
       dragState && targetKey(dragState.target) === targetKey(target)
         ? dragState.placement
@@ -673,8 +758,8 @@ export function SpatialRoomPlacementEditor({
         onPointerUp={finishDragging}
         style={{
           height: `${(placement.depthMm / totalHeightMm) * 100}%`,
-          left: `${(placement.xMm / totalWidthMm) * 100}%`,
-          top: `${(placement.yMm / totalHeightMm) * 100}%`,
+          left: `${((placement.xMm - registration.offsetMm.x) / totalWidthMm) * 100}%`,
+          top: `${((placement.yMm - registration.offsetMm.y) / totalHeightMm) * 100}%`,
           width: `${(placement.widthMm / totalWidthMm) * 100}%`,
         }}
         type="button"
@@ -712,12 +797,11 @@ export function SpatialRoomPlacementEditor({
       aria-labelledby="spatial-review-title"
     >
       <div>
-        <div className="eyebrow">Human spatial calibration</div>
-        <h3 id="spatial-review-title">Trace and place rooms on the blueprint</h3>
+        <div className="eyebrow">Review your drawing</div>
+        <h3 id="spatial-review-title">Check rooms, doors &amp; windows on the plan</h3>
         <p>
-          The image stays in this browser. Calibration, edited sizes, traced
-          footprints, and positions become explicit review data; imported AI
-          evidence remains unchanged.
+          1. Confirm the scale using a printed length. 2. Align the drawing and check room outlines.
+          3. Select a suggested opening and mark its edges. Preview in 3D when ready.
         </p>
       </div>
 
@@ -728,8 +812,13 @@ export function SpatialRoomPlacementEditor({
           onChange={selectBlueprint}
           type="file"
         />
-        <small>Use a high-resolution PNG, JPEG, or WebP. Convert a PDF page first.</small>
+        <small>Use a high-resolution PNG, JPEG, or WebP. Convert a PDF page first. Reattaching an image keeps your saved measurements; confirm its scale again.</small>
       </label>
+      {sourcePages.length > 1 && <label>Drawing page shown<select value={pageIndex} onChange={(event) => {
+        setPageIndex(Number(event.target.value));
+        resetCalibrationPoints();
+        onOpeningPlacementCancel();
+      }}>{sourcePages.map((page) => <option key={page.pageIndex} value={page.pageIndex}>Page {page.pageIndex + 1}</option>)}</select><small>Choose the page matching your image. Suggestions from other pages are not shown on it.</small></label>}
 
       <div className="spatial-review-calibration">
         <label>
@@ -834,6 +923,31 @@ export function SpatialRoomPlacementEditor({
         </label>
       </div>
 
+      <div className="drawing-review-diagnostics" aria-label="Drawing alignment and scale checks">
+        <strong>{registration ? 'Drawing aligned' : 'Align your drawing'}</strong>
+        <p>A printed length sets the scale. Alignment places the model on the image without moving your saved rooms or openings. Use an upright image with no stretch or perspective.</p>
+        <div className="proposal-actions">
+          <button disabled={!millimetresPerPixel || !selectedAnchorPlacement} type="button" onClick={() => beginDrawingMode('align')}>Align using selected room</button>
+          <button disabled={!millimetresPerPixel} type="button" onClick={() => {
+            onOpeningPlacementCancel(); replaceDragState(null); replaceDrawState(null); setDrawTarget(null);
+            setAlignment({ key: calibrationKey, offset: { x: 0, y: 0 } }); setDrawingMode(null); setInputError(null);
+          }}>Use drawing corner as origin</button>
+        </div>
+        <p>{selectedAnchorPlacement ? 'Choose a room above, then mark its top-left corner on the source drawing.' : 'For a new layout with no placed rooms, use the drawing corner as origin, then place the room outlines.'} Reconfirm alignment after changing the image, page or scale. Moving the anchor room also requires alignment again.</p>
+        {registration && <p role="status">Alignment confirmed for this image and scale. Compare the room outlines and wall lines against your drawing.</p>}
+        {currentCheckPoints.length === 2 && scaleCheck?.consistent !== true && <p role="alert">Drawing placement is paused because the second length check disagrees or is invalid. Recheck calibration, correct the check length, or clear the optional check.</p>}
+        {clippedRoomCount > 0 && <p role="alert">{clippedRoomCount} room outline(s) extend outside this image. Check the selected page, alignment, scale and room measurements.</p>}
+        {calibrationPoints.length === 2 && !millimetresPerPixel && <p role="alert">Calibration is invalid. Enter a positive known length and choose endpoints at least five source pixels apart.</p>}
+        <details><summary>Check a second printed length</summary>
+          <p>Use a different known length, preferably in the other direction, to check for a wrong scale or a stretched scan. This check does not resize the model.</p>
+          <label>Second known length (mm or feet/inches)<input value={checkLength} onChange={(event) => setCheckLength(event.target.value)} placeholder="Example: 3000 mm or 10′0″" /></label>
+          <div className="proposal-actions"><button disabled={!millimetresPerPixel || !parseArchitecturalLengthInput(checkLength)} onClick={() => beginDrawingMode('check')} type="button">Mark check length on drawing</button>
+          <button disabled={!checkPoints} onClick={() => { setCheckPoints(null); setDrawingMode(null); onOpeningPlacementCancel(); }} type="button">Clear length check</button></div>
+          {scaleCheck && <p role={scaleCheck.consistent ? 'status' : 'alert'}>{scaleCheck.consistent ? 'Lengths agree within the review tolerance.' : 'Lengths disagree. Recheck calibration or use an undistorted image before placing objects.'} Measured {inputNumber(scaleCheck.measuredMm)} mm; difference {inputNumber(scaleCheck.errorMm)} mm ({scaleCheck.errorPercent.toFixed(2)}%). The screening tolerance is 2% or 10 mm, whichever is larger; it is not an accuracy guarantee.</p>}
+          {currentCheckPoints.length === 2 && !scaleCheck && <p role="alert">The check is invalid. Supply a positive known length and mark distinct endpoints at least five source pixels apart.</p>}
+        </details>
+      </div>
+
       <div className="spatial-manual-room-controls">
         <label>
           Missing space label
@@ -845,7 +959,7 @@ export function SpatialRoomPlacementEditor({
           />
         </label>
         <button
-          disabled={!newRoomName.trim() || millimetresPerPixel === null}
+          disabled={!newRoomName.trim() || !drawingReady}
           onClick={() => {
             setDrawTarget({ kind: 'addition', name: newRoomName.trim() });
             setInputError(null);
@@ -860,11 +974,34 @@ export function SpatialRoomPlacementEditor({
         balcony railings, and exterior traversal are not inferred by this tool.
       </p>
 
+      <div className="drawing-opening-workspace">
+      <div className="drawing-opening-workspace__controls">
+      <OpeningSuggestionReview
+        additions={openingAdditions}
+        calibrated={drawingReady}
+        coverage={coverage}
+        floorPlan={reviewedFloorPlan}
+        onBegin={onBeginOpeningPlacement}
+        onChange={onOpeningsChange}
+        onPrepareWalls={onPrepareWalls}
+        onSelect={(id) => { setSelectedOpeningId(id); onOpeningPlacementCancel(); setDrawTarget(null); }}
+        onToggleRejected={onToggleRejected}
+        openings={openingSuggestions}
+        preparingWalls={preparingWalls}
+        rejectedIds={rejectedIds}
+        rooms={rooms}
+        selectedId={selectedOpeningId}
+      />
+      {openingSuggestions.some((opening) => !openingEvidenceRegion(opening, openingEvidence, pageIndex)) && <p className="spatial-review-instruction">Some suggestions have no detected position on this page. Select them from the list and mark their edges; the app does not guess where they belong.</p>}
+      </div>
+      <div className="drawing-opening-workspace__surface">
+      {drawingMode && <div className="blueprint-opening-status" role="status"><strong>{drawingMode === 'align' ? 'Align drawing' : 'Check scale'}</strong><span>{drawingMode === 'align' ? `Click the top-left corner of ${selectedAnchor?.rawLabels[0] ?? selectedAnchor?.normalizedLabel.value ?? 'the selected room'} on this drawing.` : `Click ${2 - currentCheckPoints.length} endpoint(s) of the second known length.`}</span><button type="button" onClick={() => setDrawingMode(null)}>Cancel</button></div>}
       {reviewedFloorPlan && (
         <div className="blueprint-wall-legend">
           <strong>{reviewedFloorPlan.walls.length} generated wall segments</strong>
           <span><i data-swatch="wall" /> Wall</span>
-          <span><i data-swatch="opening" /> Saved opening</span>
+          <span><i data-swatch="opening" /> Measured opening</span>
+          <span><i data-swatch="suggestion" /> Suggested symbol</span>
           <span><i data-swatch="selected" /> Selected wall</span>
         </div>
       )}
@@ -875,7 +1012,7 @@ export function SpatialRoomPlacementEditor({
           </strong>
           <span>
             {firstOpeningSnap
-              ? `Start selected on ${firstOpeningSnap.wallId}. Click the other endpoint on this same wall.`
+              ? 'First edge selected. Click the other edge on this same wall.'
               : 'Click the first endpoint on a highlighted wall, then click the second endpoint.'}
           </span>
           <button onClick={onOpeningPlacementCancel} type="button">Cancel</button>
@@ -888,6 +1025,7 @@ export function SpatialRoomPlacementEditor({
           className="spatial-review-canvas"
           data-drawing={drawTarget !== null}
           data-opening-mode={openingPlacement !== null}
+          data-drawing-mode={drawingMode !== null}
           id="blueprint-spatial-canvas"
           onClick={interactWithBlueprint}
           onPointerDown={beginDrawing}
@@ -911,41 +1049,45 @@ export function SpatialRoomPlacementEditor({
             src={imageUrl}
           />
           <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1 1">
-            {reviewedFloorPlan && totalWidthMm !== null && totalHeightMm !== null &&
+            {reviewedFloorPlan && registration &&
               reviewedFloorPlan.walls.map((wall) => {
                 const selectedWallId = firstOpeningSnap?.wallId ?? hoveredOpeningSnap?.wallId;
+                const start = normalizedPlanPoint(wall.start)!;
+                const end = normalizedPlanPoint(wall.end)!;
                 return (
                   <line
                     className="generated-wall-line"
                     data-selected={selectedWallId === wall.id}
                     key={wall.id}
-                    x1={wall.start[0] / totalWidthMm}
-                    x2={wall.end[0] / totalWidthMm}
-                    y1={wall.start[1] / totalHeightMm}
-                    y2={wall.end[1] / totalHeightMm}
+                    x1={start.x}
+                    x2={end.x}
+                    y1={start.y}
+                    y2={end.y}
                   />
                 );
               })}
-            {reviewedFloorPlan && totalWidthMm !== null && totalHeightMm !== null &&
+            {reviewedFloorPlan && registration &&
               openingAdditions.map((opening) => {
                 const wall = reviewedFloorPlan.walls.find(
                   (candidate) => candidate.id === opening.wallId,
                 );
                 if (!wall) return null;
-                const start = pointAtWallOffset(wall, opening.offsetMm);
-                const end = pointAtWallOffset(
+                const startPoint = pointAtWallOffset(wall, opening.offsetMm);
+                const endPoint = pointAtWallOffset(
                   wall,
                   opening.offsetMm + opening.widthMm,
                 );
+                const start = startPoint ? normalizedPlanPoint(startPoint) : null;
+                const end = endPoint ? normalizedPlanPoint(endPoint) : null;
                 if (!start || !end) return null;
                 return (
                   <line
                     className="reviewed-opening-line"
                     key={opening.id}
-                    x1={start[0] / totalWidthMm}
-                    x2={end[0] / totalWidthMm}
-                    y1={start[1] / totalHeightMm}
-                    y2={end[1] / totalHeightMm}
+                    x1={start.x}
+                    x2={end.x}
+                    y1={start.y}
+                    y2={end.y}
                   />
                 );
               })}
@@ -958,6 +1100,8 @@ export function SpatialRoomPlacementEditor({
                 r="0.008"
               />
             ))}
+            {currentCheckPoints.map((point, index) => <circle className="scale-check-point" key={`check-${index}`} cx={point.x} cy={point.y} r="0.008" />)}
+            {currentCheckPoints.length === 2 && <line className="scale-check-line" x1={currentCheckPoints[0].x} x2={currentCheckPoints[1].x} y1={currentCheckPoints[0].y} y2={currentCheckPoints[1].y} />}
             {calibrationPoints.length === 2 && (
               <line
                 className="calibration-line"
@@ -967,25 +1111,25 @@ export function SpatialRoomPlacementEditor({
                 y2={calibrationPoints[1].y}
               />
             )}
-            {firstOpeningSnap && totalWidthMm !== null && totalHeightMm !== null && (
+            {firstOpeningSnap && registration && (
               <circle
                 className="opening-endpoint opening-endpoint--start"
-                cx={firstOpeningSnap.point[0] / totalWidthMm}
-                cy={firstOpeningSnap.point[1] / totalHeightMm}
+                cx={normalizedPlanPoint(firstOpeningSnap.point)!.x}
+                cy={normalizedPlanPoint(firstOpeningSnap.point)!.y}
                 r="0.009"
               />
             )}
-            {hoveredOpeningSnap && totalWidthMm !== null && totalHeightMm !== null && (
+            {hoveredOpeningSnap && registration && (
               <circle
                 className="opening-endpoint opening-endpoint--hover"
-                cx={hoveredOpeningSnap.point[0] / totalWidthMm}
-                cy={hoveredOpeningSnap.point[1] / totalHeightMm}
+                cx={normalizedPlanPoint(hoveredOpeningSnap.point)!.x}
+                cy={normalizedPlanPoint(hoveredOpeningSnap.point)!.y}
                 r="0.008"
               />
             )}
           </svg>
           {rooms.map((room, index) => {
-            const placement = placements[room.id];
+            const placement = effectiveRoomPlacement(room, placements);
             return placement
               ? renderBox(
                   { id: room.id, kind: 'proposal' },
@@ -1014,10 +1158,32 @@ export function SpatialRoomPlacementEditor({
               Drawing…
             </div>
           )}
+          {openingSuggestions.map((opening, index) => {
+            if (rejectedIds.has(opening.id)) return null;
+            const source = openingEvidence.find((item) => opening.provenance.sourceEvidenceIds.includes(item.id));
+            if (source && source.pageIndex !== pageIndex) return null;
+            const region = openingEvidenceRegion(opening, openingEvidence, pageIndex);
+            const placed = openingAdditions.find((item) => item.sourceOpeningCandidateId === opening.id);
+            const marker = placed && registration ? measuredOpeningMarker(placed, reviewedFloorPlan, totalWidthMm, totalHeightMm, registration.offsetMm) : null;
+            if (!marker && !region) return null;
+            return <button className="blueprint-opening-marker" data-measured={!!marker} aria-pressed={selectedOpeningId === opening.id} key={opening.id} type="button"
+              aria-label={`${index + 1}. ${openingSuggestionName(opening, rooms)}${marker ? ', measured placement' : ', suggested symbol location'}`}
+              style={{ left: `${(marker?.x ?? (region!.x + region!.width / 2)) * 100}%`, top: `${(marker?.y ?? (region!.y + region!.height / 2)) * 100}%` }}
+              onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); setSelectedOpeningId(opening.id); onOpeningPlacementCancel(); setDrawTarget(null); }}
+            >{index + 1}<span>{opening.code ?? opening.kind.replace('_', ' ')}</span></button>;
+          })}
+          {openingAdditions.filter((opening) => !opening.sourceOpeningCandidateId).map((opening) => {
+            const marker = registration ? measuredOpeningMarker(opening, reviewedFloorPlan, totalWidthMm, totalHeightMm, registration.offsetMm) : null;
+            return marker ? <button className="blueprint-opening-marker" data-measured="true" aria-pressed={selectedOpeningId === opening.id} key={opening.id} type="button" aria-label={`Edit ${opening.code ?? opening.kind}`}
+              style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%` }} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); setSelectedOpeningId(opening.id); onOpeningPlacementCancel(); setDrawTarget(null); }}
+            >+<span>{opening.code ?? opening.kind.replace('_', ' ')}</span></button> : null;
+          })}
         </div>
       ) : (
         <p className="evidence-message">Choose the blueprint image to begin calibration.</p>
       )}
+      </div>
+      </div>
 
       <p className="spatial-review-instruction">
         First click both endpoints of the known length. Click to place a room
@@ -1089,7 +1255,7 @@ export function SpatialRoomPlacementEditor({
                 </>
               ) : (
                 <button
-                  disabled={millimetresPerPixel === null}
+                  disabled={!drawingReady}
                   onClick={() => {
                     selectRoom(room.id);
                     if (!sides) setDrawTarget({ kind: 'proposal', roomId: room.id });

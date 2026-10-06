@@ -1,4 +1,6 @@
 import type { Room } from '../domain/floorPlan';
+import { isCeilingMountInsideRoom } from './ceilingFootprint';
+import { hasCeilingLamp, parseFixtureLight, type FixtureLightSettings } from './fixtureLightSettings';
 
 export type CeilingFeatureFamily = 'false_ceiling' | 'fan' | 'chandelier';
 
@@ -38,6 +40,11 @@ export interface CeilingFeature {
   readonly featureId: CeilingFeatureId;
   readonly id: string;
   readonly roomId: string;
+  /** Optional for legacy centred saves; plan X/Y in canonical millimetres. */
+  readonly position?: readonly [number, number];
+  readonly rotationDegrees?: 0 | 90 | 180 | 270;
+  /** Decorative illumination only; older projects have no active fixture light. */
+  readonly light?: FixtureLightSettings;
 }
 
 export interface CeilingState {
@@ -75,25 +82,47 @@ export function validateCeilingState(value: unknown, rooms: readonly Room[]): Ce
   if (!value || typeof value !== 'object' || !Array.isArray((value as { features?: unknown }).features)) {
     return EMPTY_CEILING_STATE;
   }
-  const roomIds = new Set(rooms.map((room) => room.id));
+  const roomById = new Map(rooms.map((room) => [room.id, room]));
   const featureIds = new Set<string>(CEILING_FEATURES.map((item) => item.id));
   const valid = (value as { features: unknown[] }).features.flatMap((item) => {
     if (!item || typeof item !== 'object') return [];
     const record = item as Record<string, unknown>;
-    return typeof record.id === 'string' &&
+    const family = typeof record.featureId === 'string' && featureIds.has(record.featureId)
+      ? getCeilingFeatureDesign(record.featureId as CeilingFeatureId).family : null;
+    const room = typeof record.roomId === 'string' ? roomById.get(record.roomId) : undefined;
+    const position = record.position;
+    const validPosition = position === undefined || (family !== 'false_ceiling' && room &&
+      Array.isArray(position) && position.length === 2 && position.every(value => typeof value === 'number' && Number.isFinite(value)) &&
+      isCeilingMountInsideRoom(position as [number, number], room));
+    const rotation = record.rotationDegrees;
+    return typeof record.id === 'string' && record.id.trim().length > 0 &&
       typeof record.roomId === 'string' &&
       typeof record.featureId === 'string' &&
       typeof record.dropMm === 'number' &&
-      roomIds.has(record.roomId) &&
+      room !== undefined &&
       featureIds.has(record.featureId) &&
       Number.isFinite(record.dropMm) &&
-      record.dropMm >= 0
-      ? [{ id: record.id, roomId: record.roomId, featureId: record.featureId as CeilingFeatureId, dropMm: record.dropMm }]
+      record.dropMm >= 0 && validPosition &&
+      (rotation === undefined || [0, 90, 180, 270].includes(rotation as number))
+      ? [{ id: record.id, roomId: record.roomId, featureId: record.featureId as CeilingFeatureId, dropMm: record.dropMm,
+        ...(position === undefined ? {} : { position: [...position as [number, number]] as [number, number] }),
+        ...(rotation === undefined ? {} : { rotationDegrees: rotation as CeilingFeature['rotationDegrees'] }),
+        ...(record.light === undefined ? {} : { light: parseFixtureLight(record.light) }) }]
       : [];
   });
-  // Normalize legacy files that may contain several designs from one family.
-  return valid.reduce(
-    (state, feature) => setCeilingFeatureForRoom(state, feature.roomId, feature.featureId, feature.dropMm),
-    EMPTY_CEILING_STATE,
-  );
+  // Retain legacy family replacement; independently positioned fixtures have stable unique IDs.
+  for (const feature of valid) {
+    if (feature.light && !hasCeilingLamp(feature.featureId)) throw new RangeError('This ceiling design has no controllable lamp.');
+  }
+  const legacy = valid.filter(feature => feature.position === undefined).reduce<CeilingState>((state, feature) => {
+    const next = setCeilingFeatureForRoom(state, feature.roomId, feature.featureId, feature.dropMm);
+    const canonicalId = `ceiling-${feature.roomId}-${getCeilingFeatureDesign(feature.featureId).family}`;
+    return { features: next.features.map(item => item.id === canonicalId ? { ...feature, id: canonicalId } : item) };
+  }, EMPTY_CEILING_STATE);
+  const ids = new Set(legacy.features.map(feature => feature.id));
+  const positioned = valid.filter(feature => {
+    if (!feature.position || ids.has(feature.id)) return false;
+    ids.add(feature.id); return true;
+  });
+  return { features: [...legacy.features, ...positioned].sort((a, b) => a.id.localeCompare(b.id)) };
 }

@@ -6,6 +6,7 @@ import {
   createProposalPreviewFloorPlan,
   createProposalSummary,
   createReconstructionReview,
+  restoreOpeningReviewValues,
   stableJson,
 } from './reconstructionPresentation';
 import type {
@@ -354,5 +355,18 @@ describe('reconstruction presentation boundary', () => {
     expect(stableJson({ zebra: 1, alpha: { delta: 2, beta: 3 } })).toBe(
       '{\n  "alpha": {\n    "beta": 3,\n    "delta": 2\n  },\n  "zebra": 1\n}\n',
     );
+  });
+
+  it('restores opening overrides without mistaking saved room widths for openings', () => {
+    const proposal = proposalFixture();
+    const opening = proposal.openings[0];
+    const restored = restoreOpeningReviewValues(proposal, [
+      { id: 'room-width', kind: 'OVERRIDE_NUMERIC', targetEntityId: proposal.rooms[0].id, targetField: 'widthMm', numericValue: 4000, note: 'Room size' },
+      { id: 'door-width', kind: 'OVERRIDE_NUMERIC', targetEntityId: opening.id, targetField: 'widthMm', numericValue: 950, note: 'Reviewed door size' },
+    ]);
+    expect(restored).not.toHaveProperty(proposal.rooms[0].id);
+    expect(restored[opening.id].widthMm).toBe('950');
+    expect(Object.values(restored[opening.id]).every((value) => typeof value === 'string')).toBe(true);
+    expect(() => createReconstructionReview(proposal, { acceptProposal: false, acceptWallEstimates: false, openingValues: restored, rejectedCandidateIds: new Set() }, proposal.metadata.generatedAt)).not.toThrow();
   });
 });

@@ -27,6 +27,7 @@ export function RoomLookControls({ value = DEFAULT_ROOM_LOOK, onChange }: {
       <label className="room-look-check"><input type="checkbox" checked={value.skirting}
         onChange={event => update({ skirting: event.target.checked })} />Ivory skirting · 120 mm</label>
       <small>Focus a room for tighter shadows. Presentation enables shadows and up to two window lights. Sun controls are artistic, not geographic. Skirting is decorative only.</small>
+      <small>Edit placed fixtures in Ceiling to switch their lights on and adjust brightness and colour. Editing illuminates up to two fixtures; Presentation up to four. Fixture shadows stay active to limit light passing through walls.</small>
       <button type="button" onClick={() => onChange(DEFAULT_ROOM_LOOK)}>Reset lighting &amp; detail</button>
     </div>
   </details>;

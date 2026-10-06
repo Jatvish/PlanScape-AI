@@ -30,6 +30,8 @@ Build a production-oriented floor-plan-to-3D walkthrough system. Read `PROJECT_S
 ## After Implementing
 Run all applicable checks, including type checking, linting, unit tests, frontend build, and backend tests. Fix failures caused by the change.
 
+For every user-facing change, append dated manual acceptance steps to `docs/MANUAL_CHECKS.md` and keep `docs/NEXT_TASKS.md` current. Only strike off a manual check after the user explicitly confirms it passed; automated or agent browser checks do not count as that confirmation. Preserve stable checklist IDs and record the user's confirmation date.
+
 Report:
 - files changed
 - major decisions

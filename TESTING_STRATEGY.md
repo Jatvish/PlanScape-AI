@@ -71,7 +71,7 @@ Phase 4B backend tests additionally cover:
 - human room-placement completeness, editable footprint dimensions, incomplete-room tracing, deterministic missing-space IDs, quarter-turn dimension orientation, overlap blocking, reviewed wall generation, wall-relative structural-opening bounds, and reviewed preview/promotion parity;
 - Golden benchmark isolation, translation-invariant placement, independent metrics, API success/failure contracts, and stable deterministic output.
 
-Phase 4B frontend tests preserve all existing geometry tests and exercise proposal summaries, provenance/status presentation helpers, safe preview filtering, separate review construction, stable JSON ordering, source-image calibration math, exact feet/inches conversion, architectural fraction formatting, clamped drag placement, quarter-turn footprint sizing, deterministic room-placement decisions, reviewed preview parsing, and regression immutability of Sample/Golden. Browser automation is intentionally excluded; the full manual workflow is documented in `PHASE_4B_RECONSTRUCTION.md`.
+Phase 4B frontend tests preserve all existing geometry tests and exercise proposal summaries, provenance/status presentation helpers, safe preview filtering, separate review construction, stable JSON ordering, source-image calibration math, explicit drawing registration and inverse mapping, second-length disagreement/tiny-span guards, opening-coverage counts keyed by source candidate ID, exact feet/inches conversion, architectural fraction formatting, clamped drag placement, quarter-turn footprint sizing, deterministic room-placement decisions, reviewed preview parsing, and regression immutability of Sample/Golden. Browser automation is intentionally excluded; the full manual workflow is documented in `PHASE_4B_RECONSTRUCTION.md` and `docs/RECONSTRUCTION_ACCURACY_QA.md`.
 
 Run Ruff and strict mypy over both `app` and `tests` before Pytest.
 
@@ -113,7 +113,7 @@ Do not publish an "accuracy" number without a documented evaluation set and meas
 
 Phase 4A reports category-specific recall, false-positive candidates, exact/rotated dimension matches, and median absolute dimension error. It intentionally has no aggregate score. Reconstruction-coordinate, wall-thickness, opening-size, and opening-offset estimates are excluded from this visible-evidence benchmark.
 
-Phase 4B has a separate evaluation-only five-room Golden reconstruction benchmark. It reports ordered/rotated dimensions, median/max translation-aligned centroid error, median edge error, relative ordering, adjacency recall/false positives, canonical/shared wall defects, opening identity/parent topology, reachability, unresolved counts, and blocking counts. It intentionally has no aggregate score, and benchmark coordinates may never enter reconstruction input.
+Phase 4B has a separate evaluation-only five-room Golden reconstruction benchmark. It reports ordered/rotated dimensions, median/max translation-aligned centroid error, median edge error, relative ordering, adjacency recall/false positives, canonical/shared wall defects, opening identity/parent topology, reachability, unresolved counts, and blocking counts. The new six-case `reconstruction_accuracy.json` fixture is synthetic review-contract coverage, not an extractor-accuracy benchmark. It intentionally has no aggregate score, and benchmark coordinates may never enter reconstruction input.
 
 ## Manual Demo Checklist
 

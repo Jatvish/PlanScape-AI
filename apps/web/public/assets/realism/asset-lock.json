@@ -2540,19 +2540,19 @@
       "license": "CC0-1.0",
       "source": "planscape:authored/premium_espresso_recliner",
       "authors": {
-        "PlanScape": "Original recliner geometry"
+        "PlanScape": "Original cinema recliner geometry"
       },
       "files": [
         {
-          "path": "premium_espresso_recliner/premium_espresso_recliner.bin",
-          "bytes": 1564504,
-          "sha256": "a72dcf4b7da153711b9393af70977234bef91da54db7f273d4e023f8f093cc53",
+          "path": "premium_espresso_recliner/premium_espresso_recliner_cinema2.bin",
+          "bytes": 1450704,
+          "sha256": "75cb612683b1da3d8911a7770fa76e18e539c293fb7d34ccf2169183d6406661",
           "source": "planscape:authored/premium_espresso_recliner"
         },
         {
           "path": "premium_espresso_recliner/premium_espresso_recliner_1k.gltf",
-          "bytes": 46193,
-          "sha256": "20f2092dc44e1d5dfa98a30d79b98873a932c543ba528f6184645cd5f1a0637d",
+          "bytes": 94912,
+          "sha256": "2b0aa58cd833c9e5d3ce465d1896b1c22e9d0375650d7315bfea563c2e67a1b7",
           "source": "planscape:authored/premium_espresso_recliner"
         }
       ]

@@ -6,6 +6,8 @@ import { RoomLighting } from './RoomLighting';
 import { DEFAULT_ROOM_LOOK, type RoomLookSettings } from './roomLook';
 import { SkirtingLayer } from './SkirtingLayer';
 import { RoomRenderStats } from './RoomRenderStats';
+import { FixtureLights } from './FixtureLights';
+import type { FixtureRoomLight } from './fixtureLighting';
 
 import { FirstPersonPlayer } from '../controls/FirstPersonPlayer';
 import {
@@ -59,15 +61,19 @@ import type {
 import type { Wall } from '../domain/floorPlan';
 import { getRoomFocusBounds } from '../interiors/roomFocus';
 import type { CeilingState } from '../interiors/ceilingTypes';
+import type { CeilingInteraction } from '../interiors/CeilingLayer';
 import type { FloorFinishState } from '../interiors/floorFinishTypes';
 import type { DoorDesignState } from '../interiors/doorDesignTypes';
 
 export type ViewerMode = 'overview' | 'firstPerson';
 
 interface PlanSceneProps {
+  readonly fixtureLights?: readonly FixtureRoomLight[];
   readonly roomLook?: RoomLookSettings;
   readonly materialLighting?: boolean;
   readonly ceilingState: CeilingState;
+  readonly ceilingInteraction?: CeilingInteraction;
+  readonly ceilingDraggingId?: string | null;
   readonly doorDesignState: DoorDesignState;
   readonly doorsOpen: boolean;
   readonly environmentGround: EnvironmentGroundDescriptor | null;
@@ -171,7 +177,10 @@ function OverviewControls({ centreX, centreZ, enabled, focused, span }: Overview
 
 export function PlanScene({
   roomLook = DEFAULT_ROOM_LOOK,
+  fixtureLights = [],
   ceilingState,
+  ceilingInteraction,
+  ceilingDraggingId,
   doorDesignState,
   doorsOpen,
   environmentGround,
@@ -217,6 +226,7 @@ export function PlanScene({
   wallFinishState,
   wallFinishTool,
 }: PlanSceneProps) {
+  const sceneShadows = shadowsEnabled || fixtureLights.length > 0;
   const wallLayout = useMemo(
     () => segmentFloorPlanWalls(floorPlan),
     [floorPlan],
@@ -306,7 +316,7 @@ export function PlanScene({
         <OverviewControls
           centreX={viewCentreX}
           centreZ={viewCentreZ}
-          enabled={!furnitureDraggingId && (!wallFinishEditing || wallFinishTool === 'navigate')}
+          enabled={!furnitureDraggingId && !ceilingDraggingId && (!wallFinishEditing || wallFinishTool === 'navigate')}
           focused={Boolean(focusedRoom)}
           span={viewSpan}
         />
@@ -314,7 +324,8 @@ export function PlanScene({
 
       <RoomLighting settings={roomLook} materialLighting={materialLighting} shadows={shadowsEnabled}
         centreX={viewCentreX} centreZ={viewCentreZ} span={viewSpan} plan={floorPlan} focusedRoomId={focusedRoomId} />
-      {roomLook.skirting && <SkirtingLayer plan={floorPlan} solids={wallLayout.solids} shadows={shadowsEnabled} />}
+      <FixtureLights lights={fixtureLights} />
+      {roomLook.skirting && <SkirtingLayer plan={floorPlan} solids={wallLayout.solids} shadows={sceneShadows} />}
 
       {mode === 'overview' && showRoomLabels && (
         <RoomLabels rooms={floorPlan.rooms} />
@@ -326,7 +337,7 @@ export function PlanScene({
       {environmentGround && environmentGroundTransform && (
         <EnvironmentGroundMesh
           descriptor={environmentGround}
-          shadowsEnabled={shadowsEnabled}
+          shadowsEnabled={sceneShadows}
           transform={environmentGroundTransform}
         />
       )}
@@ -334,12 +345,13 @@ export function PlanScene({
       <BuildingStructure
         assemblyBoxes={assemblyLayout.boxes}
         ceilingState={ceilingState}
+        ceilingInteraction={ceilingInteraction}
         doorDesigns={doorDesigns}
         floorPlan={floorPlan}
         floorFinishState={floorFinishState}
         focusedRoomId={roomLook.quality === 'presentation' ? null : focusedRoomId}
         onRoomFocusPick={roomFocusPicking ? onRoomFocusPick : null}
-        shadowsEnabled={shadowsEnabled}
+        shadowsEnabled={sceneShadows}
         safetyBoxes={safetyAssemblies.flatMap((assembly) => assembly.visualBoxes)}
         showAssemblies={showAssemblies}
         showCeilings={showCeilings}
@@ -349,7 +361,7 @@ export function PlanScene({
       />
 
       <WallFinishLayer
-        shadows={shadowsEnabled}
+        shadows={sceneShadows}
         editing={wallFinishEditing}
         onArea={(event, end) => onWallFinishArea(event.wall, event.side, [event.uMm, event.vMm], end)}
         onDividerAdd={(event, orientation) => onWallFinishDividerAdd(
@@ -379,7 +391,7 @@ export function PlanScene({
         pendingDesignId={furniturePendingDesignId}
         planBounds={planBounds}
         selectedId={furnitureSelectedId}
-        shadowsEnabled={shadowsEnabled}
+        shadowsEnabled={sceneShadows}
       />
 
       {mode === 'overview' && (

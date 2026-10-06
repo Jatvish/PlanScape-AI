@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "source": {
+    "filename": "synthetic-plan.png",
+    "sourceType": "png",
+    "pages": [
+      {
+        "pageIndex": 0,
+        "imageWidth": 1000,
+        "imageHeight": 700,
+        "sourceType": "png",
+        "preprocessing": {
+          "originalWidth": 1000,
+          "originalHeight": 700,
+          "processedWidth": 1000,
+          "processedHeight": 700,
+          "scaleFactor": 1.0,
+          "appliedTransformations": [
+            "format_normalized_to_png"
+          ]
+        }
+      }
+    ]
+  },
+  "drawing": {
+    "title": "Synthetic drawing QA",
+    "orientationEvidence": "Plan sheet is presented upright; no north arrow is used as global-coordinate authority.",
+    "scaleAnnotations": [
+      "Authored synthetic measurements"
+    ],
+    "confidence": 0.98,
+    "uncertaintyReasons": []
+  },
+  "units": {
+    "detectedUnit": "mm",
+    "confidence": 0.99,
+    "sourceEvidenceDescription": "Room dimension labels show explicit millimetre values alongside imperial equivalents.",
+    "alternativeCandidates": [
+      "ft_in"
+    ],
+    "uncertaintyReasons": []
+  },
+  "rooms": [
+    {
+      "id": "qa-living",
+      "pageIndex": 0,
+      "confidence": 1.0,
+      "evidenceBasis": [
+        "VISIBLE_TEXT"
+      ],
+      "uncertaintyReasons": [],
+      "notes": null,
+      "rawLabel": "Living QA",
+      "normalizedLabel": "Living QA",
+      "approximateRegion": null,
+      "printedDimensions": {
+        "raw": "4000 x 4000 mm",
+        "width": 4000.0,
+        "depth": 4000.0,
+        "units": "mm",
+        "parseConfidence": 1.0
+      },
+      "possibleDuplicateOf": []
+    },
+    {
+      "id": "qa-bedroom",
+      "pageIndex": 0,
+      "confidence": 1.0,
+      "evidenceBasis": [
+        "VISIBLE_TEXT"
+      ],
+      "uncertaintyReasons": [],
+      "notes": null,
+      "rawLabel": "Bedroom QA",
+      "normalizedLabel": "Bedroom QA",
+      "approximateRegion": null,
+      "printedDimensions": {
+        "raw": "4000 x 4000 mm",
+        "width": 4000.0,
+        "depth": 4000.0,
+        "units": "mm",
+        "parseConfidence": 1.0
+      },
+      "possibleDuplicateOf": []
+    }
+  ],
+  "dimensions": [],
+  "openings": [
+    {
+      "id": "qa-door",
+      "pageIndex": 0,
+      "confidence": 1.0,
+      "evidenceBasis": [
+        "VISIBLE_SYMBOL"
+      ],
+      "uncertaintyReasons": [],
+      "notes": null,
+      "rawArchitecturalCode": "D1",
+      "normalizedCode": "D1",
+      "kind": "door",
+      "approximateRegion": {
+        "x": 0.47,
+        "y": 0.35714285714285715,
+        "width": 0.13,
+        "height": 0.12857142857142856
+      },
+      "associatedRoomIds": [
+        "qa-living",
+        "qa-bedroom"
+      ],
+      "probableAdjacencyCandidates": [],
+      "visibleSwingEvidence": null
+    },
+    {
+      "id": "qa-window",
+      "pageIndex": 0,
+      "confidence": 1.0,
+      "evidenceBasis": [
+        "VISIBLE_SYMBOL"
+      ],
+      "uncertaintyReasons": [],
+      "notes": null,
+      "rawArchitecturalCode": "W1",
+      "normalizedCode": "W1",
+      "kind": "window",
+      "approximateRegion": {
+        "x": 0.25,
+        "y": 0.12,
+        "width": 0.12,
+        "height": 0.05
+      },
+      "associatedRoomIds": [
+        "qa-living"
+      ],
+      "probableAdjacencyCandidates": [],
+      "visibleSwingEvidence": null
+    }
+  ],
+  "adjacencyCandidates": [],
+  "annotations": [],
+  "warnings": [],
+  "extractionMetadata": {
+    "provider": "manual_json",
+    "modelIdentifier": "authored-synthetic-qa",
+    "evidenceSchemaVersion": "1.0",
+    "promptVersion": "architectural-evidence-v1",
+    "extractionTimestamp": "2026-10-06T00:00:00Z",
+    "pagesExtracted": 1,
+    "mergeStrategy": "page-namespaced conservative merge with duplicate warnings"
+  }
+}

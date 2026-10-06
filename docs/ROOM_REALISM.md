@@ -10,6 +10,13 @@ and optional 120 mm ivory skirting are editable and saved with the project.
 Sun settings are artistic controls, not a geographic sun or energy simulation.
 Material lighting must be enabled for supplementary window illumination.
 
+Follow-up, 5 October 2026: placed chandeliers and light-equipped fans now provide
+bounded actual direct illumination with saved on/off, brightness and colour
+controls in Ceiling. Editing permits two fixture lights, Presentation four;
+room focus and the walkthrough room guide selection. Fixture shadows remain
+active independently of sun/daylight shadows. See `FIXTURE_LIGHTING.md` for
+compatibility, coverage limits, changed files and the latest checks.
+
 Room focus tightens sun-shadow bounds. Presentation suppresses the yellow
 focused-floor tint without changing placement or canonical data. A live readout
 reports frame rate, draw calls and triangles, including shadow passes; it is not
@@ -86,12 +93,14 @@ Real-time raster rendering is not photographic/path-traced output. Window
 spots are artistic approximations, not simulated area lights or GI. Only two
 windows receive supplementary lights at once; room focus chooses its windows.
 Reflections use the shared environment, not room-local ray tracing. Ceiling
-fixtures still have emissive lenses, not active room illumination. Skirting has
+chandeliers and two light-equipped fans now have bounded direct illumination;
+false-ceiling lenses remain emissive-only. Skirting has
 one fixed profile; custom profiles and advanced corner joinery are not implemented.
 
 Full-apartment acceptance, ordinary-laptop GPU testing, asset/code splitting and
 texture compression are required before a production launch.
 
-Next: visually approve this furnished room in both modes, then add bounded
-room-scoped fixture illumination and client presentation/export controls. Keep
-door and fan acceptance as independent backlog tasks.
+The user deferred manual acceptance. Next implementation: scoped interior
+undo/redo and clearer selection feedback. Furnished-room approval, reflections,
+client presentation/export controls and ordinary-device performance remain on
+the backlog. Keep door and fan acceptance as independent tasks.

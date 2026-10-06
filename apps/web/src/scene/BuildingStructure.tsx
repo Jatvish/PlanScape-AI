@@ -12,7 +12,7 @@ import type { SafetyVisualBox } from '../geometry/exteriorSafety';
 import { ArchitecturalAssemblies } from './ArchitecturalAssemblies';
 import { FloorFinishLayer } from '../interiors/FloorFinishLayer';
 import type { FloorFinishState } from '../interiors/floorFinishTypes';
-import { CeilingLayer } from '../interiors/CeilingLayer';
+import { CeilingLayer, type CeilingInteraction } from '../interiors/CeilingLayer';
 import type { CeilingState } from '../interiors/ceilingTypes';
 import { fitRoomCeilingToWalls } from '../geometry/surfaceSeams';
 import type { DoorDesignId } from '../interiors/doorDesignTypes';
@@ -20,6 +20,7 @@ import type { DoorDesignId } from '../interiors/doorDesignTypes';
 interface BuildingStructureProps {
   readonly assemblyBoxes: readonly ArchitecturalAssemblyBox[];
   readonly ceilingState: CeilingState;
+  readonly ceilingInteraction?: CeilingInteraction;
   readonly doorDesigns: ReadonlyMap<string, DoorDesignId>;
   readonly floorPlan: FloorPlan;
   readonly floorFinishState: FloorFinishState;
@@ -37,6 +38,7 @@ interface BuildingStructureProps {
 export function BuildingStructure({
   assemblyBoxes,
   ceilingState,
+  ceilingInteraction,
   doorDesigns,
   floorPlan,
   floorFinishState,
@@ -66,7 +68,7 @@ export function BuildingStructure({
         />
       ))}
       <FloorFinishLayer floorPlan={floorPlan} state={floorFinishState} />
-      <CeilingLayer floorPlan={floorPlan} state={ceilingState} />
+      <CeilingLayer floorPlan={floorPlan} state={ceilingState} interaction={ceilingInteraction} />
 
       {traversalSupports.map((support) => (
         <TraversalSupportMesh

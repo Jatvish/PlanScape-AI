@@ -276,12 +276,45 @@ passed, and production build passed with the existing bundle-size warning.
 Live catalogue checks cover the actual marble, glass and bedside models. User
 visual acceptance remains in `NEXT_TASKS.md`.
 
-The Sofas catalogue also includes an Espresso leather lounge recliner: a single
-seat with a reclining back, raised footrest, contoured upholstery, tonal welt
-seams, linkage fittings and side switches. It uses the existing CC0 leather
-surface and a fixed lounge pose (no animated recline control). Generate it with
-`node scripts/build-premium-recliner.mjs`. Table saved IDs and dimensions remain
-compatible; a revised model URL refreshes cached oval table meshes.
+The initial Espresso leather lounge recliner has been replaced by the cinema
+revision below. Table saved IDs and dimensions remain compatible; a revised
+model URL refreshes cached oval table meshes.
+
+### Cinema recliner replacement — 5 October 2026
+
+The user rejected the prior single recliner and reported detached border piping.
+**Premiere cinema recliner** now offers graphite grained leather, a padded
+headrest, shoulder/lumbar cushions, broad upholstered arms with two recessed cup
+holders, an extended calf rest, exposed linkage and flush side controls. The
+sourced lounge chair beside it and all other sofa/chair options are preserved.
+It is an original decorative design in a fixed cinema lounge pose; there is no
+animated reclining or interactive cup/USB control.
+
+The mesh and its 1.45 mm tonal welts use the same rounded upholstery surface;
+seam centres are slightly embedded instead of following a loose outer rectangle.
+Cup holders have actual openings in the arm deck and recessed bottoms, rather
+than painted circles. Existing local CC0 leather maps repeat at 160 mm with
+restrained normal/roughness response. Preview and placement keep the shared
+detailed-model adapter and fixed materials.
+
+The saved `premium_espresso_recliner` kind/asset ID and 1010 × 1420 × 1080 mm
+defaults are retained. Older placed recliners automatically show the replacement
+while keeping IDs, position, elevation, rotation and custom dimensions. These are
+authored bounding dimensions, not a measured retail product. The model URL uses
+`?v=cinema2`, with a separately named buffer to avoid stale geometry in browsers.
+The previous binary is retained for already cached older model documents.
+
+Run `node scripts/build-premium-recliner.mjs` from `apps/web` to regenerate this
+asset, then `node scripts/inspect-interior-assets.mjs` to refresh its audit.
+Shared mirrored geometry and indexed arm decks keep the current buffer at about
+1.38 MiB and 66,120 rendered triangles, within the existing collection download
+budget. `asset-lock.json` records updated local hashes and original CC0 provenance.
+Four regressions check old-save placement, physical bounds, ray-tested seam
+contact, actual cup recess depth and closed upholstery/80,000-triangle budget.
+Actual catalogue and separate front/side/back mesh views were inspected using
+the user's running local server; no server was started or project placement
+changed. Evidence is in `artifacts/interiors/recliner-qa/`. New-design user
+appearance approval and production-device performance remain pending.
 
 ## Detailed ceiling release
 
@@ -369,3 +402,28 @@ and this document. Frontend typecheck/lint/tests/build passed (412 tests in
 pipeline changes. Next: approve the placed designs in furnished overview and
 first-person rooms, including clearance and save/reopen behavior, before further
 lighting realism work. Lamps remain emissive visual elements, not room-aware GI.
+
+## Free fixture placement and direct object editing
+
+Follow-up, 5 October 2026: `CEILING_FIXTURE_PLACEMENT.md` documents direct existing
+object selection/drag without starting placement and multiple individually
+positioned fans/chandeliers in the Ceiling tab. The overhead map shows furniture
+footprints and supports position, rotation, drop, duplicate/delete and advisory
+clearances; first-person camera/player remain mounted. Legacy centred saves and
+room-fitted false ceilings are preserved. Candidate/Golden imports, refresh
+recovery, released-cursor editing and stationary camera return were checked;
+actual new downloaded export/reopen and normal-browser traversal remain pending.
+All 489 frontend and 199 backend tests, type/lint/build checks pass. No structural
+schema/reconstruction change, new fixture geometry or room-aware illumination.
+
+## Bounded ceiling-fixture illumination
+
+Follow-up, 5 October 2026: all retained/new chandeliers and the Executive graphite
+fan / Crystal drum fandelier now provide actual direct illumination. Ceiling
+offers saved on/off, brightness and colour-temperature controls for each placed
+lamp. Editing caps active fixture lights at two and Presentation at four, with
+room/view priorities and shadow occlusion. Existing saves default to inactive
+fixture illumination; false-ceiling lenses remain visual. No structural/schema
+or reconstruction changes. 506 frontend and 199 backend tests and type/lint/build
+checks pass. See `FIXTURE_LIGHTING.md`; user manual approval and device performance
+remain pending. Next implementation is scoped interior undo/redo.

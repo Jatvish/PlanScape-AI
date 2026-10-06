@@ -17,7 +17,7 @@ import {
   type ScenePresentationSettings,
 } from '../scene/scenePresentation';
 import { EMPTY_FLOOR_FINISH_STATE, parseFloorFinishState, type FloorFinishState } from '../interiors/floorFinishTypes';
-import { EMPTY_CEILING_STATE, type CeilingState } from '../interiors/ceilingTypes';
+import { EMPTY_CEILING_STATE, validateCeilingState, type CeilingState } from '../interiors/ceilingTypes';
 import { EMPTY_DOOR_DESIGN_STATE, type DoorDesignState } from '../interiors/doorDesignTypes';
 import { parseUploadWorkspaceState, type UploadWorkspaceState } from './uploadWorkspace';
 import { EMPTY_DOOR_OPENING_EDITS, applyDoorOpeningEdits, parseDoorOpeningEdits, type DoorOpeningEditState } from '../interiors/doorOpeningEdits';
@@ -136,7 +136,7 @@ export function parsePlanScapeProject(value: unknown): PlanScapeProject {
   } as const;
   if (value.catalogPlanId === 'golden') {
     applyDoorOpeningEdits(applyScenePresentationSettings(goldenApartment, shared.scenePresentation), shared.doorOpeningEdits);
-    return { ...shared, catalogPlanId: 'golden' };
+    return { ...shared, ceilings: validateCeilingState(shared.ceilings, goldenApartment.rooms), catalogPlanId: 'golden' };
   }
   if (!isRecord(value.promotion)) {
     throw new TypeError('This is not a supported PlanScape project file.');
@@ -145,6 +145,7 @@ export function parsePlanScapeProject(value: unknown): PlanScapeProject {
   applyDoorOpeningEdits(applyScenePresentationSettings(promotion.candidate, shared.scenePresentation), shared.doorOpeningEdits);
   return {
     ...shared,
+    ceilings: validateCeilingState(shared.ceilings, promotion.candidate.rooms),
     promotion,
   };
 }

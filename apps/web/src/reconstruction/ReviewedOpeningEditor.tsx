@@ -273,6 +273,7 @@ export function ReviewedOpeningEditor({
                   value={opening.kind}
                 >
                   <option value="door">Door</option>
+                  <option value="sliding_door">Sliding door</option>
                   <option value="wall_opening">Wall opening (no door)</option>
                   <option value="window">Window</option>
                   <option value="vent">Vent</option>
