@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-11",
+  "fixture": "synthetic Golden / animated human / same scene and camera",
+  "previousPolicy": {
+    "baseline": true,
+    "orbit": false,
+    "durationSeconds": 5.052800000011921,
+    "avatar": "slim clothed human, continuous walk",
+    "policy": "previous full-map refresh emulated",
+    "furniture": 54,
+    "fixtures": 6,
+    "activeLights": 4,
+    "renderedFrames": 94,
+    "shadowFrames": 94,
+    "draws": 3706,
+    "triangles": 3616355
+  },
+  "currentPolicy": {
+    "baseline": false,
+    "orbit": false,
+    "durationSeconds": 5.002300000011921,
+    "avatar": "slim clothed human, continuous walk",
+    "policy": "cached architecture / contact cue",
+    "furniture": 54,
+    "fixtures": 6,
+    "activeLights": 4,
+    "renderedFrames": 125,
+    "shadowFrames": 0,
+    "draws": 1729,
+    "triangles": 1447512
+  },
+  "drawReductionPercent": 53.345925526173765,
+  "triangleReductionPercent": 59.9731774120627,
+  "limitation": "Development browser samples; compare render work, not a device frame-rate guarantee. The previous shadow policy is emulated with the same human asset. Cursor-captured traversal remains pending."
+}

@@ -1,0 +1,310 @@
+{
+  "format": "PlanScapeProject",
+  "version": "1.0",
+  "savedAt": "2026-10-06T19:20:53.741Z",
+  "promotion": {
+    "candidate": {
+      "version": "1.0",
+      "units": "mm",
+      "building": {
+        "name": "Sofa appearance benchmark (synthetic fixture)",
+        "defaultCeilingHeight": 3657.6
+      },
+      "source": {
+        "kind": "fixture",
+        "scaleStatus": "confirmed",
+        "scaleEvidence": "Authored QA dimensions; not a reconstructed customer blueprint."
+      },
+      "rooms": [
+        {
+          "id": "room_living",
+          "name": "Synthetic sofas review",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              10000,
+              0
+            ],
+            [
+              10000,
+              14000
+            ],
+            [
+              0,
+              14000
+            ]
+          ],
+          "floorElevation": 0
+        }
+      ],
+      "walls": [
+        {
+          "id": "north",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            10000,
+            0
+          ],
+          "height": 3657.6,
+          "thickness": 150
+        },
+        {
+          "id": "east",
+          "start": [
+            10000,
+            0
+          ],
+          "end": [
+            10000,
+            14000
+          ],
+          "height": 3657.6,
+          "thickness": 150
+        },
+        {
+          "id": "south",
+          "start": [
+            0,
+            14000
+          ],
+          "end": [
+            10000,
+            14000
+          ],
+          "height": 3657.6,
+          "thickness": 150
+        },
+        {
+          "id": "west",
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            0,
+            14000
+          ],
+          "height": 3657.6,
+          "thickness": 150
+        }
+      ],
+      "doors": [
+        {
+          "id": "door",
+          "wallId": "east",
+          "offset": 4400,
+          "width": 900,
+          "height": 2100,
+          "sillHeight": 0
+        }
+      ],
+      "windows": [
+        {
+          "id": "west-window",
+          "wallId": "west",
+          "offset": 1300,
+          "width": 2800,
+          "height": 1600,
+          "sillHeight": 800
+        },
+        {
+          "id": "north-window",
+          "wallId": "north",
+          "offset": 3500,
+          "width": 1800,
+          "height": 1600,
+          "sillHeight": 800
+        }
+      ],
+      "wallOpenings": [],
+      "vents": [],
+      "diagnostics": []
+    },
+    "manifest": {
+      "version": "1.0",
+      "candidateId": "interior-sofas-qa",
+      "proposalId": "synthetic-qa",
+      "reviewId": "synthetic-qa-review",
+      "promotedAt": "2026-10-07T00:00:00Z",
+      "confidence": 1,
+      "excludedEntityIds": [],
+      "acceptedAssumptionIds": [],
+      "sourceEvidenceFilename": "Authored synthetic QA fixture"
+    }
+  },
+  "interiors": [
+    {
+      "id": "furniture-001",
+      "kind": "atelier_ivory_corner",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 3171,
+        "depth": 3171,
+        "height": 956
+      },
+      "elevation": 0,
+      "position": [
+        2500,
+        2500
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    },
+    {
+      "id": "furniture-002",
+      "kind": "atelier_grey_corner",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 3078,
+        "depth": 3078,
+        "height": 971
+      },
+      "elevation": 0,
+      "position": [
+        7500,
+        2500
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    },
+    {
+      "id": "furniture-003",
+      "kind": "atelier_grey_two_seat",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 2140,
+        "depth": 1069,
+        "height": 971
+      },
+      "elevation": 0,
+      "position": [
+        2500,
+        11500
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    },
+    {
+      "id": "furniture-004",
+      "kind": "atelier_grey_three_seat",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 3070,
+        "depth": 1069,
+        "height": 971
+      },
+      "elevation": 0,
+      "position": [
+        7500,
+        11500
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    },
+    {
+      "id": "furniture-005",
+      "kind": "atelier_brown_corner",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 3078,
+        "depth": 3078,
+        "height": 971
+      },
+      "elevation": 0,
+      "position": [
+        2500,
+        7500
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    },
+    {
+      "id": "furniture-006",
+      "kind": "atelier_navy_corner",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 3078,
+        "depth": 3078,
+        "height": 971
+      },
+      "elevation": 0,
+      "position": [
+        7500,
+        7500
+      ],
+      "rotationDegrees": 0,
+      "playerCollision": false
+    }
+  ],
+  "wallFinishes": {
+    "regions": [
+      {
+        "id": "wall-finish-001",
+        "wallId": "north",
+        "side": "left",
+        "finishId": "venetian_plaster",
+        "uStartMm": 0,
+        "uEndMm": 10000,
+        "vStartMm": 0,
+        "vEndMm": 3657.6
+      },
+      {
+        "id": "wall-finish-002",
+        "wallId": "east",
+        "side": "left",
+        "finishId": "travertine_slab",
+        "uStartMm": 0,
+        "uEndMm": 14000,
+        "vStartMm": 0,
+        "vEndMm": 3657.6
+      },
+      {
+        "id": "wall-finish-003",
+        "wallId": "south",
+        "side": "right",
+        "finishId": "warm_ivory_paint",
+        "uStartMm": 0,
+        "uEndMm": 10000,
+        "vStartMm": 0,
+        "vEndMm": 3657.6
+      }
+    ],
+    "dividers": []
+  },
+  "floorFinishes": {
+    "assignments": [
+      {
+        "roomId": "room_living",
+        "finishId": "wood-natural-oak"
+      }
+    ]
+  },
+  "ceilings": {
+    "features": []
+  },
+  "doorDesigns": {
+    "assignments": []
+  },
+  "doorOpeningEdits": {
+    "assignments": []
+  },
+  "uploadWorkspace": null,
+  "scenePresentation": {
+    "wallAndCeilingHeightMm": null,
+    "materialLighting": true,
+    "roomLook": {
+      "quality": "presentation",
+      "exposure": 1,
+      "sunAzimuthDegrees": 220,
+      "sunElevationDegrees": 38,
+      "daylight": true,
+      "skirting": true
+    }
+  }
+}

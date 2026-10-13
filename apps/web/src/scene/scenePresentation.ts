@@ -1,5 +1,6 @@
 import type { FloorPlan } from '../domain/floorPlan';
 import { parseRoomLook, type RoomLookSettings } from './roomLook';
+import { parseWalkthroughSettings, type WalkthroughSettings } from '../controls/walkthroughSettings';
 
 export const DEFAULT_SCENE_PRESENTATION: ScenePresentationSettings = {
   wallAndCeilingHeightMm: null,
@@ -19,6 +20,7 @@ export interface ScenePresentationSettings {
   /** Visual leaf/panel state, open by default in legacy project files. */
   readonly doorsOpen?: boolean;
   readonly roomLook?: RoomLookSettings;
+  readonly walkthrough?: WalkthroughSettings;
 }
 
 export function parseScenePresentationSettings(value: unknown): ScenePresentationSettings {
@@ -33,6 +35,7 @@ export function parseScenePresentationSettings(value: unknown): ScenePresentatio
   if (doorsOpen !== undefined && typeof doorsOpen !== 'boolean') throw new TypeError('Doors open must be a boolean.');
   if (lighting !== undefined && typeof lighting !== 'boolean') throw new TypeError('Material lighting must be a boolean.');
   const presentation = {
+    ...(record.walkthrough === undefined ? {} : { walkthrough: parseWalkthroughSettings(record.walkthrough) }),
     ...(doorsOpen === undefined ? {} : { doorsOpen }),
     ...(lighting === undefined ? {} : { materialLighting: lighting }),
     ...(record.roomLook === undefined ? {} : { roomLook: parseRoomLook(record.roomLook) }),

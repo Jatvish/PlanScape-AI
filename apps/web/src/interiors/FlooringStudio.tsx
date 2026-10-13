@@ -76,7 +76,7 @@ export function FlooringStudio({
         >
           {compact
             ? "Back to Flooring catalogue"
-            : "View apartment / apply flooring"}
+            : "View scene / apply flooring"}
         </button>
         {compact && (
           <button type="button" onClick={() => onViewRoom(roomId)}>
@@ -459,6 +459,7 @@ function FlooringPreview({
   return (
     <div className="flooring-preview" aria-label="Live room flooring preview">
       <Canvas
+        frameloop="demand"
         key={room.id}
         dpr={[1, 1.5]}
         camera={{

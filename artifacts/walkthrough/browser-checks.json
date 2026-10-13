@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-10",
+  "preview": "http://127.0.0.1:5178/",
+  "actualUiChecks": [
+    "1600 mm avatar rendered",
+    "2400 mm rejected",
+    "mm selection retained after Apply",
+    "First person/Third person switch retained X 3.00, Y 0.80, Z 3.50 m",
+    "2200 mm person rejected beneath effective 2100 mm ceiling"
+  ],
+  "pointerLock": {
+    "available": false,
+    "errors": [
+      "THREE.PointerLockControls: Unable to use Pointer Lock API",
+      "WrongDocumentError: The root document of this element is not valid for pointer lock."
+    ]
+  },
+  "manualChecks": "MC-121\u2013125 pending; no full keyboard/mouse locomotion claim",
+  "screenshot": "third-person-1600.png"
+}

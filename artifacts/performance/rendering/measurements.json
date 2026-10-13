@@ -1,0 +1,42 @@
+{
+  "scope": "Synthetic 54-item Golden stress fixture; matching camera/content, DPR 1. No universal FPS claim.",
+  "samples": [
+    {
+      "baseline": false,
+      "orbit": false,
+      "durationSeconds": 5.002199999988079,
+      "furniture": 54,
+      "fixtures": 6,
+      "activeLights": 4,
+      "renderedFrames": 0,
+      "shadowFrames": 0,
+      "draws": 1712,
+      "triangles": 1406244
+    },
+    {
+      "baseline": true,
+      "orbit": false,
+      "durationSeconds": 5.0045,
+      "furniture": 54,
+      "fixtures": 6,
+      "activeLights": 4,
+      "renderedFrames": 301,
+      "shadowFrames": 301,
+      "draws": 3633,
+      "triangles": 3430656
+    }
+  ],
+  "earlierMotionSample": {
+    "baseline": false,
+    "orbit": true,
+    "durationSeconds": 5,
+    "furniture": 54,
+    "fixtures": 6,
+    "activeLights": 4,
+    "renderedFrames": 133,
+    "shadowFrames": 0,
+    "draws": 1712,
+    "triangles": 1406244,
+    "note": "Captured before the one-second settling interval was added to the QA entry."
+  }
+}

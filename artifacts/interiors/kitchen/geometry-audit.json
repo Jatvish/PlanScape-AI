@@ -1,0 +1,582 @@
+[
+  {
+    "id": "kitchen_side_by_side",
+    "min": [
+      -0.46000000834465027,
+      0,
+      -0.4699999988079071
+    ],
+    "max": [
+      0.46000000834465027,
+      1.815000057220459,
+      0.37299999594688416
+    ],
+    "boundsMm": {
+      "width": 920,
+      "depth": 843,
+      "height": 1815
+    },
+    "triangles": 21432,
+    "upperMeanZ": -0.291030935651546,
+    "materials": [
+      "dark",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_upright_freezer",
+    "min": [
+      -0.32499998807907104,
+      0,
+      -0.4259999990463257
+    ],
+    "max": [
+      0.32499998807907104,
+      1.815000057220459,
+      0.3330000042915344
+    ],
+    "boundsMm": {
+      "width": 650,
+      "depth": 759,
+      "height": 1815
+    },
+    "triangles": 13944,
+    "upperMeanZ": -0.24120055425058584,
+    "materials": [
+      "dark",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_gas_range",
+    "min": [
+      -0.44999998807907104,
+      0,
+      -0.4300000071525574
+    ],
+    "max": [
+      0.44999998807907104,
+      1.0130000114440918,
+      0.3499999940395355
+    ],
+    "boundsMm": {
+      "width": 900,
+      "depth": 780,
+      "height": 1013
+    },
+    "triangles": 37128,
+    "upperMeanZ": -0.05460645713310882,
+    "materials": [
+      "dark",
+      "cream",
+      "steel",
+      "glass"
+    ]
+  },
+  {
+    "id": "kitchen_open_oven",
+    "min": [
+      -0.30000001192092896,
+      0,
+      -0.7730000019073486
+    ],
+    "max": [
+      0.30000001192092896,
+      0.6004999876022339,
+      0.2750000059604645
+    ],
+    "boundsMm": {
+      "width": 600,
+      "depth": 1048,
+      "height": 600
+    },
+    "triangles": 22416,
+    "upperMeanZ": -0.2732770489864662,
+    "materials": [
+      "steel",
+      "dark",
+      "screen",
+      "mark",
+      "glass"
+    ]
+  },
+  {
+    "id": "kitchen_counter_microwave",
+    "min": [
+      -0.25999999046325684,
+      0,
+      -0.2720000147819519
+    ],
+    "max": [
+      0.25999999046325684,
+      0.3140000104904175,
+      0.2045000046491623
+    ],
+    "boundsMm": {
+      "width": 520,
+      "depth": 477,
+      "height": 314
+    },
+    "triangles": 15276,
+    "upperMeanZ": -0.12829554782282968,
+    "materials": [
+      "dark",
+      "cream",
+      "glass",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_open_dishwasher",
+    "min": [
+      -0.30000001192092896,
+      0,
+      -1.024999976158142
+    ],
+    "max": [
+      0.30000001192092896,
+      0.8399999737739563,
+      0.2849999964237213
+    ],
+    "boundsMm": {
+      "width": 600,
+      "depth": 1310,
+      "height": 840
+    },
+    "triangles": 28116,
+    "upperMeanZ": 0.018179886699570616,
+    "materials": [
+      "dark",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_induction_hob",
+    "min": [
+      -0.4000000059604645,
+      0,
+      -0.2549999952316284
+    ],
+    "max": [
+      0.4000000059604645,
+      0.05049999803304672,
+      0.2549999952316284
+    ],
+    "boundsMm": {
+      "width": 800,
+      "depth": 510,
+      "height": 50
+    },
+    "triangles": 10380,
+    "upperMeanZ": -0.01528678307118804,
+    "materials": [
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_chimney_hood",
+    "min": [
+      -0.44999998807907104,
+      0,
+      -0.2475000023841858
+    ],
+    "max": [
+      0.44999998807907104,
+      0.6604999899864197,
+      0.23999999463558197
+    ],
+    "boundsMm": {
+      "width": 900,
+      "depth": 487,
+      "height": 660
+    },
+    "triangles": 16752,
+    "upperMeanZ": -0.07547058835164312,
+    "materials": [
+      "steel",
+      "dark",
+      "glass"
+    ]
+  },
+  {
+    "id": "kitchen_wine_cooler",
+    "min": [
+      -0.29750001430511475,
+      0,
+      -0.3630000054836273
+    ],
+    "max": [
+      0.29750001430511475,
+      0.8349999785423279,
+      0.2800000011920929
+    ],
+    "boundsMm": {
+      "width": 595,
+      "depth": 643,
+      "height": 835
+    },
+    "triangles": 51252,
+    "upperMeanZ": -0.15002877942606205,
+    "materials": [
+      "dark",
+      "steel",
+      "glass",
+      "screen",
+      "mark",
+      "wood",
+      "bottle"
+    ]
+  },
+  {
+    "id": "kitchen_bean_espresso",
+    "min": [
+      -0.1850000023841858,
+      0,
+      -0.21799999475479126
+    ],
+    "max": [
+      0.1850000023841858,
+      0.5605000257492065,
+      0.17000000178813934
+    ],
+    "boundsMm": {
+      "width": 370,
+      "depth": 388,
+      "height": 561
+    },
+    "triangles": 29220,
+    "upperMeanZ": 0.06392666173530522,
+    "materials": [
+      "dark",
+      "steel",
+      "screen",
+      "mark",
+      "glass",
+      "bean"
+    ]
+  },
+  {
+    "id": "kitchen_kettle",
+    "min": [
+      -0.24150000512599945,
+      0,
+      -0.09399999678134918
+    ],
+    "max": [
+      0.17478275299072266,
+      0.2540000081062317,
+      0.09399999678134918
+    ],
+    "boundsMm": {
+      "width": 416,
+      "depth": 188,
+      "height": 254
+    },
+    "triangles": 3516,
+    "upperMeanZ": 0.00042165493064651817,
+    "materials": [
+      "dark",
+      "sage",
+      "steel"
+    ]
+  },
+  {
+    "id": "kitchen_toaster",
+    "min": [
+      -0.17499999701976776,
+      0,
+      -0.18799999356269836
+    ],
+    "max": [
+      0.17499999701976776,
+      0.21850000321865082,
+      0.13249999284744263
+    ],
+    "boundsMm": {
+      "width": 350,
+      "depth": 320,
+      "height": 219
+    },
+    "triangles": 19476,
+    "upperMeanZ": 0.0000815287137487132,
+    "materials": [
+      "dark",
+      "cream",
+      "steel"
+    ]
+  },
+  {
+    "id": "kitchen_blender",
+    "min": [
+      -0.09799999743700027,
+      0,
+      -0.10891462117433548
+    ],
+    "max": [
+      0.16433613002300262,
+      0.45100000500679016,
+      0.09799999743700027
+    ],
+    "boundsMm": {
+      "width": 262,
+      "depth": 207,
+      "height": 451
+    },
+    "triangles": 4860,
+    "upperMeanZ": -0.01370323309612688,
+    "materials": [
+      "dark",
+      "steel",
+      "glass"
+    ]
+  },
+  {
+    "id": "kitchen_food_processor",
+    "min": [
+      -0.11999999731779099,
+      0,
+      -0.13600000739097595
+    ],
+    "max": [
+      0.1790170818567276,
+      0.4894999861717224,
+      0.11999999731779099
+    ],
+    "boundsMm": {
+      "width": 299,
+      "depth": 256,
+      "height": 489
+    },
+    "triangles": 4068,
+    "upperMeanZ": 0.018489795684700414,
+    "materials": [
+      "dark",
+      "cream",
+      "steel",
+      "glass"
+    ]
+  },
+  {
+    "id": "kitchen_stand_mixer",
+    "min": [
+      -0.15583640336990356,
+      0,
+      -0.18400000035762787
+    ],
+    "max": [
+      0.15583640336990356,
+      0.4074999988079071,
+      0.18000000715255737
+    ],
+    "boundsMm": {
+      "width": 312,
+      "depth": 364,
+      "height": 407
+    },
+    "triangles": 5796,
+    "upperMeanZ": -0.08048739785156331,
+    "materials": [
+      "dark",
+      "sage",
+      "steel"
+    ]
+  },
+  {
+    "id": "kitchen_rice_cooker",
+    "min": [
+      -0.14900000393390656,
+      0,
+      -0.17910000681877136
+    ],
+    "max": [
+      0.14900000393390656,
+      0.3500671088695526,
+      0.16688001155853271
+    ],
+    "boundsMm": {
+      "width": 298,
+      "depth": 346,
+      "height": 350
+    },
+    "triangles": 7380,
+    "upperMeanZ": 0.026243055506643874,
+    "materials": [
+      "dark",
+      "cream",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_dual_air_fryer",
+    "min": [
+      -0.19499999284744263,
+      0,
+      -0.23600000143051147
+    ],
+    "max": [
+      0.19499999284744263,
+      0.36399999260902405,
+      0.17749999463558197
+    ],
+    "boundsMm": {
+      "width": 390,
+      "depth": 413,
+      "height": 364
+    },
+    "triangles": 21216,
+    "upperMeanZ": -0.18674482781771307,
+    "materials": [
+      "dark",
+      "screen",
+      "mark",
+      "steel"
+    ]
+  },
+  {
+    "id": "kitchen_pressure_cooker",
+    "min": [
+      -0.21389168500900269,
+      0,
+      -0.1500999927520752
+    ],
+    "max": [
+      0.21389168500900269,
+      0.35723015666007996,
+      0.14800000190734863
+    ],
+    "boundsMm": {
+      "width": 428,
+      "depth": 298,
+      "height": 357
+    },
+    "triangles": 7860,
+    "upperMeanZ": 0.03024293785114999,
+    "materials": [
+      "dark",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_slow_juicer",
+    "min": [
+      -0.31082600355148315,
+      0,
+      -0.08900000154972076
+    ],
+    "max": [
+      0.2809999883174896,
+      0.476500004529953,
+      0.09399999678134918
+    ],
+    "boundsMm": {
+      "width": 592,
+      "depth": 183,
+      "height": 477
+    },
+    "triangles": 9132,
+    "upperMeanZ": 0.0004387755060986597,
+    "materials": [
+      "dark",
+      "sage",
+      "steel",
+      "glass"
+    ]
+  },
+  {
+    "id": "kitchen_ice_maker",
+    "min": [
+      -0.14000000059604645,
+      0,
+      -0.19210000336170197
+    ],
+    "max": [
+      0.14000000059604645,
+      0.32100000977516174,
+      0.1835000067949295
+    ],
+    "boundsMm": {
+      "width": 280,
+      "depth": 376,
+      "height": 321
+    },
+    "triangles": 16236,
+    "upperMeanZ": -0.0006785712912118525,
+    "materials": [
+      "dark",
+      "steel",
+      "cream",
+      "glass",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_water_purifier",
+    "min": [
+      -0.13500000536441803,
+      0,
+      -0.1420000046491623
+    ],
+    "max": [
+      0.13500000536441803,
+      0.5379999876022339,
+      0.14000000059604645
+    ],
+    "boundsMm": {
+      "width": 270,
+      "depth": 282,
+      "height": 538
+    },
+    "triangles": 11040,
+    "upperMeanZ": -0.132514285488535,
+    "materials": [
+      "dark",
+      "cream",
+      "steel",
+      "screen",
+      "mark"
+    ]
+  },
+  {
+    "id": "kitchen_bread_maker",
+    "min": [
+      -0.21005374193191528,
+      0,
+      -0.17710000276565552
+    ],
+    "max": [
+      0.21005374193191528,
+      0.3140000104904175,
+      0.17900000512599945
+    ],
+    "boundsMm": {
+      "width": 420,
+      "depth": 356,
+      "height": 314
+    },
+    "triangles": 11712,
+    "upperMeanZ": 0.0195501729536634,
+    "materials": [
+      "dark",
+      "steel",
+      "cream",
+      "glass",
+      "screen",
+      "mark"
+    ]
+  }
+]

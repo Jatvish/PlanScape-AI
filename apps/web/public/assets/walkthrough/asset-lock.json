@@ -1,0 +1,16 @@
+{
+  "sourceFileSha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "file": "person.glb",
+  "bytes": 1104652,
+  "sha256": "12753cacd71261c9c9611f510665b1f363ff874b38ddd3f7707ccf0c86c83798",
+  "clips": [
+    "Idle",
+    "Walk",
+    "Run"
+  ],
+  "standingMinY": 0.0004614409990608692,
+  "standingHeight": 1.8287165346555412,
+  "triangles": 13744,
+  "license": "CC0-1.0",
+  "source": "https://quaternius.com/packs/universalanimationlibrary.html"
+}

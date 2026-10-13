@@ -99,4 +99,30 @@ describe('architectural evidence presentation helpers', () => {
       recallPercent: '60.0%',
     });
   });
+
+  it('does not present missing reference counts as perfect recall', () => {
+    const unscored = {
+      detectedExpectedCount: 0,
+      detectedTotalCount: 2,
+      expectedCount: 0,
+      falsePositiveCount: null,
+      recall: null,
+    };
+    const evaluation = {
+      rooms: { ...unscored, unexpectedRoomCandidates: [] },
+      openingCodes: unscored,
+      windows: unscored,
+      vents: unscored,
+      adjacency: unscored,
+    } as unknown as GoldenEvaluationReport;
+    const rows = createEvaluationMetricRows(evaluation);
+    expect(rows.every((row) => row.recallPercent === 'Not scored')).toBe(true);
+    expect(rows.every((row) => row.falsePositives === null)).toBe(true);
+    const oldZeroCount = {
+      ...evaluation,
+      windows: { ...unscored, recall: 1, falsePositiveCount: 2 },
+    };
+    expect(createEvaluationMetricRows(oldZeroCount)[2].recallPercent).toBe('Not scored');
+    expect(createEvaluationMetricRows(oldZeroCount)[2].falsePositives).toBeNull();
+  });
 });

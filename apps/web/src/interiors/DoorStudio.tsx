@@ -69,7 +69,7 @@ export function DoorStudio({ floorPlan, state, doorsOpen, onDoorsOpenChange, onA
     </div>
     {!compact && door.code !== 'OPEN' && <section className="live-furniture-preview-stage" aria-label="Selected door preview">
       <div className="door-live-preview">
-        <Canvas camera={{ fov: 34, position: [0.65, 0.25, 4] }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+        <Canvas frameloop="demand" camera={{ fov: 34, position: [0.65, 0.25, 4] }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
           <ambientLight intensity={0.5} /><MaterialEnvironment intensity={0.7} />
           <directionalLight intensity={2.1} position={[3, 4, 4]} /><directionalLight intensity={0.6} position={[-2, 1, -2]} />
           <group scale={2 / Math.max(door.height / 1000, door.width / 1000)}>

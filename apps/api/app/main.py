@@ -4,6 +4,7 @@ import json
 import logging
 from pathlib import Path
 from typing import Annotated, cast
+from uuid import uuid4
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.concurrency import run_in_threadpool
@@ -87,6 +88,7 @@ from app.services.vision_provider import (
 )
 
 logger = logging.getLogger("planscape.provider")
+error_logger = logging.getLogger("planscape.errors")
 
 
 def create_vision_provider(settings: Settings) -> VisionProvider:
@@ -140,6 +142,34 @@ def create_app(
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type"],
     )
+
+    @api.exception_handler(Exception)
+    async def unexpected_error_handler(request: Request, error: Exception) -> JSONResponse:
+        request_id = uuid4().hex
+        # A fixed route template and exception class are enough to correlate failures.
+        # Never log uploaded content, query strings, exception messages or credentials.
+        route = getattr(request.scope.get("route"), "path", "unmatched")
+        error_logger.error(
+            "service_failure request_id=%s route=%s error_type=%s",
+            request_id,
+            route,
+            type(error).__name__,
+        )
+        headers = {"Cache-Control": "no-store"}
+        origin = request.headers.get("origin")
+        # ServerErrorMiddleware handles this outside the normal CORS middleware.
+        if origin and origin in resolved_settings.allowed_cors_origins:
+            headers.update({"Access-Control-Allow-Origin": origin, "Vary": "Origin"})
+        return JSONResponse(
+            status_code=500,
+            content={
+                "code": "SERVICE_ERROR",
+                "message": "The plan service could not complete this request. Try again later.",
+                "requestId": request_id,
+                "retryable": True,
+            },
+            headers=headers,
+        )
 
     @api.exception_handler(ProviderError)
     async def provider_error_handler(

@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "source": "docs/references/public-plans/usda-7137.pdf",
+  "primaryUnit": "ft_in",
+  "rooms": [
+    {
+      "id": "workporch",
+      "rawLabel": "WORKPORCH",
+      "normalizedLabel": "workporch",
+      "width": 2438.4,
+      "depth": 4267.2
+    },
+    {
+      "id": "porch",
+      "rawLabel": "PORCH",
+      "normalizedLabel": "porch",
+      "width": 1828.8,
+      "depth": 6553.2
+    },
+    {
+      "id": "bath",
+      "rawLabel": "BATH",
+      "normalizedLabel": "bath",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "laundry",
+      "rawLabel": "LAUNDRY",
+      "normalizedLabel": "laundry",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "storage",
+      "rawLabel": "STORAGE",
+      "normalizedLabel": "storage",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "sleeping",
+      "rawLabel": "SLEEPING AREA",
+      "normalizedLabel": "sleeping_area",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "kitchen",
+      "rawLabel": "KITCHEN AREA",
+      "normalizedLabel": "kitchen_area",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "dining",
+      "rawLabel": "DINING AREA",
+      "normalizedLabel": "dining_area",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "living",
+      "rawLabel": "LIVING AREA",
+      "normalizedLabel": "living_area",
+      "width": null,
+      "depth": null
+    }
+  ],
+  "openingCodeCounts": {},
+  "windowCodeCounts": {},
+  "ventCodeCounts": {},
+  "importantAdjacencies": [],
+  "excludedReconstructionData": [
+    "Global coordinates",
+    "Interior room sizes not printed",
+    "Opening inventory and sizes",
+    "Wall thickness and height",
+    "Exterior-edge and floor coverage survey"
+  ],
+  "printedLengths": [
+    {
+      "id": "outer-width",
+      "pageIndex": 2,
+      "rawText": "26′-0″",
+      "valueMm": 7924.8,
+      "orientation": "horizontal",
+      "description": "Explicit overall exterior length; not an interior dimension."
+    },
+    {
+      "id": "outer-depth",
+      "pageIndex": 2,
+      "rawText": "18′-0″",
+      "valueMm": 5486.4,
+      "orientation": "vertical",
+      "description": "Explicit overall exterior length; not an interior dimension."
+    }
+  ],
+  "scopeNotes": [
+    "Opening-code and adjacency reference inventories are absent, so those metrics are not scored. A missing reference is not a perfect result.",
+    "The bundled capture checks conservative reconciliation and conversion, not model extraction accuracy. Bundled observations and accepted facts share visual transcription; independently captured model results require a separate experiment."
+  ]
+}

@@ -1,12 +1,13 @@
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 
 import {
   AVAILABLE_FURNITURE_CATALOG,
   getTelevisionBounds,
   getInteriorDesign,
   getFurnitureCatalogEntry,
+  furnitureFamilyLabel,
   isTelevisionKind,
   type FurnitureCatalogEntry,
   type FurnitureItem,
@@ -18,6 +19,7 @@ import {
   type TelevisionScreenSizeInches,
 } from './interiorTypes';
 import { FurnitureShape } from './FurnitureLayer';
+import { FurnitureThumbnail } from './FurnitureThumbnail';
 import { detailedAssetCredit, getDetailedAsset } from './detailedAssets';
 import { MaterialEnvironment } from '../scene/MaterialEnvironment';
 import { wallSurfaceRecipe } from './wallSurfaceRecipe';
@@ -48,7 +50,10 @@ import { DoorStudio } from './DoorStudio';
 import { InteriorEditToolbar, type InteriorEditToolbarProps } from './InteriorEditToolbar';
 import { interiorCommandForKey, isInteriorTypingTarget } from './interiorShortcuts';
 
-type InteriorCategory = 'ceiling' | 'decor' | 'furniture' | 'wall_finishes' | 'flooring' | 'doors';
+import { usePanelFocus } from '../ui/usePanelFocus';
+import { handleChoiceNavigation } from '../ui/choiceNavigation';
+
+type InteriorCategory = 'ceiling' | 'decor' | 'furniture' | 'wall_finishes' | 'flooring' | 'doors' | 'stairs';
 type WallFinishWorkspaceMode = 'catalog' | 'paint' | 'view';
 
 function wallFinishPreviewStyle(finish: WallFinishDesign): CSSProperties {
@@ -65,6 +70,7 @@ const CATEGORY_OPTIONS: readonly {
   { id: 'furniture', label: 'Furniture', description: 'Furniture and appliances' },
   { id: 'wall_finishes', label: 'Wall finishes', description: 'Paint and wall designs' },
   { id: 'flooring', label: 'Flooring', description: 'Room surfaces, natural materials and physical layouts' },
+  { id: 'stairs', label: 'Stairs / lifts', description: 'Visual stair and lift designs' },
   { id: 'doors', label: 'Doors', description: 'Interior door finishes' },
   { id: 'decor', label: 'Decor', description: 'Plants and decorative objects' },
   { id: 'ceiling', label: 'Ceiling', description: 'Ceiling features and lighting' },
@@ -139,12 +145,13 @@ function LiveFurniturePreview({
   return (
     <div className={`live-furniture-preview${compact ? ' live-furniture-preview--compact' : ''}`}>
       <Canvas
+        frameloop="demand"
         key={referenceCorner ? 'reference-corner' : referenceModel ? 'reference-straight' : 'standard'}
         camera={{ fov: 32, position: referenceCorner ? [-1.1, 0.85, -3.35] : [0.72, 0.78, -3.35] }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
         onCreated={({ camera }) => camera.lookAt(...target)}
-        shadows
+        shadows="percentage"
       >
         <ambientLight intensity={0.35} />
         <MaterialEnvironment intensity={0.85} />
@@ -166,7 +173,8 @@ function LiveFurniturePreview({
 
 function CeilingPreviewCamera({ targetY }: { readonly targetY: number }) {
   const camera = useThree((state) => state.camera);
-  useEffect(() => { camera.lookAt(0, targetY, 0); }, [camera, targetY]);
+  const invalidate = useThree(state => state.invalidate);
+  useEffect(() => { camera.lookAt(0, targetY, 0); invalidate(); }, [camera, targetY, invalidate]);
   return null;
 }
 
@@ -177,11 +185,12 @@ function LiveCeilingPreview({ featureId }: { readonly featureId: CeilingFeatureI
   return (
     <span className="live-ceiling-preview">
       <Canvas
+        frameloop="demand"
         camera={{ fov: 34, position: family === 'false_ceiling' ? [2.5, -2.1, 3.4] : [2.1, -1.6, 3.2] }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
         onCreated={({ camera }) => camera.lookAt(0, targetY, 0)}
-        shadows
+        shadows="percentage"
       >
         <CeilingPreviewCamera targetY={targetY} />
         <ambientLight intensity={0.25} />
@@ -202,16 +211,19 @@ interface CatalogCardProps {
   readonly entry: FurnitureCatalogEntry;
   readonly measurementUnit: InteriorMeasurementUnit;
   readonly onSelect: (kind: FurnitureKind) => void;
+  readonly selected: boolean;
 }
 
-function CatalogCard({ entry, measurementUnit, onSelect }: CatalogCardProps) {
+function CatalogCard({ entry, measurementUnit, onSelect, selected }: CatalogCardProps) {
   const design = getInteriorDesign(INTERIOR_DESIGNS[0].id);
   return (
     <button
+      aria-pressed={selected}
       className="furniture-catalog-card"
       onClick={() => onSelect(entry.kind)}
       type="button"
     >
+      <FurnitureThumbnail kind={entry.kind} />
       <span className="furniture-catalog-card__copy">
         {entry.finishMode === 'fixed' ? (
           <span className="fixed-finish-card-banner">{getDetailedAsset(entry.kind) ? 'Detailed mesh · PBR materials' : 'Authored fixed finish'}</span>
@@ -225,13 +237,14 @@ function CatalogCard({ entry, measurementUnit, onSelect }: CatalogCardProps) {
           {formatInteriorMeasurement(entry.defaultBounds.height, measurementUnit)}{' '}
           {interiorMeasurementUnitLabel(measurementUnit)}
         </small>
-        <span>{entry.finishMode === 'fixed' ? 'Place item' : 'Choose design'}</span>
+        <span>Inspect in 3D</span>
       </span>
     </button>
   );
 }
 
 interface InteriorsPanelProps {
+  readonly includeDoors?: boolean;
   readonly editingTools: InteriorEditToolbarProps;
   readonly onBeginObjectEdit: (label: string) => void;
   readonly onEndObjectEdit: () => void;
@@ -280,6 +293,7 @@ interface InteriorsPanelProps {
 }
 
 export function InteriorsPanel({
+  includeDoors = true,
   editingTools,
   onBeginObjectEdit,
   onEndObjectEdit,
@@ -334,7 +348,19 @@ export function InteriorsPanel({
   const [doorCompact, setDoorCompact] = useState(false);
   const [ceilingCompact, setCeilingCompact] = useState(false);
   const [ceilingDraft, setCeilingDraft] = useState<CeilingScenePlacement | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const panelFocusProps = {
+    ref: panelRef, tabIndex: -1,
+    onKeyDown: (event: ReactKeyboardEvent<HTMLElement>) => {
+      if (event.key === 'Escape' && !event.nativeEvent.isComposing && !event.defaultPrevented &&
+          !isInteriorTypingTarget(event.target) && !pendingKind && !pendingCeilingPlacement && !editingTools.busy) {
+        event.preventDefault();
+        onClose();
+      }
+    },
+  };
   const catalogRef = useRef<HTMLElement>(null);
+  const furniturePreviewRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (ceilingCompact && catalogRef.current) catalogRef.current.scrollTop = 0;
   }, [ceilingCompact]);
@@ -343,13 +369,14 @@ export function InteriorsPanel({
   const [selectedFurnitureFamily, setSelectedFurnitureFamily] = useState('Beds');
   const [wallFinishWorkspaceMode, setWallFinishWorkspaceMode] =
     useState<WallFinishWorkspaceMode>('catalog');
+  usePanelFocus(panelRef, true, `${catalogOpen}:${wallFinishWorkspaceMode}:${flooringCompact}:${doorCompact}:${ceilingCompact}`, 'interior-studio-button');
   const [catalogPreview, setCatalogPreview] = useState<{
     readonly designId: InteriorDesignId;
     readonly kind: FurnitureKind;
   }>({ designId: INTERIOR_DESIGNS[0].id, kind: 'single_bed' });
   const selected = items.find((item) => item.id === selectedId) ?? null;
   const objectEditingActive = !!selected || !!selectedCeilingId || !!pendingCeilingPlacement ||
-    activeCategory === 'furniture' || activeCategory === 'decor' || activeCategory === 'ceiling';
+    activeCategory === 'furniture' || activeCategory === 'stairs' || activeCategory === 'decor' || activeCategory === 'ceiling';
   const onCommand = editingTools.onCommand;
   useEffect(() => {
     if (!objectEditingActive) return;
@@ -374,13 +401,21 @@ export function InteriorsPanel({
     [],
   );
   const furnitureFamilies = useMemo(
-    () => [...new Set(furnitureEntries.map((entry) => entry.family))],
+    () => [...new Set(furnitureEntries.filter(entry => entry.family !== 'Stairs & lifts').map((entry) => entry.family))],
     [furnitureEntries],
   );
   const visibleFurniture = furnitureEntries.filter(
-    (entry) => entry.family === selectedFurnitureFamily,
+    (entry) => entry.family === (activeCategory === 'stairs' ? 'Stairs & lifts' : selectedFurnitureFamily),
   );
   const catalogPreviewEntry = getFurnitureCatalogEntry(catalogPreview.kind);
+  const inspectFurniture = (kind: FurnitureKind) => {
+    setCatalogPreview(current => ({ ...current, kind }));
+    const catalog = catalogRef.current, preview = furniturePreviewRef.current;
+    if (catalog && preview) {
+      const top = catalog.scrollTop + preview.getBoundingClientRect().top - catalog.getBoundingClientRect().top - 12;
+      catalog.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+  };
 
   const choosePlaceable = (kind: FurnitureKind, designId: InteriorDesignId) => {
     onWallFinishEditingChange(false);
@@ -407,6 +442,8 @@ export function InteriorsPanel({
     else onWallFinishToolChange('navigate');
     const firstEntry = category === 'decor'
       ? decorEntries[0]
+      : category === 'stairs'
+        ? furnitureEntries.find(entry => entry.family === 'Stairs & lifts')
       : category === 'furniture'
         ? visibleFurniture[0]
         : undefined;
@@ -456,12 +493,12 @@ export function InteriorsPanel({
       }
     }} onReturn={editExistingObjects} />;
 
-  if (selectedCeilingId && (!catalogOpen || activeCategory !== 'ceiling' || !ceilingCompact)) return <aside className="interiors-placement-panel" aria-label="Edit selected ceiling fixture">
+  if (selectedCeilingId && (!catalogOpen || activeCategory !== 'ceiling' || !ceilingCompact)) return <aside {...panelFocusProps} className="interiors-placement-panel" aria-label="Edit selected ceiling fixture">
     {editingToolbar}
     {ceilingEditor}
   </aside>;
 
-  if (pendingCeilingPlacement && !catalogOpen) return <aside className="interiors-placement-panel" aria-label="Place ceiling fixture in main scene">
+  if (pendingCeilingPlacement && !catalogOpen) return <aside {...panelFocusProps} className="interiors-placement-panel" aria-label="Place ceiling fixture in main scene">
     <header><div><span className="eyebrow">Ceiling studio</span><h2>Place in main scene</h2></div><button aria-label="Close interior editor" onClick={onClose} type="button">Close</button></header>
     {editingToolbar}
     <strong>{getCeilingFeatureDesign(pendingCeilingPlacement.featureId).label}</strong>
@@ -473,7 +510,7 @@ export function InteriorsPanel({
 
   if (activeCategory === 'wall_finishes' && wallFinishWorkspaceMode === 'view') {
     return (
-      <aside className="interiors-placement-panel wall-finish-view-panel" aria-label="Wall finish 3D viewing controls">
+      <aside {...panelFocusProps} className="interiors-placement-panel wall-finish-view-panel" aria-label="Wall finish 3D viewing controls">
         <div>
           <span className="eyebrow">3D interior view</span>
           <strong>Wall editing is paused</strong>
@@ -496,7 +533,7 @@ export function InteriorsPanel({
   if (activeCategory === 'wall_finishes' && wallFinishWorkspaceMode === 'paint') {
     const selectedFinish = getWallFinishDesign(wallFinishId);
     return (
-      <aside className="interiors-placement-panel wall-finish-3d-panel" aria-label="Paint wall finishes in 3D">
+      <aside {...panelFocusProps} className="interiors-placement-panel wall-finish-3d-panel" aria-label="Paint wall finishes in 3D">
         <header>
           <div>
             <span className="eyebrow">Wall finish editor</span>
@@ -591,7 +628,7 @@ export function InteriorsPanel({
 
   if (!catalogOpen || selected) {
     return (
-      <aside className="interiors-placement-panel" aria-label="Interior placement and measurements">
+      <aside {...panelFocusProps} className="interiors-placement-panel" aria-label="Interior placement and measurements">
         <header>
           <div>
             <div className="eyebrow">Interior editor</div>
@@ -616,7 +653,7 @@ export function InteriorsPanel({
                 ? 'Authored fixed finish'
                 : activePlaceableDesignId
                   ? getInteriorDesign(activePlaceableDesignId).label
-                  : getFurnitureCatalogEntry(activePlaceableKind).family}</small>
+                  : furnitureFamilyLabel(getFurnitureCatalogEntry(activePlaceableKind).family)}</small>
             </div>
           </div>
         )}
@@ -732,7 +769,7 @@ export function InteriorsPanel({
   }
 
   return (
-    <aside className={`interiors-panel ${activeCategory==='flooring'||(activeCategory==='ceiling'&&ceilingCompact)?'flooring-mode':''} ${(activeCategory==='flooring'&&flooringCompact)||(activeCategory==='doors'&&doorCompact)||(activeCategory==='ceiling'&&ceilingCompact)?'flooring-mode--compact':''}`} aria-label="Interior design catalogue">
+    <aside {...panelFocusProps} className={`interiors-panel ${activeCategory==='flooring'||(activeCategory==='ceiling'&&ceilingCompact)?'flooring-mode':''} ${(activeCategory==='flooring'&&flooringCompact)||(activeCategory==='doors'&&doorCompact)||(activeCategory==='ceiling'&&ceilingCompact)?'flooring-mode--compact':''}`} aria-label="Interior design catalogue">
       <div className="interiors-panel__toolbar">
         <header>
           <div>
@@ -740,8 +777,12 @@ export function InteriorsPanel({
             <h2>{activeCategory === 'ceiling' && ceilingCompact ? 'Edit ceiling fixtures' : 'Choose a design'}</h2>
           </div>
         </header>
-        <nav className="interior-category-tabs" aria-label="Interior categories">
-          {CATEGORY_OPTIONS.map((category) => (
+        <button className="studio-edit-shortcut" onClick={editExistingObjects} type="button">Back to editing interiors</button>
+        <button className="interiors-panel__close" aria-label="Close interior editor" onClick={onClose} type="button">
+          Close
+        </button>
+        <nav className="interior-category-tabs" aria-label="Interior categories" onKeyDown={handleChoiceNavigation}>
+          {CATEGORY_OPTIONS.filter(category => includeDoors || category.id !== 'doors').map((category) => (
             <button
               aria-pressed={activeCategory === category.id}
               key={category.id}
@@ -753,13 +794,8 @@ export function InteriorsPanel({
             </button>
           ))}
         </nav>
-        <button className="studio-edit-shortcut" onClick={editExistingObjects} type="button">Back to editing interiors</button>
-        <button className="interiors-panel__close" aria-label="Close interior editor" onClick={onClose} type="button">
-          Close
-        </button>
       </div>
 
-      {editingToolbar}
       <section className="interiors-panel__catalog" ref={catalogRef}>
         <div className="interiors-catalog-heading">
           <div>
@@ -771,9 +807,9 @@ export function InteriorsPanel({
               ? 'Choose a material and tool here, then select Paint this finish in 3D to reveal the apartment.'
               : activeCategory === 'flooring' ? 'Choose a room and material, configure its physical layout, then apply it to that room.'
               : activeCategory === 'doors' ? 'Select an existing door, preview its finish, then inspect it in the apartment. No new openings are created.'
-              : 'Preview the available designs, then choose one to return to the apartment for placement.'}</p>
+              : 'Preview the available designs, then choose one to return to the scene for placement.'}</p>
           </div>
-          {(activeCategory === 'furniture' || activeCategory === 'decor') && (
+          {(activeCategory === 'furniture' || activeCategory === 'stairs' || activeCategory === 'decor') && (
             <label className="interior-unit-picker">
               Display units
               <select
@@ -790,9 +826,9 @@ export function InteriorsPanel({
           )}
         </div>
 
-        {activeCategory === 'furniture' && (
+        {(activeCategory === 'furniture' || activeCategory === 'stairs') && (
           <>
-            <div className="interior-option-strip" role="group" aria-label="Furniture groups">
+            {activeCategory === 'furniture' && <div className="interior-option-strip" role="group" aria-label="Furniture groups" onKeyDown={handleChoiceNavigation}>
               {furnitureFamilies.map((family) => (
                 <button
                   aria-pressed={selectedFurnitureFamily === family}
@@ -806,11 +842,12 @@ export function InteriorsPanel({
                   }}
                   type="button"
                 >
-                  {family}
+                  {furnitureFamilyLabel(family)}
                 </button>
               ))}
-            </div>
-            <section className="live-furniture-preview-stage" aria-label="Live furniture preview">
+            </div>}
+            {activeCategory === 'stairs' && <p>Place and move these visual designs in your apartment. For stairs that connect floors, use Multi-storey Beta.</p>}
+            <section className="live-furniture-preview-stage" aria-label="Live furniture preview" ref={furniturePreviewRef}>
               <LiveFurniturePreview designId={catalogPreview.designId} kind={catalogPreview.kind} />
               <div>
                 <span className="eyebrow">Live 3D preview</span>
@@ -818,7 +855,7 @@ export function InteriorsPanel({
                 <small>{getDetailedAsset(catalogPreview.kind)?.detail ?? (catalogPreviewEntry.finishMode === 'fixed'
                   ? 'Premium detailed model · Authored materials are fixed.'
                   : `${getInteriorDesign(catalogPreview.designId).label} · This is the exact model and material that will be placed.`)}</small>
-                <small>Drag the preview to inspect. The same model is used in the apartment.</small>
+                <small>Drag the preview to inspect. The same model is used in the scene.</small>
                 {(() => {
                   const asset = getDetailedAsset(catalogPreview.kind);
                   if (!asset) return null;
@@ -832,15 +869,17 @@ export function InteriorsPanel({
                 </button>
               </div>
             </section>
-            <div className="furniture-shape-grid" role="group" aria-label={`${selectedFurnitureFamily} shapes`}>
+            <p className="furniture-thumbnail-help">Front views · Select an item to inspect it in 3D. Customisable items are pictured in Ivory Bouclé; change their finish in the large preview.</p>
+            <div className="furniture-shape-grid" role="group" aria-label={`${activeCategory === 'stairs' ? 'Stairs and lifts' : furnitureFamilyLabel(selectedFurnitureFamily)} shapes`}>
               {visibleFurniture.map((entry) => (
                 <button
                   aria-pressed={catalogPreview.kind === entry.kind}
                   className="furniture-shape-card"
                   key={entry.kind}
-                  onClick={() => setCatalogPreview((current) => ({ ...current, kind: entry.kind }))}
+                  onClick={() => inspectFurniture(entry.kind)}
                   type="button"
                 >
+                  <FurnitureThumbnail kind={entry.kind} />
                   <strong>{entry.label}</strong>
                   <small>{formatInteriorMeasurement(entry.defaultBounds.width, measurementUnit)} × {formatInteriorMeasurement(entry.defaultBounds.depth, measurementUnit)} {interiorMeasurementUnitLabel(measurementUnit)}</small>
                   {entry.finishMode === 'fixed' && <span className="fixed-finish-badge">{getDetailedAsset(entry.kind) ? 'Detailed mesh · PBR materials' : 'Fixed premium finish'}</span>}
@@ -880,7 +919,7 @@ export function InteriorsPanel({
 
         {activeCategory === 'decor' && (
           <>
-            <section className="live-furniture-preview-stage" aria-label="Live decor preview">
+            <section className="live-furniture-preview-stage" aria-label="Live decor preview" ref={furniturePreviewRef}>
               <LiveFurniturePreview designId={catalogPreview.designId} kind={catalogPreview.kind} />
               <div>
                 <span className="eyebrow">Live 3D preview</span>
@@ -897,7 +936,8 @@ export function InteriorsPanel({
                   entry={entry}
                   key={entry.kind}
                   measurementUnit={measurementUnit}
-                  onSelect={(kind) => setCatalogPreview({ designId: INTERIOR_DESIGNS[0].id, kind })}
+                  selected={catalogPreview.kind === entry.kind}
+                  onSelect={inspectFurniture}
                 />
               ))}
             </div>

@@ -1,0 +1,7 @@
+{
+  "/api/plans/evidence/manual-prompt-package": 7,
+  "/api/plans/evidence/import-simple": 3,
+  "/api/plans/reconstruction-proposals": 3,
+  "/api/plans/evidence": 5,
+  "/api/plans/reconstruction-proposals/review": 1
+}

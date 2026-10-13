@@ -1,0 +1,11 @@
+# Model buffers and media must never undergo text/line-ending conversion.
+*.bin binary
+*.glb binary
+# glTF JSON is readable, but its exact bytes are recorded in asset locks.
+*.gltf -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.zip binary

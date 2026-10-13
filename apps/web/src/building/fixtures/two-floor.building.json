@@ -1,0 +1,230 @@
+{
+  "format": "PlanScapeBuilding",
+  "version": "1.0",
+  "units": "mm",
+  "name": "Two-floor concept · example dimensions",
+  "storeys": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "elevationMm": 0,
+      "plan": {
+        "version": "1.0",
+        "units": "mm",
+        "building": {
+          "name": "Ground floor",
+          "defaultCeilingHeight": 3000
+        },
+        "source": {
+          "kind": "fixture",
+          "scaleStatus": "estimated",
+          "scaleEvidence": "Synthetic concept dimensions, not measured from a source plan."
+        },
+        "walls": [
+          {
+            "id": "wall-0",
+            "start": [
+              0,
+              0
+            ],
+            "end": [
+              8000,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-1",
+            "start": [
+              8000,
+              0
+            ],
+            "end": [
+              8000,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-2",
+            "start": [
+              8000,
+              9000
+            ],
+            "end": [
+              0,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-3",
+            "start": [
+              0,
+              9000
+            ],
+            "end": [
+              0,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "name": "Ground floor",
+            "polygon": [
+              [
+                0,
+                0
+              ],
+              [
+                8000,
+                0
+              ],
+              [
+                8000,
+                9000
+              ],
+              [
+                0,
+                9000
+              ]
+            ],
+            "floorElevation": 0,
+            "ceilingHeight": 3000
+          }
+        ],
+        "doors": [],
+        "wallOpenings": [],
+        "windows": [],
+        "vents": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "upper",
+      "name": "First floor",
+      "elevationMm": 3000,
+      "plan": {
+        "version": "1.0",
+        "units": "mm",
+        "building": {
+          "name": "First floor",
+          "defaultCeilingHeight": 3000
+        },
+        "source": {
+          "kind": "fixture",
+          "scaleStatus": "estimated",
+          "scaleEvidence": "Synthetic concept dimensions, not measured from a source plan."
+        },
+        "walls": [
+          {
+            "id": "wall-0",
+            "start": [
+              0,
+              0
+            ],
+            "end": [
+              8000,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-1",
+            "start": [
+              8000,
+              0
+            ],
+            "end": [
+              8000,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-2",
+            "start": [
+              8000,
+              9000
+            ],
+            "end": [
+              0,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-3",
+            "start": [
+              0,
+              9000
+            ],
+            "end": [
+              0,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "name": "First floor",
+            "polygon": [
+              [
+                0,
+                0
+              ],
+              [
+                8000,
+                0
+              ],
+              [
+                8000,
+                9000
+              ],
+              [
+                0,
+                9000
+              ]
+            ],
+            "floorElevation": 0,
+            "ceilingHeight": 3000
+          }
+        ],
+        "doors": [],
+        "wallOpenings": [],
+        "windows": [],
+        "vents": [],
+        "diagnostics": []
+      }
+    }
+  ],
+  "stairs": [
+    {
+      "id": "stair-1",
+      "name": "Main stairs",
+      "lowerStoreyId": "ground",
+      "upperStoreyId": "upper",
+      "origin": [
+        2500,
+        2000
+      ],
+      "direction": 0,
+      "widthMm": 1200,
+      "runMm": 4800,
+      "risers": 18
+    }
+  ]
+}

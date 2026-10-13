@@ -88,9 +88,116 @@ transmission/draw calls on ordinary devices before performance acceptance.
 
 ## Exact next recommended phase
 
-Human fan appearance approval and normal Chrome/Edge mouse-look/traversal at the
-default and edited heights/drops, including fandelier GPU profiling and reviewed
-false-ceiling clearance. Fans are stationary, light lenses are emissive only,
-and automatic fan/ceiling clearance remains unimplemented. After fan acceptance,
-continue the separate false-ceiling/chandelier check. Doors remain a separate
+The 7 October follow-up below supersedes the earlier clearance/performance next
+step. Human fan appearance approval and normal Chrome/Edge mouse-look/traversal
+remain open. Light-equipped fan illumination is now implemented separately;
+false-ceiling lenses remain visual. Fans are stationary. Doors remain a separate
 pending approval/interaction task in `NEXT_TASKS.md`.
+
+## 7 October follow-up: local spacing and drawing submissions
+
+This is agent QA using authored synthetic rooms, not a measured customer plan
+or human/device acceptance. Evidence and reproducible inputs are under
+`artifacts/interiors/fan-clearance-qa/`.
+
+### Focused changes
+
+- `fanClearance.ts` computes conservative swept blade/body envelopes from the
+  production fan meshes and checks their projected disks against the actual
+  triangulated relief at the mounting point. The editor supplies the same
+  wall-fitted room used by `CeilingLayer`; cove/oval recesses are not treated as
+  solid panels filling their entire bounding rectangle.
+- A tight envelope produces an estimated minimum **Fixture drop** with a
+  20 mm visual inspection allowance, rounded up to 10 mm. This is not a safety
+  specification or exact solid collision test. No placement is changed
+  automatically. Canopy/downrod attachment is excluded and needs separate
+  inspection. Legacy ceilings/nonrectangular fitted relief remain unknown and
+  keep manual-review guidance; existing wall/head-height advice remains.
+- `premiumCeilingGeometry.ts` replaces 24 separate motor vents with one
+  instanced mesh, and the fandelier's 44 glass prisms with one instanced mesh.
+  Geometry, transforms, materials (including 0.82 glass transmission), IDs,
+  lamp settings and manufactured drop behavior stay intact. Instance GPU
+  resources are disposed alongside factory-owned geometry/materials/textures.
+- Browser QA found compact toolbar buttons inherited `pointer-events: none`
+  from the panel. `.interior-edit-tools` now explicitly receives pointer events.
+  Before repair, a click reached the canvas; after repair Undo restored the
+  300 mm drop/warning and Redo restored 460 mm with feedback in the editor.
+
+### Controlled renderer comparison
+
+The same local environment, camera per pair, 1212 × 560 canvas, DPR 1, 6 m room,
+220 mm cove and fixed 12-box synthetic clutter were used. There are no shadow
+passes or fixture-light changes in this harness. The capture sampled renderer
+statistics after five completed-frame callbacks to allow initialization to
+settle. Counts include the glass transmission pass; they are not GPU timings.
+
+| Scene | Drawing calls before → after | Submitted triangles before / after |
+| --- | --- | --- |
+| One fandelier | 232 → 143 | 69,036 / 69,036 |
+| Six fandeliers, all bodies in view | 1,168 → 634 | 354,028 / 354,028 |
+
+Each fandelier retains **28,768 visible-model triangles**, with **112 → 46
+mesh objects**. Bounds differ by at most 0.000003 mm from instance-matrix
+float precision. The six-fixture drawing-call reduction is about 45.7%; it is
+not a claim of the same percentage FPS gain. Transmission, apartment geometry,
+materials and real shadows can still dominate GPU cost.
+
+The first tighter six-fixture camera gave 1,072 → 570 calls but different
+submitted triangles (337,204 / 342,388): individual-versus-batch frustum culling
+differs near the image edge. That run is retained in `render-measurements.json`
+as diagnostic evidence; the widened, equal-triangle pair is the controlled
+comparison above. Current reproduction harness marks visual readiness after
+two frames; let it settle further before recording performance counters.
+
+### Browser and save checks
+
+- Rendered all four fan designs at 500 mm drop beneath the cove; rendered the
+  fandelier beneath coffered, walnut-slat and oval relief as well. Screenshots
+  are listed in `rendered-cases.json`. This is seven representative cases,
+  not the full 16-design visual matrix.
+- In the inspection room, centre fandelier/cove at 300 mm had a 63 mm envelope
+  gap. Near the perimeter, the estimate was −132 mm and suggested 460 mm;
+  at 460 mm it became 28 mm and the warning disappeared. At the 240 mm physical
+  minimum the centre cage has only about 3 mm below the backing, so it also
+  triggers inspection advice. These are model estimates, not retail dimensions.
+- Actual furnished app input retained six furniture items. Its overhead and
+  main-scene editors both showed the warning and accepted 460 mm. After the CSS
+  repair, actual Undo/Redo restored the corresponding drop/advice and feedback.
+- Exported through **Save project**, copied the actual downloaded file into
+  the evidence directory, and reopened it through **Open saved project**.
+  Compared unchanged source candidate/furnishings and retained fan ID, X/Y,
+  90° rotation, 460 mm drop, enabled 70% lamp and 3000 K. Download-event tracking
+  was not used; the on-disk file and successful browser import verify the round trip.
+- Temporary port-5175 preview stopped; both agent QA tabs were closed, three
+  frontend helper/baseline copies removed, and the original user tab preserved.
+  No API server/model request, source-fixture rewrite, commit or push occurred.
+
+### Validation and limits
+
+Changed application files: new `fanClearance.ts`/`fanClearance.test.ts`,
+`premiumCeilingGeometry.ts`/`.test.ts`, `ceilingEditing.ts`, `CeilingStudio.tsx`
+and `styles.css`; updated this note, handoff, task/manual lists and QA artifacts.
+All pre-existing working-tree changes were preserved.
+
+- 12 new clearance regressions cover all fan types, local recess/perimeter,
+  advice application, all detailed relief styles, translated/raised rooms,
+  physical minimum, unknown legacy relief and retained head-height warnings.
+- One new performance/resource regression retains exact triangle counts,
+  prism positions/bounds, a glass raycast/instance hit and GPU disposal. Existing
+  tests now check every instanced prism still meets both rings and materials
+  stay unchanged.
+- Frontend: **679 tests / 74 files** passed; the 35-test geometry file was rerun
+  after adding the raycast assertion. ESLint and TypeScript/build pass.
+- Backend: Ruff, strict mypy (**51 files**) and **287 tests** pass. Sandboxed
+  FastAPI client runs stalled; the normal-host run completed in 29 seconds.
+- Existing large-bundle, Three Clock/Rapier-init and Starlette/httpx advisories
+  remain. Two duplicate-root messages occurred only while hot-reloading the
+  disposable harness; the actual app had no browser error logs. Backend upload
+  endpoints were unavailable because no API server was started for this interior QA.
+
+Human appearance, real-browser pointer lock/WASD and intended-device GPU/frame
+rate checks remain **MC-12/MC-14/MC-51/MC-52/MC-53**, all unchecked. Fans are
+stationary, spacing is conservative advice, and mounting is not validated.
+The next focused agent phase is **false-ceiling/chandelier appearance, body and
+suspension placement across room sizes/drop**, followed by actual save/reopen
+and render-cost checks. Keep the user's manual acceptance deferred.

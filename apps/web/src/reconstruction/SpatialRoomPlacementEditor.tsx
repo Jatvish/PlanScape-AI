@@ -10,13 +10,18 @@ import {
 } from 'react';
 
 import type { FloorPlan, Point2D } from '../domain/floorPlan';
-import type { OpeningEvidence } from '../evidence/evidenceTypes';
+import type { ArchitecturalEvidence, OpeningEvidence } from '../evidence/evidenceTypes';
 import { OpeningSuggestionReview } from './OpeningSuggestionReview';
+import type { OpeningScheduleReview } from './openingScheduleReview';
+import { OpeningPlacementDraftReview } from './OpeningPlacementDraftReview';
 import { measuredOpeningMarker, openingEvidenceRegion, openingPlacementError, openingSuggestionName } from './blueprintOpeningReview';
-import { alignDrawingPoint, checkDrawingScale, drawingRegistration, effectiveRoomPlacement, imagePointToPlan, outsideDrawing, planPointToImage } from './drawingRegistration';
+import { checkDrawingScale, drawingRegistration, effectiveRoomPlacement, imagePointToPlan, planPointToImage } from './drawingRegistration';
 import { openingCoverage } from './openingCoverage';
+import { roomInteriorPoint } from '../geometry/roomInteriorPoint';
+import { fitRoomOutline, moveOutlineCorner, outlineBounds, roomOutlineError, sampleRoomCurve } from './reviewedRoomPolygons';
 import {
   openingFromWallSpan,
+  openingWithReferenceWidth,
   pointAtWallOffset,
   snapPointToWall,
   snapPointToWalls,
@@ -50,6 +55,10 @@ import {
 interface SpatialRoomPlacementEditorProps {
   readonly sourceImage?: File | null;
   readonly openingEvidence: readonly OpeningEvidence[];
+  readonly textEvidence?: Pick<ArchitecturalEvidence, 'annotations' | 'dimensions'>;
+  readonly scheduleReview?: OpeningScheduleReview;
+  readonly scheduleRestoreWarning?: string;
+  readonly onScheduleChange?: (review: OpeningScheduleReview) => void;
   readonly openingSuggestions: readonly ProposalOpening[];
   readonly sourcePages: readonly { readonly pageIndex: number }[];
   readonly rejectedIds: ReadonlySet<string>;
@@ -82,7 +91,7 @@ type PlacementTarget =
   | { readonly id: string; readonly kind: 'addition' };
 type DrawTarget =
   | { readonly kind: 'proposal'; readonly roomId: string }
-  | { readonly kind: 'addition'; readonly name: string };
+  | { readonly kind: 'addition'; readonly name: string; readonly additionId?: string };
 
 interface RoomDragState {
   readonly offsetMm: SpatialPoint;
@@ -102,6 +111,15 @@ interface OpeningSnapState {
   readonly registrationKey: string;
   readonly request: OpeningPlacementRequest;
   readonly snap: WallSnap;
+}
+
+interface OpeningDraftState {
+  readonly request: OpeningPlacementRequest;
+  readonly registrationKey: string;
+  readonly plan: FloorPlan;
+  readonly additions: readonly ReviewedOpeningAddition[];
+  readonly opening: ReviewedOpeningAddition;
+  readonly useReference: boolean;
 }
 
 function displayedRoomName(room: ProposalRoom, index: number): string {
@@ -131,6 +149,10 @@ function targetKey(target: PlacementTarget): string {
 export function SpatialRoomPlacementEditor({
   sourceImage = null,
   openingEvidence,
+  textEvidence,
+  scheduleReview,
+  scheduleRestoreWarning,
+  onScheduleChange,
   openingSuggestions,
   sourcePages,
   rejectedIds,
@@ -163,10 +185,16 @@ export function SpatialRoomPlacementEditor({
   const [dragState, setDragState] = useState<RoomDragState | null>(null);
   const [drawState, setDrawState] = useState<RoomDrawState | null>(null);
   const [drawTarget, setDrawTarget] = useState<DrawTarget | null>(null);
+  const [drawShape, setDrawShape] = useState<'rectangle' | 'outline'>('rectangle');
+  const [outlineDraft, setOutlineDraft] = useState<{ readonly key: string; readonly target: DrawTarget; readonly points: readonly Point2D[] } | null>(null);
+  const [outlineHover, setOutlineHover] = useState<Point2D | null>(null);
+  const [outlineTool, setOutlineTool] = useState<'line' | 'curve'>('line');
+  const [curveControl, setCurveControl] = useState<Point2D | null>(null);
   const [firstOpeningState, setFirstOpeningState] =
     useState<OpeningSnapState | null>(null);
   const [hoveredOpeningState, setHoveredOpeningState] =
     useState<OpeningSnapState | null>(null);
+  const [openingDraftState, setOpeningDraftState] = useState<OpeningDraftState | null>(null);
   const [newRoomName, setNewRoomName] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(() => sourceImage ? URL.createObjectURL(sourceImage) : null);
@@ -193,8 +221,7 @@ export function SpatialRoomPlacementEditor({
   );
   const [rotation, setRotation] =
     useState<RoomReviewPlacement['rotationDegrees']>(0);
-  const [alignment, setAlignment] = useState<{ readonly key: string; readonly offset: SpatialPoint; readonly anchorId?: string; readonly anchorPoint?: SpatialPoint } | null>(null);
-  const [drawingMode, setDrawingMode] = useState<'align' | 'check' | null>(null);
+  const [drawingMode, setDrawingMode] = useState<'check' | null>(null);
   const [checkLength, setCheckLength] = useState('');
   const [checkPoints, setCheckPoints] = useState<{ readonly key: string; readonly points: readonly SpatialPoint[] } | null>(null);
 
@@ -239,25 +266,23 @@ export function SpatialRoomPlacementEditor({
       : null;
 
   const calibrationKey = JSON.stringify([imageUrl, pageIndex, imageSize, calibrationPoints, millimetresPerPixel]);
-  const anchorRoom = rooms.find((room) => room.id === alignment?.anchorId);
-  const anchorPlacement = anchorRoom ? effectiveRoomPlacement(anchorRoom, placements) : null;
-  const anchorUnchanged = !alignment?.anchorId || (anchorPlacement?.xMm === alignment.anchorPoint?.x && anchorPlacement?.yMm === alignment.anchorPoint?.y);
-  const registration = imageSize && alignment?.key === calibrationKey && anchorUnchanged
-    ? drawingRegistration(imageSize, millimetresPerPixel, alignment.offset) : null;
+  // Traced footprints use the image corner as a stable origin. Calibration
+  // supplies scale; no separate alignment confirmation is needed.
+  const registration = imageSize
+    ? drawingRegistration(imageSize, millimetresPerPixel, {x:0,y:0}) : null;
   const currentCheckPoints = checkPoints?.key === calibrationKey ? checkPoints.points : [];
   const scaleCheck = imageSize && millimetresPerPixel && currentCheckPoints.length === 2
     ? checkDrawingScale(currentCheckPoints[0], currentCheckPoints[1], imageSize, millimetresPerPixel, parseArchitecturalLengthInput(checkLength) ?? 0) : null;
   const drawingReady = registration !== null && (currentCheckPoints.length !== 2 || scaleCheck?.consistent === true);
-  const selectedAnchor = rooms.find((room) => room.id === selectedRoomId);
-  const selectedAnchorPlacement = selectedAnchor ? effectiveRoomPlacement(selectedAnchor, placements) : null;
+  const outlinePoints = drawingReady && outlineDraft?.key === calibrationKey && outlineDraft.target === drawTarget ? outlineDraft.points : [];
+  const linkedOutline = (roomId: string) => roomAdditions.find(item => item.sourceRoomCandidateId === roomId);
+  const selectedOutline = linkedOutline(selectedRoomId);
   const coverage = openingCoverage(openingSuggestions, openingEvidence, openingAdditions, rejectedIds, pageIndex);
-  const clippedRoomCount = registration ? rooms.filter((room) => {
-    const placement = effectiveRoomPlacement(room, placements);
-    return placement && outsideDrawing(placement, registration);
-  }).length + roomAdditions.filter((room) => outsideDrawing(asPlacement(room), registration)).length : 0;
   const normalizedPlanPoint = (point: Point2D) => registration ? planPointToImage({ x: point[0], y: point[1] }, registration) : null;
   const firstOpeningSnap = drawingReady && firstOpeningState?.request === openingPlacement && firstOpeningState.registrationKey === calibrationKey ? firstOpeningState.snap : null;
   const hoveredOpeningSnap = drawingReady && hoveredOpeningState?.request === openingPlacement && hoveredOpeningState.registrationKey === calibrationKey ? hoveredOpeningState.snap : null;
+  const openingDraft = drawingReady && openingDraftState?.request === openingPlacement && openingDraftState.registrationKey === calibrationKey && openingDraftState.plan === reviewedFloorPlan && openingDraftState.additions === openingAdditions && (!openingDraftState.request.sourceOpeningCandidateId || !rejectedIds.has(openingDraftState.request.sourceOpeningCandidateId)) ? openingDraftState : null;
+  const draftSpan = openingDraft ? openingDraft.useReference && openingDraft.request.referenceWidthMm !== undefined ? openingWithReferenceWidth(openingDraft.opening, openingDraft.request.referenceWidthMm) : openingDraft.opening : null;
 
   const replaceDragState = (next: RoomDragState | null) => {
     dragStateRef.current = next;
@@ -274,7 +299,9 @@ export function SpatialRoomPlacementEditor({
     replaceDragState(null);
     replaceDrawState(null);
     setDrawTarget(null);
-    setAlignment(null);
+    setOutlineDraft(null);
+    setOutlineHover(null);
+
     setDrawingMode(null);
     setCheckPoints(null);
     onOpeningPlacementCancel();
@@ -288,14 +315,13 @@ export function SpatialRoomPlacementEditor({
     onOpeningPlacementCancel();
   };
 
-  const beginDrawingMode = (mode: 'align' | 'check') => {
+  const beginDrawingMode = (mode: 'check') => {
     onOpeningPlacementCancel();
     replaceDragState(null);
     replaceDrawState(null);
     setDrawTarget(null);
     setInputError(null);
-    if (mode === 'align') setAlignment(null);
-    else setCheckPoints(null);
+    setCheckPoints(null);
     setDrawingMode(mode);
     canvasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
@@ -344,14 +370,6 @@ export function SpatialRoomPlacementEditor({
       setCalibrationPoints([...calibrationPoints, point]);
       return;
     }
-    if (drawingMode === 'align' && selectedAnchorPlacement && imageSize && millimetresPerPixel) {
-      const anchorPoint = { x: selectedAnchorPlacement.xMm, y: selectedAnchorPlacement.yMm };
-      const offset = alignDrawingPoint(point, anchorPoint, imageSize, millimetresPerPixel);
-      if (offset) setAlignment({ key: calibrationKey, offset, anchorId: selectedRoomId, anchorPoint });
-      setDrawingMode(null);
-      setInputError(null);
-      return;
-    }
     if (drawingMode === 'check') {
       const nextPoints = [...currentCheckPoints, point];
       setCheckPoints({ key: calibrationKey, points: nextPoints });
@@ -359,10 +377,30 @@ export function SpatialRoomPlacementEditor({
       return;
     }
     if (!drawingReady) {
-      setInputError(scaleCheck?.consistent === false ? 'The two known lengths disagree. Recheck the scale before placing objects.' : 'Align the drawing before placing rooms or openings.');
+      setInputError(scaleCheck?.consistent === false ? 'The two known lengths disagree. Recheck the scale before placing objects.' : 'Confirm a printed scale length before drawing rooms or openings.');
+      return;
+    }
+    if (drawTarget && drawShape === 'outline' && !openingPlacement) {
+      const planPoint = planPointFromClient(event.clientX, event.clientY);
+      if (!planPoint) return;
+      if (outlinePoints.length >= 64) { setInputError('An outline supports up to 64 corners. Finish or undo a corner.'); return; }
+      const first=outlinePoints[0], nearFirst=first && Math.hypot(planPoint.x-first[0],planPoint.y-first[1]) <= Math.max(50,(millimetresPerPixel ?? 1)*12);
+      const corner: Point2D=nearFirst && outlinePoints.length>=3 ? first : [Math.round(planPoint.x*1000)/1000,Math.round(planPoint.y*1000)/1000];
+      if (corner[0]<0 || corner[1]<0) {setInputError('Draw inside the source image.');return;}
+      if (outlineTool==='curve' && outlinePoints.length>0 && !curveControl) {setCurveControl(corner);setInputError(null);return;}
+      const edge=curveControl && outlinePoints.length ? sampleRoomCurve(outlinePoints.at(-1)!,curveControl,corner) : [corner];
+      const closing=nearFirst && outlinePoints.length>=3;
+      const next=[...outlinePoints,...(closing ? edge.slice(0,-1) : edge)];
+      if(next.length>64) {setInputError('This shape exceeds 64 points. Undo a corner or use fewer curves.');return;}
+      if(closing) {finishOutline(next);setCurveControl(null);return;}
+      if(next.some((point,i)=>next.findIndex(p=>p[0]===point[0]&&p[1]===point[1])!==i)){setInputError('This point is already used. Close at the first point or undo.');return;}
+      setOutlineDraft({key:calibrationKey,target:drawTarget,points:next});setCurveControl(null);
+      setOutlineHover(null);
+      setInputError(null);
       return;
     }
     if (openingPlacement && reviewedFloorPlan && millimetresPerPixel) {
+      if (openingDraft) return;
       const planPoint = planPointFromClient(event.clientX, event.clientY);
       if (!planPoint) return;
       const point: Point2D = [planPoint.x, planPoint.y];
@@ -404,6 +442,14 @@ export function SpatialRoomPlacementEditor({
         return;
       }
       if (!('classification' in opening)) {
+        if (openingPlacement.reviewPlacement) {
+          setOpeningDraftState({ request: openingPlacement, registrationKey: calibrationKey, plan: reviewedFloorPlan, additions: openingAdditions, opening, useReference: false });
+          setFirstOpeningState(null);
+          setHoveredOpeningState(null);
+          setInputError(null);
+          requestAnimationFrame(() => document.getElementById('opening-placement-draft')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+          return;
+        }
         const problem = openingPlacementError(opening, reviewedFloorPlan, openingAdditions);
         if (problem) { setInputError(problem); return; }
         setSelectedOpeningId(opening.sourceOpeningCandidateId ?? opening.id);
@@ -415,6 +461,7 @@ export function SpatialRoomPlacementEditor({
       return;
     }
     if (!millimetresPerPixel || !selectedRoomId || drawTarget) return;
+    if (linkedOutline(selectedRoomId)) return;
     const room = rooms.find((candidate) => candidate.id === selectedRoomId);
     const size = room ? roomSizeForRotation(room, rotation) : null;
     if (!size) {
@@ -424,7 +471,7 @@ export function SpatialRoomPlacementEditor({
     if (!registration) return;
     const planPoint = imagePointToPlan(point, registration);
     if (planPoint.x < 0 || planPoint.y < 0) {
-      setInputError('Reviewed placements require non-negative model coordinates. Check alignment or start a new layout using the drawing corner as origin.');
+      setInputError('Reviewed placements require non-negative model coordinates. Draw inside the source image.');
       return;
     }
     const placement: RoomReviewPlacement = { xMm: Math.round(planPoint.x * 1000) / 1000, yMm: Math.round(planPoint.y * 1000) / 1000, widthMm: size[0], depthMm: size[1], rotationDegrees: rotation };
@@ -439,11 +486,15 @@ export function SpatialRoomPlacementEditor({
     additionId: string,
     updates: Partial<ReviewedRoomAddition>,
   ) => {
-    onRoomAdditionsChange(
-      roomAdditions.map((addition) =>
-        addition.id === additionId ? { ...addition, ...updates } : addition,
-      ),
-    );
+    try {
+      onRoomAdditionsChange(roomAdditions.map((addition) => {
+        if (addition.id !== additionId) return addition;
+        if (updates.polygonMm) return { ...addition, ...updates };
+        const next = { ...addition, ...updates };
+        return fitRoomOutline(next.name !== addition.name ? { ...addition, name: next.name } : addition, next);
+      }));
+      setInputError(null);
+    } catch (error) { setInputError(error instanceof Error ? error.message : 'The outline is invalid.'); }
   };
 
   const updateTargetPlacement = (
@@ -451,7 +502,7 @@ export function SpatialRoomPlacementEditor({
     placement: RoomReviewPlacement,
   ) => {
     if (placement.xMm < 0 || placement.yMm < 0) {
-      setInputError('Reviewed placements require non-negative model coordinates. Check drawing alignment before moving this room.');
+      setInputError('Reviewed placements require non-negative model coordinates. Keep the room inside the source image.');
       return;
     }
     if (target.kind === 'proposal') {
@@ -603,7 +654,7 @@ export function SpatialRoomPlacementEditor({
   };
 
   const beginDrawing = (event: PointerEvent<HTMLDivElement>) => {
-    if (openingPlacement || !drawTarget || calibrationPoints.length !== 2) return;
+    if (openingPlacement || !drawTarget || drawShape === 'outline' || calibrationPoints.length !== 2) return;
     const point = planPointFromClient(event.clientX, event.clientY);
     if (!point) return;
     event.preventDefault();
@@ -628,6 +679,7 @@ export function SpatialRoomPlacementEditor({
   const trackOpeningWall = (event: PointerEvent<HTMLDivElement>) => {
     if (
       !openingPlacement ||
+      openingDraft ||
       !reviewedFloorPlan ||
       !millimetresPerPixel ||
       drawStateRef.current
@@ -657,6 +709,35 @@ export function SpatialRoomPlacementEditor({
   const handleCanvasPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     continueDrawing(event);
     trackOpeningWall(event);
+    if (drawTarget && drawShape === 'outline') {
+      const point = planPointFromClient(event.clientX, event.clientY);
+      setOutlineHover(point ? [point.x,point.y] : null);
+    }
+  };
+
+  const startRoomDrawing = (target: DrawTarget) => {
+    onOpeningPlacementCancel();
+    replaceDrawState(null); replaceDragState(null);
+    setDrawTarget(target); setOutlineDraft(null); setOutlineHover(null); setCurveControl(null); setInputError(null);
+    canvasRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const finishOutline = (points: readonly Point2D[] = outlinePoints) => {
+    if (!drawTarget || !drawingReady || points.length === 0 || curveControl && points === outlinePoints) return;
+    const error = roomOutlineError(points);
+    if (error) { setInputError(error); return; }
+    const target = drawTarget;
+    const existing = target.kind === 'proposal' ? linkedOutline(target.roomId) : roomAdditions.find(item => item.id === target.additionId);
+    const source = target.kind === 'proposal' ? rooms.find(room => room.id === target.roomId) : null;
+    const addition: ReviewedRoomAddition = {
+      id: existing?.id ?? nextDeterministicReviewId('manual-room', new Set([...rooms.map(r => r.id), ...roomAdditions.map(r => r.id)])),
+      name: target.kind === 'addition' ? target.name : source?.rawLabels[0] ?? source?.normalizedLabel.value ?? 'Reviewed room',
+      ...outlineBounds(points), polygonMm: [...points],
+      ...(target.kind === 'proposal' ? { sourceRoomCandidateId: target.roomId } : existing?.sourceRoomCandidateId ? { sourceRoomCandidateId: existing.sourceRoomCandidateId } : {}),
+    };
+    onRoomAdditionsChange([...roomAdditions.filter(item => item.id !== existing?.id), addition]);
+    if (target.kind === 'proposal') removePlacement(target.roomId);
+    setNewRoomName(''); setDrawTarget(null); setOutlineDraft(null); setOutlineHover(null); setCurveControl(null); setInputError(null);
   };
 
   const commitDrawnRectangle = (
@@ -668,6 +749,8 @@ export function SpatialRoomPlacementEditor({
       return;
     }
     if (target.kind === 'proposal') {
+      const outline = linkedOutline(target.roomId);
+      if (outline) onRoomAdditionsChange(roomAdditions.filter(item => item.id !== outline.id));
       const placement: RoomReviewPlacement = {
         ...rectangle,
         rotationDegrees: 0,
@@ -682,9 +765,9 @@ export function SpatialRoomPlacementEditor({
       ...roomAdditions.map((addition) => addition.id),
     ]);
     onRoomAdditionsChange([
-      ...roomAdditions,
+      ...roomAdditions.filter(item => item.id !== target.additionId),
       {
-        id: nextDeterministicReviewId('manual-room', existingIds),
+        id: target.additionId ?? nextDeterministicReviewId('manual-room', existingIds),
         name: target.name.trim(),
         ...rectangle,
       },
@@ -736,12 +819,14 @@ export function SpatialRoomPlacementEditor({
     target: PlacementTarget,
     label: string,
     savedPlacement: RoomReviewPlacement,
+    outline?: ReviewedRoomAddition,
   ) => {
     if (totalWidthMm === null || totalHeightMm === null || !registration) return null;
     const placement =
       dragState && targetKey(dragState.target) === targetKey(target)
         ? dragState.placement
         : savedPlacement;
+    const labelPoint = outline?.polygonMm ? roomInteriorPoint({ id: outline.id, name: label, floorElevation: 0, polygon: outline.polygonMm }) : null;
     return (
       <button
         aria-label={`Drag ${label}`}
@@ -757,6 +842,7 @@ export function SpatialRoomPlacementEditor({
         onPointerMove={continueDragging}
         onPointerUp={finishDragging}
         style={{
+          ...(outline?.polygonMm ? { clipPath: `polygon(${outline.polygonMm.map(([x, y]) => `${(x - outline.xMm) / outline.widthMm * 100}% ${(y - outline.yMm) / outline.depthMm * 100}%`).join(',')})` } : {}),
           height: `${(placement.depthMm / totalHeightMm) * 100}%`,
           left: `${((placement.xMm - registration.offsetMm.x) / totalWidthMm) * 100}%`,
           top: `${((placement.yMm - registration.offsetMm.y) / totalHeightMm) * 100}%`,
@@ -764,7 +850,7 @@ export function SpatialRoomPlacementEditor({
         }}
         type="button"
       >
-        {label}
+        {labelPoint && outline ? <span style={{ position: 'absolute', left: `${(labelPoint[0] - outline.xMm) / outline.widthMm * 100}%`, top: `${(labelPoint[1] - outline.yMm) / outline.depthMm * 100}%`, transform: 'translate(-50%, -50%)', maxWidth: '85%' }}>{label}</span> : label}
       </button>
     );
   };
@@ -780,7 +866,7 @@ export function SpatialRoomPlacementEditor({
           <input
             defaultValue={formatMillimetresAsFeetAndInches(placement[field])}
             inputMode="text"
-            onBlur={(event) => updateSize(target, field, event.target.value)}
+            onBlur={(event) => { if (event.target.value !== event.target.defaultValue) updateSize(target, field, event.target.value); }}
             onKeyDown={commitSizeOnEnter}
             type="text"
           />
@@ -789,6 +875,16 @@ export function SpatialRoomPlacementEditor({
       ))}
     </div>
   );
+
+  const editOutlineCorner = (addition: ReviewedRoomAddition, index: number, axis: 0 | 1, raw: string) => {
+    if (!addition.polygonMm) return;
+    const value = /^0\s*(?:mm)?$/iu.test(raw.trim()) ? 0 : parseArchitecturalLengthInput(raw);
+    if (value === null) { setInputError('Enter a non-negative coordinate in mm or feet/inches.'); return; }
+    const points = moveOutlineCorner(addition.polygonMm, index, axis, value);
+    const error = roomOutlineError(points);
+    if (error) { setInputError(error); return; }
+    updateAddition(addition.id, { polygonMm: points, ...outlineBounds(points) });
+  };
 
   return (
     <section
@@ -800,7 +896,7 @@ export function SpatialRoomPlacementEditor({
         <div className="eyebrow">Review your drawing</div>
         <h3 id="spatial-review-title">Check rooms, doors &amp; windows on the plan</h3>
         <p>
-          1. Confirm the scale using a printed length. 2. Align the drawing and check room outlines.
+          1. Confirm a printed scale length. 2. Select a room and draw its rectangle or custom shape.
           3. Select a suggested opening and mark its edges. Preview in 3D when ready.
         </p>
       </div>
@@ -908,6 +1004,7 @@ export function SpatialRoomPlacementEditor({
         <label>
           Dimension orientation
           <select
+            disabled={!!selectedOutline}
             onChange={(event) =>
               changeRotation(
                 Number(event.target.value) as RoomReviewPlacement['rotationDegrees'],
@@ -923,21 +1020,16 @@ export function SpatialRoomPlacementEditor({
         </label>
       </div>
 
-      <div className="drawing-review-diagnostics" aria-label="Drawing alignment and scale checks">
-        <strong>{registration ? 'Drawing aligned' : 'Align your drawing'}</strong>
-        <p>A printed length sets the scale. Alignment places the model on the image without moving your saved rooms or openings. Use an upright image with no stretch or perspective.</p>
-        <div className="proposal-actions">
-          <button disabled={!millimetresPerPixel || !selectedAnchorPlacement} type="button" onClick={() => beginDrawingMode('align')}>Align using selected room</button>
-          <button disabled={!millimetresPerPixel} type="button" onClick={() => {
-            onOpeningPlacementCancel(); replaceDragState(null); replaceDrawState(null); setDrawTarget(null);
-            setAlignment({ key: calibrationKey, offset: { x: 0, y: 0 } }); setDrawingMode(null); setInputError(null);
-          }}>Use drawing corner as origin</button>
-        </div>
-        <p>{selectedAnchorPlacement ? 'Choose a room above, then mark its top-left corner on the source drawing.' : 'For a new layout with no placed rooms, use the drawing corner as origin, then place the room outlines.'} Reconfirm alignment after changing the image, page or scale. Moving the anchor room also requires alignment again.</p>
-        {registration && <p role="status">Alignment confirmed for this image and scale. Compare the room outlines and wall lines against your drawing.</p>}
-        {currentCheckPoints.length === 2 && scaleCheck?.consistent !== true && <p role="alert">Drawing placement is paused because the second length check disagrees or is invalid. Recheck calibration, correct the check length, or clear the optional check.</p>}
-        {clippedRoomCount > 0 && <p role="alert">{clippedRoomCount} room outline(s) extend outside this image. Check the selected page, alignment, scale and room measurements.</p>}
-        {calibrationPoints.length === 2 && !millimetresPerPixel && <p role="alert">Calibration is invalid. Enter a positive known length and choose endpoints at least five source pixels apart.</p>}
+      <div className="room-outline-tools" aria-label="Room shape drawing">
+        <label>Room shape<select aria-label="Room shape" value={drawShape} onChange={event=>{setDrawShape(event.target.value as 'rectangle'|'outline');setDrawTarget(null);setOutlineDraft(null);setCurveControl(null);replaceDrawState(null);}}>
+          <option value="rectangle">Rectangle — drag opposite corners</option><option value="outline">Custom shape — straight or curved lines</option>
+        </select></label>
+        <button disabled={!selectedRoomId||!drawingReady||rejectedIds.has(selectedRoomId)} onClick={()=>startRoomDrawing({kind:'proposal',roomId:selectedRoomId})} type="button">{drawShape==='outline'?'Draw custom room shape':'Draw selected room rectangle'}</button>
+        <p>Select the room, then trace its boundary on the image. Custom shapes can use straight lines or curves. Close the shape to apply it; crossed or incomplete shapes cannot be used.</p>
+        <small>Curves become short straight wall segments. Dimensions use your confirmed image scale. Finish room shapes before adding openings; changed boundaries require their openings to be reviewed again.</small>
+      </div>
+      <div className="drawing-review-diagnostics" aria-label="Drawing scale checks">
+        {!millimetresPerPixel && <p>Mark a known printed length above to enable drawing.</p>}
         <details><summary>Check a second printed length</summary>
           <p>Use a different known length, preferably in the other direction, to check for a wrong scale or a stretched scan. This check does not resize the model.</p>
           <label>Second known length (mm or feet/inches)<input value={checkLength} onChange={(event) => setCheckLength(event.target.value)} placeholder="Example: 3000 mm or 10′0″" /></label>
@@ -961,16 +1053,15 @@ export function SpatialRoomPlacementEditor({
         <button
           disabled={!newRoomName.trim() || !drawingReady}
           onClick={() => {
-            setDrawTarget({ kind: 'addition', name: newRoomName.trim() });
-            setInputError(null);
+            startRoomDrawing({ kind: 'addition', name: newRoomName.trim() });
           }}
           type="button"
         >
-          Draw missing rectangular space
+          Draw missing space
         </button>
       </div>
       <p className="spatial-review-warning">
-        A traced Balcony is recorded as a rectangular space only. Exposed edges,
+        A traced Balcony is recorded as a reviewed space. Exposed edges,
         balcony railings, and exterior traversal are not inferred by this tool.
       </p>
 
@@ -987,6 +1078,13 @@ export function SpatialRoomPlacementEditor({
         onSelect={(id) => { setSelectedOpeningId(id); onOpeningPlacementCancel(); setDrawTarget(null); }}
         onToggleRejected={onToggleRejected}
         openings={openingSuggestions}
+        openingEvidence={openingEvidence}
+        textEvidence={textEvidence}
+        scheduleReview={scheduleReview}
+        scheduleRestoreWarning={scheduleRestoreWarning}
+        onScheduleChange={onScheduleChange}
+        sourcePages={sourcePages}
+        pageIndex={pageIndex}
         preparingWalls={preparingWalls}
         rejectedIds={rejectedIds}
         rooms={rooms}
@@ -995,7 +1093,36 @@ export function SpatialRoomPlacementEditor({
       {openingSuggestions.some((opening) => !openingEvidenceRegion(opening, openingEvidence, pageIndex)) && <p className="spatial-review-instruction">Some suggestions have no detected position on this page. Select them from the list and mark their edges; the app does not guess where they belong.</p>}
       </div>
       <div className="drawing-opening-workspace__surface">
-      {drawingMode && <div className="blueprint-opening-status" role="status"><strong>{drawingMode === 'align' ? 'Align drawing' : 'Check scale'}</strong><span>{drawingMode === 'align' ? `Click the top-left corner of ${selectedAnchor?.rawLabels[0] ?? selectedAnchor?.normalizedLabel.value ?? 'the selected room'} on this drawing.` : `Click ${2 - currentCheckPoints.length} endpoint(s) of the second known length.`}</span><button type="button" onClick={() => setDrawingMode(null)}>Cancel</button></div>}
+      {drawTarget && <div className="spatial-draw-status" role="status">
+        <strong>{drawShape === 'outline' ? 'Draw room outline' : 'Draw rectangle'}</strong>
+        <span>{drawShape === 'outline' ? `${outlinePoints.length} corners · click each corner in order, then close the shape. For a curve: choose the bend point, then its endpoint.` : 'Drag between opposite corners on your calibrated drawing.'}</span>
+        {drawShape === 'outline' && <>
+          <button aria-pressed={outlineTool==='line'} onClick={()=>{setOutlineTool('line');setCurveControl(null);}} type="button">Straight line</button>
+          <button aria-pressed={outlineTool==='curve'} onClick={()=>{setOutlineTool('curve');setCurveControl(null);}} type="button">Curved line</button>
+          {curveControl && <span>Now click the curve endpoint.</span>}
+          <button disabled={outlinePoints.length === 0} onClick={() => { if (outlineDraft) setOutlineDraft({ ...outlineDraft, points: outlinePoints.slice(0, -1) }); setOutlineHover(null); setCurveControl(null); setInputError(null); }} type="button">Undo corner</button>
+          <button disabled={outlinePoints.length < 3 || !!curveControl} onClick={()=>finishOutline()} type="button">Close shape & apply room</button>
+        </>}
+        <button onClick={() => { setDrawTarget(null); setOutlineDraft(null); setOutlineHover(null); replaceDrawState(null); setInputError(null); }} type="button">Cancel draw</button>
+      </div>}
+      {inputError && <p role="alert" className="evidence-message evidence-message--error">{inputError}</p>}
+      {openingDraft && reviewedFloorPlan && <OpeningPlacementDraftReview
+        drawn={openingDraft.opening}
+        referenceWidthMm={openingDraft.request.referenceWidthMm}
+        useReference={openingDraft.useReference}
+        plan={reviewedFloorPlan}
+        others={openingAdditions}
+        onWidthChoice={(useReference) => setOpeningDraftState({ ...openingDraft, useReference })}
+        onConfirm={(opening) => {
+          setSelectedOpeningId(opening.sourceOpeningCandidateId ?? opening.id);
+          setOpeningDraftState(null);
+          setInputError(null);
+          onOpeningPlacementComplete(opening);
+        }}
+        onRedraw={() => { setOpeningDraftState(null); setFirstOpeningState(null); setHoveredOpeningState(null); setInputError(null); }}
+        onCancel={() => { setOpeningDraftState(null); onOpeningPlacementCancel(); }}
+      />}
+          {drawingMode && <output className="spatial-review-mode-status">Click the endpoints of the second known length.</output>}
       {reviewedFloorPlan && (
         <div className="blueprint-wall-legend">
           <strong>{reviewedFloorPlan.walls.length} generated wall segments</strong>
@@ -1011,7 +1138,7 @@ export function SpatialRoomPlacementEditor({
             Placing {openingPlacement.kind.replace('_', ' ')}
           </strong>
           <span>
-            {firstOpeningSnap
+            {openingDraft ? 'Review the highlighted draft beside the drawing, then confirm or redraw its edges.' : firstOpeningSnap
               ? 'First edge selected. Click the other edge on this same wall.'
               : 'Click the first endpoint on a highlighted wall, then click the second endpoint.'}
           </span>
@@ -1049,9 +1176,18 @@ export function SpatialRoomPlacementEditor({
             src={imageUrl}
           />
           <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1 1">
+            {registration && roomAdditions.filter(item => item.polygonMm).map(item => {
+              const current = dragState?.target.kind === 'addition' && dragState.target.id === item.id ? dragState.placement : item;
+              const points = item.polygonMm!.map(([x, y]) => normalizedPlanPoint([x + current.xMm - item.xMm, y + current.yMm - item.yMm])!);
+              return <polygon className="reviewed-room-outline" key={`outline-${item.id}`} points={points.map(p => `${p.x},${p.y}`).join(' ')} />;
+            })}
+            {registration && drawTarget && drawShape === 'outline' && outlinePoints.length > 0 && <>
+              <polyline className="room-outline-draft" points={[...outlinePoints, ...(outlineHover ? curveControl && outlinePoints.length ? sampleRoomCurve(outlinePoints.at(-1)!,curveControl,outlineHover) : [outlineHover] : [])].map(point => { const p = normalizedPlanPoint(point)!; return `${p.x},${p.y}`; }).join(' ')} />
+              {outlinePoints.map((point, index) => { const p = normalizedPlanPoint(point)!; return <circle className="room-outline-corner" key={`corner-${index}`} cx={p.x} cy={p.y} r="0.007" />; })}
+            </>}
             {reviewedFloorPlan && registration &&
               reviewedFloorPlan.walls.map((wall) => {
-                const selectedWallId = firstOpeningSnap?.wallId ?? hoveredOpeningSnap?.wallId;
+                const selectedWallId = draftSpan?.wallId ?? firstOpeningSnap?.wallId ?? hoveredOpeningSnap?.wallId;
                 const start = normalizedPlanPoint(wall.start)!;
                 const end = normalizedPlanPoint(wall.end)!;
                 return (
@@ -1067,7 +1203,7 @@ export function SpatialRoomPlacementEditor({
                 );
               })}
             {reviewedFloorPlan && registration &&
-              openingAdditions.map((opening) => {
+              [...openingAdditions, ...(draftSpan ? [draftSpan] : [])].map((opening) => {
                 const wall = reviewedFloorPlan.walls.find(
                   (candidate) => candidate.id === opening.wallId,
                 );
@@ -1082,8 +1218,8 @@ export function SpatialRoomPlacementEditor({
                 if (!start || !end) return null;
                 return (
                   <line
-                    className="reviewed-opening-line"
-                    key={opening.id}
+                    className={opening === draftSpan ? 'reviewed-opening-line opening-draft-line' : 'reviewed-opening-line'}
+                    key={opening === draftSpan ? `draft-${opening.id}` : opening.id}
                     x1={start.x}
                     x2={end.x}
                     y1={start.y}
@@ -1129,6 +1265,7 @@ export function SpatialRoomPlacementEditor({
             )}
           </svg>
           {rooms.map((room, index) => {
+            if (linkedOutline(room.id)) return null;
             const placement = effectiveRoomPlacement(room, placements);
             return placement
               ? renderBox(
@@ -1143,6 +1280,7 @@ export function SpatialRoomPlacementEditor({
               { id: addition.id, kind: 'addition' },
               addition.name,
               asPlacement(addition),
+              addition,
             ),
           )}
           {drawPreview && totalWidthMm !== null && totalHeightMm !== null && (
@@ -1188,21 +1326,12 @@ export function SpatialRoomPlacementEditor({
       <p className="spatial-review-instruction">
         First click both endpoints of the known length. Click to place a room
         with two dimensions, or choose Draw footprint and drag from one corner
-        to the opposite corner. Drag any saved rectangle to reposition it.
+        to the opposite corner. Use Room shape for a custom outline. Drag any saved room to reposition it.
       </p>
-      {drawTarget && (
-        <div className="spatial-draw-status">
-          <strong>Draw mode active</strong>
-          <span>Drag a rectangle on the calibrated blueprint.</span>
-          <button onClick={() => setDrawTarget(null)} type="button">Cancel draw</button>
-        </div>
-      )}
-      {inputError && (
-        <p className="evidence-message evidence-message--error">{inputError}</p>
-      )}
 
       <div className="spatial-room-table" role="table" aria-label="Reviewed room placements">
         {rooms.map((room, index) => {
+          if (linkedOutline(room.id)) return null;
           const placement = placements[room.id];
           const sides = resolvedRoomSides(room);
           const target = { id: room.id, kind: 'proposal' } as const;
@@ -1258,7 +1387,7 @@ export function SpatialRoomPlacementEditor({
                   disabled={!drawingReady}
                   onClick={() => {
                     selectRoom(room.id);
-                    if (!sides) setDrawTarget({ kind: 'proposal', roomId: room.id });
+                    if (!sides) startRoomDrawing({ kind: 'proposal', roomId: room.id });
                   }}
                   type="button"
                 >
@@ -1274,8 +1403,9 @@ export function SpatialRoomPlacementEditor({
           return (
             <div className="spatial-room-row spatial-room-row--addition" key={addition.id} role="row">
               <label role="cell">
-                Human-added space
+                {addition.sourceRoomCandidateId ? 'Reviewed room shape' : 'Human-added space'}
                 <input
+                  disabled={!!addition.sourceRoomCandidateId}
                   onChange={(event) => updateAddition(addition.id, { name: event.target.value })}
                   type="text"
                   value={addition.name}
@@ -1286,7 +1416,7 @@ export function SpatialRoomPlacementEditor({
                   {formatMillimetresAsFeetAndInches(addition.widthMm)} ×{' '}
                   {formatMillimetresAsFeetAndInches(addition.depthMm)}
                 </span>
-                <small>human-traced; not AI evidence</small>
+                <small>{addition.polygonMm ? `${addition.polygonMm.length} corners · bounding size` : 'human-traced; not AI evidence'}</small>
               </span>
               {sizeInputs(target, placement)}
               <label role="cell">
@@ -1310,6 +1440,7 @@ export function SpatialRoomPlacementEditor({
                 <small>{formatMillimetresAsFeetAndInches(addition.yMm)}</small>
               </label>
               <span role="cell">0°</span>
+              <button disabled={!drawingReady} onClick={() => { setDrawShape(addition.polygonMm ? 'outline' : 'rectangle'); startRoomDrawing(addition.sourceRoomCandidateId ? { kind: 'proposal', roomId: addition.sourceRoomCandidateId } : { kind: 'addition', name: addition.name, additionId: addition.id }); }} type="button">Redraw</button>
               <button
                 onClick={() => onRoomAdditionsChange(
                   roomAdditions.filter((candidate) => candidate.id !== addition.id),
@@ -1318,13 +1449,24 @@ export function SpatialRoomPlacementEditor({
               >
                 Remove
               </button>
+              {addition.polygonMm && <details className="room-outline-coordinates">
+                <summary>Edit {addition.polygonMm.length} corner coordinates</summary>
+                <p>Coordinates use the model origin. Enter mm or feet/inches. Changing one coordinate moves that corner and any adjoining straight vertical or horizontal edge. Width/depth resize the entire outline.</p>
+                <ol>{addition.polygonMm.map((point, index) => <li key={`${addition.id}-${index}`}>
+                  <span>Corner {index + 1}</span>
+                  {([0, 1] as const).map(axis => <label key={`${axis}-${point[axis]}`}>
+                    {axis === 0 ? 'X' : 'Y'} (mm or ft/in)
+                    <input defaultValue={`${inputNumber(point[axis])} mm`} onBlur={event => { if (event.target.value !== `${inputNumber(point[axis])} mm`) { editOutlineCorner(addition, index, axis, event.target.value); event.target.value = `${inputNumber(point[axis])} mm`; } }} onKeyDown={commitSizeOnEnter} />
+                  </label>)}
+                </li>)}</ol>
+              </details>}
             </div>
           );
         })}
       </div>
       <output className="spatial-review-progress">
-        {Object.keys(placements).length} existing room(s) placed ·{' '}
-        {roomAdditions.length} missing space(s) traced
+        {Object.keys(placements).length + roomAdditions.filter(item => item.sourceRoomCandidateId).length} existing room(s) placed ·{' '}
+        {roomAdditions.filter(item => !item.sourceRoomCandidateId).length} missing space(s) traced
       </output>
     </section>
   );

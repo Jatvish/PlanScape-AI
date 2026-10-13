@@ -13,11 +13,14 @@ import { REFINED_SEATING_BEDS } from './refinedSeatingBeds';
 import { REFERENCE_SOFAS } from './referenceSofas';
 import { PREMIUM_TABLES } from './premiumTables';
 import { PREMIUM_RECLINERS } from './premiumRecliners';
+import { RESIDENTIAL_COLLECTION } from './residentialCollection';
+import { DINING_LOUNGE_COLLECTION } from './diningLoungeCollection';
 import { normalizeInteriorAsset } from './assetNormalization';
 import { AVAILABLE_FURNITURE_CATALOG, createFurnitureItem, FURNITURE_CATALOG, parseFurnitureItems } from './interiorTypes';
 import { createCatalogPlanProject, parsePlanScapeProject } from '../app/projectFile';
 import lock from '../../public/assets/realism/asset-lock.json';
 import audit from '../../public/assets/realism/geometry-audit.json';
+import flooringLock from '../../public/assets/flooring/asset-lock.json';
 
 const assetRoot = fileURLToPath(new URL('../../public/assets/realism/', import.meta.url));
 interface AssetDocument {
@@ -65,7 +68,7 @@ describe('curated interior assets', () => {
       'asset_heritage_sofa','asset_leather_sofa','asset_glam_velvet_sofa','asset_carved_salon_sofa']) {
       expect(sofas.some(entry=>entry.kind===kind)).toBe(true);
     }
-    expect(sofas).toHaveLength(25 + PREMIUM_RECLINERS.length);
+    expect(sofas).toHaveLength(27 + PREMIUM_RECLINERS.length + [...RESIDENTIAL_COLLECTION, ...DINING_LOUNGE_COLLECTION].filter(asset => asset.family === 'Sofas').length);
     expect(sofas.some(entry => entry.kind === 'premium_espresso_recliner')).toBe(true);
     for (const asset of REFERENCE_SOFAS) expect(sofas.some(entry=>entry.kind===asset.kind)).toBe(true);
     for (const asset of [...LUXURY_COLLECTION, ...SEATING_OFFICE_COLLECTION].filter(asset=>asset.family==='Sofas')) {
@@ -183,7 +186,8 @@ describe('curated interior assets', () => {
       expect(doc.asset.extras.bedding).toMatchObject({ selection:'complete-connected-components-v2', triangleCount:2419 });
       expect(doc.asset.extras.bedding.componentTriangleCounts.sort((a:number,b:number)=>a-b)).toEqual([84,86,220,220,1809]);
       expect(asset.height).toBeLessThan(1000);
-      expect(detailedAssetUrl(getDetailedAsset(asset.kind)!)).toContain('?v=bedding2');
+      expect(detailedAssetUrl(getDetailedAsset(asset.kind)!)).toContain(
+        ['refined_upholstered_divan_bed', 'refined_low_walnut_bed'].includes(asset.kind) ? '?v=draped3' : '?v=bedding2');
     }
     for (const asset of headless) expect(asset.height).toBeLessThan(800);
     const velvet = JSON.parse(readFileSync(path.join(assetRoot, 'GlamVelvetSofa/GlamVelvetSofa_1k.gltf'), 'utf8'));
@@ -219,8 +223,76 @@ describe('curated interior assets', () => {
       expect(entry).toMatchObject({ family: asset.family, finishMode: 'fixed', category: asset.category });
       expect(getDetailedAsset(asset.kind)).toBe(asset);
     }
-    expect(FURNITURE_CATALOG.filter(entry => entry.family === 'Miscellaneous')).toHaveLength(7);
+    expect(FURNITURE_CATALOG.filter(entry => entry.family === 'Miscellaneous')).toHaveLength(7 + [...RESIDENTIAL_COLLECTION, ...DINING_LOUNGE_COLLECTION].filter(asset => asset.family === 'Miscellaneous').length);
     expect(getDetailedAsset('sofa')).toBeUndefined();
+  });
+
+  for (const [kind, overlayName, thickness] of [
+    ['refined_upholstered_divan_bed', 'woven_foot_quilt', .008],
+    ['refined_low_walnut_bed', 'folded_woven_runner', .005],
+  ] as const) {
+    it(`${kind} cloth follows the actual duvet without slab gaps or intersections`, async () => {
+      const asset = getDetailedAsset(kind)!;
+      const directory = path.join(assetRoot, asset.assetId);
+      const document = JSON.parse(readFileSync(path.join(directory, `${asset.assetId}_1k.gltf`), 'utf8'));
+      for (const buffer of document.buffers) buffer.uri = `data:application/octet-stream;base64,${readFileSync(path.join(directory, buffer.uri)).toString('base64')}`;
+      const loader = new GLTFLoader();
+      loader.register(() => ({ name: 'CPU_CLOTH_TEXTURES', loadTexture: async () => new Texture() }));
+      const { scene } = await loader.parseAsync(JSON.stringify(document), '');
+      scene.updateMatrixWorld(true);
+      const cloth = scene.getObjectByName(overlayName) as Mesh;
+      const duvet = scene.getObjectByName('complete_source_bedding') as Mesh;
+      expect(cloth?.isMesh).toBe(true);
+      expect(duvet?.isMesh).toBe(true);
+      const points = cloth.geometry.attributes.position, ray = new Raycaster();
+      const heights: number[] = [];
+      for (let i = 0; i < points.count; i += 13) {
+        const point = new Vector3().fromBufferAttribute(points, i).applyMatrix4(cloth.matrixWorld);
+        ray.set(new Vector3(point.x, 2, point.z), new Vector3(0, -1, 0));
+        const hit = ray.intersectObject(duvet)[0];
+        expect(hit, `missing support under cloth vertex ${i}`).toBeDefined();
+        const gap = point.y - hit.point.y;
+        expect(gap, `cloth intersects duvet at vertex ${i}`).toBeGreaterThan(.0014);
+        expect(gap, `cloth hovers above duvet at vertex ${i}`).toBeLessThan(thickness + .0031);
+        heights.push(point.y);
+      }
+      expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(.025);
+      expect(detailedAssetUrl(asset)).toContain('?v=draped3');
+      expect(document.asset.extras.nativeBoundsMm).toEqual({ width: asset.width, depth: asset.depth, height: asset.height });
+    });
+  }
+
+  it('attaches sleigh-bed piping to both leaning upholstered ends', async () => {
+    const asset = getDetailedAsset('luxury_arch_bed')!;
+    const directory = path.join(assetRoot, asset.assetId);
+    const document = JSON.parse(readFileSync(path.join(directory, `${asset.assetId}_1k.gltf`), 'utf8'));
+    for (const buffer of document.buffers) buffer.uri = `data:application/octet-stream;base64,${readFileSync(path.join(directory, buffer.uri)).toString('base64')}`;
+    const loader = new GLTFLoader();
+    loader.register(() => ({ name: 'CPU_SLEIGH_TEXTURES', loadTexture: async () => new Texture() }));
+    const { scene } = await loader.parseAsync(JSON.stringify(document), '');
+    scene.updateMatrixWorld(true);
+    const ends: Mesh[] = [], seams: Mesh[] = [];
+    scene.traverse(node => {
+      if (!(node instanceof Mesh)) return;
+      if (node.name.startsWith('sleigh_upholstered_end')) ends.push(node);
+      if (node.name.startsWith('attached_sleigh_end_seam')) seams.push(node);
+    });
+    expect(ends).toHaveLength(2);
+    expect(seams).toHaveLength(2);
+    for (const seam of seams) {
+      const end = ends.find(end => end.position.equals(seam.position))!;
+      expect(seam.quaternion.toArray()).toEqual(end.quaternion.toArray());
+      const outward = new Vector3(0, 0, -1).transformDirection(end.matrixWorld);
+      const vertices = seam.geometry.attributes.position;
+      for (let i = 0; i < vertices.count; i += 17) {
+        const point = new Vector3().fromBufferAttribute(vertices, i).applyMatrix4(seam.matrixWorld);
+        const ray = new Raycaster(point.clone().addScaledVector(outward, .05), outward.clone().negate(), 0, .06);
+        const hit = ray.intersectObject(end)[0];
+        expect(hit, `detached ${seam.name} vertex ${i}`).toBeDefined();
+        expect(Math.abs(hit.distance - .05)).toBeLessThan(.004);
+      }
+    }
+    expect(detailedAssetUrl(asset)).toContain('?v=sleigh3');
   });
 
   it('adds three L shapes, two two-seaters, two three-seaters and matching office pieces', () => {
@@ -293,7 +365,23 @@ describe('curated interior assets', () => {
       }
     }
     // Includes retired meshes retained exclusively for saved-file compatibility.
-    expect(bytes).toBeLessThan(120 * 1024 * 1024);
+    // The 26-piece residential release reuses existing textures; its own
+    // geometry/package budget is checked separately in residentialCollection.
+    // Eight separate Atelier types reuse the same texture packages; their
+    // scoped budget and construction are checked in atelierCollection.test.
+    // Eight additional storage functions add under 7 MiB of geometry/packages,
+    // with no duplicate maps; their scoped budget is in craftedStorage.test.
+    // The second storage batch reuses those maps and has its own <8 MiB
+    // package budget in storageCollectionII.test; earlier files are retained.
+    // Twenty-two distinct kitchen models reuse locked metal/wood maps and add
+    // <10 MiB; their complete-pose geometry budget is in kitchenCollection.test.
+    // The bathroom collection reuses locked maps; its <10 MiB scoped package
+    // budget and cavities/construction are checked in bathroomCollection.test.
+    // Seven new studio designs reuse those textures; their own packages stay below 4 MiB.
+    // Twenty-one kitchen cabinetry/worktop/sink packages add 8.30 MiB;
+    // the collection has a separate package budget and real cavity checks.
+    // Sixteen dining/lounge packages reuse local maps and add 5.55 MiB.
+    expect(bytes).toBeLessThan(195 * 1024 * 1024);
   });
 
   for (const asset of DETAILED_ASSETS) {
@@ -302,15 +390,25 @@ describe('curated interior assets', () => {
       const document = JSON.parse(readFileSync(path.join(directory, `${asset.assetId}_1k.gltf`), 'utf8')) as AssetDocument;
       for (const dependency of [...document.buffers, ...document.images]) {
         expect(dependency.uri).not.toMatch(/^(https?:|data:|\/|[A-Za-z]:)/);
-        const relative = path.relative(assetRoot, path.resolve(directory, dependency.uri)).replaceAll('\\', '/');
-        expect(relative).not.toMatch(/^\.\./);
-        expect(lock.assets.some(entry => entry.files.some(file => file.path === relative))).toBe(true);
+        const resolved = path.resolve(directory, dependency.uri);
+        const relative = path.relative(assetRoot, resolved).replaceAll('\\', '/');
+        if (relative.startsWith('../flooring/')) {
+          const flooringPath = relative.slice('../flooring/'.length);
+          const record = flooringLock.assets.flatMap(entry => entry.files).find(file => file.path === flooringPath);
+          expect(record, `Unlicensed dependency: ${dependency.uri}`).toBeDefined();
+          const data = readFileSync(resolved);
+          expect(createHash('sha256').update(data).digest('hex')).toBe(record!.sha256);
+        } else {
+          expect(relative).not.toMatch(/^\.\./);
+          expect(lock.assets.some(entry => entry.files.some(file => file.path === relative))).toBe(true);
+        }
       }
       if (!('provider' in asset) || asset.provider === 'polyhaven') {
         expect(document.materials.some(material => material.normalTexture && material.pbrMetallicRoughness?.baseColorTexture)).toBe(true);
         expect(document.materials.some(material => material.pbrMetallicRoughness?.metallicRoughnessTexture)).toBe(true);
       } else {
-        expect(document.materials.length).toBeGreaterThan(1);
+        // A single stone slab or all-bronze tap needs only one material draw.
+        expect(document.materials.length).toBeGreaterThanOrEqual(1);
         expect(document.materials.every(material => material.pbrMetallicRoughness)).toBe(true);
         for (const material of document.materials) {
           expect(material.pbrMetallicRoughness?.roughnessFactor ?? 1).toBeGreaterThanOrEqual(0);

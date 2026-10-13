@@ -1,0 +1,264 @@
+{
+  "scope": "Production static JavaScript import closure; gzip estimates, not a time-to-load/device benchmark.",
+  "initialJavaScript": {
+    "bytes": 1653494,
+    "gzipBytes": 458848,
+    "assets": [
+      {
+        "file": "assets/BufferGeometryUtils-BAZ05WL4.js",
+        "bytes": 893261,
+        "gzipBytes": 237175
+      },
+      {
+        "file": "assets/EventDispatcher-BwJGF2Kh.js",
+        "bytes": 187061,
+        "gzipBytes": 58606
+      },
+      {
+        "file": "assets/FurnitureLayer-CJmNbBrc.js",
+        "bytes": 344483,
+        "gzipBytes": 94133
+      },
+      {
+        "file": "assets/index-W90M-OqT.js",
+        "bytes": 122874,
+        "gzipBytes": 35393
+      },
+      {
+        "file": "assets/preload-helper-DqlB2ZcC.js",
+        "bytes": 2155,
+        "gzipBytes": 1164
+      },
+      {
+        "file": "assets/textDownload-1u-bql6y.js",
+        "bytes": 31699,
+        "gzipBytes": 11031
+      },
+      {
+        "file": "assets/useShadowRefresh-Q4QJLVgI.js",
+        "bytes": 70829,
+        "gzipBytes": 20717
+      },
+      {
+        "file": "assets/walkthroughSettings-CGa5basZ.js",
+        "bytes": 1132,
+        "gzipBytes": 629
+      }
+    ]
+  },
+  "initialCss": {
+    "bytes": 71384,
+    "gzipBytes": 14178,
+    "assets": [
+      {
+        "file": "assets/index-CZEcnVyh.css",
+        "bytes": 71384,
+        "gzipBytes": 14178
+      }
+    ]
+  },
+  "allJavaScript": {
+    "bytes": 4189125,
+    "gzipBytes": 1377584,
+    "assets": [
+      {
+        "file": "assets/BufferGeometryUtils-BAZ05WL4.js",
+        "bytes": 893261,
+        "gzipBytes": 237175
+      },
+      {
+        "file": "assets/BuildingWorkspace-Be_hEBpz.js",
+        "bytes": 54094,
+        "gzipBytes": 17801
+      },
+      {
+        "file": "assets/EventDispatcher-BwJGF2Kh.js",
+        "bytes": 187061,
+        "gzipBytes": 58606
+      },
+      {
+        "file": "assets/EvidenceWorkspace-TuXrG3wk.js",
+        "bytes": 128731,
+        "gzipBytes": 34754
+      },
+      {
+        "file": "assets/FurnitureLayer-CJmNbBrc.js",
+        "bytes": 344483,
+        "gzipBytes": 94133
+      },
+      {
+        "file": "assets/InteriorsPanel-BhbHpTdr.js",
+        "bytes": 81787,
+        "gzipBytes": 23930
+      },
+      {
+        "file": "assets/PlanWalkthrough-5jKMx5lt.js",
+        "bytes": 6587,
+        "gzipBytes": 2638
+      },
+      {
+        "file": "assets/WalkingAvatar-DNdjcrX7.js",
+        "bytes": 1894,
+        "gzipBytes": 1018
+      },
+      {
+        "file": "assets/index-W90M-OqT.js",
+        "bytes": 122874,
+        "gzipBytes": 35393
+      },
+      {
+        "file": "assets/preload-helper-DqlB2ZcC.js",
+        "bytes": 2155,
+        "gzipBytes": 1164
+      },
+      {
+        "file": "assets/rapier-B-OpyHa_.js",
+        "bytes": 2236620,
+        "gzipBytes": 830099
+      },
+      {
+        "file": "assets/react-three-rapier.esm-S_zSjro2.js",
+        "bytes": 25918,
+        "gzipBytes": 8496
+      },
+      {
+        "file": "assets/textDownload-1u-bql6y.js",
+        "bytes": 31699,
+        "gzipBytes": 11031
+      },
+      {
+        "file": "assets/useShadowRefresh-Q4QJLVgI.js",
+        "bytes": 70829,
+        "gzipBytes": 20717
+      },
+      {
+        "file": "assets/walkthroughSettings-CGa5basZ.js",
+        "bytes": 1132,
+        "gzipBytes": 629
+      }
+    ]
+  },
+  "features": [
+    {
+      "entry": "src/app/EvidenceWorkspace.tsx",
+      "additionalJavaScript": {
+        "bytes": 128731,
+        "gzipBytes": 34754,
+        "assets": [
+          {
+            "file": "assets/EvidenceWorkspace-TuXrG3wk.js",
+            "bytes": 128731,
+            "gzipBytes": 34754
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    },
+    {
+      "entry": "src/building/BuildingWorkspace.tsx",
+      "additionalJavaScript": {
+        "bytes": 2316632,
+        "gzipBytes": 856396,
+        "assets": [
+          {
+            "file": "assets/BuildingWorkspace-Be_hEBpz.js",
+            "bytes": 54094,
+            "gzipBytes": 17801
+          },
+          {
+            "file": "assets/rapier-B-OpyHa_.js",
+            "bytes": 2236620,
+            "gzipBytes": 830099
+          },
+          {
+            "file": "assets/react-three-rapier.esm-S_zSjro2.js",
+            "bytes": 25918,
+            "gzipBytes": 8496
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 4287,
+        "gzipBytes": 1297,
+        "assets": [
+          {
+            "file": "assets/BuildingWorkspace-DYLOx7UU.css",
+            "bytes": 4287,
+            "gzipBytes": 1297
+          }
+        ]
+      }
+    },
+    {
+      "entry": "src/interiors/InteriorsPanel.tsx",
+      "additionalJavaScript": {
+        "bytes": 81787,
+        "gzipBytes": 23930,
+        "assets": [
+          {
+            "file": "assets/InteriorsPanel-BhbHpTdr.js",
+            "bytes": 81787,
+            "gzipBytes": 23930
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    },
+    {
+      "entry": "src/physics/PlanWalkthrough.tsx",
+      "additionalJavaScript": {
+        "bytes": 2269125,
+        "gzipBytes": 841233,
+        "assets": [
+          {
+            "file": "assets/PlanWalkthrough-5jKMx5lt.js",
+            "bytes": 6587,
+            "gzipBytes": 2638
+          },
+          {
+            "file": "assets/rapier-B-OpyHa_.js",
+            "bytes": 2236620,
+            "gzipBytes": 830099
+          },
+          {
+            "file": "assets/react-three-rapier.esm-S_zSjro2.js",
+            "bytes": 25918,
+            "gzipBytes": 8496
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    },
+    {
+      "entry": "src/controls/WalkingAvatar.tsx",
+      "additionalJavaScript": {
+        "bytes": 1894,
+        "gzipBytes": 1018,
+        "assets": [
+          {
+            "file": "assets/WalkingAvatar-DNdjcrX7.js",
+            "bytes": 1894,
+            "gzipBytes": 1018
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    }
+  ]
+}

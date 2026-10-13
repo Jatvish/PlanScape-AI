@@ -1,0 +1,342 @@
+{
+  "date": "2026-10-10",
+  "scope": "Agent UI checks on the existing synthetic ten-item room fixture; user acceptance remains pending.",
+  "checks": [
+    {
+      "catalogOverflow": 0,
+      "categoryCount": 7,
+      "check": "phone catalogue",
+      "focus": "Interior design catalogue",
+      "pageWidth": 390,
+      "panelTop": 12,
+      "scrollY": 0,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "check": "category arrow",
+      "focus": "Wall finishes",
+      "selected": "Furniture"
+    },
+    {
+      "check": "category End",
+      "focus": "Ceiling"
+    },
+    {
+      "check": "category Home",
+      "focus": "Furniture"
+    },
+    {
+      "check": "family Enter",
+      "focus": "Storage",
+      "scrollY": 0,
+      "selected": "Storage"
+    },
+    {
+      "check": "320px catalogue",
+      "clippedText": [],
+      "pageWidth": 320,
+      "panels": [
+        {
+          "box": {
+            "bottom": 556,
+            "height": 544,
+            "left": 12,
+            "right": 308,
+            "top": 12,
+            "width": 296,
+            "x": 12,
+            "y": 12
+          },
+          "className": "interiors-panel  ",
+          "overflow": 0
+        },
+        {
+          "box": {
+            "bottom": 292.5208549499512,
+            "height": 271.85418701171875,
+            "left": 20.666667938232425,
+            "right": 299.3333549499512,
+            "top": 20.666667938232425,
+            "width": 278.66668701171875,
+            "x": 20.666667938232425,
+            "y": 20.666667938232425
+          },
+          "className": "interiors-panel__toolbar",
+          "overflow": 0
+        },
+        {
+          "box": {
+            "bottom": 547.3333435058594,
+            "height": 246.8125,
+            "left": 20.666667938232425,
+            "right": 299.3333549499512,
+            "top": 300.5208435058594,
+            "width": 278.66668701171875,
+            "x": 20.666667938232425,
+            "y": 300.5208435058594
+          },
+          "className": "interiors-panel__catalog",
+          "overflow": 0
+        }
+      ],
+      "scrollY": 0,
+      "viewport": [
+        320,
+        568
+      ]
+    },
+    {
+      "check": "back to editing focus",
+      "focus": "Interior placement and measurements",
+      "scrollY": 0,
+      "top": 243.6041717529297
+    },
+    {
+      "check": "Escape in select",
+      "editorPresent": true
+    },
+    {
+      "check": "studio Escape return",
+      "focusBox": {
+        "bottom": 297.9270935058594,
+        "height": 44,
+        "left": 30.666667938232425,
+        "right": 274.0000114440918,
+        "top": 253.92709350585935,
+        "width": 243.33334350585935,
+        "x": 30.666667938232425,
+        "y": 253.92709350585935
+      },
+      "focusId": "interior-studio-button",
+      "hudBox": {
+        "bottom": 324.3958435058594,
+        "height": 312.3958435058594,
+        "left": 12,
+        "right": 308,
+        "top": 12,
+        "width": 296,
+        "x": 12,
+        "y": 12
+      },
+      "scrollY": 0
+    },
+    {
+      "alert": "Person height must be between 1200 and 2200 mm.",
+      "check": "height Enter error",
+      "describedBy": "_r_4_ _r_5_",
+      "invalid": "true"
+    },
+    {
+      "check": "height Enter valid",
+      "invalid": null,
+      "itemCount": "Edit interiors (10)",
+      "scrollY": 0,
+      "value": "1778"
+    },
+    {
+      "check": "desktop controls",
+      "controlStyle": {
+        "background": "rgb(25, 40, 36)",
+        "border": "rgb(75, 101, 92)",
+        "color": "rgb(237, 247, 242)"
+      },
+      "focusStyle": "rgb(196, 247, 219) solid 2.66667px",
+      "pageWidth": 1366,
+      "panels": [
+        {
+          "box": {
+            "bottom": 744,
+            "height": 720,
+            "left": 24,
+            "right": 384,
+            "top": 24,
+            "width": 360,
+            "x": 24,
+            "y": 24
+          },
+          "className": "hud-card",
+          "overflow": 0
+        },
+        {
+          "box": {
+            "bottom": 748,
+            "height": 728,
+            "left": 400,
+            "right": 1346,
+            "top": 20,
+            "width": 946,
+            "x": 400,
+            "y": 20
+          },
+          "className": "interiors-panel  ",
+          "overflow": 0
+        },
+        {
+          "box": {
+            "bottom": 159.3333396911621,
+            "height": 124.66667175292967,
+            "left": 414.6666870117187,
+            "right": 1331.3333740234375,
+            "top": 34.66666793823242,
+            "width": 916.6666870117188,
+            "x": 414.6666870117187,
+            "y": 34.66666793823242
+          },
+          "className": "interiors-panel__toolbar",
+          "overflow": 0
+        },
+        {
+          "box": {
+            "bottom": 733.3333435058594,
+            "height": 562,
+            "left": 414.6666870117187,
+            "right": 1331.3333740234375,
+            "top": 171.33334350585938,
+            "width": 916.6666870117188,
+            "x": 414.6666870117187,
+            "y": 171.33334350585938
+          },
+          "className": "interiors-panel__catalog",
+          "overflow": 0
+        }
+      ],
+      "scrollY": 0,
+      "viewport": [
+        1366,
+        768
+      ]
+    },
+    {
+      "categoryOverflow": 0,
+      "check": "1024px studio",
+      "clippedCategories": [],
+      "pageWidth": 1024,
+      "scrollY": 0,
+      "viewport": [
+        1024,
+        768
+      ]
+    },
+    {
+      "catalogHeight": 180,
+      "check": "small landscape studio",
+      "closeBox": {
+        "bottom": 94,
+        "height": 44,
+        "left": 741.3229370117188,
+        "right": 794.6666870117188,
+        "top": 50,
+        "width": 53.34375,
+        "x": 741.3229370117188,
+        "y": 50
+      },
+      "pageWidth": 844,
+      "scrollY": 0,
+      "viewport": [
+        844,
+        390
+      ]
+    },
+    {
+      "check": "full-width flooring excludes covered HUD",
+      "focus": "Flooring",
+      "hudVisibility": "hidden"
+    },
+    {
+      "check": "keyboard inspect existing model",
+      "itemCount": "Close interior studio",
+      "preview": "Headboard-free Japanese oak platform",
+      "scrollY": 0
+    },
+    {
+      "check": "compact viewer after editing",
+      "expanded": "false",
+      "hudHeight": 223.33334350585935,
+      "scrollY": 0,
+      "viewport": [
+        1092,
+        871
+      ]
+    },
+    {
+      "bodyWidth": 1366,
+      "check": "final contained HUD and focus",
+      "focus": "Wall finishes",
+      "hudOverflow": "hidden",
+      "scrollY": 0,
+      "viewport": [
+        1366,
+        768
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel  ",
+      "scrollY": 0,
+      "selected": "Wall finishes",
+      "width": 1366
+    },
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel flooring-mode ",
+      "scrollY": 0,
+      "selected": "Flooring",
+      "width": 1366
+    },
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel  ",
+      "scrollY": 0,
+      "selected": "Stairs / lifts",
+      "width": 1366
+    },
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel  ",
+      "scrollY": 0,
+      "selected": "Doors",
+      "width": 1366
+    },
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel  ",
+      "scrollY": 0,
+      "selected": "Decor",
+      "width": 1366
+    },
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel  ",
+      "scrollY": 0,
+      "selected": "Ceiling",
+      "width": 1366
+    },
+    {
+      "headerTop": 34.66666793823242,
+      "overflow": 0,
+      "pageWidth": 1366,
+      "panel": "interiors-panel  ",
+      "scrollY": 0,
+      "selected": "Furniture",
+      "width": 1366
+    }
+  ],
+  "cleanReloadErrors": []
+}

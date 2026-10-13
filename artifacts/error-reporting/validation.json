@@ -1,0 +1,96 @@
+{
+  "date": "2026-10-10",
+  "frontend": {
+    "tests": 1241,
+    "testFiles": 97,
+    "typecheck": "pass",
+    "lint": "pass",
+    "build": "pass"
+  },
+  "backend": {
+    "tests": 420,
+    "ruff": "pass",
+    "mypyFiles": 57,
+    "mypy": "pass"
+  },
+  "loadingTests": 6,
+  "loadingAudit": "pass",
+  "initialJavaScript": {
+    "bytes": 1663459,
+    "gzipBytes": 462657,
+    "assets": [
+      {
+        "file": "assets/BufferGeometryUtils-BAZ05WL4.js",
+        "bytes": 893261,
+        "gzipBytes": 237175
+      },
+      {
+        "file": "assets/EventDispatcher-B3CBwgvi.js",
+        "bytes": 193981,
+        "gzipBytes": 61263
+      },
+      {
+        "file": "assets/FurnitureLayer-DtCT_PiX.js",
+        "bytes": 344630,
+        "gzipBytes": 94215
+      },
+      {
+        "file": "assets/index-CBv6QZCE.js",
+        "bytes": 125554,
+        "gzipBytes": 36352
+      },
+      {
+        "file": "assets/preload-helper-CaYkT5dR.js",
+        "bytes": 2373,
+        "gzipBytes": 1275
+      },
+      {
+        "file": "assets/textDownload-CI_UgivK.js",
+        "bytes": 31699,
+        "gzipBytes": 11031
+      },
+      {
+        "file": "assets/useShadowRefresh-Q4QJLVgI.js",
+        "bytes": 70829,
+        "gzipBytes": 20717
+      },
+      {
+        "file": "assets/walkthroughSettings-CGa5basZ.js",
+        "bytes": 1132,
+        "gzipBytes": 629
+      }
+    ]
+  },
+  "gitDiffCheck": "pass",
+  "preExistingStatusEntriesRetained": 354,
+  "newStatusEntries": [
+    " M apps/api/app/main.py",
+    " M apps/web/src/app/ManualEvidenceImportPanel.tsx",
+    " M apps/web/src/app/SimpleEvidenceImportPanel.tsx",
+    "?? apps/api/tests/test_production_errors.py",
+    "?? apps/web/src/app/evidenceImportRequest.ts",
+    "?? apps/web/src/reconstruction/reconstructionResponses.test.ts",
+    "?? apps/web/src/reconstruction/reconstructionResponses.ts",
+    "?? artifacts/error-reporting/",
+    "?? docs/PRODUCTION_ERROR_RECOVERY.md"
+  ],
+  "manualChecksPending": [
+    "MC-131",
+    "MC-132",
+    "MC-133",
+    "MC-134",
+    "MC-135"
+  ],
+  "temporaryPortsStopped": [
+    8000,
+    5181
+  ],
+  "temporaryBrowserTabClosed": "28",
+  "limitations": [
+    "User acceptance pending",
+    "Browser cancellation does not guarantee server/provider cancellation",
+    "Real-provider/device/storage and silent download blocking remain manual",
+    "Model retry retained; no separate browser model-outage case induced"
+  ],
+  "commitOrPush": false
+}

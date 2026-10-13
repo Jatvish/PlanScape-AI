@@ -1,15 +1,18 @@
-import { OrbitControls } from '@react-three/drei';
+import type { WalkthroughSettings } from '../controls/walkthroughSettings';
+import { DEFAULT_WALKTHROUGH } from '../controls/walkthroughSettings';
+import { Html, OrbitControls } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { Physics } from '@react-three/rapier';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
+import { LazyFeature } from '../app/LazyFeature';
 import { RoomLighting } from './RoomLighting';
 import { DEFAULT_ROOM_LOOK, type RoomLookSettings } from './roomLook';
 import { SkirtingLayer } from './SkirtingLayer';
 import { RoomRenderStats } from './RoomRenderStats';
 import { FixtureLights } from './FixtureLights';
+import { StaticShadowCache } from './StaticShadowCache';
+import { fixtureShadowSignature } from './staticShadows';
 import type { FixtureRoomLight } from './fixtureLighting';
 
-import { FirstPersonPlayer } from '../controls/FirstPersonPlayer';
 import {
   PLAYER_MINIMUM_SPAWN_CLEARANCE_MM,
   type PlayerWorldPosition,
@@ -18,12 +21,12 @@ import type { FloorPlan } from '../domain/floorPlan';
 import {
   createDoorThresholdTransforms,
   createRoomFloorColliderMesh,
+  createRoomCeilingColliderMesh,
 } from '../geometry/physicsGeometry';
 import {
   type PlayerSpawn,
 } from '../geometry/playerSpawn';
 import { segmentFloorPlanWalls } from '../geometry/wallSegmentation';
-import { BuildingColliders } from '../physics/BuildingColliders';
 import { BuildingStructure } from './BuildingStructure';
 import { RoomLabels } from './RoomLabels';
 import { getFloorPlanBounds } from '../geometry/planBounds';
@@ -67,9 +70,13 @@ import type { DoorDesignState } from '../interiors/doorDesignTypes';
 
 export type ViewerMode = 'overview' | 'firstPerson';
 
+const loadWalkthrough = () => import('../physics/PlanWalkthrough').then(module => ({ default: module.PlanWalkthrough }));
+const walkthroughNotice = (notice: ReactNode) => <Html center>{notice}</Html>;
+
 interface PlanSceneProps {
   readonly fixtureLights?: readonly FixtureRoomLight[];
   readonly roomLook?: RoomLookSettings;
+  readonly walkthrough?: WalkthroughSettings;
   readonly materialLighting?: boolean;
   readonly ceilingState: CeilingState;
   readonly ceilingInteraction?: CeilingInteraction;
@@ -105,6 +112,7 @@ interface PlanSceneProps {
   readonly onRoomFocusPick: (roomId: string) => void;
   readonly onPlayerPositionChange: (position: PlayerWorldPosition) => void;
   readonly onPointerLockChange: (locked: boolean) => void;
+  readonly onReturnToOverview: () => void;
   readonly onSpatialSpawnPick: (point: Point2D) => void;
   readonly playerSpawn: PlayerSpawn | null;
   readonly selectedSpatialSpawn: PlayerSpawn | null;
@@ -152,6 +160,7 @@ interface OverviewControlsProps {
 
 function OverviewControls({ centreX, centreZ, enabled, focused, span }: OverviewControlsProps) {
   const camera = useThree((state) => state.camera);
+  const invalidate = useThree(state => state.invalidate);
 
   useEffect(() => {
     camera.position.set(
@@ -161,7 +170,8 @@ function OverviewControls({ centreX, centreZ, enabled, focused, span }: Overview
     );
     camera.lookAt(centreX, 0.8, centreZ);
     camera.updateMatrixWorld();
-  }, [camera, centreX, centreZ, focused, span]);
+    invalidate();
+  }, [camera, centreX, centreZ, focused, span, invalidate]);
 
   return (
     <OrbitControls
@@ -177,6 +187,7 @@ function OverviewControls({ centreX, centreZ, enabled, focused, span }: Overview
 
 export function PlanScene({
   roomLook = DEFAULT_ROOM_LOOK,
+  walkthrough = DEFAULT_WALKTHROUGH,
   fixtureLights = [],
   ceilingState,
   ceilingInteraction,
@@ -205,6 +216,7 @@ export function PlanScene({
   onRoomFocusPick,
   onPlayerPositionChange,
   onPointerLockChange,
+  onReturnToOverview,
   onSpatialSpawnPick,
   onWallFinishArea,
   onWallFinishDividerAdd,
@@ -227,6 +239,13 @@ export function PlanScene({
   wallFinishTool,
 }: PlanSceneProps) {
   const sceneShadows = shadowsEnabled || fixtureLights.length > 0;
+  const lightSignature = fixtureShadowSignature(fixtureLights);
+  const shadowRevision = useMemo(() => ({ floorPlan, ceilingState, doorDesignState, doorsOpen,
+    furnitureItems, showCeilings, showAssemblies, shadowsEnabled, materialLighting, exteriorEdges,
+    focusedRoomId, roomLook, floorFinishState, wallFinishState, traversalSupports, environmentGround, lightSignature }),
+    [floorPlan, ceilingState, doorDesignState, doorsOpen,
+    furnitureItems, showCeilings, showAssemblies, shadowsEnabled, materialLighting, exteriorEdges,
+    focusedRoomId, roomLook, floorFinishState, wallFinishState, traversalSupports, environmentGround, lightSignature]);
   const wallLayout = useMemo(
     () => segmentFloorPlanWalls(floorPlan),
     [floorPlan],
@@ -255,18 +274,20 @@ export function PlanScene({
     () =>
       [...floorPlan.rooms, ...traversalSupports].map(
         createRoomFloorColliderMesh,
+  createRoomCeilingColliderMesh,
       ),
     [floorPlan, traversalSupports],
   );
   const validatedSpawn = useMemo(
-    () => playerSpawn
+    () => mode === 'firstPerson' && playerSpawn
       ? validatePlayerSpawnAgainstSceneGeometry(
           floorPlan,
           playerSpawn,
           PLAYER_MINIMUM_SPAWN_CLEARANCE_MM,
+          walkthrough.heightMm,
         )
       : null,
-    [floorPlan, playerSpawn],
+    [floorPlan, playerSpawn, walkthrough.heightMm, mode],
   );
   const environmentGroundTransform = useMemo(
     () => environmentGround
@@ -309,6 +330,7 @@ export function PlanScene({
   return (
     <>
       <color attach="background" args={['#17201e']} />
+      <StaticShadowCache revision={shadowRevision} />
       {roomLook.quality === 'presentation' && <RoomRenderStats />}
       <fog attach="fog" args={['#17201e', span * 1.2, span * 3.5]} />
 
@@ -405,29 +427,14 @@ export function PlanScene({
         />
       )}
 
-      <Physics
-        gravity={[0, -9.81, 0]}
-        interpolate
-        paused={mode === 'overview'}
-        timeStep={1 / 60}
-      >
-        <BuildingColliders
-          environmentGround={environmentGroundTransform}
-          floors={floorColliders}
-          safetyBarriers={safetyAssemblies.map((assembly) => assembly.barrier)}
-          thresholds={thresholds}
-          wallSolids={wallLayout.solids}
-        />
-        {mode === 'firstPerson' && validatedSpawn && (
-          <FirstPersonPlayer
-            isPointerLocked={isPointerLocked}
-            onPlayerPositionChange={onPlayerPositionChange}
-            onPointerLockChange={onPointerLockChange}
-            pointerLockEnabled={!furnitureEditable}
-            spawn={validatedSpawn}
-          />
-        )}
-      </Physics>
+      {mode === 'firstPerson' && validatedSpawn && <LazyFeature
+        load={loadWalkthrough} label={walkthrough.view === 'thirdPerson' ? 'Third person walkthrough' : 'First person walkthrough'} layout="scene"
+        onCancel={onReturnToOverview} renderNotice={walkthroughNotice}
+        componentProps={{ environmentGround: environmentGroundTransform, floors: floorColliders,
+          safetyBarriers: safetyAssemblies.map(assembly => assembly.barrier), thresholds, wallSolids: wallLayout.solids,
+          walkthrough, onReturnToOverview, spawn: validatedSpawn, isPointerLocked, pointerLockEnabled: !furnitureEditable,
+          onPlayerPositionChange, onPointerLockChange }}
+      />}
 
       {mode === 'overview' && showGrid && (
         <gridHelper

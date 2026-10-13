@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-08",
+  "frontend": {
+    "files": 82,
+    "tests": 906,
+    "lint": "pass",
+    "typecheck": "pass",
+    "build": "pass"
+  },
+  "backend": {
+    "tests": 411,
+    "ruff": "pass",
+    "mypyFiles": 55
+  },
+  "oldLockedFilesUnchanged": 340,
+  "newPackageFiles": 16,
+  "rebuildHashes": "identical",
+  "newMiB": 6.920926094055176,
+  "totalMiB": 151.56058406829834,
+  "servedFiles": 356,
+  "browser": {
+    "frontRearModels": 8,
+    "overheadModels": 2,
+    "consoleErrors": 0,
+    "placedFromCatalogue": "crafted_secretary_bureau",
+    "edited": {
+      "width": 1056,
+      "position": [
+        3200,
+        2850
+      ],
+      "rotationDegrees": 180
+    },
+    "rotationAfterUndo": 0,
+    "rotationAfterRedo": 180,
+    "downloadedReopenedKinds": 5
+  },
+  "manualAcceptancePending": [
+    "MC-79",
+    "MC-80",
+    "MC-81",
+    "MC-82"
+  ],
+  "userApproval": "Preceding shown Atelier appearance only; broader MC-75 through MC-78 remain pending",
+  "nextPhase": "Detailed dining and lounge chairs with matching tables"
+}

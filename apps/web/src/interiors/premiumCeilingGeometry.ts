@@ -1,6 +1,6 @@
 import {
   BoxGeometry, CylinderGeometry, DataTexture, ExtrudeGeometry, Group,
-  CatmullRomCurve3, LatheGeometry, Mesh, MeshPhysicalMaterial, RepeatWrapping, RGBAFormat,
+  CatmullRomCurve3, InstancedMesh, LatheGeometry, Mesh, MeshPhysicalMaterial, Object3D, RepeatWrapping, RGBAFormat,
   Shape, SphereGeometry, SRGBColorSpace, Texture, TorusGeometry, TubeGeometry, Vector2, Vector3,
 } from 'three';
 import type { CeilingFeatureId } from './ceilingTypes';
@@ -232,11 +232,15 @@ export function buildPremiumCeiling(
     cylinder(root, 0.014, rodTop - rodBottom, bronze, 'downrod', (rodTop + rodBottom) / 2);
     const profile = [[0, -0.049], [0.08, -0.049], [0.12, -0.034], [0.148, 0], [0.146, 0.035], [0.12, 0.063], [0.06, 0.074], [0, 0.074]];
     mesh(root, new LatheGeometry(profile.map(([x, y]) => new Vector2(x, y)), 64), id === 'four-blade-fan' ? graphite : bronze, 'sculpted-motor', 0, motorY);
-    for (let i = 0; i < 24; i++) {
+    const vents = new InstancedMesh(new RoundedBoxGeometry(0.022, 0.018, 0.004, 2, 0.0006), black, 24);
+    vents.name = 'motor-vents'; vents.castShadow = vents.receiveShadow = true;
+    const instance = new Object3D();
+    for (let i = 0; i < vents.count; i++) {
       const angle = i * Math.PI * 2 / 24;
-      const vent = box(root, 0.022, 0.018, 0.004, black, 'motor-vent', Math.sin(angle) * 0.143, motorY + 0.015, Math.cos(angle) * 0.143);
-      vent.rotation.y = angle;
+      instance.position.set(Math.sin(angle) * 0.143, motorY + 0.015, Math.cos(angle) * 0.143);
+      instance.rotation.y = angle; instance.updateMatrix(); vents.setMatrixAt(i, instance.matrix);
     }
+    vents.computeBoundingBox(); vents.computeBoundingSphere(); root.add(vents);
     for (const y of [-0.021, 0.042]) ring(root, 0.14, 0.003, bronze, 'motor-machined-seam', motorY + y);
     const length = compact ? 0.23 : id === 'three-blade-fan' ? 0.57 : 0.52;
     const breadth = compact ? 0.092 : id === 'three-blade-fan' ? 0.16 : id === 'palm-leaf-fan' ? 0.20 : 0.14;
@@ -273,10 +277,14 @@ export function buildPremiumCeiling(
       const drumTop = motorY + 0.11; const drumBottom = -physicalDrop + 0.022;
       for (const y of [drumTop, drumBottom]) ring(root, 0.44, 0.012, bronze, 'drum-ring', y);
       const prism = new CylinderGeometry(0.020, 0.020, drumTop - drumBottom + 0.004, 6);
-      for (let i = 0; i < 44; i++) {
+      const prisms = new InstancedMesh(prism, crystal, 44); prisms.name = 'crystal-prisms';
+      instance.rotation.set(0, 0, 0);
+      for (let i = 0; i < prisms.count; i++) {
         const angle = i * Math.PI * 2 / 44;
-        mesh(root, prism, crystal, 'crystal-prism', Math.sin(angle) * 0.435, (drumTop + drumBottom) / 2, Math.cos(angle) * 0.435);
+        instance.position.set(Math.sin(angle) * 0.435, (drumTop + drumBottom) / 2, Math.cos(angle) * 0.435);
+        instance.updateMatrix(); prisms.setMatrixAt(i, instance.matrix);
       }
+      prisms.computeBoundingBox(); prisms.computeBoundingSphere(); root.add(prisms);
       for (let i = 0; i < 4; i++) {
         const support = box(root, 0.29, 0.012, 0.014, bronze, 'cage-support', 0.285, motorY + 0.11);
         support.position.set(Math.cos(i * Math.PI / 2) * 0.285, motorY + 0.11, Math.sin(i * Math.PI / 2) * 0.285);
@@ -340,6 +348,7 @@ export function disposePremiumCeiling(root: Group): void {
   for (const material of root.userData.ownedMaterials as Material[]) materials.add(material);
   root.traverse((object) => {
     if (object instanceof Mesh) { geometries.add(object.geometry); materials.add(object.material as Material); }
+    if (object instanceof InstancedMesh) object.dispose();
   });
   for (const material of materials) {
     for (const texture of [material.map, material.normalMap, material.roughnessMap, material.bumpMap]) {

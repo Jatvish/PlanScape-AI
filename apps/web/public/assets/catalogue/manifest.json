@@ -1,0 +1,1729 @@
+{
+  "version": 1,
+  "designId": "ivory-boucle",
+  "view": "front",
+  "width": 320,
+  "height": 240,
+  "items": {
+    "atelier_wrap_bed": {
+      "file": "atelier_wrap_bed.7b5cc2930bfb.webp",
+      "bytes": 2556,
+      "sha256": "7b5cc2930bfb756be348ecd8dd1a4e41f2237aebb0d69fe282ad0ddcac659d30"
+    },
+    "atelier_petalled_bed": {
+      "file": "atelier_petalled_bed.dcad3551d2b1.webp",
+      "bytes": 3162,
+      "sha256": "dcad3551d2b1f87b6c67e5c31d3d2eab2bc7a64c770fb7b14661a3c8b5221881"
+    },
+    "atelier_saddle_bed": {
+      "file": "atelier_saddle_bed.f51e0dcc871c.webp",
+      "bytes": 3178,
+      "sha256": "f51e0dcc871c03b1fc751c62dbbad683b3722a70409f65cad35abebca307143a"
+    },
+    "atelier_bow_dresser": {
+      "file": "atelier_bow_dresser.dfb16a3ca019.webp",
+      "bytes": 2824,
+      "sha256": "dfb16a3ca01934491558ac9eb4912869a1a49fa27f799350f66fc4c2da6e9428"
+    },
+    "atelier_radius_sideboard": {
+      "file": "atelier_radius_sideboard.286ccad2c0e5.webp",
+      "bytes": 2498,
+      "sha256": "286ccad2c0e52680a33d80f7988f5a07bff978018f6411e3e26b595fef2cd937"
+    },
+    "atelier_glass_vitrine": {
+      "file": "atelier_glass_vitrine.00bb85c0f5fd.webp",
+      "bytes": 2186,
+      "sha256": "00bb85c0f5fd2fb6e188d032b8d76a68156e24e47064e36e0ae463c10b15c237"
+    },
+    "atelier_arch_wardrobe": {
+      "file": "atelier_arch_wardrobe.d9cab6f2445b.webp",
+      "bytes": 2182,
+      "sha256": "d9cab6f2445b55f329066fdcc2e36136d1cbe4ca24702334295b11a80ce8977d"
+    },
+    "atelier_step_bookcase": {
+      "file": "atelier_step_bookcase.03c960889525.webp",
+      "bytes": 3204,
+      "sha256": "03c96088952528818a353a0e3498585b58e97fc738898b4920717277ed2e2d6a"
+    },
+    "storage2_library_ladder": {
+      "file": "storage2_library_ladder.52cd3edf3971.webp",
+      "bytes": 2656,
+      "sha256": "52cd3edf39719d200dff9e23a4f66114b9d929ec840e318a7bff80a289ae2af7"
+    },
+    "storage2_circular_etagere": {
+      "file": "storage2_circular_etagere.974badb6c02e.webp",
+      "bytes": 2724,
+      "sha256": "974badb6c02ec80774d389646465fd4870eda2868eb09d1261d4e6597652eff8"
+    },
+    "storage2_corner_cabinet": {
+      "file": "storage2_corner_cabinet.86fc7b9af1e3.webp",
+      "bytes": 2414,
+      "sha256": "86fc7b9af1e302cb4410b57714e87e91f933ce77039597e291fb100fbb595c76"
+    },
+    "storage2_jewellery_armoire": {
+      "file": "storage2_jewellery_armoire.f41d44acdaf3.webp",
+      "bytes": 2024,
+      "sha256": "f41d44acdaf36a610f2de75c05ed1a7bbc99ec2dab58fa6b35d5001da043ed80"
+    },
+    "storage2_laundry_sorter": {
+      "file": "storage2_laundry_sorter.8606b0ecc6b6.webp",
+      "bytes": 1884,
+      "sha256": "8606b0ecc6b67365d391faf232a97b15b00d2a80f0fac8fb087920ff71277450"
+    },
+    "storage2_wine_credenza": {
+      "file": "storage2_wine_credenza.d321e057d5c8.webp",
+      "bytes": 3004,
+      "sha256": "d321e057d5c861b9714358d095bfa299af346b7cd8d42901423f6dfaa3cc3b0e"
+    },
+    "storage2_cube_divider": {
+      "file": "storage2_cube_divider.879b63bdc5f8.webp",
+      "bytes": 4252,
+      "sha256": "879b63bdc5f8bfc70bd3baadeaefa914af60b86308e35da0007ad8c23ade3bce"
+    },
+    "storage2_oval_bedside": {
+      "file": "storage2_oval_bedside.6f41661ef2b7.webp",
+      "bytes": 2600,
+      "sha256": "6f41661ef2b7af19d941cf0c951ca6c436f1445015de143ad5b038a476f524e4"
+    },
+    "crafted_lift_bench": {
+      "file": "crafted_lift_bench.a8a8b6f66325.webp",
+      "bytes": 3032,
+      "sha256": "a8a8b6f66325cc1cab71b99e0eb6dc4b07198b3e3c6dd7d13264393af6954ea4"
+    },
+    "crafted_drinks_cabinet": {
+      "file": "crafted_drinks_cabinet.edffafc7410b.webp",
+      "bytes": 3554,
+      "sha256": "edffafc7410b1b7a1972eeb68e11382cbae218586b337142205514eb87765672"
+    },
+    "crafted_secretary_bureau": {
+      "file": "crafted_secretary_bureau.e5b402eea5da.webp",
+      "bytes": 2294,
+      "sha256": "e5b402eea5da9b7fdb0303e079c23a608d7d9345425a24c146273ce3cc36e63f"
+    },
+    "crafted_apothecary_chest": {
+      "file": "crafted_apothecary_chest.697a91e2706f.webp",
+      "bytes": 4704,
+      "sha256": "697a91e2706f03e5caebbaf237b4b9d1ecace3e1a138f4eb676862cf5aec99af"
+    },
+    "crafted_pantry": {
+      "file": "crafted_pantry.b0b55f0b2fff.webp",
+      "bytes": 2508,
+      "sha256": "b0b55f0b2fffdf4c5d09957c534c08a8349436c86959b180655d7314a923ed84"
+    },
+    "crafted_cane_shoe_cabinet": {
+      "file": "crafted_cane_shoe_cabinet.50e3301826c5.webp",
+      "bytes": 4724,
+      "sha256": "50e3301826c5e3c1729446de4a76656c1c4d1d9677953379cd96c836a1b11766"
+    },
+    "crafted_steamer_trunk": {
+      "file": "crafted_steamer_trunk.048d0a8d8d03.webp",
+      "bytes": 2368,
+      "sha256": "048d0a8d8d03398d8ebbdea46dbaaad0a4f2a564b5ca2592d1b543e92c4ddce4"
+    },
+    "crafted_rotating_book_tower": {
+      "file": "crafted_rotating_book_tower.02e942a8e1c0.webp",
+      "bytes": 2374,
+      "sha256": "02e942a8e1c08b2cb6ff18c63658138b606e6b4aaa0147c30e7541ff472df21f"
+    },
+    "residential_trundle_daybed": {
+      "file": "residential_trundle_daybed.542154491b93.webp",
+      "bytes": 3786,
+      "sha256": "542154491b93ee79e11ac7cdb250f633c5eb494fc1c9996f6a7a6583dcd6fd71"
+    },
+    "residential_loft_study_bed": {
+      "file": "residential_loft_study_bed.19c31744a08f.webp",
+      "bytes": 3410,
+      "sha256": "19c31744a08f32c7985caa482e2dbd53c61b06422ba99df93dd15a96c0e4d4d4"
+    },
+    "residential_family_bunk": {
+      "file": "residential_family_bunk.bd880e119c0f.webp",
+      "bytes": 4720,
+      "sha256": "bd880e119c0f83cfc58cf6b00bf3868e2d9218de40ab39b26d7561a959674063"
+    },
+    "residential_drawer_bed": {
+      "file": "residential_drawer_bed.fd675b24fe17.webp",
+      "bytes": 3182,
+      "sha256": "fd675b24fe17e67defe17ce796a1ecc959baa54fbfcd911d3897a2ffe46917d1"
+    },
+    "residential_woven_bed": {
+      "file": "residential_woven_bed.d9603f926892.webp",
+      "bytes": 4894,
+      "sha256": "d9603f9268920fab8b7cc6cb2b01b122158c36149098345e6735df706164b521"
+    },
+    "residential_wall_bed": {
+      "file": "residential_wall_bed.43398ac6ea49.webp",
+      "bytes": 3690,
+      "sha256": "43398ac6ea49b1a6676d1cf827212b8868484a18c5c83e7e5dd23a1158d5b05c"
+    },
+    "residential_entry_locker": {
+      "file": "residential_entry_locker.b9780e5e6eee.webp",
+      "bytes": 2736,
+      "sha256": "b9780e5e6eeec655dacd33e78113f27bbb0cbd42b9f29015db1d600acaf9e6a6"
+    },
+    "residential_dressing_island": {
+      "file": "residential_dressing_island.3cef7bf2ca64.webp",
+      "bytes": 4332,
+      "sha256": "3cef7bf2ca64ec917bad10070da28d01ecb5f5e86e432bc02802ec8f11483f11"
+    },
+    "residential_linen_tower": {
+      "file": "residential_linen_tower.f5c3a02893ad.webp",
+      "bytes": 1948,
+      "sha256": "f5c3a02893adb5249427373e39138e4558063a62a915dd82233645eef6d2e7d2"
+    },
+    "residential_tambour_console": {
+      "file": "residential_tambour_console.6b28e4d64b54.webp",
+      "bytes": 3372,
+      "sha256": "6b28e4d64b54b838c54a4b9c1bb656e6ae23ca69b5bf78855281ecfbd5255fbe"
+    },
+    "residential_tilt_shoe_cabinet": {
+      "file": "residential_tilt_shoe_cabinet.85af4e9bb7f3.webp",
+      "bytes": 2768,
+      "sha256": "85af4e9bb7f375660f8b2a15fdbb34141ab7a97f27ebcfb3441596cfcacb6b0a"
+    },
+    "residential_record_console": {
+      "file": "residential_record_console.9012c03e756b.webp",
+      "bytes": 3142,
+      "sha256": "9012c03e756bbc2905d0617ecfb3e1a2959bdb5be7fb021da5ebbb864effb059"
+    },
+    "residential_dressing_rack": {
+      "file": "residential_dressing_rack.58eca68d4b35.webp",
+      "bytes": 3154,
+      "sha256": "58eca68d4b35b84c8386fc0453ef4701b62ca9bda523820bcdc767ed82827e4f"
+    },
+    "residential_file_pedestal": {
+      "file": "residential_file_pedestal.e1a00e467adf.webp",
+      "bytes": 3334,
+      "sha256": "e1a00e467adfeb3e41217078825ef9d5c4e1f7d87e12dec36e1f279b1981b9bd"
+    },
+    "residential_standing_desk": {
+      "file": "residential_standing_desk.588346661265.webp",
+      "bytes": 1866,
+      "sha256": "5883466612655a3999bf0d6f63202a1f5addaa439002d509f46d5b74bc57c388"
+    },
+    "residential_vanity_desk": {
+      "file": "residential_vanity_desk.b47334d44b3b.webp",
+      "bytes": 2428,
+      "sha256": "b47334d44b3b03b7accb10897e9fe1d252ba39858719fce21b79f68111e0bbbe"
+    },
+    "residential_lift_coffee_table": {
+      "file": "residential_lift_coffee_table.8e02761536bb.webp",
+      "bytes": 3656,
+      "sha256": "8e02761536bbe064c2e8f9e77e37739f4ee459d6699edfabda1774f3ef8b1825"
+    },
+    "residential_cantilever_chair": {
+      "file": "residential_cantilever_chair.952145b909a6.webp",
+      "bytes": 1956,
+      "sha256": "952145b909a6bbb33d2432c9ee22400c15699634149044ed13c0b0a8bdf7f89f"
+    },
+    "residential_dining_bench": {
+      "file": "residential_dining_bench.c580f99f50af.webp",
+      "bytes": 3110,
+      "sha256": "c580f99f50af977fbd81345c301cb80f8af1b5a4f02936879f1001223676b062"
+    },
+    "residential_dining_banquette": {
+      "file": "residential_dining_banquette.2bc1520f4834.webp",
+      "bytes": 2844,
+      "sha256": "2bc1520f4834b74c21efc69788a10de415d567bf0f3815fb1a1ffe4d65bd6089"
+    },
+    "residential_laundry_stack": {
+      "file": "residential_laundry_stack.19f62f80e7fe.webp",
+      "bytes": 2290,
+      "sha256": "19f62f80e7feacae5c24c136978c34d6f05ade4af93d361457098c48d6ccd82f"
+    },
+    "residential_dishwasher": {
+      "file": "residential_dishwasher.377efa8989ef.webp",
+      "bytes": 1564,
+      "sha256": "377efa8989ef22e6db9fcde41ed70ba6b4920eaed7cf17328749815ce8027bf3"
+    },
+    "residential_wall_hung_wc": {
+      "file": "residential_wall_hung_wc.ffaed0114ef1.webp",
+      "bytes": 1598,
+      "sha256": "ffaed0114ef1c6617b811f8242566aecd4bba5a85fddb997f8a551d4567d2333"
+    },
+    "residential_powder_vanity": {
+      "file": "residential_powder_vanity.84c4bc7c503a.webp",
+      "bytes": 2352,
+      "sha256": "84c4bc7c503af509e06823aa653791d033b71fcc30251a202d88bce78dd096a4"
+    },
+    "residential_woven_screen": {
+      "file": "residential_woven_screen.3257032ecd7d.webp",
+      "bytes": 7380,
+      "sha256": "3257032ecd7dcb449832e64b594366a0fb5b4327f27a0cf3326a3ff613f44d62"
+    },
+    "residential_luggage_rack": {
+      "file": "residential_luggage_rack.a9aca6cc35c3.webp",
+      "bytes": 3548,
+      "sha256": "a9aca6cc35c34eb06ab70073b27f0b4882d993b4f72dea6d5d7f7562e9b4de33"
+    },
+    "kitchen_side_by_side": {
+      "file": "kitchen_side_by_side.d1a68fd6d919.webp",
+      "bytes": 1534,
+      "sha256": "d1a68fd6d919bec8ce96b42e515ea7fe3d36a67cfd36c587a98e2a17242ed91d"
+    },
+    "kitchen_upright_freezer": {
+      "file": "kitchen_upright_freezer.e6d9902b8a7a.webp",
+      "bytes": 1040,
+      "sha256": "e6d9902b8a7a7bae026faf9c9878841c4b78c92f469b8df24849a18f0a39cc06"
+    },
+    "kitchen_gas_range": {
+      "file": "kitchen_gas_range.cf2206bbb2c8.webp",
+      "bytes": 3598,
+      "sha256": "cf2206bbb2c801b9f8fb70d55f9ca7d8903021b6df50318ff60b0d6ee6d27c08"
+    },
+    "kitchen_open_oven": {
+      "file": "kitchen_open_oven.9df57ec1acd8.webp",
+      "bytes": 4780,
+      "sha256": "9df57ec1acd82aab2b1a279c83a9a643533496e1413b8c2c4229abaf1c70c204"
+    },
+    "kitchen_counter_microwave": {
+      "file": "kitchen_counter_microwave.313da0e06d63.webp",
+      "bytes": 3062,
+      "sha256": "313da0e06d63521b96a6d0620d7b60bcd01ae5fa051bd709f22e6cc8f550e17b"
+    },
+    "kitchen_open_dishwasher": {
+      "file": "kitchen_open_dishwasher.693190512247.webp",
+      "bytes": 2802,
+      "sha256": "6931905122477c8b75defeb92eee43b468f41719d7814719950e1226627e076b"
+    },
+    "kitchen_induction_hob": {
+      "file": "kitchen_induction_hob.e43ef51ecd12.webp",
+      "bytes": 1840,
+      "sha256": "e43ef51ecd126a2a88e4be8f5066b1c6d8c02cb20ae33a71cb6c69fbb691981a"
+    },
+    "kitchen_chimney_hood": {
+      "file": "kitchen_chimney_hood.506b25392b13.webp",
+      "bytes": 2044,
+      "sha256": "506b25392b13dfe5cfbe61829e05685e114548d58c5c58639197990c6cb39992"
+    },
+    "kitchen_wine_cooler": {
+      "file": "kitchen_wine_cooler.fbe376fdc73d.webp",
+      "bytes": 4702,
+      "sha256": "fbe376fdc73de9928d1949aefd8f998ad945db74a64b3e8dc2cf453c3bbd7052"
+    },
+    "kitchen_bean_espresso": {
+      "file": "kitchen_bean_espresso.9d7b14a922b1.webp",
+      "bytes": 2560,
+      "sha256": "9d7b14a922b11daa6ea60ddb3fade382e6f7077c1e87e12c2461109253451b63"
+    },
+    "kitchen_kettle": {
+      "file": "kitchen_kettle.74baa2861bb8.webp",
+      "bytes": 2528,
+      "sha256": "74baa2861bb826832122a474be2070981cb101dbc342f3ae20cb769b72d39085"
+    },
+    "kitchen_toaster": {
+      "file": "kitchen_toaster.258e480cea38.webp",
+      "bytes": 2694,
+      "sha256": "258e480cea38d4ca859e0443aab2bda1d8b47075706e2d9a3cae42fcf0366c9d"
+    },
+    "kitchen_blender": {
+      "file": "kitchen_blender.3cde2eb6e6d7.webp",
+      "bytes": 2122,
+      "sha256": "3cde2eb6e6d728fc41da06da73abd3105cb23794d397b5b4c93ee9a6099f6d92"
+    },
+    "kitchen_food_processor": {
+      "file": "kitchen_food_processor.4785e03859f8.webp",
+      "bytes": 2044,
+      "sha256": "4785e03859f8b0c7a2286c398542d0c35f2035155e9c43dc5f72277aa6103e99"
+    },
+    "kitchen_stand_mixer": {
+      "file": "kitchen_stand_mixer.d2ec60ba9f8b.webp",
+      "bytes": 2622,
+      "sha256": "d2ec60ba9f8b3040521ac3d756f53a55535795e81365e0f02f2141c4e987c8e8"
+    },
+    "kitchen_rice_cooker": {
+      "file": "kitchen_rice_cooker.10acd9cba04b.webp",
+      "bytes": 2894,
+      "sha256": "10acd9cba04bdf6cb4a23d429fe62a84b4bb910fe6f0bf530ee00c7bcd476896"
+    },
+    "kitchen_dual_air_fryer": {
+      "file": "kitchen_dual_air_fryer.728340af5bbb.webp",
+      "bytes": 2928,
+      "sha256": "728340af5bbbb200f83af3031fd05e49d557de7000e7c9dedc230dadc8b323b0"
+    },
+    "kitchen_pressure_cooker": {
+      "file": "kitchen_pressure_cooker.fa00fa4c68bb.webp",
+      "bytes": 2528,
+      "sha256": "fa00fa4c68bb8d55e6c23c4fc7ec240a46c99a4035a4160b5ebccf1fbcdfa114"
+    },
+    "kitchen_slow_juicer": {
+      "file": "kitchen_slow_juicer.bedcee517a20.webp",
+      "bytes": 2252,
+      "sha256": "bedcee517a2084f0251bcbd30119d62c735420de3d891fbdf7c97ed84790b1c0"
+    },
+    "kitchen_ice_maker": {
+      "file": "kitchen_ice_maker.3f73748835f5.webp",
+      "bytes": 2758,
+      "sha256": "3f73748835f5b2479088cde341e0a483df5d128d611127c4b249e139e7f67e63"
+    },
+    "kitchen_water_purifier": {
+      "file": "kitchen_water_purifier.e5d185011bbd.webp",
+      "bytes": 1882,
+      "sha256": "e5d185011bbd41a9925de1ff98e2b2aa2d2bb67ee8f9e2a030d38b2039986968"
+    },
+    "kitchen_bread_maker": {
+      "file": "kitchen_bread_maker.ef7ce88fae6c.webp",
+      "bytes": 2150,
+      "sha256": "ef7ce88fae6c464a0b75fbc8d273c71e885b696e6d8110820fc2f722154469b5"
+    },
+    "bath_floor_wc": {
+      "file": "bath_floor_wc.47b91a444330.webp",
+      "bytes": 1748,
+      "sha256": "47b91a44433010f1484424c70573a0bb18abd060d6f041cc3d2560e74e793b20"
+    },
+    "bath_wall_wc": {
+      "file": "bath_wall_wc.e32ed43b0657.webp",
+      "bytes": 1538,
+      "sha256": "e32ed43b065773f287942cd1713b658313c9c0cb74c0b2ece59b4534088a5a42"
+    },
+    "bath_bidet": {
+      "file": "bath_bidet.4e368f30507e.webp",
+      "bytes": 1992,
+      "sha256": "4e368f30507e5a9dc963b4a7bcd22f1a1159db1f401090cee4660e271a696028"
+    },
+    "bath_single_vanity": {
+      "file": "bath_single_vanity.9aed2c58868e.webp",
+      "bytes": 2688,
+      "sha256": "9aed2c58868e8ce55f53e99fb30014e45a5e039487dba7d84b466321c0b9b1ef"
+    },
+    "bath_double_vanity": {
+      "file": "bath_double_vanity.5907c31bb37c.webp",
+      "bytes": 2540,
+      "sha256": "5907c31bb37c82ba533be3c81369ae2e68d9464d1c486a3d9bf259a9b3bbd76c"
+    },
+    "bath_pedestal_basin": {
+      "file": "bath_pedestal_basin.3482f5ea4a5b.webp",
+      "bytes": 1524,
+      "sha256": "3482f5ea4a5bc1ece2707fe71eb25d670a5abbcb548cdfcbfc559cd7ffb3c25d"
+    },
+    "bath_clawfoot_tub": {
+      "file": "bath_clawfoot_tub.4b4760a1adaf.webp",
+      "bytes": 2624,
+      "sha256": "4b4760a1adaf064f2ca5483ad349533c6bfad78769013e014276e42afbe8d565"
+    },
+    "bath_fluted_tub": {
+      "file": "bath_fluted_tub.e1a7256e737f.webp",
+      "bytes": 2774,
+      "sha256": "e1a7256e737f04be0d15df6fa4816c94c6a64c48a7f1f5fb397955ccfab73421"
+    },
+    "bath_shower_enclosure": {
+      "file": "bath_shower_enclosure.ef5d4a6916bf.webp",
+      "bytes": 1766,
+      "sha256": "ef5d4a6916bf8c77b18cd9049b50b7cad3d82a26cca44667e1272a9f5ea444fd"
+    },
+    "bath_shower_column": {
+      "file": "bath_shower_column.0fa159c30b22.webp",
+      "bytes": 1376,
+      "sha256": "0fa159c30b22ecd9aba79184ae7e29d8c0d9da6d5be21c381b4a304ba265689c"
+    },
+    "bath_tub_filler": {
+      "file": "bath_tub_filler.516107084838.webp",
+      "bytes": 1768,
+      "sha256": "5161070848385c6da7ddba0d64b1f6ea96a54cc5266e1e46fc7b164104d81630"
+    },
+    "bath_round_mirror": {
+      "file": "bath_round_mirror.91d22840aef8.webp",
+      "bytes": 2678,
+      "sha256": "91d22840aef84e61c808037863f008530cc8910ca376169926384c47c0e0e0e0"
+    },
+    "bath_mirror_storage": {
+      "file": "bath_mirror_storage.a425830676fa.webp",
+      "bytes": 3046,
+      "sha256": "a425830676fae1e8fe7c90a673df6823e47b711e0f53d80ea900904044db8cdd"
+    },
+    "bath_storage_tower": {
+      "file": "bath_storage_tower.f1f94a2d3b89.webp",
+      "bytes": 1676,
+      "sha256": "f1f94a2d3b898192837b08e3a5d564550f9cdc4ad1bde178302813002e4c8097"
+    },
+    "bath_towel_warmer": {
+      "file": "bath_towel_warmer.121cedfb3026.webp",
+      "bytes": 2454,
+      "sha256": "121cedfb3026b0cc4374d52e8f7e4080a5f2d2f10b5a7197e65501e0ed27f4e4"
+    },
+    "bath_towel_shelf": {
+      "file": "bath_towel_shelf.27bceb79dbe8.webp",
+      "bytes": 2020,
+      "sha256": "27bceb79dbe80f8aff4118448cce730ed1c3d3b2ecacc648ff70199da26ee32e"
+    },
+    "bath_paper_holder": {
+      "file": "bath_paper_holder.bd0a69ef5b46.webp",
+      "bytes": 1686,
+      "sha256": "bd0a69ef5b4616e5576b2081a14be3a0ed5c9803e1e071eef1225ac32036dbf5"
+    },
+    "bath_brush_holder": {
+      "file": "bath_brush_holder.538b2c6e6958.webp",
+      "bytes": 1214,
+      "sha256": "538b2c6e6958e47220ec179da21afa01536b824a50798d1dc9b7b1a5a69f96ae"
+    },
+    "bath_countertop_set": {
+      "file": "bath_countertop_set.d46ce4f0583b.webp",
+      "bytes": 2870,
+      "sha256": "d46ce4f0583b1cecd8b7c9246155bd159e42b4a8d91b8bef12e287c0997f2a04"
+    },
+    "bath_woven_hamper": {
+      "file": "bath_woven_hamper.10b1e63d301a.webp",
+      "bytes": 9220,
+      "sha256": "10b1e63d301a3dbcd22b142d2f3298cd2cdcbdf1e720af37d4343df3ff2c6ee2"
+    },
+    "bath_cotton_mat": {
+      "file": "bath_cotton_mat.a4f5500b0c03.webp",
+      "bytes": 1266,
+      "sha256": "a4f5500b0c03d9ebd88594a6e1a3b6666fb6221274b87fc26ac33d3f8da944b8"
+    },
+    "bath_bidet_spray": {
+      "file": "bath_bidet_spray.fb9afe72f154.webp",
+      "bytes": 1914,
+      "sha256": "fb9afe72f154a9964de98b50c2b5fe4753b658c39c2f2193fa7bb6e9ff01c35d"
+    },
+    "studio_walnut_stair": {
+      "file": "studio_walnut_stair.82d58c59fb0a.webp",
+      "bytes": 1650,
+      "sha256": "82d58c59fb0ab308b08d2a76a0a7faf61cf84bf63a9c8ea354b3b892c7944025"
+    },
+    "studio_stone_turn_stair": {
+      "file": "studio_stone_turn_stair.73752b537ef1.webp",
+      "bytes": 3162,
+      "sha256": "73752b537ef187bddebb0e9c6283905d0595d00e402b6d1d84f3a1dcbf98faf3"
+    },
+    "studio_spiral_stair": {
+      "file": "studio_spiral_stair.aa1ea9bb695b.webp",
+      "bytes": 2298,
+      "sha256": "aa1ea9bb695be7e22e55c144f0434ba422f95f3ba8d9d07c858ff91167f40f10"
+    },
+    "studio_glass_lift": {
+      "file": "studio_glass_lift.197cb71c5514.webp",
+      "bytes": 2028,
+      "sha256": "197cb71c55143297eea153ed225dab593eaad840429dd01f8886c6f1807780a7"
+    },
+    "studio_open_lift": {
+      "file": "studio_open_lift.7fef6c36178b.webp",
+      "bytes": 2018,
+      "sha256": "7fef6c36178bd00b5744de67deab28b292c3a843fdbc9b06ac85853a1c0d500d"
+    },
+    "studio_l_sofa_left": {
+      "file": "studio_l_sofa_left.6bc4a03d9502.webp",
+      "bytes": 2096,
+      "sha256": "6bc4a03d95024f95aa5bf7996efac6eb1d74a70b396dc8567c719c92f1a44711"
+    },
+    "studio_l_sofa_right": {
+      "file": "studio_l_sofa_right.6ef0d1dfb434.webp",
+      "bytes": 1984,
+      "sha256": "6ef0d1dfb4343848bce12c5eb98880fa863376f66f4cea248dcce2cb0713b7e8"
+    },
+    "cabinet_walnut_shaker": {
+      "file": "cabinet_walnut_shaker.f27ac1d1219a.webp",
+      "bytes": 1986,
+      "sha256": "f27ac1d1219a6bfe6a582277ac17101fef0dc443524a3d9e59c67a30cfe01304"
+    },
+    "cabinet_sage_drawers": {
+      "file": "cabinet_sage_drawers.0f5d96721692.webp",
+      "bytes": 2196,
+      "sha256": "0f5d9672169260e8bc1f1e11a15b5ef74ab381c77fc989f7a61ff0f636cb78f3"
+    },
+    "cabinet_sink_base": {
+      "file": "cabinet_sink_base.f09d023f4dc0.webp",
+      "bytes": 1846,
+      "sha256": "f09d023f4dc05b3a66ea1a40ed1fc1a3ac8b5d0dbfd8a72d0927019fa2052b25"
+    },
+    "cabinet_open_drawer": {
+      "file": "cabinet_open_drawer.1499b412bdff.webp",
+      "bytes": 2870,
+      "sha256": "1499b412bdff01d9f2b5672c55fc867b7704c8e26ce671f76834386229e77beb"
+    },
+    "cabinet_corner_base": {
+      "file": "cabinet_corner_base.56c4986e912f.webp",
+      "bytes": 3954,
+      "sha256": "56c4986e912f55fffc94fdec2878b627310937d83ff53efcc1a62de90e4c8813"
+    },
+    "cabinet_wall_shaker": {
+      "file": "cabinet_wall_shaker.eeb06a9438c6.webp",
+      "bytes": 1424,
+      "sha256": "eeb06a9438c6fba486bc75c853eef663b50999dad5f6733c6de3dec192b896b5"
+    },
+    "cabinet_wall_glass": {
+      "file": "cabinet_wall_glass.b6ddb342384d.webp",
+      "bytes": 3410,
+      "sha256": "b6ddb342384d29e1daa34f230e2a82d521e91a2f9e5b72fb0987ad0ff5ad21f0"
+    },
+    "cabinet_wall_open": {
+      "file": "cabinet_wall_open.2b27fa1f44ac.webp",
+      "bytes": 4250,
+      "sha256": "2b27fa1f44ac389d6de992000a01f07a835ea02793a10653e9f3e4dbcd0f2bc1"
+    },
+    "cabinet_pantry": {
+      "file": "cabinet_pantry.37d0eddf713a.webp",
+      "bytes": 1724,
+      "sha256": "37d0eddf713acfdd90030512db861a1bc9a6c4b9779702d29cf02f215327fe0a"
+    },
+    "cabinet_oven_tower": {
+      "file": "cabinet_oven_tower.fc01692c6df1.webp",
+      "bytes": 1298,
+      "sha256": "fc01692c6df16d25e31e677f1015f4e11cdcd45ebcaf2db8a982d23f3add0191"
+    },
+    "cabinet_pullout": {
+      "file": "cabinet_pullout.5539deeff4c2.webp",
+      "bytes": 1930,
+      "sha256": "5539deeff4c2faaca5537d6b334029759a25051dfb3ab9ee1cb2f7fd8b94151f"
+    },
+    "cabinet_fluted_island": {
+      "file": "cabinet_fluted_island.909a87db403b.webp",
+      "bytes": 2380,
+      "sha256": "909a87db403b414bc58f0f39013cefb6ef8c3d6bc896701df443b6d17a0faab8"
+    },
+    "cabinet_butcher_island": {
+      "file": "cabinet_butcher_island.074f7789d70e.webp",
+      "bytes": 3318,
+      "sha256": "074f7789d70e181acac4a11c222e7d22292e483f8dc7451b2119cc8b5504c122"
+    },
+    "cabinet_stone_worktop": {
+      "file": "cabinet_stone_worktop.f7a570abaea2.webp",
+      "bytes": 1048,
+      "sha256": "f7a570abaea2be53f6fc590ddbd1cde800dc04af6d2cde569eb8dcfb5d893aa6"
+    },
+    "cabinet_oak_worktop": {
+      "file": "cabinet_oak_worktop.f6c89b89e939.webp",
+      "bytes": 1150,
+      "sha256": "f6c89b89e939b3fec05651259af20656e14903dd37c8f62a31f69d12d7cc4735"
+    },
+    "cabinet_corner_worktop": {
+      "file": "cabinet_corner_worktop.79645cd5e55b.webp",
+      "bytes": 1286,
+      "sha256": "79645cd5e55b0845fc9b9acceaa9baea163584cf747ae82dade209348f4d5eda"
+    },
+    "cabinet_steel_sink": {
+      "file": "cabinet_steel_sink.138ff956d900.webp",
+      "bytes": 2198,
+      "sha256": "138ff956d900a9de81c462039f004044e28ef492817ff9374b548eca994f2779"
+    },
+    "cabinet_farmhouse_sink": {
+      "file": "cabinet_farmhouse_sink.3fc112bfae62.webp",
+      "bytes": 2244,
+      "sha256": "3fc112bfae6217f72b4b59494a1dc36847380fb9528fba451ddc2477eaf93f2e"
+    },
+    "cabinet_double_sink": {
+      "file": "cabinet_double_sink.b124dd566c61.webp",
+      "bytes": 2368,
+      "sha256": "b124dd566c61bce9707ddd568330e567f5ddfed0ca9bad901d76abad4c664213"
+    },
+    "cabinet_pull_down_tap": {
+      "file": "cabinet_pull_down_tap.0f34870f7c8b.webp",
+      "bytes": 1408,
+      "sha256": "0f34870f7c8b134059d43189314380579c88960b20e6d06f534ccda75f3e0919"
+    },
+    "cabinet_bridge_tap": {
+      "file": "cabinet_bridge_tap.82636d26dbd7.webp",
+      "bytes": 2080,
+      "sha256": "82636d26dbd7b4866171d790ef53271fd738e3ac9fd8d3972b779b92e26524f0"
+    },
+    "dining_wrap_chair": {
+      "file": "dining_wrap_chair.784773782a87.webp",
+      "bytes": 2042,
+      "sha256": "784773782a871f1d20dc176a6f4ceee4975219f87257aca10141cbfc54687253"
+    },
+    "dining_oak_chair": {
+      "file": "dining_oak_chair.4f223c7468cb.webp",
+      "bytes": 2194,
+      "sha256": "4f223c7468cbb701fde08058766e51d85f1c87909de3c9c5361cc043f2ab0cb4"
+    },
+    "dining_channel_chair": {
+      "file": "dining_channel_chair.6f8dc3a33835.webp",
+      "bytes": 2490,
+      "sha256": "6f8dc3a338359031a697866c3aee7144555fe59bdcc4ec5845082ea924f375b2"
+    },
+    "dining_cane_chair": {
+      "file": "dining_cane_chair.bb5d4912af0a.webp",
+      "bytes": 3060,
+      "sha256": "bb5d4912af0abaf320f5533b8b37a00cf7e5728a3d7f048197de96da19e7ae2c"
+    },
+    "dining_counter_stool": {
+      "file": "dining_counter_stool.8c44cf19a7f4.webp",
+      "bytes": 2668,
+      "sha256": "8c44cf19a7f47bee0911bccbe80983a27065936104b4e95aff7e4a70afb360c3"
+    },
+    "lounge_sling_chair": {
+      "file": "lounge_sling_chair.84b1f7d8701c.webp",
+      "bytes": 2862,
+      "sha256": "84b1f7d8701c84ca2d29259cbefeb65396b034f57ba55feafe4cedb0a280ba19"
+    },
+    "lounge_barrel_chair": {
+      "file": "lounge_barrel_chair.3c3939a3db60.webp",
+      "bytes": 2444,
+      "sha256": "3c3939a3db60b8069b5e9ca0c43702bc28433170a9f0980f3066688303f4e536"
+    },
+    "lounge_wing_chair": {
+      "file": "lounge_wing_chair.f4d722ef5a2b.webp",
+      "bytes": 2158,
+      "sha256": "f4d722ef5a2bcfbf90406976ca11b173787ba3b06e179ba5fe80f0cc122c2c93"
+    },
+    "dining_oval_table": {
+      "file": "dining_oval_table.904647474992.webp",
+      "bytes": 1538,
+      "sha256": "904647474992a269f44a00ee48466394a2599df52ddaa63c63b1df4cbae2e01e"
+    },
+    "dining_round_table": {
+      "file": "dining_round_table.e8a8c69dbff0.webp",
+      "bytes": 2554,
+      "sha256": "e8a8c69dbff028539e774a5a77000eef26d5b40e845bb3032907783d2ec80d7f"
+    },
+    "dining_trestle_table": {
+      "file": "dining_trestle_table.e755311eebe0.webp",
+      "bytes": 1642,
+      "sha256": "e755311eebe0ccf6a8e29cb7dc95c6dd1f2bc7feb3007a2cb27b69f4194bb33b"
+    },
+    "lounge_nested_tables": {
+      "file": "lounge_nested_tables.085f359da053.webp",
+      "bytes": 1950,
+      "sha256": "085f359da0537038cbf6fa6cb826123d3f1047a036a589a537cd82c67dd2f575"
+    },
+    "lounge_travertine_table": {
+      "file": "lounge_travertine_table.d58dd6e48f83.webp",
+      "bytes": 1658,
+      "sha256": "d58dd6e48f83fd098874b1e04dd599bd0d1859a7430ff24d600a543262098fb3"
+    },
+    "lounge_cloud_sofa": {
+      "file": "lounge_cloud_sofa.485be5ea9a5a.webp",
+      "bytes": 1978,
+      "sha256": "485be5ea9a5a959b7b63f3a948c40ce7c9aad91bb7a5fef97688c7630228146d"
+    },
+    "lounge_daybed": {
+      "file": "lounge_daybed.c38cdf853b28.webp",
+      "bytes": 2292,
+      "sha256": "c38cdf853b289cbc367471b56eaee0fa43c53c4ed7ae59a5a68c98c251b5c1dc"
+    },
+    "lounge_ottoman": {
+      "file": "lounge_ottoman.723a80fab56f.webp",
+      "bytes": 2130,
+      "sha256": "723a80fab56fbfba3d2d67b67c6833108fa265b55637fbb34401c2333d3480a2"
+    },
+    "premium_grey_marble_dining": {
+      "file": "premium_grey_marble_dining.0146fc4bfcff.webp",
+      "bytes": 1614,
+      "sha256": "0146fc4bfcff8c21c2462fe6c03a6735c3f2cacd13fa00e2907f1a50b4315962"
+    },
+    "premium_cream_marble_dining": {
+      "file": "premium_cream_marble_dining.7f7cf6bfbd3d.webp",
+      "bytes": 1444,
+      "sha256": "7f7cf6bfbd3d1652494cac287dd495557937303519fb2f4db0bd836e8eec7661"
+    },
+    "premium_clear_glass_dining": {
+      "file": "premium_clear_glass_dining.120c00185232.webp",
+      "bytes": 1866,
+      "sha256": "120c00185232031fe41c8f359d6d6e348ca3b2fe4e095907ee2b0e22dc50f564"
+    },
+    "premium_walnut_bedside": {
+      "file": "premium_walnut_bedside.a0be11a98e83.webp",
+      "bytes": 3088,
+      "sha256": "a0be11a98e833dee7709c79c1b19cd45a74db0b6068ed26f531ea0ebf82816ea"
+    },
+    "premium_stone_bedside": {
+      "file": "premium_stone_bedside.8219c8eea328.webp",
+      "bytes": 3516,
+      "sha256": "8219c8eea3284ccb8dfba6edb9f86074647eac65879dbe57dd72e348f1bc991c"
+    },
+    "premium_espresso_recliner": {
+      "file": "premium_espresso_recliner.6054c339aac4.webp",
+      "bytes": 2090,
+      "sha256": "6054c339aac4e22bd3910a03c64a9dbf4456d88139f5f510517056d73013e164"
+    },
+    "atelier_ivory_corner": {
+      "file": "atelier_ivory_corner.fe6183dd9113.webp",
+      "bytes": 1800,
+      "sha256": "fe6183dd9113e8a6afe77043038321bc6f4ceaaaa809fd778c9be113cee682a3"
+    },
+    "atelier_grey_corner": {
+      "file": "atelier_grey_corner.0a23a4e40ade.webp",
+      "bytes": 1816,
+      "sha256": "0a23a4e40ade02896d396c5715933b1be5c712c996e6dd94fe8b48139a34d28f"
+    },
+    "atelier_grey_two_seat": {
+      "file": "atelier_grey_two_seat.78416ea3ab00.webp",
+      "bytes": 2004,
+      "sha256": "78416ea3ab009cb52dcd754ce296cf4f1ac050eaafb10203a929cd0ee1e96e61"
+    },
+    "atelier_grey_three_seat": {
+      "file": "atelier_grey_three_seat.13808819bbf7.webp",
+      "bytes": 1756,
+      "sha256": "13808819bbf7386782d053653ff5fcef563412f342b0ed8d246b81bd13042a5e"
+    },
+    "atelier_brown_corner": {
+      "file": "atelier_brown_corner.5aa8b51d4ad4.webp",
+      "bytes": 2082,
+      "sha256": "5aa8b51d4ad4d05b5aa4253eeb78265da667ebfd874829ef2050c5754fd4cc3c"
+    },
+    "atelier_navy_corner": {
+      "file": "atelier_navy_corner.d8571022309b.webp",
+      "bytes": 2044,
+      "sha256": "d8571022309b0343f7e2965ab93cd033a29eaa873e0b733a514a633477fcb5b5"
+    },
+    "asset_glam_velvet_sofa": {
+      "file": "asset_glam_velvet_sofa.027a4b155758.webp",
+      "bytes": 2526,
+      "sha256": "027a4b1557586bcaf7061a200b42f88b6f0af06841284e602e192678535e4de4"
+    },
+    "asset_carved_salon_sofa": {
+      "file": "asset_carved_salon_sofa.43cc0751746c.webp",
+      "bytes": 2750,
+      "sha256": "43cc0751746caa605717e82198dda0a293536b13a432d32754e8f4b3222220c3"
+    },
+    "refined_oak_platform_bed": {
+      "file": "refined_oak_platform_bed.c231a754efe5.webp",
+      "bytes": 2332,
+      "sha256": "c231a754efe5865f3fe36549271540f48a59e02817be052ee906c29523d94a24"
+    },
+    "refined_upholstered_divan_bed": {
+      "file": "refined_upholstered_divan_bed.3335289b1dcc.webp",
+      "bytes": 2666,
+      "sha256": "3335289b1dccce11c27d65558d0eda1267d7ea5c6bad426d4376f7f7da2622fa"
+    },
+    "refined_low_walnut_bed": {
+      "file": "refined_low_walnut_bed.52d396a84717.webp",
+      "bytes": 2958,
+      "sha256": "52d396a84717c21a59fba43150028c06a6c52883c92276529c4cba77c80461f6"
+    },
+    "refined_low_channel_bed": {
+      "file": "refined_low_channel_bed.ae828bbae476.webp",
+      "bytes": 2624,
+      "sha256": "ae828bbae476e465150e6a3963beb8a3be7d6cbee68e952d8fc00a581e8eeffe"
+    },
+    "luxury_ergonomic_office": {
+      "file": "luxury_ergonomic_office.adbeccfd02e3.webp",
+      "bytes": 2088,
+      "sha256": "adbeccfd02e313e1d0b41ca13b9267e652279bef26877c92e566b37b8fa98328"
+    },
+    "luxury_white_study_desk": {
+      "file": "luxury_white_study_desk.bbbaa4bb5251.webp",
+      "bytes": 1866,
+      "sha256": "bbbaa4bb5251c79bc4774c30218bd9fb58eec9f5e0655793afaad16fd3e7ea4e"
+    },
+    "luxury_cloud_bed": {
+      "file": "luxury_cloud_bed.27d760b84e75.webp",
+      "bytes": 2348,
+      "sha256": "27d760b84e751d1a74b956d26f1882f4d6c7394aa298936e24ccbf6cbd714973"
+    },
+    "luxury_wing_bed": {
+      "file": "luxury_wing_bed.b0e146ebb3a3.webp",
+      "bytes": 2976,
+      "sha256": "b0e146ebb3a356309fd5c81d247cf2bf5addca48bf0f6240b69f8fad39b6bceb"
+    },
+    "luxury_cane_bed": {
+      "file": "luxury_cane_bed.ce3e6479add0.webp",
+      "bytes": 2930,
+      "sha256": "ce3e6479add0cf8c1b91d431badcdbe257fe4faff498e329b64358ce75f58d4e"
+    },
+    "luxury_arch_bed": {
+      "file": "luxury_arch_bed.be2e4a10545e.webp",
+      "bytes": 3080,
+      "sha256": "be2e4a10545e22997c1451fbb3b5ad92b2256206d8c1b7dfae5741a2251aba76"
+    },
+    "luxury_canopy_bed": {
+      "file": "luxury_canopy_bed.d733a62e725f.webp",
+      "bytes": 3510,
+      "sha256": "d733a62e725f57c17b1dc3daace7ef39e0a9f2a6a396f6d68dbb4e98e6d76b35"
+    },
+    "luxury_swivel_lounge": {
+      "file": "luxury_swivel_lounge.aa8c26c3a4eb.webp",
+      "bytes": 4534,
+      "sha256": "aa8c26c3a4ebda065c9f83b5f6b21d47857c6c9dc4c7129a5ef1941a266e65d9"
+    },
+    "luxury_salon_armchair": {
+      "file": "luxury_salon_armchair.6f596412cf6f.webp",
+      "bytes": 2874,
+      "sha256": "6f596412cf6f44085710a525b6245ec5ae9b4dae6a1a396821f91a6db78f37f7"
+    },
+    "luxury_tufted_dining": {
+      "file": "luxury_tufted_dining.70c4889b4dad.webp",
+      "bytes": 1596,
+      "sha256": "70c4889b4dad2fdee7eb810a01ca231fee9984f1b268f67fc09e06854becb965"
+    },
+    "luxury_round_barstool": {
+      "file": "luxury_round_barstool.94fc2da4edc5.webp",
+      "bytes": 2724,
+      "sha256": "94fc2da4edc5674779a624a70d3ccacfad9572dd353c9c0570702c0534c25dc9"
+    },
+    "luxury_boucle_swivel": {
+      "file": "luxury_boucle_swivel.d8dbf011c94b.webp",
+      "bytes": 2998,
+      "sha256": "d8dbf011c94bb015fa4475c1f6bdce02e3565b6fd3149b4a17d36be00e8ce3ae"
+    },
+    "luxury_geometric_table": {
+      "file": "luxury_geometric_table.5e5642453aed.webp",
+      "bytes": 1562,
+      "sha256": "5e5642453aed973fa0097f6e8d8dd1e4061264e81cea97b8c54a1590962d1171"
+    },
+    "luxury_stone_loop_table": {
+      "file": "luxury_stone_loop_table.833adacaa702.webp",
+      "bytes": 1896,
+      "sha256": "833adacaa702394d9277c0ee6f0d2cc26f2fe6f98b8493a205e2e381c3eaf010"
+    },
+    "luxury_pedestal_table": {
+      "file": "luxury_pedestal_table.a343bfa2e2bc.webp",
+      "bytes": 1992,
+      "sha256": "a343bfa2e2bc4e13792e6a4353faf375e1264503896102d0e9818ab4c086bff7"
+    },
+    "luxury_carved_console": {
+      "file": "luxury_carved_console.985f3f6727e2.webp",
+      "bytes": 1936,
+      "sha256": "985f3f6727e29faa27cd9ab1eb982887e3c7a3df6cfe0ed14c1cd6d415464e86"
+    },
+    "luxury_tea_table": {
+      "file": "luxury_tea_table.94121a357fd6.webp",
+      "bytes": 2986,
+      "sha256": "94121a357fd6ba9e0c61533f4db6c725d4f6fe30f2c25a41e1e028fc4f73f2b3"
+    },
+    "luxury_display_hutch": {
+      "file": "luxury_display_hutch.00fb60435a9d.webp",
+      "bytes": 2250,
+      "sha256": "00fb60435a9d56dc0767d89291b0b626cf47516e4cb08c56f8592a3c13383907"
+    },
+    "luxury_drawer_chest": {
+      "file": "luxury_drawer_chest.3384517a3aa1.webp",
+      "bytes": 2708,
+      "sha256": "3384517a3aa145b6722f806fe8119fbb88479eb610bca677833c3dd6df9dd38a"
+    },
+    "luxury_carved_nightstand": {
+      "file": "luxury_carved_nightstand.9b93a503b6ba.webp",
+      "bytes": 2360,
+      "sha256": "9b93a503b6ba52664d54af0abcf510b0794148a0cbf82441d02b048260a0701c"
+    },
+    "luxury_smoked_wardrobe": {
+      "file": "luxury_smoked_wardrobe.1e5469e7cdf8.webp",
+      "bytes": 2532,
+      "sha256": "1e5469e7cdf874b312d890668fb152df261944074bff01a0815cdb53b788706a"
+    },
+    "luxury_reeded_credenza": {
+      "file": "luxury_reeded_credenza.ec2f4acc6875.webp",
+      "bytes": 2672,
+      "sha256": "ec2f4acc687547d239dbc636ea837c9c432bcb2b06168366225f7f422d4fc264"
+    },
+    "luxury_induction_range": {
+      "file": "luxury_induction_range.0341833e6976.webp",
+      "bytes": 2456,
+      "sha256": "0341833e6976f0744a4f358c9a753cda86729d884a315fbf39849a329026b2fe"
+    },
+    "luxury_column_fridge": {
+      "file": "luxury_column_fridge.504de0bf602e.webp",
+      "bytes": 1680,
+      "sha256": "504de0bf602eb7bc5db0a52092ca04823700525385c6100b0576416399453f64"
+    },
+    "luxury_coffee_station": {
+      "file": "luxury_coffee_station.39cb9d173c7a.webp",
+      "bytes": 3526,
+      "sha256": "39cb9d173c7a2533c5ecfadb02f5e21fb2a2cddb778a4e3867edc9783235fe34"
+    },
+    "luxury_combination_oven": {
+      "file": "luxury_combination_oven.17ac18cc975e.webp",
+      "bytes": 3566,
+      "sha256": "17ac18cc975eb0e0ad67cb630c94dcfa6b03989fb7d170a457339f63a07fdf5d"
+    },
+    "luxury_downdraft_island": {
+      "file": "luxury_downdraft_island.eeb00230d362.webp",
+      "bytes": 3118,
+      "sha256": "eeb00230d36258ce5a3455375c9ece2452391e5fcc5ffe430bf27ce75b999750"
+    },
+    "luxury_oval_bath": {
+      "file": "luxury_oval_bath.94a4b0a6358c.webp",
+      "bytes": 2218,
+      "sha256": "94a4b0a6358cfec6e658792043cce87e17b7b7f3c0f9ec52494c5d3034c8cec8"
+    },
+    "luxury_fluted_vanity": {
+      "file": "luxury_fluted_vanity.440b179f809e.webp",
+      "bytes": 3298,
+      "sha256": "440b179f809efb3aede7895ffaabe098162e6989215b0b4c56c212912ec10150"
+    },
+    "luxury_walkin_shower": {
+      "file": "luxury_walkin_shower.1e010b371d12.webp",
+      "bytes": 1780,
+      "sha256": "1e010b371d122b01d113fc595d2214b0d6279f9589fbe4ff6757b75f765c69ce"
+    },
+    "luxury_smart_toilet": {
+      "file": "luxury_smart_toilet.5071f8c94b5f.webp",
+      "bytes": 2108,
+      "sha256": "5071f8c94b5febda915e852c72c397dc67d99ed76d2c8e3e3a55b04fc86553b4"
+    },
+    "luxury_pedestal_bowl": {
+      "file": "luxury_pedestal_bowl.2c7e1a74e6b7.webp",
+      "bytes": 2118,
+      "sha256": "2c7e1a74e6b7aaeab6ae90114d0843d38efcddec8ebb18dcfff4279e6be3eb7b"
+    },
+    "luxury_end_bench": {
+      "file": "luxury_end_bench.9079b59754ac.webp",
+      "bytes": 1568,
+      "sha256": "9079b59754acf2fb2ee6cf0241b0e2848ac778fbe92c472b89053d05932c6bd8"
+    },
+    "luxury_round_pouf": {
+      "file": "luxury_round_pouf.98d546511129.webp",
+      "bytes": 3150,
+      "sha256": "98d546511129830165a62915224f23b4ee4c96dbfde32389d30760a53b6e6366"
+    },
+    "luxury_bar_trolley": {
+      "file": "luxury_bar_trolley.51b86fcbfa8b.webp",
+      "bytes": 2698,
+      "sha256": "51b86fcbfa8b95def42cb3938c13c423f8b6da65e9305e591af298af098ce9d8"
+    },
+    "luxury_dressing_mirror": {
+      "file": "luxury_dressing_mirror.1eda90611f7f.webp",
+      "bytes": 1496,
+      "sha256": "1eda90611f7f4fe10de545539b3b82f9a32e04ececd425b16f6e772710774f9a"
+    },
+    "luxury_coat_tree": {
+      "file": "luxury_coat_tree.24460b7a1eea.webp",
+      "bytes": 1528,
+      "sha256": "24460b7a1eeabfc1f254cd0f30a4b40677cf3192eb8d33bb44dedb88cad8ab95"
+    },
+    "luxury_ornate_mirror": {
+      "file": "luxury_ornate_mirror.41c5f76028d9.webp",
+      "bytes": 2254,
+      "sha256": "41c5f76028d9d7817ee31530604d2bcc4e7432384f963a948b7a5b4fd0e65d99"
+    },
+    "luxury_brass_vessel": {
+      "file": "luxury_brass_vessel.dc37b9554beb.webp",
+      "bytes": 2348,
+      "sha256": "dc37b9554bebb22f98959b1fc967bab988775b2e97b5081cae26839709048f10"
+    },
+    "luxury_ceramic_vessel": {
+      "file": "luxury_ceramic_vessel.e5bc0e0ea560.webp",
+      "bytes": 1304,
+      "sha256": "e5bc0e0ea56073d35d6a55ae68c8c648804b083459b4398f956c3caa040dcd03"
+    },
+    "luxury_succulent": {
+      "file": "luxury_succulent.a66029b1a9c8.webp",
+      "bytes": 3238,
+      "sha256": "a66029b1a9c87f73ecb04e5635989cb7cb6de872c5f2bf03dda661e26c13da60"
+    },
+    "luxury_arc_lamp": {
+      "file": "luxury_arc_lamp.25ca674528ee.webp",
+      "bytes": 2446,
+      "sha256": "25ca674528ee61da2e21788329adc9b4c2dec26b52e13e6329e67f85887b60b4"
+    },
+    "asset_carved_bed": {
+      "file": "asset_carved_bed.4c0d1ca732b6.webp",
+      "bytes": 5372,
+      "sha256": "4c0d1ca732b6cc8baa54aff372e7f05b9367499cd049b3ee1e57dd825489d794"
+    },
+    "asset_leather_sofa": {
+      "file": "asset_leather_sofa.1727b1618e95.webp",
+      "bytes": 2514,
+      "sha256": "1727b1618e9527a9f55a0fd7ec41f63aa60e836bf1db5ecba61a8e045a3c5d2c"
+    },
+    "asset_heritage_sofa": {
+      "file": "asset_heritage_sofa.0c4093905a7e.webp",
+      "bytes": 3988,
+      "sha256": "0c4093905a7ec31dbcfa1d3591459392945d6ca89cff916ab6ed5a67dc4eb76e"
+    },
+    "asset_leather_armchair": {
+      "file": "asset_leather_armchair.640cdcb96bc5.webp",
+      "bytes": 3040,
+      "sha256": "640cdcb96bc56a72a13e0d41c63497a1c6cc0a73b9fc37161c2d14f8cd1934dd"
+    },
+    "asset_inlay_coffee_table": {
+      "file": "asset_inlay_coffee_table.4a4cc9c23434.webp",
+      "bytes": 2266,
+      "sha256": "4a4cc9c234341dfd7b4d38641dd79b904e009714021483b81f58aaf5231c254d"
+    },
+    "asset_sculpted_sideboard": {
+      "file": "asset_sculpted_sideboard.7104c485fd4c.webp",
+      "bytes": 3306,
+      "sha256": "7104c485fd4ceb995ca96f99bccd588f638f75875e98f721090daf82d1edb6ce"
+    },
+    "asset_leather_ottoman": {
+      "file": "asset_leather_ottoman.d89e2dd32524.webp",
+      "bytes": 3162,
+      "sha256": "d89e2dd32524eb32fee317ca01f49229274b9c0c4cf8db279a7d73636a0845f0"
+    },
+    "asset_woven_basket": {
+      "file": "asset_woven_basket.2e17f1cd5c9b.webp",
+      "bytes": 4632,
+      "sha256": "2e17f1cd5c9b1314b33f05105bd2cc8a316c2403bd5836bf435197a1b1c6ceaf"
+    },
+    "asset_leafy_planter": {
+      "file": "asset_leafy_planter.271985e319d6.webp",
+      "bytes": 3370,
+      "sha256": "271985e319d6a76fe833c2afd2b69a4c14cdff38bd3d2026a1c03102a15c4ed3"
+    },
+    "single_bed": {
+      "file": "single_bed.052ff0b7b620.webp",
+      "bytes": 1598,
+      "sha256": "052ff0b7b62081486dd952b90d5847cc5c107e3e75105eec35ddd3e62bd9af8b"
+    },
+    "double_bed": {
+      "file": "double_bed.4cbcb5b652e5.webp",
+      "bytes": 1624,
+      "sha256": "4cbcb5b652e5c399b4eaccb365e16c15b8e46a9d54807a01938d0984e8c7bc60"
+    },
+    "platform_bed": {
+      "file": "platform_bed.58dbdc28d059.webp",
+      "bytes": 1588,
+      "sha256": "58dbdc28d059da51d1318dc9a0d98d628719a994aeb8e1436d975e129b63620f"
+    },
+    "bunk_bed": {
+      "file": "bunk_bed.62f9d1ecb376.webp",
+      "bytes": 1574,
+      "sha256": "62f9d1ecb3761b26950eec2d8d316459c7db729b5ba57ddf6398b56603fba168"
+    },
+    "canopy_bed": {
+      "file": "canopy_bed.65580d054116.webp",
+      "bytes": 1356,
+      "sha256": "65580d054116329c9b1cddfeb0206d62f43b3ec1f79fecd042d811a4d2b05ddd"
+    },
+    "upholstered_bed": {
+      "file": "upholstered_bed.56786044b3f8.webp",
+      "bytes": 2412,
+      "sha256": "56786044b3f8c6e6488f68cd062b05d2acf52939ab8cb4113989ed554adc36e0"
+    },
+    "floating_luxury_bed": {
+      "file": "floating_luxury_bed.1a10d928cf96.webp",
+      "bytes": 1972,
+      "sha256": "1a10d928cf9633b3660b0cf84d8eb3eca4614181015e473df11a0ab65e6e99dd"
+    },
+    "sleigh_bed": {
+      "file": "sleigh_bed.647816fcb542.webp",
+      "bytes": 2646,
+      "sha256": "647816fcb542dab33df7ab06d934de26e10a0d707f7e5644f1e1a45c03784696"
+    },
+    "winged_tufted_bed": {
+      "file": "winged_tufted_bed.8527b585467f.webp",
+      "bytes": 2156,
+      "sha256": "8527b585467fbc8a064e7fafde676bdda847ab250f535d3961a3fcc0c774f497"
+    },
+    "rattan_bed": {
+      "file": "rattan_bed.d7dd2c05ea8f.webp",
+      "bytes": 3028,
+      "sha256": "d7dd2c05ea8f7afda4230c47d88911df416e80559a4bd6d80b4bb7eae5a6982f"
+    },
+    "japanese_luxury_bed": {
+      "file": "japanese_luxury_bed.e963233881f7.webp",
+      "bytes": 2076,
+      "sha256": "e963233881f75f40107375cb11ca3e50c505dd073f447a05bedd81ae3dca7e8d"
+    },
+    "storage_lift_bed": {
+      "file": "storage_lift_bed.fff48943c4ad.webp",
+      "bytes": 2148,
+      "sha256": "fff48943c4addf783c848b01008c632bb5830c441031936751e36940abab148a"
+    },
+    "four_poster_luxury_bed": {
+      "file": "four_poster_luxury_bed.3aa398a418bc.webp",
+      "bytes": 1646,
+      "sha256": "3aa398a418bc93fc359226352a278d96f17fd1810e6b723f42773727d1270892"
+    },
+    "sofa": {
+      "file": "sofa.b35c59a784fd.webp",
+      "bytes": 1720,
+      "sha256": "b35c59a784fd03ac163defc45610e69ff33c454538975de1979a6b19506e3af9"
+    },
+    "sectional_sofa": {
+      "file": "sectional_sofa.5bd766fb6b55.webp",
+      "bytes": 1832,
+      "sha256": "5bd766fb6b5547ecdfa30027ff4f13b30420e5187187db5ac688b11cd4ecc9dd"
+    },
+    "loveseat": {
+      "file": "loveseat.39fe2e430169.webp",
+      "bytes": 1732,
+      "sha256": "39fe2e430169777f6719d82eb72e0f79582b8b8f301089818dbfcf3c629ba7e1"
+    },
+    "sleeper_sofa": {
+      "file": "sleeper_sofa.e34b7e0ebf26.webp",
+      "bytes": 1630,
+      "sha256": "e34b7e0ebf26e8e15719073b3b73cec6fdcf61073bf1107c1429f2981b722ad4"
+    },
+    "curved_sofa": {
+      "file": "curved_sofa.9086d1bba49b.webp",
+      "bytes": 1724,
+      "sha256": "9086d1bba49b11a1aeb5d6b0ff5532a7b7bad84aa69e4b497a06bdd4eb095bd2"
+    },
+    "chesterfield_sofa": {
+      "file": "chesterfield_sofa.cbaabe55ec24.webp",
+      "bytes": 1480,
+      "sha256": "cbaabe55ec247f749bf1919de2910040708c41fa58a7fa6ffdd2561bc7f14495"
+    },
+    "tuxedo_sofa": {
+      "file": "tuxedo_sofa.e12a182111b4.webp",
+      "bytes": 1636,
+      "sha256": "e12a182111b43cd6ed30f9c3ddb544958974fd13538158e741cbd0aab5448542"
+    },
+    "chaise_sofa": {
+      "file": "chaise_sofa.afc0b131b1a2.webp",
+      "bytes": 1748,
+      "sha256": "afc0b131b1a26a96d9fd2e4e39bc74f55ead20c892edc48966e225de78986796"
+    },
+    "cloud_sofa": {
+      "file": "cloud_sofa.de69e6a8861f.webp",
+      "bytes": 1560,
+      "sha256": "de69e6a8861f4b65f3441f6573f2b25c966449ed31ad1e3df7fa26685adfc03b"
+    },
+    "camelback_sofa": {
+      "file": "camelback_sofa.0032daf43ba4.webp",
+      "bytes": 2064,
+      "sha256": "0032daf43ba41d0b5e9423d20e86394cc18af4813af87523a349baa8c8874b8c"
+    },
+    "lawson_sofa": {
+      "file": "lawson_sofa.7945c92586f1.webp",
+      "bytes": 1570,
+      "sha256": "7945c92586f129bec4eb32597354b35fe2abbb2827cd851a51fe3b1a900e6b03"
+    },
+    "cabriole_sofa": {
+      "file": "cabriole_sofa.988ce7204127.webp",
+      "bytes": 1888,
+      "sha256": "988ce72041277149de3c82aeb3183a639af5078105ca58f38d9eb1991324fe5c"
+    },
+    "modular_island_sofa": {
+      "file": "modular_island_sofa.ce051fe51f82.webp",
+      "bytes": 1602,
+      "sha256": "ce051fe51f82f2256c28663c07aaf8a9dd22f71b5c2585138eaa5c411e14737e"
+    },
+    "dual_power_recliner_sofa": {
+      "file": "dual_power_recliner_sofa.3aab40749af6.webp",
+      "bytes": 1794,
+      "sha256": "3aab40749af6c710de218440bc37877800ce5827666b45f7716af793d92ad4a7"
+    },
+    "theatre_recliner_sofa": {
+      "file": "theatre_recliner_sofa.7ab4d1c6776c.webp",
+      "bytes": 1560,
+      "sha256": "7ab4d1c6776c75fc01779d7a2491f64cc1ff4283e5161c546516c17ddb4cab51"
+    },
+    "chair": {
+      "file": "chair.0e707c6b54ce.webp",
+      "bytes": 1256,
+      "sha256": "0e707c6b54ce80a17e50eaf82289be187b6be8d9eadb59363d7483c9a44e15f2"
+    },
+    "armchair": {
+      "file": "armchair.eac2367eb755.webp",
+      "bytes": 1508,
+      "sha256": "eac2367eb755ad4501c1919dbda59398493bc05a1aad3c1002455fc311516e98"
+    },
+    "dining_chair": {
+      "file": "dining_chair.1fd4df5143c8.webp",
+      "bytes": 1192,
+      "sha256": "1fd4df5143c84854332f2d6c45ffcbbca2512f46b3062a458bb1f2a4b6ccd54e"
+    },
+    "lounge_chair": {
+      "file": "lounge_chair.c8d83b2bd912.webp",
+      "bytes": 1706,
+      "sha256": "c8d83b2bd912682ee1ff4c8a3230305678515b34cb76da49e7de6f460b1862b9"
+    },
+    "recliner": {
+      "file": "recliner.bf6314cfa9f7.webp",
+      "bytes": 1552,
+      "sha256": "bf6314cfa9f7480ef4e2527cba694c7cb67a40edf49cfcc1007ff04346f4d2ef"
+    },
+    "wingback_chair": {
+      "file": "wingback_chair.0af23d3e2c72.webp",
+      "bytes": 1408,
+      "sha256": "0af23d3e2c721c3ca99eba1417ac02567947cc71fa338e2c1acf2713ed36a23e"
+    },
+    "lounge_ottoman_chair": {
+      "file": "lounge_ottoman_chair.bc1787d9797a.webp",
+      "bytes": 1620,
+      "sha256": "bc1787d9797a1b81a8d936d96eeb4c33be944a8159e8ecdcb28ff96757c3b003"
+    },
+    "executive_chair": {
+      "file": "executive_chair.cc3771730259.webp",
+      "bytes": 1244,
+      "sha256": "cc377173025902832661d38d14093385236b8abf3424763033c59f5a62ded4ea"
+    },
+    "barrel_chair": {
+      "file": "barrel_chair.9e53dcc610e5.webp",
+      "bytes": 1768,
+      "sha256": "9e53dcc610e5a19aca98685803e6e52c11cd6fb22090b481e5ddcc8f972f91ad"
+    },
+    "swivel_boucle_chair": {
+      "file": "swivel_boucle_chair.9382baeab27f.webp",
+      "bytes": 1952,
+      "sha256": "9382baeab27ff86e6cc554da847ec1f37ca64bbac38950ec0a54b72ffdfd0968"
+    },
+    "rocking_lounge_chair": {
+      "file": "rocking_lounge_chair.6218a5420455.webp",
+      "bytes": 1668,
+      "sha256": "6218a5420455d140b7cd64b378eb78e13a632eb4bbeab4672f3d3f174cabe55d"
+    },
+    "accent_shell_chair": {
+      "file": "accent_shell_chair.58eb148a8136.webp",
+      "bytes": 1820,
+      "sha256": "58eb148a8136bebfbf8cc15dccdc4b2754fbf90c0e3fe6f04ef415c4f9e556c1"
+    },
+    "chaise_lounge_chair": {
+      "file": "chaise_lounge_chair.4f50a0f888bf.webp",
+      "bytes": 1632,
+      "sha256": "4f50a0f888bf3b71b65066d8c75ab627fc1d1c75153765382fe9e02cd815fd8e"
+    },
+    "leather_power_recliner": {
+      "file": "leather_power_recliner.ace220eb1a79.webp",
+      "bytes": 1624,
+      "sha256": "ace220eb1a79fca531355e0aaec3e4ae89d86b3e0d4501b70e3665a1a3ffc0a1"
+    },
+    "zero_gravity_recliner": {
+      "file": "zero_gravity_recliner.cc2e99a690a9.webp",
+      "bytes": 1564,
+      "sha256": "cc2e99a690a9a847789fad789e20fb6c7115fd1c13b8814c55865148207a2c97"
+    },
+    "swivel_recliner_chair": {
+      "file": "swivel_recliner_chair.88c9744f7b67.webp",
+      "bytes": 1576,
+      "sha256": "88c9744f7b6777d88743f0d53cfd22bb4d78b687394b4b721506608cec40f09b"
+    },
+    "table": {
+      "file": "table.5b0ce8eb9924.webp",
+      "bytes": 1514,
+      "sha256": "5b0ce8eb9924631ac8eece56c9fbb52474e509d36ce609f68890ae8f709ccda0"
+    },
+    "dining_table": {
+      "file": "dining_table.3b817ee30cd5.webp",
+      "bytes": 1470,
+      "sha256": "3b817ee30cd5b335228daade673ca2a98862ebfdbe81743a103acd104f4051bb"
+    },
+    "coffee_table": {
+      "file": "coffee_table.0ab37a5b09eb.webp",
+      "bytes": 1472,
+      "sha256": "0ab37a5b09eb5a7b7890bd887632804d8026d7e7481269680805137d33437b9a"
+    },
+    "side_table": {
+      "file": "side_table.06ab2021c2b7.webp",
+      "bytes": 1582,
+      "sha256": "06ab2021c2b70a2b55f4f11d0becf2d9329994eb66dd634faf6a3b648c12c9e9"
+    },
+    "desk": {
+      "file": "desk.4ce84cf6825d.webp",
+      "bytes": 1466,
+      "sha256": "4ce84cf6825d79dd3fdddd79b41a297134b4481208bcaf873a41e5a7f142f694"
+    },
+    "marble_dining_table": {
+      "file": "marble_dining_table.4fda2ac5040f.webp",
+      "bytes": 1378,
+      "sha256": "4fda2ac5040f84fcbf059100cc7a1066418276446339b0ad216c48b66f1ff005"
+    },
+    "glass_coffee_table": {
+      "file": "glass_coffee_table.13bf8ca970ab.webp",
+      "bytes": 1438,
+      "sha256": "13bf8ca970abf6cc30004466944aa072c940dcc1e419156e35daa379ceee15da"
+    },
+    "pedestal_table": {
+      "file": "pedestal_table.e67cb095a669.webp",
+      "bytes": 1846,
+      "sha256": "e67cb095a669ac6b61fe1cf64c178c58abaa636139aae5f6ad1816c7dd65ae81"
+    },
+    "sculptural_stone_table": {
+      "file": "sculptural_stone_table.f516883b08eb.webp",
+      "bytes": 1918,
+      "sha256": "f516883b08ebabc1f8f5822afafe82581b4fafbe7895f0eaaeb1687c2432b539"
+    },
+    "live_edge_table": {
+      "file": "live_edge_table.330ed7d0e582.webp",
+      "bytes": 1324,
+      "sha256": "330ed7d0e582a53635282590ce66e1506ac97786eacef8bc0bfb3c08085dc86e"
+    },
+    "nesting_coffee_table": {
+      "file": "nesting_coffee_table.34e0a0debd02.webp",
+      "bytes": 1676,
+      "sha256": "34e0a0debd020be267cdb0a44c96aa43bec2cfd14ae751539e4adcd741dcd5bb"
+    },
+    "luxury_console_table": {
+      "file": "luxury_console_table.ad0c1e71388f.webp",
+      "bytes": 1724,
+      "sha256": "ad0c1e71388fb4cf893fe389827df041cd22cd08345163bb40c5ff2e25540e87"
+    },
+    "oval_dining_table": {
+      "file": "oval_dining_table.d514944c3e62.webp",
+      "bytes": 1704,
+      "sha256": "d514944c3e62d9b1950b91aca9cd0a47ad75311596ffb6ed8e6bca4947f2a8c8"
+    },
+    "wardrobe": {
+      "file": "wardrobe.cf26bd0f9bec.webp",
+      "bytes": 1128,
+      "sha256": "cf26bd0f9bec734c4fc0d8466a286d44f621d812123e9347399e61254d0bb6ef"
+    },
+    "cabinet": {
+      "file": "cabinet.e4cd7a1a4ce8.webp",
+      "bytes": 1278,
+      "sha256": "e4cd7a1a4ce88c60c29349f95452a70d7c630f1671ed788e41044df5f365d975"
+    },
+    "cupboard": {
+      "file": "cupboard.fd3fb8b136e3.webp",
+      "bytes": 1070,
+      "sha256": "fd3fb8b136e3df7e67c477bdb2f04653a26652cc82a829d98b7e60822a3f670a"
+    },
+    "bookshelf": {
+      "file": "bookshelf.0643e2ddb0fa.webp",
+      "bytes": 1010,
+      "sha256": "0643e2ddb0fa9e8d9a49eee54d9e3d3f59cb9d2735833afcd06f91f7d47eab64"
+    },
+    "dresser": {
+      "file": "dresser.af736dd7b358.webp",
+      "bytes": 1306,
+      "sha256": "af736dd7b358e94ce9000603c71dd49a3af9d11d4877b434e9834bf2fe8cce7f"
+    },
+    "nightstand": {
+      "file": "nightstand.d864db7c5c99.webp",
+      "bytes": 1236,
+      "sha256": "d864db7c5c9998d268b3a32762fac5aeec0f0a20f2c6fb3cf96c8949462e3f0d"
+    },
+    "glass_wardrobe": {
+      "file": "glass_wardrobe.137ae6e8c148.webp",
+      "bytes": 1736,
+      "sha256": "137ae6e8c148d1b3297a9f82356492ee31c0525a3ea3c0e17fa5ecb4b8aa0a4d"
+    },
+    "fluted_sideboard": {
+      "file": "fluted_sideboard.457d9914bd86.webp",
+      "bytes": 2058,
+      "sha256": "457d9914bd8648211c019a4258574eb65641a724d0041fcbe0b3d43d39f2805d"
+    },
+    "display_cabinet": {
+      "file": "display_cabinet.20bf5ef7fd4c.webp",
+      "bytes": 1528,
+      "sha256": "20bf5ef7fd4ccd2c2b0bc488e205481e252718a931e6425d820af6f00d371eef"
+    },
+    "mirrored_wardrobe": {
+      "file": "mirrored_wardrobe.ef9835857abc.webp",
+      "bytes": 2090,
+      "sha256": "ef9835857abca387bb4cb54df1bd41f2b29fea6961198ecd30b2f4e01b23b11f"
+    },
+    "arched_cabinet": {
+      "file": "arched_cabinet.e073c6106232.webp",
+      "bytes": 1510,
+      "sha256": "e073c6106232ac5b1e5e24eb005aae876463a2afc7d878f30b0a393f38d02861"
+    },
+    "media_console": {
+      "file": "media_console.d44e2e32b634.webp",
+      "bytes": 1376,
+      "sha256": "d44e2e32b634c1e173e1172ee119f397e977e7c9ee8a95c809f114af6f2e5265"
+    },
+    "open_display_shelf": {
+      "file": "open_display_shelf.d806628f8655.webp",
+      "bytes": 2746,
+      "sha256": "d806628f8655ff0db65f5c515e8f87cfb11e874f3ca7095c7d7a5cc58b07fd06"
+    },
+    "luxury_bookcase": {
+      "file": "luxury_bookcase.0a8fed782407.webp",
+      "bytes": 2742,
+      "sha256": "0a8fed782407d5271a438f6472f8a0ad4f19083c2cb58c9204b286f603094d63"
+    },
+    "sliding_panel_wardrobe": {
+      "file": "sliding_panel_wardrobe.93bca2e711f3.webp",
+      "bytes": 1846,
+      "sha256": "93bca2e711f31f9531a771e099045c5b437a4964c2397ffe3abff7c5d39fa8ed"
+    },
+    "cane_credenza": {
+      "file": "cane_credenza.76e7e7c05a44.webp",
+      "bytes": 2016,
+      "sha256": "76e7e7c05a443b49bf27e9434e684ee31454715fe0c4a40b0b0bdb90e3002e94"
+    },
+    "leather_bar_cabinet": {
+      "file": "leather_bar_cabinet.9b4aa3512659.webp",
+      "bytes": 1462,
+      "sha256": "9b4aa35126596a40d9b561f82eda2b3e418b6ec69799d6ba2c6098603e5ae0fc"
+    },
+    "sculptural_sideboard": {
+      "file": "sculptural_sideboard.4e733e783155.webp",
+      "bytes": 1682,
+      "sha256": "4e733e783155b028035736cdffb491a1cc20d52c83851d449c891cd5e85c5b94"
+    },
+    "shoe_storage_bench": {
+      "file": "shoe_storage_bench.a5027676cbaf.webp",
+      "bytes": 1594,
+      "sha256": "a5027676cbaf92d47b2f7d8f665c91e8171ccf05b442455d68fdfa62cc4f947a"
+    },
+    "corner_display_cabinet": {
+      "file": "corner_display_cabinet.e03256ed9200.webp",
+      "bytes": 1452,
+      "sha256": "e03256ed9200ba5b38119d729738b7e4864ee2a74880ef3c9088336dae1259ff"
+    },
+    "fluted_oak_wardrobe": {
+      "file": "fluted_oak_wardrobe.e2d45cd44c48.webp",
+      "bytes": 2684,
+      "sha256": "e2d45cd44c481a863f2c0473f93b9eae6641d35779e139a56bbdb8ff7a076158"
+    },
+    "reeded_glass_wardrobe": {
+      "file": "reeded_glass_wardrobe.ea5bf173a098.webp",
+      "bytes": 1950,
+      "sha256": "ea5bf173a098e1138c5a45fa3c4c075da9ec84a288a52e118376cabdbe381a86"
+    },
+    "walnut_panel_wardrobe": {
+      "file": "walnut_panel_wardrobe.57b14ec4e909.webp",
+      "bytes": 2076,
+      "sha256": "57b14ec4e9099115edae23f4e56c08f3db4082581fbfd2b8232d45a2be518d32"
+    },
+    "carved_heritage_wardrobe": {
+      "file": "carved_heritage_wardrobe.abb5fd1a56e6.webp",
+      "bytes": 2102,
+      "sha256": "abb5fd1a56e649b5e0688282cc268f8adf4bf3ddbc97efd6c4b1a876bfaca52c"
+    },
+    "lacquer_pocket_wardrobe": {
+      "file": "lacquer_pocket_wardrobe.2f8e9cd2569e.webp",
+      "bytes": 1692,
+      "sha256": "2f8e9cd2569ecf5896bba9bbf8eadad4beaa6013e0c7279e88786741c3500709"
+    },
+    "open_dressing_wardrobe": {
+      "file": "open_dressing_wardrobe.7c6b89282870.webp",
+      "bytes": 2680,
+      "sha256": "7c6b8928287097eae2b3ab4d12150ef7b8f38ffccbb514bcd47fb3e719cfaac1"
+    },
+    "television": {
+      "file": "television.49ca778c7190.webp",
+      "bytes": 1120,
+      "sha256": "49ca778c71900a8ac936bcda4b7fc66a5e05a3606b57a6469160797eb8e06eb6"
+    },
+    "wall_tv": {
+      "file": "wall_tv.fa8bc4725220.webp",
+      "bytes": 1240,
+      "sha256": "fa8bc4725220a2f40a04c3d517f6cae9d2e73c965e1bb900bacb647af16ae04e"
+    },
+    "premium_wall_tv": {
+      "file": "premium_wall_tv.9ed1e95e56d3.webp",
+      "bytes": 1296,
+      "sha256": "9ed1e95e56d3fbafd1fdc95b73dc7b600b0ebe4263f7bc8be82ab997e2c5d985"
+    },
+    "frameless_wall_tv": {
+      "file": "frameless_wall_tv.3c6d6c5e87ac.webp",
+      "bytes": 1216,
+      "sha256": "3c6d6c5e87ac52fb75e6fbf1c281a83eee9cbe9900ffbec5258b18d358bc2cb6"
+    },
+    "curved_tv": {
+      "file": "curved_tv.1e73afe3d11b.webp",
+      "bytes": 936,
+      "sha256": "1e73afe3d11bb4a19e89e2112f246e9b67adfe0c6ac1cba6678e433ace25778e"
+    },
+    "console_tv": {
+      "file": "console_tv.10240a1d145d.webp",
+      "bytes": 980,
+      "sha256": "10240a1d145d398adebdf818b54f4841eec153859fa6481b1f98e804ef4921fe"
+    },
+    "cinema_tv": {
+      "file": "cinema_tv.a04706dcf51f.webp",
+      "bytes": 914,
+      "sha256": "a04706dcf51f9f2b481039f8ace9f72f45aa33f41f866f35070d0ad008e40a65"
+    },
+    "refrigerator": {
+      "file": "refrigerator.214edc09072c.webp",
+      "bytes": 1008,
+      "sha256": "214edc09072c7371904d0bc2ef1c8d64956a74949734de3876a9b21ea28119b8"
+    },
+    "microwave": {
+      "file": "microwave.63aa562a6851.webp",
+      "bytes": 2238,
+      "sha256": "63aa562a6851e04bcebf268d82e952bb2f8607b3515b0651ce0fbbe74c1c7e44"
+    },
+    "oven": {
+      "file": "oven.d69edbfbebe6.webp",
+      "bytes": 1762,
+      "sha256": "d69edbfbebe64965f379d2c2bb64e5e3a722acf7c8f41cd0b548afdd0edcf5b6"
+    },
+    "dishwasher": {
+      "file": "dishwasher.bb99b86f27d9.webp",
+      "bytes": 1398,
+      "sha256": "bb99b86f27d9a0f87341a38295115a02f9d45535abae358b6d1d4212ed48ba10"
+    },
+    "kitchen_sink": {
+      "file": "kitchen_sink.973e3bdfd5c9.webp",
+      "bytes": 1284,
+      "sha256": "973e3bdfd5c969789eb7e125e701af01ce7575f0cbdbf3cbe6a2b239bfd69c42"
+    },
+    "washing_machine": {
+      "file": "washing_machine.1eb78c33ee71.webp",
+      "bytes": 2334,
+      "sha256": "1eb78c33ee714c0a29b38883077fda4dd4cb47ccdd72a62def2f94b9aa72768b"
+    },
+    "tumble_dryer": {
+      "file": "tumble_dryer.c665a6b89a04.webp",
+      "bytes": 2324,
+      "sha256": "c665a6b89a0448c90c9dd174c1c185c922ec26f00a2136204e4ae3fec360dd20"
+    },
+    "cooktop": {
+      "file": "cooktop.e62f10e21af8.webp",
+      "bytes": 1232,
+      "sha256": "e62f10e21af8dc37c14dd6de019ebdd71807829ab46f45b67a403a1475da5275"
+    },
+    "range_hood": {
+      "file": "range_hood.253df9e394bc.webp",
+      "bytes": 1328,
+      "sha256": "253df9e394bcc0278de2c25d72cce9c8e66ef0fd4d880b8750ecc4c69c27319e"
+    },
+    "espresso_machine": {
+      "file": "espresso_machine.da4973a756a5.webp",
+      "bytes": 1544,
+      "sha256": "da4973a756a58f588b15456c65eeb5effb00fb198a3a7ac15033ab4de2198fc8"
+    },
+    "toaster": {
+      "file": "toaster.9afc4740179c.webp",
+      "bytes": 1604,
+      "sha256": "9afc4740179c9011259381b429df087f5db120dad65162b88cca120dfa03948a"
+    },
+    "air_fryer": {
+      "file": "air_fryer.88404bbc4ca2.webp",
+      "bytes": 1366,
+      "sha256": "88404bbc4ca29a8e1911cca3f37e6352246a9944d12f255f6c30e0b9f928bb83"
+    },
+    "water_purifier": {
+      "file": "water_purifier.a07672fa32f5.webp",
+      "bytes": 1406,
+      "sha256": "a07672fa32f58d8c3e14e92ef16923bdd3a5a82d9ce2c5c98e6b547460ed03c7"
+    },
+    "kitchen_chimney": {
+      "file": "kitchen_chimney.e401c91b60b1.webp",
+      "bytes": 1320,
+      "sha256": "e401c91b60b142dcc990e416e6d4ac84a46f267e5ebb9fbb40b41a7dda3c020e"
+    },
+    "gas_range": {
+      "file": "gas_range.7917b9454efc.webp",
+      "bytes": 2466,
+      "sha256": "7917b9454efceb38a12da9ff167afa7f110cf6aa9d1949f68a2468c516dd94d3"
+    },
+    "electric_kettle": {
+      "file": "electric_kettle.a639e5a2db7e.webp",
+      "bytes": 1786,
+      "sha256": "a639e5a2db7ef8cf0407c8f1a8f8be1efa149b9c8d5d1b4edca233a2181ebd1d"
+    },
+    "blender": {
+      "file": "blender.0adf916974c6.webp",
+      "bytes": 1238,
+      "sha256": "0adf916974c6602d9ee2310237cb27d08eb01b95ffe306ac76be170e30d57142"
+    },
+    "stand_mixer": {
+      "file": "stand_mixer.a01ab2d63f4d.webp",
+      "bytes": 2094,
+      "sha256": "a01ab2d63f4d6a01e63aafe83e72ac1b8354d0d47bf242baa29fe99f042a8680"
+    },
+    "rice_cooker": {
+      "file": "rice_cooker.9e353b184e6b.webp",
+      "bytes": 2252,
+      "sha256": "9e353b184e6bfd9c83649afb81012073553c0b8893c6d16875b7d982ce7afa0a"
+    },
+    "vacuum_cleaner": {
+      "file": "vacuum_cleaner.5f3a2bfb5fb7.webp",
+      "bytes": 1012,
+      "sha256": "5f3a2bfb5fb7b0db741718e44c4e10d266f213e07037ea253f4fff5ab0d2c3d7"
+    },
+    "robot_vacuum": {
+      "file": "robot_vacuum.fd7d783fb173.webp",
+      "bytes": 1266,
+      "sha256": "fd7d783fb173b5fa35ca7d5c9bd0572c9f2a83a78a3f04337cd8327f176519a8"
+    },
+    "dehumidifier": {
+      "file": "dehumidifier.92506fe61ee5.webp",
+      "bytes": 1476,
+      "sha256": "92506fe61ee52b2bf0ce41b7992b75d0ef5eb1a9ee4eb5279e2fc02295c66ea2"
+    },
+    "water_heater": {
+      "file": "water_heater.ed9047e4fd2c.webp",
+      "bytes": 1244,
+      "sha256": "ed9047e4fd2cb82131dfe3d4c64aae566f7746da7a5123d0d39447b253a2af6d"
+    },
+    "steam_iron": {
+      "file": "steam_iron.dd758e7defbb.webp",
+      "bytes": 2074,
+      "sha256": "dd758e7defbb17c746c29ae2eff269957b7c3ea11d875b76f83944e3c4762f94"
+    },
+    "wine_cooler": {
+      "file": "wine_cooler.689c627fca61.webp",
+      "bytes": 2268,
+      "sha256": "689c627fca61b5082f22536e3d7bbdaf24accf7da8616a8805f3b1f611354444"
+    },
+    "smart_wc": {
+      "file": "smart_wc.2e601ee422a0.webp",
+      "bytes": 1574,
+      "sha256": "2e601ee422a0e20eaed3682c091a4fd5f839843766d70163a0e594e9cb4f244f"
+    },
+    "wall_hung_wc": {
+      "file": "wall_hung_wc.40754866b304.webp",
+      "bytes": 1918,
+      "sha256": "40754866b30434e4e5bbb54824c9fe46ca077529e84d6b9ad6cb2dfbcdb5fc9c"
+    },
+    "pedestal_basin": {
+      "file": "pedestal_basin.91553ae4c43d.webp",
+      "bytes": 1308,
+      "sha256": "91553ae4c43d472681ec78411ff84db4362dcb10bdd4f057399e390398853afd"
+    },
+    "vanity_basin": {
+      "file": "vanity_basin.4afdfff0b784.webp",
+      "bytes": 2038,
+      "sha256": "4afdfff0b784cd27d4e510f23d3e52960dd7a3464b7dcfd7c850fcca06eaca50"
+    },
+    "rainfall_shower": {
+      "file": "rainfall_shower.23ab38b0fd8d.webp",
+      "bytes": 1086,
+      "sha256": "23ab38b0fd8da0393892d60c44de1a7c83ca00501aa4d1af42cacff2b6420506"
+    },
+    "glass_shower_enclosure": {
+      "file": "glass_shower_enclosure.026cbf5d54a6.webp",
+      "bytes": 1400,
+      "sha256": "026cbf5d54a63e9dd3717a1a6877a733e4fbb42827437c16d4ff93977ade25e2"
+    },
+    "freestanding_bathtub": {
+      "file": "freestanding_bathtub.d32b8f64c3f2.webp",
+      "bytes": 1456,
+      "sha256": "d32b8f64c3f29a2497b9341cc28efc36ff3d4d119316354793e854472241f6db"
+    },
+    "bathroom_mirror_cabinet": {
+      "file": "bathroom_mirror_cabinet.57ff0aaa1ff8.webp",
+      "bytes": 2332,
+      "sha256": "57ff0aaa1ff84a9f68c3c170d8cd8a13d8ed7653c4b6271b98606b9d7867870b"
+    },
+    "flower_pot": {
+      "file": "flower_pot.64fe5b441b90.webp",
+      "bytes": 1348,
+      "sha256": "64fe5b441b9095be3d310db6f75a0777fc511b2c28e096a349b6388fa34cf575"
+    },
+    "indoor_plant": {
+      "file": "indoor_plant.a45bc994b001.webp",
+      "bytes": 1354,
+      "sha256": "a45bc994b00138e42b68833246d757eb32d3486f584f39cf0adf8f062254ac23"
+    },
+    "miniature_statue": {
+      "file": "miniature_statue.3cc500904582.webp",
+      "bytes": 1122,
+      "sha256": "3cc50090458241a74b6081debf17c0169599e9ea6dec9a339f2dc18a4973fc4a"
+    },
+    "floor_lamp": {
+      "file": "floor_lamp.0ea1eb784017.webp",
+      "bytes": 990,
+      "sha256": "0ea1eb78401719a8c73cad5f685e00a76788cee08dcee94dfde6fb81f164b0d1"
+    },
+    "rug": {
+      "file": "rug.3d44829e7b47.webp",
+      "bytes": 1236,
+      "sha256": "3d44829e7b476f0f2f0a558373b1a91d85896e1ed6b65ddf3434d1c008ed205a"
+    },
+    "ceramic_vase": {
+      "file": "ceramic_vase.d8c34472682a.webp",
+      "bytes": 1714,
+      "sha256": "d8c34472682a2c5658b6b2c0c1de34f67871381b23975e888c7d78b84497a548"
+    },
+    "glass_vase": {
+      "file": "glass_vase.286b0c595e2e.webp",
+      "bytes": 1450,
+      "sha256": "286b0c595e2ef6c43b7ec59e2993736f7ad198a3a88916045687efa319faaa16"
+    },
+    "wall_art": {
+      "file": "wall_art.fa1be1163a1d.webp",
+      "bytes": 2512,
+      "sha256": "fa1be1163a1d845f319a3ab9a231495b74f74e7bbb15de62452a8c3b2aeba73e"
+    },
+    "round_mirror": {
+      "file": "round_mirror.05a404ce84dd.webp",
+      "bytes": 2796,
+      "sha256": "05a404ce84dd5eb9367045716f86d6a3acb33891a40332eb3514c6ac45a344dd"
+    },
+    "candle_holder": {
+      "file": "candle_holder.89f9e9e2c3f5.webp",
+      "bytes": 2018,
+      "sha256": "89f9e9e2c3f50f7e715666d95679a11a53378cdf97d5f1a0a492b194d4220d23"
+    },
+    "decorative_bowl": {
+      "file": "decorative_bowl.fbf1b125cb6a.webp",
+      "bytes": 1898,
+      "sha256": "fbf1b125cb6a37183f681f2a0ed8a2074706381ddd85651f436d41ed25544aea"
+    },
+    "bonsai": {
+      "file": "bonsai.f994322b73c0.webp",
+      "bytes": 2028,
+      "sha256": "f994322b73c0d52dbf8b90f84e18fb7aadede12b0163671386b76605bdb42c54"
+    },
+    "table_lamp": {
+      "file": "table_lamp.c4ff778aa1c4.webp",
+      "bytes": 1548,
+      "sha256": "c4ff778aa1c42397c797a2e34898016fe5d2d5278fecd4407790214124bc485d"
+    },
+    "floor_sculpture": {
+      "file": "floor_sculpture.399be08b1b87.webp",
+      "bytes": 1704,
+      "sha256": "399be08b1b87f8283d1e58a12d0d491ad384726b63c2be85fd735e35aebfd663"
+    }
+  }
+}

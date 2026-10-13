@@ -1,5 +1,18 @@
 # Door Studio
 
+## Focused appearance and traversal follow-up — 7 October 2026
+
+Seated handle plates against the leaf and added connecting necks on both faces.
+The repair is shared by preview/placement and all retained finishes/defaults;
+saved dimensions/IDs and the established hinge convention remain. Checked all
+four finish fronts, selected reverse/side/open views, actual metric/imperial
+resizing/reset and downloaded save/reopen. Three Rapier capsule sweeps verify
+that resized horizontal/vertical/diagonal apertures clear a route the old jamb
+blocked. All 666 frontend and 287 backend tests, lint/type/build/Ruff/mypy pass.
+See [DOOR_VISUAL_QA.md](DOOR_VISUAL_QA.md) for changed files, evidence and limits.
+Normal-browser input/traversal and user appearance approval remain MC-11/MC-50;
+agent checks do not close those. The temporary preview was stopped.
+
 ## Scope and usage
 
 Open **Edit interiors → Doors**, choose an existing validated door, and select a finish. The preview and apartment use the same door leaf, jamb and hardware models. Drag the preview to inspect it; **Preview open / closed** affects only that preview. **View doors in 3D** replaces the catalogue with a compact editor so the apartment remains visible. In first person, release the cursor with Esc before using the editor.
@@ -46,4 +59,8 @@ The Golden baseline test explicitly retains all 119 previous assembly boxes and 
 
 ## Next phase
 
-User visual acceptance of doors, then the separately tracked **ceiling fan acceptance and placement** pass. Keep larger structural/balcony review checks ahead of production release; non-rectangular rooms remain deferred by the user.
+User visual acceptance of doors remains open. Next focused agent check:
+**ceiling fans — false-ceiling clearance and fandelier performance**, separately
+from Doors. Keep structural/balcony and room-outline acceptance ahead of production
+release; right-angle room outlines are implemented, with their manual checks
+tracked separately in `ROOM_POLYGON_REVIEW.md`.

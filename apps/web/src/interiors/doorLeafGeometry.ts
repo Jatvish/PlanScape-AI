@@ -63,7 +63,9 @@ export function createDoorLeafDetails(dimensions: readonly [number, number, numb
     // One consistent handle set on each face; both share the same latch height.
     const hx = w / 2 - Math.min(0.07, w * 0.16), hy = Math.min(0, 1 - h / 2);
     const rose = Math.min(0.046, w * 0.1, h * 0.1);
-    add(`rose:${side}`, [rose, rose, 0.008], [hx, hy, side * (d / 2 + 0.008)], 'hardware');
+    add(`rose:${side}`, [rose, rose, 0.008], [hx, hy, side * (d / 2 + 0.004)], 'hardware');
+    // Seat the rose on the leaf and connect it to the lever; both were floating.
+    add(`handle-neck:${side}`, [rose * 0.28, rose * 0.28, 0.030], [hx, hy, side * (d / 2 + 0.022)], 'hardware');
     const length = Math.min(0.11, w * 0.24);
     add(`lever:${side}`, [length, rose * 0.24, 0.015], [hx - length / 2 + rose * 0.2, hy, side * (d / 2 + 0.035)], 'hardware');
     for (const [i, y] of [-0.32, 0.32].entries()) add(`hinge:${side}:${i}`,

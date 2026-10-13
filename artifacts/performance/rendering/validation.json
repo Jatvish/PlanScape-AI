@@ -1,0 +1,23 @@
+{
+  "frontendTests": 1181,
+  "frontendTestFiles": 91,
+  "backendTests": 417,
+  "focusedShadowStatsTests": 14,
+  "nodeLoadingAuditTests": 6,
+  "typecheck": "passed",
+  "lint": "passed",
+  "frontendBuild": "passed",
+  "loadingAudit": "passed",
+  "ruff": "passed",
+  "mypy": "passed (56 files)",
+  "portableSaveCount": 10,
+  "portableSaveEqualIgnoringSavedAt": true,
+  "geometryUnchanged": true,
+  "browserErrors": [],
+  "manualChecksPending": [
+    "MC-117",
+    "MC-118",
+    "MC-119",
+    "MC-120"
+  ]
+}

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "crafted_lift_bench",
+    "min": [
+      -0.7200000286102295,
+      -1.8626451769865326e-10,
+      -0.32014572620391846
+    ],
+    "max": [
+      0.7200000286102295,
+      0.9753895401954651,
+      0.33893266320228577
+    ],
+    "boundsMm": {
+      "width": 1440,
+      "depth": 659,
+      "height": 975
+    },
+    "triangles": 9644,
+    "upperMeanZ": 0.05158382489839088,
+    "materials": [
+      "walnut",
+      "bronze",
+      "linen",
+      "leather"
+    ]
+  },
+  {
+    "id": "crafted_drinks_cabinet",
+    "min": [
+      -0.6789125800132751,
+      -1.8626451769865326e-10,
+      -0.7512194514274597
+    ],
+    "max": [
+      0.6789125800132751,
+      1.440000057220459,
+      0.25
+    ],
+    "boundsMm": {
+      "width": 1358,
+      "depth": 1001,
+      "height": 1440
+    },
+    "triangles": 22812,
+    "upperMeanZ": 0.011829424842177723,
+    "materials": [
+      "walnut",
+      "bronze",
+      "mirror",
+      "stone",
+      "bottle",
+      "paper",
+      "glass"
+    ]
+  },
+  {
+    "id": "crafted_secretary_bureau",
+    "min": [
+      -0.4779999852180481,
+      -1.8626451769865326e-10,
+      -0.7680000066757202
+    ],
+    "max": [
+      0.4779999852180481,
+      1.6449999809265137,
+      0.2370000034570694
+    ],
+    "boundsMm": {
+      "width": 956,
+      "depth": 1005,
+      "height": 1645
+    },
+    "triangles": 15588,
+    "upperMeanZ": -0.059217997245951635,
+    "materials": [
+      "walnut",
+      "bronze",
+      "paper",
+      "binding",
+      "ceramic",
+      "leather"
+    ]
+  },
+  {
+    "id": "crafted_apothecary_chest",
+    "min": [
+      -0.6949999928474426,
+      -2.9802322831784522e-9,
+      -0.24950000643730164
+    ],
+    "max": [
+      0.6949999928474426,
+      1.225000023841858,
+      0.23000000417232513
+    ],
+    "boundsMm": {
+      "width": 1390,
+      "depth": 480,
+      "height": 1225
+    },
+    "triangles": 65748,
+    "upperMeanZ": -0.2271839767617053,
+    "materials": [
+      "walnut",
+      "bronze",
+      "dark",
+      "paper"
+    ]
+  },
+  {
+    "id": "crafted_pantry",
+    "min": [
+      -0.5649999976158142,
+      5.9604643443123e-10,
+      -0.3331279456615448
+    ],
+    "max": [
+      0.5649999976158142,
+      2.1649999618530273,
+      0.28999999165534973
+    ],
+    "boundsMm": {
+      "width": 1130,
+      "depth": 623,
+      "height": 2165
+    },
+    "triangles": 21288,
+    "upperMeanZ": -0.005294511389715502,
+    "materials": [
+      "dark",
+      "sage",
+      "walnut",
+      "bronze",
+      "ceramic",
+      "glass",
+      "paper",
+      "binding"
+    ]
+  },
+  {
+    "id": "crafted_cane_shoe_cabinet",
+    "min": [
+      -0.5230000019073486,
+      -3.5762786065873797e-9,
+      -0.27900001406669617
+    ],
+    "max": [
+      0.5230000019073486,
+      1.5329999923706055,
+      0.23399999737739563
+    ],
+    "boundsMm": {
+      "width": 1046,
+      "depth": 513,
+      "height": 1533
+    },
+    "triangles": 50712,
+    "upperMeanZ": -0.20743357671873414,
+    "materials": [
+      "walnut",
+      "bronze",
+      "cane"
+    ]
+  },
+  {
+    "id": "crafted_steamer_trunk",
+    "min": [
+      -0.579269528388977,
+      8.046627253399663e-10,
+      -0.30550000071525574
+    ],
+    "max": [
+      0.579269528388977,
+      0.5460000038146973,
+      0.28949999809265137
+    ],
+    "boundsMm": {
+      "width": 1159,
+      "depth": 595,
+      "height": 546
+    },
+    "triangles": 12216,
+    "upperMeanZ": 0.0003123126543677963,
+    "materials": [
+      "dark",
+      "leather",
+      "bronze"
+    ]
+  },
+  {
+    "id": "crafted_rotating_book_tower",
+    "min": [
+      -0.3174999952316284,
+      -2.3841859042583735e-10,
+      -0.3174999952316284
+    ],
+    "max": [
+      0.3174999952316284,
+      1.7424999475479126,
+      0.3174999952316284
+    ],
+    "boundsMm": {
+      "width": 635,
+      "depth": 635,
+      "height": 1742
+    },
+    "triangles": 66420,
+    "upperMeanZ": 0,
+    "materials": [
+      "dark",
+      "bronze",
+      "walnut",
+      "paper",
+      "binding",
+      "ceramic"
+    ]
+  }
+]

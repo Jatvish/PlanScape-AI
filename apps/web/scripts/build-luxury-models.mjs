@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Box3, BufferGeometry, Float32BufferAttribute, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group,
+import { Box3, BufferGeometry, Float32BufferAttribute, CatmullRomCurve3, Curve, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group,
   LatheGeometry, Mesh, MeshPhysicalMaterial, Shape, SphereGeometry, TorusGeometry,
   TubeGeometry, Vector2, Vector3 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -14,6 +14,7 @@ import { LUXURY_COLLECTION } from '../src/interiors/luxuryCollection.ts';
 import { SEATING_OFFICE_COLLECTION } from '../src/interiors/seatingOfficeCollection.ts';
 import { REFINED_SEATING_BEDS } from '../src/interiors/refinedSeatingBeds.ts';
 import { loadHeritageLinen } from './bed-linen-source.mjs';
+import { drapedBedTextile } from './draped-bed-textile.mjs';
 
 const root = fileURLToPath(new URL('../public/assets/realism/', import.meta.url));
 const heritageLinen = await loadHeritageLinen(root);
@@ -121,13 +122,17 @@ function bed(g,kind) {
   box(g,w+.14,.25,d+.13,0,.205,0,'linen',.10);legs(g,w,d,.11,'walnut');bedding(g,w,d,.33);
   cushion(g,w+.22,.83,.22,0,.76,d/2+.02,'linen');
 }
-function crownedPanel(g,w,h,z,mat,curved=true) {
-  const shape=new Shape();shape.moveTo(-w/2,.43);shape.lineTo(w/2,.43);shape.lineTo(w/2,h-.16);
+function crownedPanelOutline(w,h,curved=true,bottom=.43) {
+  const shape=new Shape();shape.moveTo(-w/2,bottom);shape.lineTo(w/2,bottom);shape.lineTo(w/2,h-.16);
   if(curved)shape.bezierCurveTo(w*.3,h-.03,w*.22,h+.025,0,h);
   else shape.lineTo(0,h);
   if(curved)shape.bezierCurveTo(-w*.22,h+.025,-w*.3,h-.03,-w/2,h-.16);
   else shape.lineTo(-w/2,h-.16);
   shape.closePath();
+  return shape;
+}
+function crownedPanel(g,w,h,z,mat,curved=true) {
+  const shape=crownedPanelOutline(w,h,curved);
   return mesh(g,new ExtrudeGeometry(shape,{depth:.06,bevelEnabled:true,bevelSegments:4,bevelSize:.015,bevelThickness:.012,curveSegments:32}),mat,[0,0,z]);
 }
 function rosette(g,x,y,z) {
@@ -176,9 +181,18 @@ function replacementBed(g,kind) {
   }
   if(sleigh) {
     for(const [z,height] of [[1.14,1.19],[-1.16,.65]]) {
-      const end=crownedPanel(g,2.02,height,z,'linen');end.rotation.x=z>0?.10:-.12;
+      const end=crownedPanel(g,2.03,height,z,'linen');end.rotation.x=z>0?.10:-.12;
+      end.name='sleigh_upholstered_end';
       const roll=cylinder(g,.066,2.02,0,height,z,'linen');roll.rotation.z=Math.PI/2;
-      pipe(g,[[-.97,.45,z-.03],[-.98,height-.13,z-.04],[0,height+.02,z-.04],[.98,height-.13,z-.04],[.97,.45,z-.03]],.004,'seam');
+      const outline=crownedPanelOutline(1.94,height-.035,true,.465);
+      const path=new class extends Curve {
+        getPoint(t,target=new Vector3()) { const point=outline.getPoint(t);return target.set(point.x,point.y,-.0135); }
+      };
+      const seam=mesh(g,new TubeGeometry(path,160,.002,6,true),'seam');
+      seam.name='attached_sleigh_end_seam';
+      // The panel leans. Its seam must share that pose, rather than remaining
+      // upright in world coordinates and floating ahead of the upholstery.
+      seam.position.copy(end.position);seam.rotation.copy(end.rotation);
     }
     return;
   }
@@ -263,13 +277,18 @@ function refinedBed(g,kind) {
   const linen=mesh(g,textile,'heritage_linen');
   linen.name='complete_source_bedding';linen.scale.set(1.45,1,1.065);linen.position.set(.05,.055,-.025);
   if(divan) {
-    const quilt=cushion(g,2.0,.048,.73,0,.52,-.53,'fabric',false,10);quilt.name='woven_foot_quilt';
+    const quilt=drapedBedTextile(linen,{width:2.0,depth:.73,centerZ:-.53,thickness:.008});
+    mesh(g,quilt.geometry,'fabric').name='woven_foot_quilt';
     for(let row=0;row<4;row++) {
-      const z=-.80+row*.18;pipe(g,[[-.93,.544,z],[-.45,.547,z],[0,.548,z],[.45,.547,z],[.93,.544,z]],.001,'fabric',false,[32,4]);
+      const z=-.80+row*.18;
+      const points=Array.from({length:65},(_,i)=>quilt.topPoint(-.97+i*1.94/64,z));
+      pipe(g,points,.0006,'fabric',false,[128,4]);
     }
   } else if(walnut) {
-    const runner=cushion(g,1.96,.025,.38,0,.512,-.60,'fabric',false,8);runner.name='folded_woven_runner';
-    pipe(g,[[-.91,.524,-.46],[0,.526,-.46],[.91,.524,-.46]],.0012,'seam',false,[32,4]);
+    const runner=drapedBedTextile(linen,{width:1.96,depth:.38,centerZ:-.60,thickness:.005});
+    mesh(g,runner.geometry,'fabric').name='folded_woven_runner';
+    const points=Array.from({length:65},(_,i)=>runner.topPoint(-.95+i*1.9/64,-.46));
+    pipe(g,points,.0006,'seam',false,[128,4]);
   }
 }
 function sofa(g,kind) {
@@ -563,7 +582,10 @@ function special(g,kind) {
 }
 
 const lock=JSON.parse(await readFile(path.join(root,'asset-lock.json'),'utf8'));
-for(const asset of [...LUXURY_COLLECTION,...SEATING_OFFICE_COLLECTION,...REFINED_SEATING_BEDS].filter(asset=>asset.provider==='authored'&&(!process.argv.includes('--refined-only')||asset.kind.startsWith('refined_'))&&(!process.argv.includes('--beds-only')||(asset.family==='Beds'&&asset.kind!=='luxury_cloud_bed')))) {
+const authoredAssets=[...LUXURY_COLLECTION,...SEATING_OFFICE_COLLECTION,...REFINED_SEATING_BEDS].filter(asset=>asset.provider==='authored');
+const requestedKinds=process.argv.find(argument=>argument.startsWith('--asset='))?.slice(8).split(',');
+if(requestedKinds?.some(kind=>!authoredAssets.some(asset=>asset.kind===kind)))throw new Error('Unknown authored asset requested');
+for(const asset of authoredAssets.filter(asset=>(!requestedKinds||requestedKinds.includes(asset.kind))&&(!process.argv.includes('--refined-only')||asset.kind.startsWith('refined_'))&&(!process.argv.includes('--beds-only')||(asset.family==='Beds'&&asset.kind!=='luxury_cloud_bed')))) {
   materials=Object.fromEntries(Object.entries(palette).map(([name,[color,metalness,roughness]])=>[name,new MeshPhysicalMaterial({name,color,metalness,roughness,
     ...(name==='glass'?{transmission:.75,transparent:true,opacity:.65,thickness:.008,ior:1.45,side:DoubleSide}:{}),
     ...(name==='light'?{emissive:color,emissiveIntensity:.7}:{}),

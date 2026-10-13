@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "method": "manual-source-transcription",
+  "reviewedAt": "2026-10-06",
+  "source": {
+    "filename": "missouri-2017.pdf",
+    "path": "docs/references/public-plans/missouri-2017.pdf",
+    "sha256": "8efae1358cebbb05819682dcdc1c974dcb02f93ae1fe0da9e39e4fde2fe52034",
+    "pageCount": 83,
+    "url": "https://www1.eere.energy.gov/buildingsNEXT/files/2017/assets/pdfs/missouri-drawings.pdf",
+    "recordUrl": "https://www.energy.gov/cmei/buildings/buildingsnext/buildingsnext-deliverables",
+    "rights": "A-101/A-601/A-602 title blocks: NONE: PROJECT IS PUBLIC DOMAIN"
+  },
+  "limits": [
+    "Schedule WIDTH/HEIGHT are not labelled structural aperture dimensions; accompanying drawings show different outer dimensions. Size meaning is unconfirmed.",
+    "Window SIZE product strings also differ from WIDTH/HEIGHT. Retain them as notes, not inferred aperture sizes.",
+    "A-101 is PDF page 29 (index 28). No unambiguous mark-to-plan-instance mapping was accepted from that page. Links and surveyed geometry remain absent.",
+    "These seven rows are a reviewed schedule transcription, not a live model capture, opening-location inventory or reconstruction accuracy score."
+  ],
+  "rows": [
+    { "id": "mst-door-a", "pageIndex": 42, "sheetLabel": "A-601", "kind": "door", "code": "A", "widthRaw": "3' - 0\"", "heightRaw": "7' - 0\"", "sillRaw": "", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 1; SINGLE-FLUSH; diagram outer dimensions 3' - 6\" by 7' - 3\". Sill is not printed." },
+    { "id": "mst-door-b", "pageIndex": 42, "sheetLabel": "A-601", "kind": "door", "code": "B", "widthRaw": "3' - 0\"", "heightRaw": "7' - 0\"", "sillRaw": "", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 1; SINGLE-HALF GLAZED; diagram outer width 3' - 2\". Sill is not printed." },
+    { "id": "mst-door-c", "pageIndex": 42, "sheetLabel": "A-601", "kind": "door", "code": "C", "widthRaw": "2' - 6\"", "heightRaw": "6' - 8\"", "sillRaw": "", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 2; SINGLE-FLUSH. Repeated mark does not imply an instance link. Diagram outer dimensions differ; sill is not printed." },
+    { "id": "mst-door-d", "pageIndex": 42, "sheetLabel": "A-601", "kind": "sliding_door", "code": "D", "widthRaw": "2' - 6\"", "heightRaw": "6' - 8\"", "sillRaw": "", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 1; POCKET DOOR, explicitly mapped to sliding_door for this review. Diagram outer dimensions differ; sill is not printed." },
+    { "id": "mst-door-e", "pageIndex": 42, "sheetLabel": "A-601", "kind": "door", "code": "E", "widthRaw": "2' - 8 1/4\"", "heightRaw": "7' - 0\"", "sillRaw": "", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 1; SINGLE STOREFRONT DOOR. Diagram outer width 3' - 1 1/4\" differs. Sill is not printed." },
+    { "id": "mst-window-a", "pageIndex": 43, "sheetLabel": "A-602", "kind": "window", "code": "A", "widthRaw": "2' - 8\"", "heightRaw": "4' - 0\"", "sillRaw": "3' - 0\"", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 1; CASEMENT. SIZE column 36\" x 48\"; outer diagram 3' - 1 1/2\" by 4' - 5\". Product and diagram dimensions differ from WIDTH/HEIGHT." },
+    { "id": "mst-window-b", "pageIndex": 43, "sheetLabel": "A-602", "kind": "window", "code": "B", "widthRaw": "4' - 6\"", "heightRaw": "2' - 6\"", "sillRaw": "3' - 6\"", "unit": "ft_in", "sizeMeaning": "unknown", "notes": "COUNT 6; AWNING-AUTOMATED. SIZE column 24\" x 48\" differs from WIDTH/HEIGHT. No complete instance locations accepted." }
+  ],
+  "reviewedPrintedValuesMm": [
+    { "rowId": "mst-door-a", "widthMm": 914.4, "heightMm": 2133.6, "sillHeightMm": null },
+    { "rowId": "mst-door-b", "widthMm": 914.4, "heightMm": 2133.6, "sillHeightMm": null },
+    { "rowId": "mst-door-c", "widthMm": 762, "heightMm": 2032, "sillHeightMm": null },
+    { "rowId": "mst-door-d", "widthMm": 762, "heightMm": 2032, "sillHeightMm": null },
+    { "rowId": "mst-door-e", "widthMm": 819.15, "heightMm": 2133.6, "sillHeightMm": null },
+    { "rowId": "mst-window-a", "widthMm": 812.8, "heightMm": 1219.2, "sillHeightMm": 914.4 },
+    { "rowId": "mst-window-b", "widthMm": 1371.6, "heightMm": 762, "sillHeightMm": 1066.8 }
+  ]
+}

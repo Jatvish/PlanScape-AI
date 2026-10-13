@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-09",
+  "newDesigns": 22,
+  "bathroomChoices": 38,
+  "unchangedEarlierFiles": 416,
+  "reproducedNewFiles": 44,
+  "newMiB": 9.612959861755371,
+  "frontend": {
+    "tests": 1041,
+    "files": 85,
+    "lint": "pass",
+    "typecheck": "pass",
+    "build": "pass",
+    "warning": "Existing large production bundle"
+  },
+  "backend": {
+    "tests": 411,
+    "ruff": "pass",
+    "mypyFiles": 55,
+    "exportedFurnitureRecords": 6
+  },
+  "httpHashVerifiedFiles": 460,
+  "preview": {
+    "allFronts": 22,
+    "allRears": 22,
+    "overheads": 7,
+    "appBathroomGroup": 38,
+    "editedVanity": {
+      "id": "furniture-006",
+      "kind": "bath_double_vanity",
+      "designId": "ivory-boucle",
+      "bounds": {
+        "width": 1700,
+        "depth": 593,
+        "height": 678
+      },
+      "elevation": 400,
+      "position": [
+        2800,
+        1400
+      ],
+      "rotationDegrees": 90,
+      "playerCollision": false
+    },
+    "undoRotation": 0,
+    "redoRotation": 90,
+    "actualExportReopened": true,
+    "preservedBaselineItems": 5,
+    "consoleErrors": []
+  },
+  "manualChecks": [
+    "MC-91",
+    "MC-92",
+    "MC-93",
+    "MC-94"
+  ],
+  "userAcceptance": "pending",
+  "temporaryPreviewStopped": true,
+  "temporaryTabsClosed": true
+}

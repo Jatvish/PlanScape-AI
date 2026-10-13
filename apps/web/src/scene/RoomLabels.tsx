@@ -3,6 +3,7 @@ import { Html } from '@react-three/drei';
 import type { Room } from '../domain/floorPlan';
 import { getRoomBounds } from '../geometry/planBounds';
 import { mmToWorld } from '../geometry/scale';
+import { isRectangularRoom, roomInteriorPoint } from '../geometry/roomInteriorPoint';
 
 interface RoomLabelsProps {
   readonly rooms: readonly Room[];
@@ -13,10 +14,11 @@ export function RoomLabels({ rooms }: RoomLabelsProps) {
     <group name="room-labels">
       {rooms.map((room) => {
         const bounds = getRoomBounds(room);
+        const point = roomInteriorPoint(room);
         const position: [number, number, number] = [
-          mmToWorld((bounds.minX + bounds.maxX) / 2),
+          mmToWorld(point[0]),
           mmToWorld(room.floorElevation) + 0.06,
-          mmToWorld((bounds.minY + bounds.maxY) / 2),
+          mmToWorld(point[1]),
         ];
 
         return (
@@ -24,7 +26,7 @@ export function RoomLabels({ rooms }: RoomLabelsProps) {
             <span className="room-label">
               <strong>{room.name}</strong>
               <small>
-                {bounds.width} × {bounds.depth} mm
+                {isRectangularRoom(room) ? '' : 'Bounds: '}{Math.round(bounds.width * 10) / 10} × {Math.round(bounds.depth * 10) / 10} mm
               </small>
             </span>
           </Html>

@@ -79,6 +79,7 @@ export function ProposalPreview({ exteriorEdges = [], floorPlanOverride, proposa
             onRoomFocusPick={() => undefined}
             onPlayerPositionChange={() => undefined}
             onPointerLockChange={() => undefined}
+            onReturnToOverview={() => undefined}
             onSpatialSpawnPick={() => undefined}
             onWallFinishArea={() => undefined}
             onWallFinishDividerAdd={() => undefined}

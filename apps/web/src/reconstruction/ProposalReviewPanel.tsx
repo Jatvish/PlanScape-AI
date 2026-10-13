@@ -33,6 +33,12 @@ import {
   type ReviewResult,
 } from './reconstructionTypes';
 import type { ReconstructionWorkspaceState } from './reconstructionWorkspace';
+import { emptyOpeningScheduleReview, type OpeningScheduleReview } from './openingScheduleReview';
+import { parseGoldenProposalEvaluation, parseReviewResult } from './reconstructionResponses';
+import { FailureNotice } from '../ui/FailureNotice';
+import { createFailure, type AppFailure, type FailureOperation } from '../ui/failures';
+import { requestJson, RequestCancelled, RequestFailure } from '../ui/jsonRequest';
+import { restoreActionFocus } from '../ui/restoreActionFocus';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
@@ -46,33 +52,6 @@ interface ProposalReviewPanelProps {
 
 type ProposalRequestStatus = 'idle' | 'processing' | 'success';
 
-async function apiError(response: Response): Promise<string> {
-  try {
-    const body: unknown = await response.json();
-    if (typeof body === 'object' && body !== null && 'detail' in body) {
-      const detail = body.detail;
-      if (typeof detail === 'string') {
-        return detail;
-      }
-      if (Array.isArray(detail)) {
-        const first = detail.find((item) => typeof item === 'object' && item !== null && 'msg' in item && typeof item.msg === 'string');
-        if (first && typeof first === 'object' && 'msg' in first) return String(first.msg);
-      }
-      if (
-        typeof detail === 'object' &&
-        detail !== null &&
-        'message' in detail &&
-        typeof detail.message === 'string'
-      ) {
-        return detail.message;
-      }
-    }
-  } catch {
-    // The status fallback remains useful for a non-JSON upstream failure.
-  }
-  return `Reconstruction request failed with HTTP ${response.status}.`;
-}
-
 export function ProposalReviewPanel({
   sourceImage = null,
   evidence,
@@ -81,9 +60,30 @@ export function ProposalReviewPanel({
   onWorkspaceChange,
 }: ProposalReviewPanelProps) {
   const [proposal, setProposal] = useState<ReconstructionProposal | null>(initialWorkspace?.proposal ?? null);
+  const [openingScheduleReview, setOpeningScheduleReview] = useState<OpeningScheduleReview | null>(initialWorkspace?.openingScheduleReview ?? null);
   const reviewRevision = useRef(0);
   const [status, setStatus] = useState<ProposalRequestStatus>(initialWorkspace ? 'success' : 'idle');
-  const [error, setError] = useState<string | null>(null);
+  const [requestFailure, setRequestFailure] = useState<AppFailure | null>(null);
+  const [requestPending, setRequestPending] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  useEffect(() => () => activeRequest.current?.abort(), []);
+  async function callApi<T>(path: string, body: unknown, operation: FailureOperation, parse: (body: unknown) => T): Promise<T> {
+    if (activeRequest.current) throw new RequestCancelled();
+    const returnTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const controller = new AbortController(); activeRequest.current = controller;
+    setRequestPending(true); setRequestFailure(null);
+    try {
+      return await requestJson(`${API_BASE_URL}${path}`, { operation, parse,
+        init: { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal } });
+    } finally {
+      if (activeRequest.current === controller) activeRequest.current = null;
+      if (!controller.signal.aborted) { setRequestPending(false); restoreActionFocus(returnTarget); }
+    }
+  }
+  function reportRequestError(caught: unknown, operation: FailureOperation) {
+    if (caught instanceof RequestCancelled) return;
+    setRequestFailure(caught instanceof RequestFailure ? caught.failure : createFailure(operation, 'INVALID_RESPONSE'));
+  }
   const [showPreview, setShowPreview] = useState(false);
   const [previewStatus, setPreviewStatus] = useState<'idle' | 'processing'>('idle');
   const [previewError, setPreviewError] = useState<string | null>(null);
@@ -169,8 +169,8 @@ export function ProposalReviewPanel({
     ],
   );
   useEffect(() => {
-    onWorkspaceChange?.(proposal && review ? { proposal, review } : null);
-  }, [onWorkspaceChange, proposal, review]);
+    onWorkspaceChange?.(proposal && review ? { proposal, review, ...(openingScheduleReview ? { openingScheduleReview } : {}), ...(initialWorkspace?.scheduleRestoreWarning ? { scheduleRestoreWarning: initialWorkspace.scheduleRestoreWarning } : {}) } : null);
+  }, [onWorkspaceChange, proposal, review, openingScheduleReview, initialWorkspace?.scheduleRestoreWarning]);
 
   const invalidateReview = (preservePreviewFloorPlan = false) => {
     reviewRevision.current += 1;
@@ -182,29 +182,17 @@ export function ProposalReviewPanel({
   };
 
   const generateProposal = async () => {
-    reviewRevision.current += 1;
+    if (activeRequest.current) return;
+    const revision = reviewRevision.current;
     setStatus('processing');
-    setError(null);
-    setEvaluation(null);
-    setReviewResult(null);
-    setPromotionResult(null);
-    setReviewedPreviewFloorPlan(null);
-    setPreviewError(null);
-    setShowPreview(false);
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/plans/reconstruction-proposals`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ evidence }),
-        },
-      );
-      if (!response.ok) {
-        throw new Error(await apiError(response));
-      }
-      const parsed = parseReconstructionProposal(await response.json() as unknown);
+      const parsed = await callApi('/api/plans/reconstruction-proposals', { evidence }, 'proposal', parseReconstructionProposal);
+      if (reviewRevision.current !== revision) { setStatus('idle'); return; }
+      reviewRevision.current += 1;
+      setEvaluation(null); setReviewResult(null); setPromotionResult(null);
+      setReviewedPreviewFloorPlan(null); setPreviewError(null); setShowPreview(false);
       setProposal(parsed);
+      setOpeningScheduleReview(emptyOpeningScheduleReview(parsed));
       setOpeningValues(restoreOpeningReviewValues(parsed, []));
       setRoomPlacements({});
       setRoomAdditions([]);
@@ -218,32 +206,18 @@ export function ProposalReviewPanel({
       setReviewedAt(new Date().toISOString());
       setStatus('success');
     } catch (caught) {
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : 'Proposal generation failed unexpectedly.',
-      );
+      reportRequestError(caught, 'proposal');
       setStatus('idle');
     }
   };
 
   const generateReviewedPreview = async (showAfterGeneration: boolean) => {
-    if (!proposal || !review) return;
+    if (!proposal || !review || activeRequest.current) return;
     const revision = reviewRevision.current;
-    setError(null);
     setPreviewError(null);
     setPreviewStatus('processing');
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/plans/reconstruction-proposals/review-preview`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ proposal, review, wallsOnly: !showAfterGeneration }),
-        },
-      );
-      if (!response.ok) throw new Error(await apiError(response));
-      const parsed = parseReviewedProposalPreview(await response.json() as unknown);
+      const parsed = await callApi('/api/plans/reconstruction-proposals/review-preview', { proposal, review, wallsOnly: !showAfterGeneration }, 'review-preview', parseReviewedProposalPreview);
       if (reviewRevision.current !== revision) return;
       setReviewedPreviewFloorPlan(parsed.floorPlan);
       setShowPreview(showAfterGeneration);
@@ -256,11 +230,9 @@ export function ProposalReviewPanel({
       }
     } catch (caught) {
       if (reviewRevision.current !== revision) return;
-      const message = caught instanceof Error
-        ? caught.message
-        : 'Reviewed preview generation failed.';
-      setError(message);
-      setPreviewError(message);
+      if (caught instanceof RequestCancelled) return;
+      reportRequestError(caught, 'review-preview');
+      setPreviewError('Preview could not be prepared. Your drawing edits are retained; check the recovery message above and try again.');
     } finally {
       setPreviewStatus('idle');
     }
@@ -275,61 +247,37 @@ export function ProposalReviewPanel({
   };
 
   const evaluateGolden = async () => {
-    if (!proposal) return;
-    setError(null);
+    if (!proposal || activeRequest.current) return;
+    const revision = reviewRevision.current;
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/plans/reconstruction-proposals/evaluate-golden`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(proposal),
-        },
-      );
-      if (!response.ok) throw new Error(await apiError(response));
-      setEvaluation(await response.json() as GoldenProposalEvaluation);
+      const parsed = await callApi('/api/plans/reconstruction-proposals/evaluate-golden', proposal, 'evaluation', parseGoldenProposalEvaluation);
+      if (reviewRevision.current === revision) setEvaluation(parsed);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Evaluation failed.');
+      if (reviewRevision.current === revision) reportRequestError(caught, 'evaluation');
     }
   };
 
   const submitReview = async () => {
-    if (!proposal || !review) return;
-    setError(null);
+    if (!proposal || !review || activeRequest.current) return;
+    const revision = reviewRevision.current;
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/plans/reconstruction-proposals/review`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ proposal, review }),
-        },
-      );
-      if (!response.ok) throw new Error(await apiError(response));
-      setReviewResult(await response.json() as ReviewResult);
+      const parsed = await callApi('/api/plans/reconstruction-proposals/review', { proposal, review }, 'review', body => parseReviewResult(body, proposal.metadata.proposalId, review.reviewId));
+      if (reviewRevision.current === revision) setReviewResult(parsed);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Review failed.');
+      if (reviewRevision.current === revision) reportRequestError(caught, 'review');
     }
   };
 
   const promote = async () => {
-    if (!proposal || !review || !reviewResult?.promotionReady) return;
-    setError(null);
+    if (!proposal || !review || !reviewResult?.promotionReady || activeRequest.current) return;
+    const revision = reviewRevision.current;
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/plans/reconstruction-proposals/promote`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ proposal, review }),
-        },
-      );
-      if (!response.ok) throw new Error(await apiError(response));
-      const parsed = parsePromotionResult(await response.json() as unknown);
+      const parsed = await callApi('/api/plans/reconstruction-proposals/promote', { proposal, review }, 'promotion', parsePromotionResult);
+      if (reviewRevision.current !== revision) return;
       setPromotionResult(parsed);
       onCandidatePromoted(parsed);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Promotion failed.');
+      if (reviewRevision.current === revision) reportRequestError(caught, 'promotion');
     }
   };
 
@@ -350,6 +298,7 @@ export function ProposalReviewPanel({
 
   const toggleRejected = (id: string) => {
     invalidateReview(true);
+    setOpeningPlacement(null);
     setRejectedCandidateIds((current) => {
       const next = new Set(current);
       if (next.has(id)) next.delete(id);
@@ -369,7 +318,7 @@ export function ProposalReviewPanel({
             then preview and build your reviewed 3D model.
           </p>
         </div>
-        <button disabled={status === 'processing'} onClick={generateProposal} type="button">
+        <button disabled={status === 'processing' || requestPending} onClick={generateProposal} type="button">
           {status === 'processing'
             ? 'Finding the layout…'
             : proposal
@@ -378,7 +327,8 @@ export function ProposalReviewPanel({
         </button>
       </div>
 
-      {error && <p className="evidence-message evidence-message--error">{error}</p>}
+      {requestFailure && <FailureNotice failure={requestFailure} />}
+      {requestPending && <p role="status">Preparing the requested result. Your drawing edits are retained.</p>}
 
       {proposal && summary && (
         <div className="proposal-results">
@@ -399,7 +349,7 @@ export function ProposalReviewPanel({
             </dl>
             <div className="proposal-actions">
               <button
-                disabled={previewStatus === 'processing'}
+                disabled={previewStatus === 'processing' || requestPending}
                 onClick={togglePreview}
                 type="button"
               >
@@ -411,11 +361,12 @@ export function ProposalReviewPanel({
               </button>
               {(
                 <button
-                  onClick={() =>
+                  onClick={() => {
+                    setShowPreview(false);
                     document
                       .getElementById('reviewed-room-footprints')
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
                   type="button"
                 >
                   Review drawing &amp; openings
@@ -426,6 +377,14 @@ export function ProposalReviewPanel({
 
           {showPreview && (
             <div id="reviewed-proposal-preview">
+              <div className="proposal-actions proposal-preview-return">
+                <button className="upload-plan-action" onClick={() => {
+                  setShowPreview(false);
+                  window.setTimeout(() => document.getElementById('reviewed-room-footprints')
+                    ?.scrollIntoView({behavior:'smooth',block:'start'}),0);
+                }} type="button">Back to plan editing</button>
+                <span>Edit rooms, doors, windows and wall openings on the drawing.</span>
+              </div>
               <ProposalPreview
                 floorPlanOverride={reviewedPreviewFloorPlan}
                 proposal={proposal}
@@ -477,6 +436,10 @@ export function ProposalReviewPanel({
                 key={proposal.metadata.proposalId}
                 sourceImage={sourceImage}
                 openingEvidence={evidence.openings}
+                textEvidence={evidence}
+                scheduleReview={openingScheduleReview ?? emptyOpeningScheduleReview(proposal)}
+                scheduleRestoreWarning={initialWorkspace?.scheduleRestoreWarning}
+                onScheduleChange={(next) => { setOpeningPlacement(null); setOpeningScheduleReview(next); }}
                 openingSuggestions={proposal.openings}
                 sourcePages={evidence.source.pages}
                 rejectedIds={rejectedCandidateIds}
@@ -615,7 +578,7 @@ export function ProposalReviewPanel({
               I have checked this layout against my drawing
             </label>
             <div className="proposal-actions">
-              <button onClick={submitReview} type="button">Check for building issues</button>
+              <button disabled={requestPending} onClick={submitReview} type="button">Check for building issues</button>
               {review && (
                 <button
                   onClick={() => downloadStableJson(`${review.reviewId}.json`, review)}
@@ -625,7 +588,7 @@ export function ProposalReviewPanel({
                 </button>
               )}
               <button
-                disabled={!reviewResult?.promotionReady}
+                disabled={!reviewResult?.promotionReady || requestPending}
                 onClick={promote}
                 type="button"
               >
@@ -651,7 +614,7 @@ export function ProposalReviewPanel({
           <details className="drawing-review-advanced">
             <summary>Technical details &amp; exports</summary>
             <p>{proposal.coordinateSystem.originDescription}</p>
-            <div className="proposal-actions"><button onClick={evaluateGolden} type="button">Run Golden proposal evaluation</button><button onClick={() => downloadStableJson(`${proposal.metadata.proposalId}.json`, proposal)} type="button">Export proposal JSON</button></div>
+            <div className="proposal-actions"><button disabled={requestPending} onClick={evaluateGolden} type="button">Run Golden proposal evaluation</button><button onClick={() => downloadStableJson(`${proposal.metadata.proposalId}.json`, proposal)} type="button">Export proposal JSON</button></div>
             <ProposalInspection evaluation={evaluation} onToggleRejected={toggleRejected} proposal={proposal} rejectedCandidateIds={rejectedCandidateIds} />
           </details>
 

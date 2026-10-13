@@ -13,6 +13,8 @@ export interface OpeningVerticalExtent {
 }
 
 export interface OpeningPlacementRequest extends OpeningVerticalExtent {
+  readonly reviewPlacement?: boolean;
+  readonly referenceWidthMm?: number;
   readonly reviewedOpeningId?: string;
   readonly sourceOpeningCandidateId?: string;
   readonly code: string | null;
@@ -24,6 +26,11 @@ export interface WallSnap {
   readonly offsetMm: number;
   readonly point: Point2D;
   readonly wallId: string;
+}
+
+/** Preserve the selected jamb span's centre. Bounds validation rejects invalid widths without clamping. */
+export function openingWithReferenceWidth(opening: ReviewedOpeningAddition, widthMm: number): ReviewedOpeningAddition {
+  return { ...opening, widthMm, offsetMm: opening.offsetMm + (opening.widthMm - widthMm) / 2 };
 }
 
 const DEFAULT_VERTICAL_EXTENTS: Readonly<

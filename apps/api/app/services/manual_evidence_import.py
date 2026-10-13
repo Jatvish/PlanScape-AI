@@ -25,11 +25,10 @@ from app.services.manual_json_normalizer import (
 )
 
 MANUAL_INTERNAL_PROMPT_VERSION = "manual-architectural-evidence-v1"
-SIMPLE_PROMPT_VERSION = "simple-architectural-evidence-v1"
+SIMPLE_PROMPT_VERSION = "simple-architectural-evidence-v2"
 
 SIMPLE_CHATGPT_PROMPT = """
 PlanScape floor-plan evidence extraction
-
 Analyze every attached floor-plan page as visible evidence only.
 Return one compact SimpleArchitecturalEvidence JSON object.
 Return JSON only, without Markdown fences or commentary.
@@ -47,7 +46,12 @@ Extract:
 - visible annotations, uncertainty, and warnings.
 
 Rules:
-- Preserve visible labels, codes, and dimension text exactly where legible.
+- Preserve labels, codes, numeric digits and units exactly where legible.
+- Normalize only feet/inch punctuation to Unicode ′ and ″, including spaces,
+  hyphens, decimal inches and fractions: 6′ 0 1/2″, 8′-4″, 36″.
+- Before returning, check that the complete response parses as JSON.
+  All keys and string delimiters use ASCII double quotes; measurement marks
+  inside strings use Unicode primes. Escape any other literal quote as \\".
 - Do not invent measurements, room names, connections, or unsupported precision.
 - Do not derive dimensions from codes such as D1, W1, V1, or SLD1.
 - Do not generate walls, coordinates, polygons, meshes, or 3D geometry.
@@ -59,11 +63,9 @@ Rules:
 - Opening roomLabels may be empty when repeated labels make them ambiguous; add a warning.
 - Every adjacency requires exactly two unambiguous roomLabels; otherwise omit it and warn.
 - Numeric width/depth/value fields are optional; never calculate them from an image scale.
-- For feet and inches, preserve the original text and use ft_in as the unit.
+- For feet and inches, preserve digits/units, normalize measurement marks, and use ft_in.
 
-Use exactly these top-level keys and field names.
-Before writing the example or result, replace ASCII feet/inch punctuation with ′ and ″.
-Never place a raw ASCII inch quote inside a JSON string.
+Use exactly these field names; replace measurement marks with ′ and ″.
 This concise example demonstrates the required shape only:
 {
   "source": {
@@ -127,6 +129,8 @@ Correct only the listed JSON fields and structure:
 [VALIDATION_ERRORS]
 
 Use the original floor-plan images and the original PlanScape prompt.
+Use Unicode ′ and ″ for every feet/inch mark; keep all digits, fractions and
+units unchanged. Check the whole response parses as JSON before returning.
 Do not add evidence that is not visibly supported.
 Return the complete corrected SimpleArchitecturalEvidence JSON object only.
 Do not include Markdown fences or explanations.

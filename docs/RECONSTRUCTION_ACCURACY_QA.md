@@ -28,6 +28,12 @@ Artifacts, including the synthetic plan, fixture generator, screenshots and down
 
 ## Limits and next phase
 
+Opening product follow-up (6 October): same-page source-backed sizes and confirmed jamb drafts are implemented; see `SOURCE_OPENING_SUGGESTIONS.md` and pending MC-34 through MC-37. Current full coverage is 612 frontend / 270 backend tests. Next product work is dedicated schedule-page capture and explicit cross-page links. Historical phase counts and next-step notes below describe their completion time.
+
 This pass does not add a trained detector, OCR opening schedule, automatic jamb detection, vector PDF ingestion, universal page aggregation, automatic bulk acceptance or a reconstruction-pipeline rewrite. Registration and calibration are session-local. Structural correctness still depends on human review and known source facts; no accuracy percentage should be published from these synthetic cases.
 
 Next implementation phase: collect representative real-plan fixtures with documented source facts and evaluate scale/origin alignment, room and wall error, opening coverage, exterior-edge and floor coverage. Then add evidence-backed opening schedules and calibrated jamb proposals to reduce manual edge clicks.
+
+Follow-up on 6 October: the first source-verified offline case and mixed-unit correction are implemented in `REAL_PLAN_EVALUATION.md`. Its Vue observation set is explicitly a mock; additional independent plans, recorded observations and surveyed geometry remain outstanding. The results above describe this earlier registration phase; current backend coverage is 250 tests and manual acceptance extends through MC-30.
+
+Further follow-up on 6 October: two actual public USDA imperial plans now have sparse reviewed facts and explicitly labelled manual captures. The suite checks printed exterior lengths without turning them into room geometry, and missing reference counts/sizes remain unscored. Current regression coverage is 270 backend / 571 frontend tests, with MC-31 through MC-33 pending. Live model and surveyed-geometry coverage remain open; source-backed drawing opening suggestions are the next product implementation.

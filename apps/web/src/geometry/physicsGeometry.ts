@@ -37,6 +37,13 @@ export function createRoomFloorColliderMesh(room: Room): FloorColliderMesh {
   };
 }
 
+/** Headroom and camera obstruction use the same room polygon and physical ceiling. */
+export function createRoomCeilingColliderMesh(room: Room, defaultHeightMm: number): FloorColliderMesh {
+  const mesh = createRoomFloorColliderMesh(room);
+  const height = mmToWorld(room.ceilingHeight ?? defaultHeightMm);
+  return { ...mesh, id: `${room.id}:ceiling`, vertices: mesh.vertices.map((value, index) => index % 3 === 1 ? value + height : value) };
+}
+
 /**
  * Fill the narrow floor gap beneath a doorway while keeping its wall volume empty.
  * Phase 2 is single-storey, so wall bases and thresholds are fixed at elevation 0.

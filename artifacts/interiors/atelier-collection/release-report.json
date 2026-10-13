@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-08",
+  "oldFilesChecked": 324,
+  "oldFilesChanged": [],
+  "addedModels": 8,
+  "newPackageBytes": 10149967,
+  "totalLockedBytes": 151665674,
+  "reproducibility": {
+    "rebuilt": [
+      "atelier_wrap_bed",
+      "atelier_arch_wardrobe"
+    ],
+    "allNewFilesMatched": true
+  },
+  "savedRoom": {
+    "items": 5,
+    "editedKind": "atelier_step_bookcase",
+    "width": 1800,
+    "position": [
+      3900,
+      2400
+    ],
+    "rotationDegrees": 180
+  },
+  "checks": {
+    "frontendTests": 882,
+    "frontendTestFiles": 81,
+    "backendTests": 411,
+    "eslint": "pass",
+    "typescriptAndBuild": "pass",
+    "ruff": "pass",
+    "mypySourceFiles": 55,
+    "servedFiles": 340,
+    "servedFileHashes": "pass"
+  },
+  "browser": {
+    "frontAndRearModelsInspected": 8,
+    "newAndPreviousCatalogueChoicesVisible": true,
+    "productPreview": "pass",
+    "bookcasePlacementEditingHistoryDownloadReopen": "pass",
+    "modelReviewErrors": [],
+    "productErrors": [],
+    "temporaryTabsClosed": true,
+    "temporaryServerStopped": true
+  },
+  "manualAcceptance": [
+    "MC-75",
+    "MC-76",
+    "MC-77",
+    "MC-78"
+  ],
+  "limitations": [
+    "Static furniture poses",
+    "Human appearance/device acceptance pending",
+    "Existing large JavaScript chunk advisory"
+  ]
+}

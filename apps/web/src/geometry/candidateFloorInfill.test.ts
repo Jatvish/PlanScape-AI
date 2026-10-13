@@ -10,9 +10,30 @@ import {
 } from './candidateFloorInfill';
 
 describe('candidate interior floor infill', () => {
+  it('fills interior wall-to-room gaps without extending past exterior wall faces', () => {
+    const wall = sampleApartment.walls[0];
+    const plan = {...sampleApartment, rooms:[{...sampleApartment.rooms[0],polygon:[[100,100],[2900,100],[2900,2900],[100,2900]] as const}],
+      walls:[
+        {...wall,id:'north',start:[0,0] as const,end:[3000,0] as const,thickness:150},
+        {...wall,id:'east',start:[3000,0] as const,end:[3000,3000] as const,thickness:150},
+        {...wall,id:'south',start:[3000,3000] as const,end:[0,3000] as const,thickness:150},
+        {...wall,id:'west',start:[0,3000] as const,end:[0,0] as const,thickness:150},
+      ]};
+    const supports=createCandidateFloorSupports(plan);
+    for(const support of supports)for(const [x,y] of support.polygon){expect(x).toBeGreaterThanOrEqual(-75);expect(y).toBeGreaterThanOrEqual(-75);expect(x).toBeLessThanOrEqual(3075);expect(y).toBeLessThanOrEqual(3075);}
+    expect(createCandidateInteriorFloorInfill(plan).some(s=>s.polygon.some(([x])=>x===75))).toBe(true);
+    expect(createCandidateWallFloorSeamSupports(plan)[0].polygon).toEqual([[0,75],[3000,75],[3000,-75],[0,-75]]);
+  });
+
+  it('does not create axis-aligned infill across an angled room edge', () => {
+    const plan={...sampleApartment,walls:[],rooms:[{...sampleApartment.rooms[0],polygon:[[0,0],[3000,0],[2000,3000],[0,3000]] as const}]};
+    expect(createCandidateInteriorFloorInfill(plan)).toEqual([]);
+  });
+
   it('fills a deterministic enclosed floor cell without creating a room', () => {
     const floorPlan = {
       ...sampleApartment,
+      walls: [],
       rooms: [
         { ...sampleApartment.rooms[0], id: 'top', polygon: [[0, 0], [3000, 0], [3000, 1000], [0, 1000]] as const },
         { ...sampleApartment.rooms[0], id: 'bottom', polygon: [[0, 2000], [3000, 2000], [3000, 3000], [0, 3000]] as const },
@@ -36,6 +57,7 @@ describe('candidate interior floor infill', () => {
   it('does not fill an empty cell connected to the exterior', () => {
     const floorPlan = {
       ...sampleApartment,
+      walls: [],
       rooms: [
         { ...sampleApartment.rooms[0], id: 'top', polygon: [[0, 0], [3000, 0], [3000, 1000], [0, 1000]] as const },
         { ...sampleApartment.rooms[0], id: 'left', polygon: [[0, 1000], [1000, 1000], [1000, 3000], [0, 3000]] as const },

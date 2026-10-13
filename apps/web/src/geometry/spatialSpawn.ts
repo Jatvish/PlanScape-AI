@@ -5,6 +5,7 @@ import {
 } from './playerSpawn';
 import {
   findPlayerSpawnGeometryConflict,
+  hasPlayerHeadroom,
   validatePlayerSpawnAgainstSceneGeometry,
 } from './playerSpawnCatalog';
 import { worldToMm } from './scale';
@@ -21,6 +22,7 @@ export const CARDINAL_HEADING_RADIANS: Readonly<
 };
 
 export type SpatialSpawnRejectionCode =
+  | 'LOW_HEADROOM'
   | 'DOORWAY_THRESHOLD'
   | 'NON_FINITE'
   | 'NOT_ON_WALKABLE_FLOOR'
@@ -54,6 +56,7 @@ export function validateSpatialSpawnCandidate(
   point: Point2D,
   heading: CardinalHeading,
   minimumWallClearance: number,
+  heightMm?: number,
 ): SpatialSpawnValidationResult {
   if (!Number.isFinite(point[0]) || !Number.isFinite(point[1])) {
     return {
@@ -81,6 +84,9 @@ export function validateSpatialSpawnCandidate(
       point,
       roomId: room.id,
     };
+    if (heightMm !== undefined && !hasPlayerHeadroom(floorPlan, spawn, heightMm)) {
+      return { code: 'LOW_HEADROOM', message: 'Not enough headroom for this person height. Choose a taller room or reduce person height.', valid: false };
+    }
     try {
       validatePlayerSpawnAgainstSceneGeometry(
         floorPlan,

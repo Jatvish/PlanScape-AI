@@ -1,0 +1,496 @@
+{
+  "caseId": "vue-3735",
+  "datasetCaseCount": 3,
+  "derivedFixtureComparison": {
+    "adjacency": {
+      "detectedExpectedCount": 3,
+      "detectedTotalCount": 3,
+      "expectedCount": 4,
+      "falsePositiveCount": 0,
+      "recall": 0.75
+    },
+    "benchmarkVersion": "1.0",
+    "dimensions": {
+      "expectedCount": 5,
+      "medianAbsoluteErrorMm": 0.0,
+      "mismatchCount": 0,
+      "orderedMatchCount": 4,
+      "resolvedCount": 5,
+      "rotatedMatchCount": 1
+    },
+    "notes": [
+      "All placement metrics apply deterministic median translation alignment; no proposal coordinates are changed.",
+      "The Golden benchmark is loaded only by this evaluator after proposal generation."
+    ],
+    "openings": {
+      "expectedCodeMatch": true,
+      "expectedConnectedPairMatch": true,
+      "expectedKindMatch": true,
+      "expectedParentWallMatch": true,
+      "unresolvedRequiredCount": 1
+    },
+    "placement": {
+      "matchedCount": 5,
+      "maximumCentroidErrorMm": 214.97906874856446,
+      "medianCentroidErrorMm": 14.560219778561036,
+      "medianEdgeErrorMm": 4.0,
+      "translationXMm": 4421.0,
+      "translationYMm": 4106.0
+    },
+    "relativeOrdering": {
+      "comparisonCount": 20,
+      "correctCount": 20
+    },
+    "topology": {
+      "blockingDiagnosticCount": 1,
+      "expectedRoomCount": 5,
+      "reachableExpectedRoomCount": 4,
+      "unresolvedRoomCount": 20
+    },
+    "walls": {
+      "duplicateCount": 0,
+      "expectedSharedPairRecall": {
+        "detectedExpectedCount": 4,
+        "detectedTotalCount": 4,
+        "expectedCount": 4,
+        "falsePositiveCount": 0,
+        "recall": 1.0
+      },
+      "nearParallelCount": 0,
+      "sharedCount": 4,
+      "totalCount": 23,
+      "zeroLengthCount": 0
+    }
+  },
+  "dimensionIssues": [],
+  "evidenceAssociation": "Local source bytes are verified. The operator supplies the association between recorded observations and that source; evidence metadata has no source-content hash.",
+  "evidenceSha256": "b825bfc31f2c5781dbfbfccc5fd42ea2725657c3c80786fabed61c10a14166e6",
+  "limits": [
+    "One source plan cannot establish general reconstruction accuracy.",
+    "Room facts exclude common lobby, staircase, shafts and external site geometry. Visible code coverage includes out-of-scope W7 and ambiguous EXHAUST ABOVE observations; these are not accepted apartment apertures.",
+    "The PDF provides no complete door/window schedule, wall thickness/height or closed global dimension chain.",
+    "Repeated DRESS and BALCONY labels require occurrence-level review; label/code counts do not verify location.",
+    "No aggregate accuracy score. A mock is a contract check, not a vision result.",
+    "Label/code counts do not prove instance locations; repeated labels use best dimension-pair matching in the legacy visible-evidence evaluator.",
+    "Derived fixture placement errors are reference disagreement, not surveyed source error."
+  ],
+  "missingDatasetCoverage": [
+    "Recorded live model results (no paid calls performed)",
+    "Additional independent contemporary plans and architectural styles",
+    "Real mixed-unit plans and poorly calibrated scans",
+    "Non-orthogonal structure",
+    "Surveyed opening dimensions and global wall coordinates",
+    "Independent exterior-edge and floor-coverage ground truth"
+  ],
+  "modelIdentifier": "mock-architectural-evidence-v1",
+  "observationMethod": null,
+  "observationMode": "mock-contract-only",
+  "observationNotes": [],
+  "openingCodeGaps": [
+    {
+      "category": "doors",
+      "code": "D1",
+      "detected": 6,
+      "expected": 6,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "doors",
+      "code": "D2",
+      "detected": 8,
+      "expected": 8,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "doors",
+      "code": "D3",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "doors",
+      "code": "MDG",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "doors",
+      "code": "SLD1",
+      "detected": 2,
+      "expected": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "doors",
+      "code": "SLD2",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "windows",
+      "code": "KW",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "windows",
+      "code": "W1",
+      "detected": 4,
+      "expected": 4,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "windows",
+      "code": "W4",
+      "detected": 2,
+      "expected": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "windows",
+      "code": "W6",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "windows",
+      "code": "W7",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "vents",
+      "code": "EXHAUST ABOVE",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "vents",
+      "code": "V",
+      "detected": 4,
+      "expected": 4,
+      "missing": 0,
+      "unexpected": 0
+    },
+    {
+      "category": "vents",
+      "code": "V1",
+      "detected": 1,
+      "expected": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  ],
+  "pipeline": {
+    "blockingDiagnosticCodes": {
+      "OPENING_DIMENSIONS_UNRESOLVED": 1
+    },
+    "checksWithoutSourceTruth": [
+      "Surveyed global room/wall coordinates and wall thickness/height",
+      "Opening offset, width, height and sill",
+      "Independent exterior-edge and architectural-floor coverage"
+    ],
+    "openingCandidateCount": 34,
+    "resolvedRoomCount": 5,
+    "roomCandidateCount": 25,
+    "unmeasuredOpeningIds": [
+      "opening-p0_d1_1",
+      "opening-p0_d1_2",
+      "opening-p0_d1_3",
+      "opening-p0_d1_4",
+      "opening-p0_d1_5",
+      "opening-p0_d1_6",
+      "opening-p0_d2_1",
+      "opening-p0_d2_2",
+      "opening-p0_d2_3",
+      "opening-p0_d2_4",
+      "opening-p0_d2_5",
+      "opening-p0_d2_6",
+      "opening-p0_d2_7",
+      "opening-p0_d2_8",
+      "opening-p0_d3_1",
+      "opening-p0_exhaust_1",
+      "opening-p0_kw_1",
+      "opening-p0_mdg_1",
+      "opening-p0_sld1_1",
+      "opening-p0_sld1_2",
+      "opening-p0_sld2_1",
+      "opening-p0_v1_1",
+      "opening-p0_v_1",
+      "opening-p0_v_2",
+      "opening-p0_v_3",
+      "opening-p0_v_4",
+      "opening-p0_w1_1",
+      "opening-p0_w1_2",
+      "opening-p0_w1_3",
+      "opening-p0_w1_4",
+      "opening-p0_w4_1",
+      "opening-p0_w4_2",
+      "opening-p0_w6_1",
+      "opening-p0_w7_1"
+    ],
+    "unresolvedRoomIds": [
+      "room-p0-p0-balcony-master",
+      "room-p0-p0-balcony-west",
+      "room-p0-p0-bed-1",
+      "room-p0-p0-bed-2",
+      "room-p0-p0-bed-3",
+      "room-p0-p0-dress-2",
+      "room-p0-p0-dress-3",
+      "room-p0-p0-maid",
+      "room-p0-p0-maid-toilet",
+      "room-p0-p0-master-dress",
+      "room-p0-p0-master-toilet",
+      "room-p0-p0-pooja",
+      "room-p0-p0-powder",
+      "room-p0-p0-sitout",
+      "room-p0-p0-store",
+      "room-p0-p0-study",
+      "room-p0-p0-toilet-1",
+      "room-p0-p0-toilet-2",
+      "room-p0-p0-toilet-3",
+      "room-p0-p0-utility"
+    ]
+  },
+  "printedLengths": [],
+  "provider": "mock",
+  "roomIdsWithoutDimensionTruth": [],
+  "sourcePageCount": 1,
+  "sourcePath": "docs/references/vue_exact_measurements.pdf",
+  "sourceRecordUrl": null,
+  "sourceRights": null,
+  "sourceSha256": "5283dcf3a7d6c3b75bc0263335ca3cb64b6443e57a12561f5caf2de0417d3efc",
+  "sourceUrl": null,
+  "sourceVerified": true,
+  "title": "Vue 3735 apartment - accepted visible-evidence scope",
+  "version": "1.0",
+  "visibleEvidence": {
+    "adjacency": {
+      "detectedExpectedCount": 12,
+      "detectedTotalCount": 12,
+      "expectedCount": 12,
+      "falsePositiveCount": 0,
+      "recall": 1.0
+    },
+    "benchmarkVersion": "1.0",
+    "dimensions": {
+      "exactMatchCount": 25,
+      "expectedCount": 25,
+      "medianAbsoluteErrorMm": 0.0,
+      "mismatchCount": 0,
+      "orderedMatchCount": 25,
+      "parsedCandidateCount": 25,
+      "results": [
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "bed_1",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "toilet_1",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "bed_2",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "balcony_west",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "toilet_2",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "dress_2",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "master_toilet",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "master_dress",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "master_bed",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "balcony_master",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "toilet_3",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "dress_3",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "bed_3",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "living",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "drawing",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "powder",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "maid",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "maid_toilet",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "study",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "pooja",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "store",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "dining",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "sitout",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "kitchen",
+          "widthErrorMm": 0.0
+        },
+        {
+          "comparison": "ORDERED_MATCH",
+          "depthErrorMm": 0.0,
+          "roomId": "utility",
+          "widthErrorMm": 0.0
+        }
+      ],
+      "rotatedMatchCount": 0
+    },
+    "notes": [
+      "Metrics evaluate visible evidence only; no single aggregate accuracy is reported.",
+      "Dimension pairs accept ordered or rotated exact matches without inferring plan orientation.",
+      "Golden reconstruction estimates are deliberately excluded from this benchmark."
+    ],
+    "openingCodes": {
+      "detectedExpectedCount": 19,
+      "detectedTotalCount": 19,
+      "expectedCount": 19,
+      "falsePositiveCount": 0,
+      "recall": 1.0
+    },
+    "primaryUnitDetected": "mm",
+    "primaryUnitExpected": "mm",
+    "primaryUnitMatch": true,
+    "rooms": {
+      "detectedExpectedCount": 25,
+      "detectedTotalCount": 25,
+      "expectedCount": 25,
+      "falsePositiveCount": 0,
+      "recall": 1.0,
+      "unexpectedRoomCandidates": []
+    },
+    "sourceMatchesGoldenFilename": true,
+    "vents": {
+      "detectedExpectedCount": 6,
+      "detectedTotalCount": 6,
+      "expectedCount": 6,
+      "falsePositiveCount": 0,
+      "recall": 1.0
+    },
+    "windows": {
+      "detectedExpectedCount": 9,
+      "detectedTotalCount": 9,
+      "expectedCount": 9,
+      "falsePositiveCount": 0,
+      "recall": 1.0
+    }
+  },
+  "visibleFactsSha256": "61497d22a26f429e937d81c8b732a35c120f8cb357db933eb61a98e1c1e8e715"
+}

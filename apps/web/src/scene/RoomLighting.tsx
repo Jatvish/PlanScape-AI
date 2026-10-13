@@ -34,9 +34,11 @@ export function RoomLighting({ settings, materialLighting, shadows, centreX, cen
   readonly plan: FloorPlan; readonly focusedRoomId: string | null;
 }) {
   const gl = useThree(state => state.gl);
+  const invalidate = useThree(state => state.invalidate);
   useEffect(() => {
     configureRenderer(gl, settings.exposure);
-  }, [gl, settings.exposure, settings.quality]);
+    invalidate();
+  }, [gl, settings.exposure, settings.quality, invalidate]);
   const target = useMemo(() => {
     const object = new Object3D(); object.position.set(centreX, 0, centreZ); return object;
   }, [centreX, centreZ]);

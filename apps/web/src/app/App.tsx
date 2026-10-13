@@ -1,4 +1,11 @@
+import { WalkthroughControls } from '../controls/WalkthroughControls';
+import { handleChoiceNavigation } from '../ui/choiceNavigation';
+import { FailureNotice } from '../ui/FailureNotice';
+import { createFailure, type AppFailure } from '../ui/failures';
+import { DEFAULT_WALKTHROUGH, type WalkthroughView } from '../controls/walkthroughSettings';
+import { validatePlayerSpawnAgainstSceneGeometry } from '../geometry/playerSpawnCatalog';
 import { Canvas } from '@react-three/fiber';
+import { LazyFeature } from './LazyFeature';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type SetStateAction } from 'react';
 import {readProjectAutosave,writeProjectAutosave} from './projectAutosave';
 
@@ -32,7 +39,6 @@ import {
   returnGoldenOverview,
   setSpatialSpawnHeading,
 } from './spatialSpawnState';
-import { EvidenceWorkspace } from './EvidenceWorkspace';
 import type { PromotionResult } from '../reconstruction/reconstructionTypes';
 import { createCandidatePlanEntry } from '../reconstruction/candidatePlan';
 import { downloadText } from './textDownload';
@@ -45,7 +51,7 @@ import {
   type PlanScapeProject,
 } from './projectFile';
 import type { UploadWorkspaceState } from './uploadWorkspace';
-import { InteriorsPanel } from '../interiors/InteriorsPanel';
+import { LazyInteriorsPanel as InteriorsPanel } from '../interiors/LazyInteriorsPanel';
 import {
   createFurnitureItem,
   getFurnitureCatalogEntry,
@@ -93,11 +99,25 @@ import { EMPTY_DOOR_OPENING_EDITS, applyDoorOpeningEdits, resizeDoorOpening, res
 
 type SelectablePlanId = PlanId | 'candidate';
 
+const loadBuilding = () => import('../building/BuildingWorkspace').then(module => ({ default: module.BuildingWorkspace }));
+const loadEvidence = () => import('./EvidenceWorkspace').then(module => ({ default: module.EvidenceWorkspace }));
+const EMPTY_FURNITURE_ITEMS: readonly FurnitureItem[] = [];
+
 export function App() {
   const projectFileInput = useRef<HTMLInputElement>(null);
-  const [workspaceMode, setWorkspaceMode] = useState<'evidence' | 'viewer'>(
+  const [workspaceMode, setWorkspaceMode] = useState<'evidence' | 'viewer' | 'building'>(
     'viewer',
   );
+  const [evidenceRequested, setEvidenceRequested] = useState(false);
+  const [controlsExpanded, setControlsExpanded] = useState(() => !window.matchMedia('(max-width: 900px)').matches);
+  const previousWorkspace = useRef(workspaceMode);
+  const workspaceReturnTarget = useRef('upload-plan-button');
+  useEffect(() => {
+    if (workspaceMode === 'viewer' && previousWorkspace.current !== 'viewer') {
+      document.getElementById(workspaceReturnTarget.current)?.focus();
+    }
+    previousWorkspace.current = workspaceMode;
+  }, [workspaceMode]);
   const [showGrid, setShowGrid] = useState(true);
   const [showAssemblies, setShowAssemblies] = useState(true);
   const [showAxes, setShowAxes] = useState(true);
@@ -107,6 +127,7 @@ export function App() {
   const [scenePresentation, setScenePresentation] = useState<ScenePresentationSettings>({
     wallAndCeilingHeightMm: 3657.6,
   });
+  const walkthrough = scenePresentation.walkthrough ?? DEFAULT_WALKTHROUGH;
   const doorsOpen = scenePresentation.doorsOpen !== false;
   const setDoorsOpen = (open: boolean) => setScenePresentation(current => ({ ...current, doorsOpen: open }));
   const [sceneHeightUnit, setSceneHeightUnit] = useState<InteriorMeasurementUnit>('ft_in');
@@ -131,6 +152,9 @@ export function App() {
     null,
   );
   const [projectMessage, setProjectMessage] = useState<string | null>(null);
+  const [projectFailure, setProjectFailure] = useState<AppFailure | null>(null);
+  const [autosaveFailure, setAutosaveFailure] = useState<AppFailure | null>(null);
+  const [autosaveAttempt, setAutosaveAttempt] = useState(0);
   const [autosaveReady,setAutosaveReady]=useState(false);
   const [autosaveMessage,setAutosaveMessage]=useState('Checking locally saved project…');
   const [uploadWorkspace, setUploadWorkspace] = useState<UploadWorkspaceState | null>(null);
@@ -155,6 +179,13 @@ export function App() {
   const beginObjectEdit = useCallback((label: string) => dispatchEditHistory({ type: 'begin', label }), []);
   const endObjectEdit = useCallback(() => dispatchEditHistory({ type: 'end' }), []);
   const [interiorsOpen, setInteriorsOpen] = useState(false);
+  const previousStudioOpen = useRef(interiorsOpen);
+  useEffect(() => {
+    if (previousStudioOpen.current && !interiorsOpen && document.activeElement === document.body) {
+      document.getElementById('interior-studio-button')?.focus();
+    }
+    previousStudioOpen.current = interiorsOpen;
+  }, [interiorsOpen]);
   const [pendingFurnitureKind, setPendingFurnitureKind] =
     useState<FurnitureKind | null>(null);
   const [pendingFurnitureDesignId, setPendingFurnitureDesignId] =
@@ -221,7 +252,7 @@ export function App() {
       : selectedPlanId === 'golden' && interiorPlanId === 'golden';
   const activeFurnitureItems = interiorPlanId === selectedPlanId
     ? furnitureItems
-    : [];
+    : EMPTY_FURNITURE_ITEMS;
   const activeWallFinishState = interiorPlanId === selectedPlanId
     ? wallFinishState
     : EMPTY_WALL_FINISH_STATE;
@@ -266,7 +297,12 @@ export function App() {
     }
   }, [spatialStartPlan]);
 
-  const requestFirstPerson = useCallback(() => {
+  const requestFirstPerson = useCallback((view: WalkthroughView) => {
+    setProjectMessage(null);
+    if (document.pointerLockElement) document.exitPointerLock();
+    setIsPointerLocked(false);
+    setScenePresentation(current => ({ ...current, walkthrough: { ...(current.walkthrough ?? DEFAULT_WALKTHROUGH), view } }));
+    if (mode === 'firstPerson') return;
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
     setInteriorsOpen(false);
@@ -289,8 +325,11 @@ export function App() {
       setGoldenViewer((current) => beginGoldenStartSelection(current));
       return;
     }
+    try {
+      if (defaultSpawn) validatePlayerSpawnAgainstSceneGeometry(effectiveFloorPlan, defaultSpawn, PLAYER_MINIMUM_SPAWN_CLEARANCE_MM, walkthrough.heightMm);
+    } catch (issue) { setProjectMessage((issue as Error).message); return; }
     setSampleMode('firstPerson');
-  }, [candidatePlan?.firstPersonEnabled, selectedPlanId, setSelectedFurnitureId, setSelectedCeilingId]);
+  }, [mode, defaultSpawn, effectiveFloorPlan, walkthrough.heightMm, candidatePlan?.firstPersonEnabled, selectedPlanId, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const enterFirstPerson = useCallback(() => {
     setGoldenViewer((current) => confirmGoldenStart(current));
@@ -299,16 +338,17 @@ export function App() {
   const pickSpatialSpawn = useCallback(
     (point: readonly [number, number]) => {
       const result = validateSpatialSpawnCandidate(
-        selectedPlan.floorPlan,
+        effectiveFloorPlan,
         point,
         goldenViewer.heading,
         PLAYER_MINIMUM_SPAWN_CLEARANCE_MM,
+        walkthrough.heightMm,
       );
       setGoldenViewer((current) =>
         applySpatialSpawnValidation(current, result),
       );
     },
-    [goldenViewer.heading, selectedPlan.floorPlan],
+    [goldenViewer.heading, effectiveFloorPlan, walkthrough.heightMm],
   );
 
   const chooseHeading = useCallback((heading: CardinalHeading) => {
@@ -346,6 +386,7 @@ export function App() {
   }, [selectedPlanId, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const openEvidenceWorkspace = useCallback(() => {
+    workspaceReturnTarget.current = 'upload-plan-button';
     if (document.pointerLockElement) {
       document.exitPointerLock();
     }
@@ -360,9 +401,24 @@ export function App() {
     setDraggingCeilingId(null);
     setDraggingFurnitureId(null);
     setWorkspaceMode('evidence');
+    setEvidenceRequested(true);
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
   }, [setSelectedFurnitureId, setSelectedCeilingId]);
+
+  const returnToPlanEditing = useCallback(() => {
+    openEvidenceWorkspace();
+    // A reopened source workspace restores its review after mounting. Wait for
+    // that visible drawing section rather than scrolling the upload form.
+    let frames = 0;
+    const showDrawing = () => {
+      const drawing = document.getElementById('reviewed-room-footprints');
+      if (drawing && drawing.getBoundingClientRect().height > 0) {
+        drawing.scrollIntoView({behavior:'smooth',block:'start'});
+      } else if (frames++ < 120) window.requestAnimationFrame(showDrawing);
+    };
+    window.requestAnimationFrame(showDrawing);
+  },[openEvidenceWorkspace]);
 
   const promoteCandidate = useCallback((promotion: PromotionResult) => {
     setPromotedCandidate(promotion);
@@ -382,9 +438,11 @@ export function App() {
     setWallFinishTool('navigate');
     setFocusedRoomId(null);
     setRoomFocusPicking(false);
+    setProjectMessage(null);
   }, [resetInteriors, setSelectedFurnitureId, setSelectedCeilingId]);
 
   const saveProject = useCallback(() => {
+    try {
     const project = interiorPlanId === 'golden'
       ? createCatalogPlanProject('golden', furnitureItems, undefined, wallFinishState, scenePresentation, floorFinishState, ceilingState, doorDesignState, uploadWorkspace, doorOpeningEdits)
       : promotedCandidate
@@ -399,9 +457,15 @@ export function App() {
       mediaType: 'application/json',
     });
     setProjectMessage('Project downloaded. Keep this file to reopen the editable interior layer later.');
+    setProjectFailure(null);
+    } catch {
+      setProjectMessage(null);
+      setProjectFailure(createFailure('project-save', 'PROJECT_SAVE_FAILED'));
+    }
   }, [ceilingState, doorDesignState, doorOpeningEdits, floorFinishState, furnitureItems, interiorPlanId, promotedCandidate, scenePresentation, uploadWorkspace, wallFinishState]);
 
   const downloadGoldenInteriorProject = useCallback(() => {
+    try {
     const project = createCatalogPlanProject('golden');
     downloadText({
       content: `${JSON.stringify(project, null, 2)}\n`,
@@ -409,9 +473,15 @@ export function App() {
       mediaType: 'application/json',
     });
     setProjectMessage('Golden interior project downloaded. Open it below to start furnishing a separate Golden overlay.');
+    setProjectFailure(null);
+    } catch {
+      setProjectMessage(null);
+      setProjectFailure(createFailure('project-save', 'PROJECT_SAVE_FAILED'));
+    }
   }, []);
 
   const restoreProject = useCallback((project:PlanScapeProject) => {
+      setProjectFailure(null);
       setWallFinishState(validateWallFinishStateForWalls(
         project.wallFinishes,
         'catalogPlanId' in project
@@ -468,8 +538,9 @@ export function App() {
     if (!file) return;
     try {
       restoreProject(parsePlanScapeProject(JSON.parse(await file.text()) as unknown));
-    } catch (caught) {
-      setProjectMessage(caught instanceof Error ? caught.message : 'Could not load this project file.');
+    } catch {
+      setProjectMessage(null);
+      setProjectFailure(createFailure('project-open', 'PROJECT_INVALID'));
     } finally {
       if (projectFileInput.current) projectFileInput.current.value = '';
     }
@@ -482,7 +553,7 @@ export function App() {
       if(!active)return;
       if(project)initialRestore.current(project);
       setAutosaveMessage(project?'Restored local project.':'Local autosave ready.');
-    }).catch(()=>{if(active)setAutosaveMessage('Local recovery unavailable. Use Save project for a backup.');})
+    }).catch(()=>{if(active){setAutosaveMessage('Local recovery unavailable.');setAutosaveFailure(createFailure('local-recovery','LOCAL_RECOVERY_FAILED'));}})
       .finally(()=>{if(active)setAutosaveReady(true);});
     return()=>{active=false;};
   },[]);
@@ -495,10 +566,10 @@ export function App() {
       ?createPlanScapeProject(promotedCandidate,furnitureItems,undefined,wallFinishState,scenePresentation,floorFinishState,ceilingState,doorDesignState,uploadWorkspace,doorOpeningEdits):null;
     if(!project)return;
     let active=true;
-    void writeProjectAutosave(project).then(()=>{if(active)setAutosaveMessage('Project saved locally · use Save project for a portable backup.');})
-      .catch(()=>{if(active)setAutosaveMessage('Local autosave failed (storage may be full). Please use Save project.');});
+    void writeProjectAutosave(project).then(()=>{if(active){setAutosaveMessage('Project saved locally · use Save project for a portable backup.');setAutosaveFailure(null);}})
+      .catch(()=>{if(active){setAutosaveMessage('Local autosave unavailable.');setAutosaveFailure(createFailure('local-autosave','LOCAL_AUTOSAVE_FAILED'));}});
     return()=>{active=false;};
-  },[autosaveReady,interiorPlanId,promotedCandidate,furnitureItems,wallFinishState,scenePresentation,floorFinishState,ceilingState,doorDesignState,doorOpeningEdits,uploadWorkspace]);
+  },[autosaveReady,autosaveAttempt,interiorPlanId,promotedCandidate,furnitureItems,wallFinishState,scenePresentation,floorFinishState,ceilingState,doorDesignState,doorOpeningEdits,uploadWorkspace]);
 
   const applySceneHeight = useCallback(() => {
     const value = parseInteriorMeasurement(sceneHeightInput, sceneHeightUnit);
@@ -509,19 +580,21 @@ export function App() {
     try {
       if (interiorPlanId === selectedPlanId) applyDoorOpeningEdits(applyScenePresentationSettings(selectedPlan.floorPlan, { wallAndCeilingHeightMm: value }), doorOpeningEdits);
     } catch (error) { setSceneHeightError(error instanceof Error ? error.message : 'Edited door does not fit this wall height.'); return; }
+    selectOverview();
     setScenePresentation(current => ({ ...current, wallAndCeilingHeightMm: value }));
     setSceneHeightInput(formatInteriorMeasurement(value, sceneHeightUnit));
     setSceneHeightError(null);
-  }, [sceneHeightInput, sceneHeightUnit, selectedPlan.floorPlan, selectedPlanId, interiorPlanId, doorOpeningEdits]);
+  }, [sceneHeightInput, sceneHeightUnit, selectedPlan.floorPlan, selectedPlanId, interiorPlanId, doorOpeningEdits, selectOverview]);
 
   const usePlanHeight = useCallback(() => {
     try {
       if (interiorPlanId === selectedPlanId) applyDoorOpeningEdits(selectedPlan.floorPlan, doorOpeningEdits);
     } catch (error) { setSceneHeightError(error instanceof Error ? error.message : 'Edited door does not fit the source wall height.'); return; }
+    selectOverview();
     setScenePresentation(current => ({ ...current, ...DEFAULT_SCENE_PRESENTATION }));
     setSceneHeightInput(formatInteriorMeasurement(selectedPlan.floorPlan.building.defaultCeilingHeight, sceneHeightUnit));
     setSceneHeightError(null);
-  }, [sceneHeightUnit, selectedPlan.floorPlan, selectedPlanId, interiorPlanId, doorOpeningEdits]);
+  }, [sceneHeightUnit, selectedPlan.floorPlan, selectedPlanId, interiorPlanId, doorOpeningEdits, selectOverview]);
 
   const addFurniture = useCallback((
     kind: FurnitureKind,
@@ -652,16 +725,21 @@ export function App() {
 
   return (
     <>
-      <EvidenceWorkspace
-        active={workspaceMode === 'evidence'}
-        key={workspaceSessionKey}
-        initialWorkspace={uploadWorkspace}
-        onCandidatePromoted={promoteCandidate}
-        onReturnToViewer={() => setWorkspaceMode('viewer')}
-        onWorkspaceChange={setUploadWorkspace}
-      />
+      {workspaceMode === 'building' && <LazyFeature load={loadBuilding} label="Multi-storey Beta" layout="workspace"
+        onCancel={() => setWorkspaceMode('viewer')}
+        componentProps={{ sourcePlan: effectiveFloorPlan, onClose: () => setWorkspaceMode('viewer') }} />}
+      {/* Keep the requested workspace mounted while hidden: source images/drafts
+          survive a return to 3D. A new imported project starts its own session. */}
+      {evidenceRequested && <div hidden={workspaceMode !== 'evidence'}>
+        <LazyFeature load={loadEvidence} label="Plan editing" layout="workspace" key={workspaceSessionKey}
+          onCancel={() => setWorkspaceMode('viewer')}
+          componentProps={{ active: workspaceMode === 'evidence', initialWorkspace: uploadWorkspace,
+            onCandidatePromoted: promoteCandidate, onReturnToViewer: () => setWorkspaceMode('viewer'),
+            onWorkspaceChange: setUploadWorkspace }} />
+      </div>}
       {workspaceMode === 'viewer' && (
-      <main className="app-shell">
+      <main className="app-shell" data-studio-open={interiorsAvailable && interiorsOpen && !isPointerLocked}>
+      <a className="skip-link" href="#viewer-controls-toggle">Skip to viewer controls</a>
       <section
         className="scene-panel"
         aria-label="3D floor plan viewer"
@@ -671,13 +749,15 @@ export function App() {
         data-spawn-selecting={spawnSelectionActive}
       >
         <Canvas
+          frameloop={mode === 'firstPerson' ? 'always' : 'demand'}
           camera={{ far: 200, fov: 48, near: 0.05, position: [13, 11, 14] }}
-          shadows={shadowConfiguration.rendererEnabled}
+          shadows={shadowConfiguration.rendererEnabled ? 'percentage' : false}
           dpr={[1, scenePresentation.roomLook?.quality === 'presentation' ? 1.75 : 1.25]}
           gl={{ antialias: true }}
         >
           <Suspense fallback={null}>
             <PlanScene
+              walkthrough={walkthrough}
               roomLook={scenePresentation.roomLook}
               materialLighting={scenePresentation.materialLighting !== false}
               ceilingState={activeCeilingState}
@@ -753,6 +833,7 @@ export function App() {
               }}
               onPlayerPositionChange={setPlayerPosition}
               onPointerLockChange={setIsPointerLocked}
+              onReturnToOverview={selectOverview}
               onSpatialSpawnPick={pickSpatialSpawn}
               onWallFinishArea={addWallFinishSelection}
               onWallFinishDividerAdd={addFinishDivider}
@@ -787,9 +868,22 @@ export function App() {
         </Canvas>
       </section>
 
-      <header className="hud-card">
+      <header className="hud-card" aria-label="Viewer controls">
+        <div className="hud-card__heading">
+          <h1>{selectedPlan.floorPlan.building.name}</h1>
+          <button id="viewer-controls-toggle" className="viewer-controls-toggle" type="button"
+            aria-expanded={controlsExpanded} aria-controls="viewer-controls"
+            onClick={() => setControlsExpanded(open => !open)}>
+            {controlsExpanded ? 'Hide controls' : 'Show controls'}
+          </button>
+        </div>
+        <div className="hud-card__content" id="viewer-controls" hidden={!controlsExpanded}>
+        {selectedPlanId === 'candidate' && uploadWorkspace && <button className="upload-plan-action" onClick={returnToPlanEditing} type="button">Back to plan editing</button>}
+        <details className="beta-workspace-entry"><summary id="multi-storey-entry">Multi-storey <span>Beta</span></summary>
+          <p>Optional workspace for connected floors. Your current plan and interiors are edited here in the main viewer.</p>
+          <button className="beta-workspace-button" onClick={() => { workspaceReturnTarget.current = 'multi-storey-entry'; document.exitPointerLock(); setWorkspaceMode('building'); }}>Open multi-storey Beta</button>
+        </details>
         <div className="eyebrow">Golden plan integration</div>
-        <h1>{selectedPlan.floorPlan.building.name}</h1>
         <p className="scale-copy">1000 mm = 1 world unit = 1 metre</p>
         <p className="source-copy">
           {selectedPlan.confidenceSummary} · {selectedPlan.floorPlan.rooms.length} rooms ·{' '}
@@ -803,7 +897,7 @@ export function App() {
           {(selectedPlan.bounds.depth / 1000).toFixed(2)} m
         </p>
 
-        <div className="plan-switch" role="group" aria-label="Floor plan">
+        <div className="plan-switch" role="group" aria-label="Floor plan" onKeyDown={handleChoiceNavigation}>
           {(Object.keys(PLAN_CATALOG) as PlanId[]).map((planId) => (
             <button
               aria-pressed={selectedPlanId === planId}
@@ -825,7 +919,7 @@ export function App() {
           )}
         </div>
 
-        <div className="mode-switch" role="group" aria-label="Viewer mode">
+        <div className="mode-switch" role="group" aria-label="Viewer mode" onKeyDown={handleChoiceNavigation}>
           <button
             aria-pressed={mode === 'overview'}
             onClick={selectOverview}
@@ -835,17 +929,22 @@ export function App() {
           </button>
           <button
             aria-pressed={
-              mode === 'firstPerson' || spawnSelectionActive
+              (mode === 'firstPerson' || spawnSelectionActive) && walkthrough.view === 'firstPerson'
             }
             disabled={
               selectedPlanId === 'candidate' && !candidatePlan?.firstPersonEnabled
             }
-            onClick={requestFirstPerson}
+            onClick={() => requestFirstPerson('firstPerson')}
             type="button"
           >
             First person
           </button>
+          <button aria-pressed={(mode === 'firstPerson' || spawnSelectionActive) && walkthrough.view === 'thirdPerson'}
+            disabled={selectedPlanId === 'candidate' && !candidatePlan?.firstPersonEnabled}
+            onClick={() => requestFirstPerson('thirdPerson')} type="button">Third person</button>
         </div>
+        <WalkthroughControls key={workspaceSessionKey} value={walkthrough} active={mode === 'firstPerson'}
+          onChange={value => { selectOverview(); setScenePresentation(current => ({ ...current, walkthrough: value })); }} />
         {selectedPlanId === 'candidate' && !candidatePlan?.firstPersonEnabled && (
           <p className="interaction-hint">
             Add and promote at least one reviewed door or pass-through wall
@@ -855,14 +954,18 @@ export function App() {
 
         <button
           className="upload-plan-action"
-          onClick={openEvidenceWorkspace}
+          id="upload-plan-button"
+          onClick={selectedPlanId === 'candidate' && uploadWorkspace ? returnToPlanEditing : openEvidenceWorkspace}
           type="button"
         >
-          Upload Plan
+          {selectedPlanId === 'candidate' && uploadWorkspace ? 'Edit plan / doors & windows' : 'Upload Plan'}
         </button>
         <input
           accept=".json,application/json"
           className="visually-hidden"
+          hidden
+          tabIndex={-1}
+          aria-hidden="true"
           onChange={(event) => void loadProject(event.target.files?.item(0) ?? null)}
           ref={projectFileInput}
           type="file"
@@ -892,6 +995,7 @@ export function App() {
           <button
             aria-pressed={interiorsOpen}
             className="interiors-toggle"
+            id="interior-studio-button"
             onClick={() => {
               if (document.pointerLockElement) document.exitPointerLock();
               setIsPointerLocked(false);
@@ -913,8 +1017,12 @@ export function App() {
                 : `Edit interiors (${activeFurnitureItems.length})`}
           </button>
         )}
-        {projectMessage && <p className="interaction-hint">{projectMessage}</p>}
+        {projectMessage && <p className="interaction-hint" role="status">{projectMessage}</p>}
+        {projectFailure && <FailureNotice key={projectFailure.reportId} failure={projectFailure} compact
+          onRetry={projectFailure.code === 'PROJECT_SAVE_FAILED' ? (interiorsAvailable ? saveProject : downloadGoldenInteriorProject) : undefined} retryLabel="Retry project download" />}
         <p className="interaction-hint" role="status">{autosaveMessage}</p>
+        {autosaveFailure && <FailureNotice key={autosaveFailure.reportId} failure={autosaveFailure} compact
+          onRetry={autosaveFailure.code === 'LOCAL_AUTOSAVE_FAILED' ? () => setAutosaveAttempt(value => value + 1) : undefined} retryLabel="Retry local saving" />}
 
         {spawnSelectionActive && spatialStartPlan && mode === 'overview' && (
           <div
@@ -1046,6 +1154,9 @@ export function App() {
                 <div className="scene-height-inputs">
                   <input
                     aria-label="Wall and ceiling height"
+                    aria-invalid={sceneHeightError ? true : undefined}
+                    aria-describedby={sceneHeightError ? 'scene-height-error' : undefined}
+                    onKeyDown={event => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); applySceneHeight(); } }}
                     onChange={(event) => setSceneHeightInput(event.target.value)}
                     value={sceneHeightInput}
                   />
@@ -1073,7 +1184,7 @@ export function App() {
                     ? `Using the plan default: ${formatInteriorMeasurement(selectedPlan.floorPlan.building.defaultCeilingHeight, sceneHeightUnit)}.`
                     : 'Display override only; the saved source plan remains unchanged.'}
                 </small>
-                {sceneHeightError && <small className="scene-height-error">{sceneHeightError}</small>}
+                {sceneHeightError && <small className="scene-height-error" id="scene-height-error" role="alert">{sceneHeightError}</small>}
               </div>
               <div className="room-focus-control">
                 <strong>Room focus</strong>
@@ -1131,7 +1242,8 @@ export function App() {
             </p>
             <p>WASD — Move</p>
             <p>Left Shift — Sprint</p>
-            <p>Mouse — Look</p>
+            <p>Mouse — {walkthrough.view === 'thirdPerson' ? 'Orbit person' : 'Look'}</p>
+            {walkthrough.view === 'thirdPerson' && <p>The camera pulls in near walls; the person hides when the camera is very close.</p>}
             <p>Esc — Release cursor</p>
             <p>After Esc — Edit interiors</p>
             {playerPosition && (
@@ -1144,6 +1256,7 @@ export function App() {
         )}
         <RoomLookControls value={scenePresentation.roomLook}
           onChange={roomLook => setScenePresentation(current => ({ ...current, roomLook }))} />
+        </div>
       </header>
 
       {interiorsAvailable && interiorsOpen && (

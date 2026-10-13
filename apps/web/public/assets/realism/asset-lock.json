@@ -1278,14 +1278,14 @@
       "files": [
         {
           "path": "luxury_arch_bed/luxury_arch_bed.bin",
-          "bytes": 649056,
-          "sha256": "e736bf1976820b356280fe1b1016e4b9f441103330f7248aec51ad0396f28275",
+          "bytes": 712928,
+          "sha256": "ff042b48501e7833bcb25688d9b37aaecc20b680283086097824f3c9ad5ca958",
           "source": "planscape:authored/luxury_arch_bed"
         },
         {
           "path": "luxury_arch_bed/luxury_arch_bed_1k.gltf",
-          "bytes": 15308,
-          "sha256": "8b349287b0457334404341e51013482330f8ea9b2f0c10ae10d049d45fd21ee7",
+          "bytes": 15572,
+          "sha256": "4a8d4d8768395fd71fa87d5960f7fe8d17de54cbdb96a9731c72ad0043c76f21",
           "source": "planscape:authored/luxury_arch_bed"
         }
       ]
@@ -2179,14 +2179,14 @@
       "files": [
         {
           "path": "refined_upholstered_divan_bed/refined_upholstered_divan_bed.bin",
-          "bytes": 2092544,
-          "sha256": "7df6f4d3cdd0043072f11b3608475fc8277713e4090b4b685b3fb5d4974c5e11",
+          "bytes": 1708768,
+          "sha256": "f822df6d841444bf1460fe2462d98a41bcd763d073dd550a20f5b9081a1fdf8d",
           "source": "planscape:authored/refined_upholstered_divan_bed"
         },
         {
           "path": "refined_upholstered_divan_bed/refined_upholstered_divan_bed_1k.gltf",
-          "bytes": 24480,
-          "sha256": "e92bf875374d0ea32a0b152f16d3f850ab741e7614fc1207316ecc78bf0e6f2d",
+          "bytes": 23746,
+          "sha256": "94baa418d194d5ebac865dfa646d0d42a0b10910e2bd65526a63dc582968d39a",
           "source": "planscape:authored/refined_upholstered_divan_bed"
         }
       ]
@@ -2208,14 +2208,14 @@
       "files": [
         {
           "path": "refined_low_walnut_bed/refined_low_walnut_bed.bin",
-          "bytes": 1500544,
-          "sha256": "7f6ccc1083c749ec8c3d2a1dd72570c42246288481db4c7b8065d8dfd4d4d45c",
+          "bytes": 1231968,
+          "sha256": "7a47b12a57d4b4b1d5c7063c85b8c2038f6e54de3b3dd1d62a69cdc5321ff660",
           "source": "planscape:authored/refined_low_walnut_bed"
         },
         {
           "path": "refined_low_walnut_bed/refined_low_walnut_bed_1k.gltf",
-          "bytes": 27762,
-          "sha256": "61d1d25444834abcef4b1c8d5b3e458bbce720b08b0335e9452c70e9f0aa8914",
+          "bytes": 27010,
+          "sha256": "8dc58ed1d74ff10589d7b1515f2224251170dbf06d9f4e2df196cfc40ee1707a",
           "source": "planscape:authored/refined_low_walnut_bed"
         }
       ]
@@ -2554,6 +2554,3127 @@
           "bytes": 94912,
           "sha256": "2b0aa58cd833c9e5d3ce465d1896b1c22e9d0375650d7315bfea563c2e67a1b7",
           "source": "planscape:authored/premium_espresso_recliner"
+        }
+      ]
+    },
+    {
+      "id": "residential_trundle_daybed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_trundle_daybed",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Complete connected folded linen, original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "residential_trundle_daybed/residential_trundle_daybed.bin",
+          "bytes": 472076,
+          "sha256": "c61f49e6e0417e47ff9f374dd1c708f6791e925b9518ffa177ae2a7e41d4532c",
+          "source": "planscape:authored/residential_trundle_daybed"
+        },
+        {
+          "path": "residential_trundle_daybed/residential_trundle_daybed_1k.gltf",
+          "bytes": 13621,
+          "sha256": "f43f43f47f73abd466181fed2774ae45e8352c1cef79d0a0ca191ac976f7b9a4",
+          "source": "planscape:authored/residential_trundle_daybed"
+        }
+      ]
+    },
+    {
+      "id": "residential_loft_study_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_loft_study_bed",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Complete connected folded linen, original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "residential_loft_study_bed/residential_loft_study_bed.bin",
+          "bytes": 613972,
+          "sha256": "3e82c4659616a737c74ca25ad220baaa5393c0bf5c79bc4f5d46a94cfe5e2e93",
+          "source": "planscape:authored/residential_loft_study_bed"
+        },
+        {
+          "path": "residential_loft_study_bed/residential_loft_study_bed_1k.gltf",
+          "bytes": 17607,
+          "sha256": "45159efdf995a85537213a0e848b2786974d843dfaba7d56a945fda6b9e0c1c3",
+          "source": "planscape:authored/residential_loft_study_bed"
+        }
+      ]
+    },
+    {
+      "id": "residential_family_bunk",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_family_bunk",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Complete connected folded linen, original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "residential_family_bunk/residential_family_bunk.bin",
+          "bytes": 799820,
+          "sha256": "a4ab039027c2668be9c692ba6ed6d1aeca4e9fcc2c62946705f4b458b6e1500c",
+          "source": "planscape:authored/residential_family_bunk"
+        },
+        {
+          "path": "residential_family_bunk/residential_family_bunk_1k.gltf",
+          "bytes": 11113,
+          "sha256": "66f1e0e1b40709a6d03bea0493d97ec4c23ddc2373b787f084875124ce21cdd2",
+          "source": "planscape:authored/residential_family_bunk"
+        }
+      ]
+    },
+    {
+      "id": "residential_drawer_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_drawer_bed",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Complete connected folded linen, original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "residential_drawer_bed/residential_drawer_bed.bin",
+          "bytes": 1441996,
+          "sha256": "716c99e2b63f86ab6999193207bf32797cf63e327adb3cfe5743113f5a524199",
+          "source": "planscape:authored/residential_drawer_bed"
+        },
+        {
+          "path": "residential_drawer_bed/residential_drawer_bed_1k.gltf",
+          "bytes": 13431,
+          "sha256": "c156bffa5efbb6363d3ff639d9c4fa9e83f61329cb2613622913a2f2e87e9337",
+          "source": "planscape:authored/residential_drawer_bed"
+        }
+      ]
+    },
+    {
+      "id": "residential_woven_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_woven_bed",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Complete connected folded linen, original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "residential_woven_bed/residential_woven_bed.bin",
+          "bytes": 1955772,
+          "sha256": "c428c28117d8c47cf66fc93341bbc206aef859cf6b38cdcd022e5ddf3e48f824",
+          "source": "planscape:authored/residential_woven_bed"
+        },
+        {
+          "path": "residential_woven_bed/residential_woven_bed_1k.gltf",
+          "bytes": 25367,
+          "sha256": "164e5a788c30357c45545e58965f0d1b6643c90872d85a91b755b1170ae86f8c",
+          "source": "planscape:authored/residential_woven_bed"
+        }
+      ]
+    },
+    {
+      "id": "residential_wall_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_wall_bed",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring",
+        "Kirill Sannikov": "Source folded linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Complete connected folded linen, original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "residential_wall_bed/residential_wall_bed.bin",
+          "bytes": 935172,
+          "sha256": "63c4858dcf8068039712fc72b7ffdf14e14c34976a9dbe04b4dffc173cae7fde",
+          "source": "planscape:authored/residential_wall_bed"
+        },
+        {
+          "path": "residential_wall_bed/residential_wall_bed_1k.gltf",
+          "bytes": 24769,
+          "sha256": "4c7b15c67d81b2b3b39abedf9cf34c7db2fa5fa6895d62b613cdca5e80934164",
+          "source": "planscape:authored/residential_wall_bed"
+        }
+      ]
+    },
+    {
+      "id": "residential_entry_locker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_entry_locker",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_entry_locker/residential_entry_locker.bin",
+          "bytes": 378936,
+          "sha256": "e0895bbeecddb5a2768d618d0517fed9a163ad611d688202fd5312d809e05f1c",
+          "source": "planscape:authored/residential_entry_locker"
+        },
+        {
+          "path": "residential_entry_locker/residential_entry_locker_1k.gltf",
+          "bytes": 10502,
+          "sha256": "1ccd47209f262fcd2d90dc1a122184081d51e7682dee94a18c683eb67a7286d0",
+          "source": "planscape:authored/residential_entry_locker"
+        }
+      ]
+    },
+    {
+      "id": "residential_dressing_island",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_dressing_island",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_dressing_island/residential_dressing_island.bin",
+          "bytes": 240664,
+          "sha256": "7283fb93102925fe966332f1c24b076c0168a9bc15b31873192d5fb6cdfa0d6a",
+          "source": "planscape:authored/residential_dressing_island"
+        },
+        {
+          "path": "residential_dressing_island/residential_dressing_island_1k.gltf",
+          "bytes": 9798,
+          "sha256": "b807cabd42a64fbc66828e829d468620f93309acaab65e1384f7731ccae5a7aa",
+          "source": "planscape:authored/residential_dressing_island"
+        }
+      ]
+    },
+    {
+      "id": "residential_linen_tower",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_linen_tower",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_linen_tower/residential_linen_tower.bin",
+          "bytes": 1150448,
+          "sha256": "9a341ddf03fe65f6fb0cd50916db7cdba81445a39ed7a040f5c0890f5495707c",
+          "source": "planscape:authored/residential_linen_tower"
+        },
+        {
+          "path": "residential_linen_tower/residential_linen_tower_1k.gltf",
+          "bytes": 10522,
+          "sha256": "5a3ae0158e6fddf65fc00f27d8a497a234a54635bce3177fb8b6c6ffefe37c78",
+          "source": "planscape:authored/residential_linen_tower"
+        }
+      ]
+    },
+    {
+      "id": "residential_tambour_console",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_tambour_console",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_tambour_console/residential_tambour_console.bin",
+          "bytes": 698064,
+          "sha256": "75a793e38335e13b2e84ba3871bd4bfc473f85742297b94ae7bdc2bfb83c5d8c",
+          "source": "planscape:authored/residential_tambour_console"
+        },
+        {
+          "path": "residential_tambour_console/residential_tambour_console_1k.gltf",
+          "bytes": 23809,
+          "sha256": "698103b370f0581c7ac8e788ba8b9385db105d1c4d0cc20fe4fc2b55a75dc2af",
+          "source": "planscape:authored/residential_tambour_console"
+        }
+      ]
+    },
+    {
+      "id": "residential_tilt_shoe_cabinet",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_tilt_shoe_cabinet",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_tilt_shoe_cabinet/residential_tilt_shoe_cabinet.bin",
+          "bytes": 106656,
+          "sha256": "e1214703cbf9407e0d9c876991260b337eab6ab1979ae15747ce78711bdd4188",
+          "source": "planscape:authored/residential_tilt_shoe_cabinet"
+        },
+        {
+          "path": "residential_tilt_shoe_cabinet/residential_tilt_shoe_cabinet_1k.gltf",
+          "bytes": 5653,
+          "sha256": "dbe4c77ad65724cb7c566f52801f93f73d6207dceab2a0f0da86ad2ed276c26d",
+          "source": "planscape:authored/residential_tilt_shoe_cabinet"
+        }
+      ]
+    },
+    {
+      "id": "residential_record_console",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_record_console",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_record_console/residential_record_console.bin",
+          "bytes": 229064,
+          "sha256": "07404ee4002dc6d58da074caf42a728d27bd543e2980fc4e275bc1437179d463",
+          "source": "planscape:authored/residential_record_console"
+        },
+        {
+          "path": "residential_record_console/residential_record_console_1k.gltf",
+          "bytes": 13589,
+          "sha256": "54cf75c6f984fb122609da389a6b440c59add7f7c8508fe1efcbb89b768082a9",
+          "source": "planscape:authored/residential_record_console"
+        }
+      ]
+    },
+    {
+      "id": "residential_dressing_rack",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_dressing_rack",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_dressing_rack/residential_dressing_rack.bin",
+          "bytes": 586296,
+          "sha256": "e367344d08e241db4617775359f8981956da9d99d9db58380ff699326c6029d6",
+          "source": "planscape:authored/residential_dressing_rack"
+        },
+        {
+          "path": "residential_dressing_rack/residential_dressing_rack_1k.gltf",
+          "bytes": 10528,
+          "sha256": "183a366e9848ddf032a1c1b570b93f5c27a0356ca90a36fc62cc1575dd9a2843",
+          "source": "planscape:authored/residential_dressing_rack"
+        }
+      ]
+    },
+    {
+      "id": "residential_file_pedestal",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_file_pedestal",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_file_pedestal/residential_file_pedestal.bin",
+          "bytes": 162528,
+          "sha256": "6bb275c61697f302c262f0c9aee0b5251c363ea4d7fc2a5902f1259fff5af912",
+          "source": "planscape:authored/residential_file_pedestal"
+        },
+        {
+          "path": "residential_file_pedestal/residential_file_pedestal_1k.gltf",
+          "bytes": 9616,
+          "sha256": "c5f9ccc65220daf3b817dd7a3c719b1088dfd62ef117f37307b8f8b4acd824b9",
+          "source": "planscape:authored/residential_file_pedestal"
+        }
+      ]
+    },
+    {
+      "id": "residential_standing_desk",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_standing_desk",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_standing_desk/residential_standing_desk.bin",
+          "bytes": 112376,
+          "sha256": "76b54f61f28c34c37ccabe1b7b06d4d62f35bb4e6f1181049f8718d1b78f159a",
+          "source": "planscape:authored/residential_standing_desk"
+        },
+        {
+          "path": "residential_standing_desk/residential_standing_desk_1k.gltf",
+          "bytes": 9824,
+          "sha256": "502796e41e2836e49e4df17d3528ca0532fe30b8d4e98fa7851bf02255a44142",
+          "source": "planscape:authored/residential_standing_desk"
+        }
+      ]
+    },
+    {
+      "id": "residential_vanity_desk",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_vanity_desk",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_vanity_desk/residential_vanity_desk.bin",
+          "bytes": 159080,
+          "sha256": "da9680ef351da12e48e70c9874730aa35f203879badffc5cde865e39533bac32",
+          "source": "planscape:authored/residential_vanity_desk"
+        },
+        {
+          "path": "residential_vanity_desk/residential_vanity_desk_1k.gltf",
+          "bytes": 9028,
+          "sha256": "a2d4b8d79714293dff8bd6298afc74af3297d3e0fdf77fd33fbc67d6d3410ca8",
+          "source": "planscape:authored/residential_vanity_desk"
+        }
+      ]
+    },
+    {
+      "id": "residential_lift_coffee_table",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_lift_coffee_table",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_lift_coffee_table/residential_lift_coffee_table.bin",
+          "bytes": 141136,
+          "sha256": "8af42dcdd4163e607a73642dd7782dbe0708b4ba8058b64c049b2b0175d083e0",
+          "source": "planscape:authored/residential_lift_coffee_table"
+        },
+        {
+          "path": "residential_lift_coffee_table/residential_lift_coffee_table_1k.gltf",
+          "bytes": 8230,
+          "sha256": "a1c396fd1f1d6eecc79498963de9b152a2c092fbd97ac6f777b590be696cf354",
+          "source": "planscape:authored/residential_lift_coffee_table"
+        }
+      ]
+    },
+    {
+      "id": "residential_cantilever_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_cantilever_chair",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_cantilever_chair/residential_cantilever_chair.bin",
+          "bytes": 303608,
+          "sha256": "1ad74c3c009967385f4a4028bb6896afec20645c75a767b4869bd0e1b15a021d",
+          "source": "planscape:authored/residential_cantilever_chair"
+        },
+        {
+          "path": "residential_cantilever_chair/residential_cantilever_chair_1k.gltf",
+          "bytes": 6508,
+          "sha256": "7c519dc8bcf732dabb2bf63ed560269abc7954e2646f5155115fdec83970bfb4",
+          "source": "planscape:authored/residential_cantilever_chair"
+        }
+      ]
+    },
+    {
+      "id": "residential_dining_bench",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_dining_bench",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_dining_bench/residential_dining_bench.bin",
+          "bytes": 765144,
+          "sha256": "66849a0fa7340e8711113b3dc5c6a041854041575818e1baf8b4af71f2f14995",
+          "source": "planscape:authored/residential_dining_bench"
+        },
+        {
+          "path": "residential_dining_bench/residential_dining_bench_1k.gltf",
+          "bytes": 7168,
+          "sha256": "e96fd1ef827213e5b1f5cfdddbe943621b0e4038e27ca0f51a04c80291bef064",
+          "source": "planscape:authored/residential_dining_bench"
+        }
+      ]
+    },
+    {
+      "id": "residential_dining_banquette",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_dining_banquette",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_dining_banquette/residential_dining_banquette.bin",
+          "bytes": 1838744,
+          "sha256": "08e70c3748fb654d6ce9cbc7866078f6c92c50803920d52ce6b362cc889d3490",
+          "source": "planscape:authored/residential_dining_banquette"
+        },
+        {
+          "path": "residential_dining_banquette/residential_dining_banquette_1k.gltf",
+          "bytes": 8858,
+          "sha256": "4634475a928e2b7bc9c46d12ed7b5ade67e1ca86ad5be0896591b6884fe43543",
+          "source": "planscape:authored/residential_dining_banquette"
+        }
+      ]
+    },
+    {
+      "id": "residential_laundry_stack",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_laundry_stack",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_laundry_stack/residential_laundry_stack.bin",
+          "bytes": 813688,
+          "sha256": "481b80430fe3180cd2631555662677ccffb7f17f0595f334f8980860c2a3fd8e",
+          "source": "planscape:authored/residential_laundry_stack"
+        },
+        {
+          "path": "residential_laundry_stack/residential_laundry_stack_1k.gltf",
+          "bytes": 21752,
+          "sha256": "5c7689ef20e34aba9814d765bbb82081b03655c6855cf2cd41e1399ca115377e",
+          "source": "planscape:authored/residential_laundry_stack"
+        }
+      ]
+    },
+    {
+      "id": "residential_dishwasher",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_dishwasher",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_dishwasher/residential_dishwasher.bin",
+          "bytes": 86280,
+          "sha256": "484d48bb9cfb9300b8a4178aa6d0cdaf65772c3247b0e270e54cd92f9bc75d13",
+          "source": "planscape:authored/residential_dishwasher"
+        },
+        {
+          "path": "residential_dishwasher/residential_dishwasher_1k.gltf",
+          "bytes": 8995,
+          "sha256": "9b4fbd74495e2bec62130a4cabb48264c4dcd823dfe2290d84322783f0a95a73",
+          "source": "planscape:authored/residential_dishwasher"
+        }
+      ]
+    },
+    {
+      "id": "residential_wall_hung_wc",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_wall_hung_wc",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_wall_hung_wc/residential_wall_hung_wc.bin",
+          "bytes": 132520,
+          "sha256": "0b174bddaddab53992903e0fb8ff927468137ff3e33cd370704a212ad4f83a04",
+          "source": "planscape:authored/residential_wall_hung_wc"
+        },
+        {
+          "path": "residential_wall_hung_wc/residential_wall_hung_wc_1k.gltf",
+          "bytes": 7035,
+          "sha256": "684a26cc4540b2db9a445a9ae34a8c51296b5e8129e9e0710d95aa0bf01a1c62",
+          "source": "planscape:authored/residential_wall_hung_wc"
+        }
+      ]
+    },
+    {
+      "id": "residential_powder_vanity",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_powder_vanity",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_powder_vanity/residential_powder_vanity.bin",
+          "bytes": 164840,
+          "sha256": "59aac68dd8aada847ce4f603858a973be5e6d72f32cdf0f11378f73d72eef9c9",
+          "source": "planscape:authored/residential_powder_vanity"
+        },
+        {
+          "path": "residential_powder_vanity/residential_powder_vanity_1k.gltf",
+          "bytes": 10971,
+          "sha256": "a2f2fe8cfdb58a1ffac14423800934ff7b7ef5701b82bf8ce6dc12c10bb0ae9c",
+          "source": "planscape:authored/residential_powder_vanity"
+        }
+      ]
+    },
+    {
+      "id": "residential_woven_screen",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_woven_screen",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_woven_screen/residential_woven_screen.bin",
+          "bytes": 1534000,
+          "sha256": "341ee845df479dde2d06fa2e40249d4fca64d7a9f057f486f88012d0a3f877b0",
+          "source": "planscape:authored/residential_woven_screen"
+        },
+        {
+          "path": "residential_woven_screen/residential_woven_screen_1k.gltf",
+          "bytes": 35795,
+          "sha256": "b916f770e70af5432b81e19c74c48ce312fa650941bd1a60c381a86e08b0a1da",
+          "source": "planscape:authored/residential_woven_screen"
+        }
+      ]
+    },
+    {
+      "id": "residential_luggage_rack",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/residential_luggage_rack",
+      "authors": {
+        "PlanScape": "Original detailed furniture authoring"
+      },
+      "files": [
+        {
+          "path": "residential_luggage_rack/residential_luggage_rack.bin",
+          "bytes": 161128,
+          "sha256": "757dc226ff64b16d9309946cfc9324b1454d6bab6a3edeed36586e9de7126622",
+          "source": "planscape:authored/residential_luggage_rack"
+        },
+        {
+          "path": "residential_luggage_rack/residential_luggage_rack_1k.gltf",
+          "bytes": 8780,
+          "sha256": "d46a7f76b34f962f61f92faa1d1dc9f97483e64d98b98724ee680471c1651306",
+          "source": "planscape:authored/residential_luggage_rack"
+        }
+      ]
+    },
+    {
+      "id": "planscape_brushed_metal",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/brushed-metal",
+      "authors": {
+        "PlanScape": "Deterministic periodic brushed normal and roughness maps"
+      },
+      "files": [
+        {
+          "path": "materials/planscape_brushed_metal/normal.png",
+          "bytes": 8991,
+          "sha256": "235d0065ce80fc02a7252c584eaa94fdbf1dd9f6a66d2503cadb8e7e08e15beb",
+          "source": "planscape:authored/brushed-metal"
+        },
+        {
+          "path": "materials/planscape_brushed_metal/arm.png",
+          "bytes": 12093,
+          "sha256": "d070a86b252c6234393bc047b1e5c18d172335c9ff462396b9b5b5f29d092246",
+          "source": "planscape:authored/brushed-metal"
+        }
+      ]
+    },
+    {
+      "id": "atelier_wrap_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_wrap_bed",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws",
+        "Kirill Sannikov": "Complete source linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Five complete connected linen components with original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "atelier_wrap_bed/atelier_wrap_bed.bin",
+          "bytes": 1032268,
+          "sha256": "bb8c60772577bb6b01c5a5c92664731dce0676537a7676f12241dfeb966b9309",
+          "source": "planscape:authored/atelier_wrap_bed"
+        },
+        {
+          "path": "atelier_wrap_bed/atelier_wrap_bed_1k.gltf",
+          "bytes": 14140,
+          "sha256": "743d8620d0eb7a7245f65fa8f60a163fba29c815e0ca2a15ab27e7ceb64ce6ea",
+          "source": "planscape:authored/atelier_wrap_bed"
+        }
+      ]
+    },
+    {
+      "id": "atelier_petalled_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_petalled_bed",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws",
+        "Kirill Sannikov": "Complete source linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Five complete connected linen components with original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "atelier_petalled_bed/atelier_petalled_bed.bin",
+          "bytes": 1862980,
+          "sha256": "6161ed0889d543e9d83e51a21fd44e6d166a007a0657fb989c38a69905a35e23",
+          "source": "planscape:authored/atelier_petalled_bed"
+        },
+        {
+          "path": "atelier_petalled_bed/atelier_petalled_bed_1k.gltf",
+          "bytes": 17639,
+          "sha256": "416baff4e954aa3f7ebb8d68646e16a12dcc256d2a1b8d6df55865bc832cfb39",
+          "source": "planscape:authored/atelier_petalled_bed"
+        }
+      ]
+    },
+    {
+      "id": "atelier_saddle_bed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_saddle_bed",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws",
+        "Kirill Sannikov": "Complete source linen"
+      },
+      "derivedFrom": {
+        "source": "https://polyhaven.com/a/GothicBed_01",
+        "author": "Kirill Sannikov",
+        "component": "Five complete connected linen components with original UVs",
+        "license": "CC0-1.0"
+      },
+      "files": [
+        {
+          "path": "atelier_saddle_bed/atelier_saddle_bed.bin",
+          "bytes": 1008468,
+          "sha256": "a13f0b850975773229f28e67af92eed540208fa5ae4463e041820a1a92755569",
+          "source": "planscape:authored/atelier_saddle_bed"
+        },
+        {
+          "path": "atelier_saddle_bed/atelier_saddle_bed_1k.gltf",
+          "bytes": 16833,
+          "sha256": "d65da366f38d15f3bf7237ba0d7250c689b3121de567f03921aba46b458eb96d",
+          "source": "planscape:authored/atelier_saddle_bed"
+        }
+      ]
+    },
+    {
+      "id": "atelier_bow_dresser",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_bow_dresser",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws"
+      },
+      "files": [
+        {
+          "path": "atelier_bow_dresser/atelier_bow_dresser.bin",
+          "bytes": 811360,
+          "sha256": "f6a36ef602c78e4d28bd44a1bdfb57982ac28242734969b64ff6ec8e6ed3b13d",
+          "source": "planscape:authored/atelier_bow_dresser"
+        },
+        {
+          "path": "atelier_bow_dresser/atelier_bow_dresser_1k.gltf",
+          "bytes": 10790,
+          "sha256": "01093ebfa442a55fefeea68c2870c29ff8e7a46559e9a3c4c1923119c24ab5d9",
+          "source": "planscape:authored/atelier_bow_dresser"
+        }
+      ]
+    },
+    {
+      "id": "atelier_radius_sideboard",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_radius_sideboard",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws"
+      },
+      "files": [
+        {
+          "path": "atelier_radius_sideboard/atelier_radius_sideboard.bin",
+          "bytes": 2538376,
+          "sha256": "5150c0a43f4228d48fff658f0cc6050f82813488759a23ddc417ca5b99539726",
+          "source": "planscape:authored/atelier_radius_sideboard"
+        },
+        {
+          "path": "atelier_radius_sideboard/atelier_radius_sideboard_1k.gltf",
+          "bytes": 52393,
+          "sha256": "102d610ffe1349b9480d8c556ebf4853cff85bda95ee99782d20d1f189ba9e5f",
+          "source": "planscape:authored/atelier_radius_sideboard"
+        }
+      ]
+    },
+    {
+      "id": "atelier_glass_vitrine",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_glass_vitrine",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws"
+      },
+      "files": [
+        {
+          "path": "atelier_glass_vitrine/atelier_glass_vitrine.bin",
+          "bytes": 674720,
+          "sha256": "348b191d41a5b4fbbddd86dfdffc4f56d3306a0666e1d6994e149f197c5e10b2",
+          "source": "planscape:authored/atelier_glass_vitrine"
+        },
+        {
+          "path": "atelier_glass_vitrine/atelier_glass_vitrine_1k.gltf",
+          "bytes": 23947,
+          "sha256": "7b39142e971aaad7c9e274ac79bc54ab0d556e3322dddbbe4004645870f5987d",
+          "source": "planscape:authored/atelier_glass_vitrine"
+        }
+      ]
+    },
+    {
+      "id": "atelier_arch_wardrobe",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_arch_wardrobe",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws"
+      },
+      "files": [
+        {
+          "path": "atelier_arch_wardrobe/atelier_arch_wardrobe.bin",
+          "bytes": 676472,
+          "sha256": "17f56033964bca164f60b96c835c51d2c2585a2ccc644a9f8b0f954e7dd39d61",
+          "source": "planscape:authored/atelier_arch_wardrobe"
+        },
+        {
+          "path": "atelier_arch_wardrobe/atelier_arch_wardrobe_1k.gltf",
+          "bytes": 17171,
+          "sha256": "568e206ce2afcae1c0c396bb45c8ff0b03d3ebed84b9bfd66acce3e4f828137e",
+          "source": "planscape:authored/atelier_arch_wardrobe"
+        }
+      ]
+    },
+    {
+      "id": "atelier_step_bookcase",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/atelier_step_bookcase",
+      "authors": {
+        "PlanScape": "Original curved furniture, surface-fitted seams and draped throws"
+      },
+      "files": [
+        {
+          "path": "atelier_step_bookcase/atelier_step_bookcase.bin",
+          "bytes": 1348976,
+          "sha256": "350b8df6a259b78d8d8443dadbdba4673b309c18042c3d7a9b79b704de0f66ec",
+          "source": "planscape:authored/atelier_step_bookcase"
+        },
+        {
+          "path": "atelier_step_bookcase/atelier_step_bookcase_1k.gltf",
+          "bytes": 43434,
+          "sha256": "c04cb61ad33432339605554afec287d0a2130b0d44c098cd06447698995b79ff",
+          "source": "planscape:authored/atelier_step_bookcase"
+        }
+      ]
+    },
+    {
+      "id": "crafted_lift_bench",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_lift_bench",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_lift_bench/crafted_lift_bench.bin",
+          "bytes": 257128,
+          "sha256": "814ad596d84d164200271dad0b6326e03af73da38fbedc27d8fbe9531176c615",
+          "source": "planscape:authored/crafted_lift_bench"
+        },
+        {
+          "path": "crafted_lift_bench/crafted_lift_bench_1k.gltf",
+          "bytes": 10783,
+          "sha256": "6955f670a5bb0b232dbd98304eee2e8cf1d6f7bfdea08cfa10e53395232bcf31",
+          "source": "planscape:authored/crafted_lift_bench"
+        }
+      ]
+    },
+    {
+      "id": "crafted_drinks_cabinet",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_drinks_cabinet",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_drinks_cabinet/crafted_drinks_cabinet.bin",
+          "bytes": 612712,
+          "sha256": "f68ef01d45a5a3e220aacb457031a108943ccf12412d6f64308e08f9a574a623",
+          "source": "planscape:authored/crafted_drinks_cabinet"
+        },
+        {
+          "path": "crafted_drinks_cabinet/crafted_drinks_cabinet_1k.gltf",
+          "bytes": 22222,
+          "sha256": "da367062ab3c59225455ee787c6809bdda0e175689bbb63b7ea4d68210a326cc",
+          "source": "planscape:authored/crafted_drinks_cabinet"
+        }
+      ]
+    },
+    {
+      "id": "crafted_secretary_bureau",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_secretary_bureau",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_secretary_bureau/crafted_secretary_bureau.bin",
+          "bytes": 383576,
+          "sha256": "3d86dd4c70f27d31d75b3ab2f1b21edf5fedc0fd34b7c03e3e3898977b1164b8",
+          "source": "planscape:authored/crafted_secretary_bureau"
+        },
+        {
+          "path": "crafted_secretary_bureau/crafted_secretary_bureau_1k.gltf",
+          "bytes": 18494,
+          "sha256": "aa6935afd163711ec665ce355a2efee0b360757525d06cf1b4734bcaae3ae3c5",
+          "source": "planscape:authored/crafted_secretary_bureau"
+        }
+      ]
+    },
+    {
+      "id": "crafted_apothecary_chest",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_apothecary_chest",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_apothecary_chest/crafted_apothecary_chest.bin",
+          "bytes": 2134520,
+          "sha256": "9c8188714223b43811e37f2d2a8856c387e71e4a74a3b4a34633e7fe943dcded",
+          "source": "planscape:authored/crafted_apothecary_chest"
+        },
+        {
+          "path": "crafted_apothecary_chest/crafted_apothecary_chest_1k.gltf",
+          "bytes": 45632,
+          "sha256": "00da2cb6d46fe0dd9c013501be4d474f4fb0f17eee1a4c48d30ff68a9288b6d1",
+          "source": "planscape:authored/crafted_apothecary_chest"
+        }
+      ]
+    },
+    {
+      "id": "crafted_pantry",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_pantry",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_pantry/crafted_pantry.bin",
+          "bytes": 531280,
+          "sha256": "16823a00c4290a97fe3ec1c317d9865b1a23cb056a9c0e52a28a979fbe3b32c4",
+          "source": "planscape:authored/crafted_pantry"
+        },
+        {
+          "path": "crafted_pantry/crafted_pantry_1k.gltf",
+          "bytes": 22155,
+          "sha256": "521c431f140aac761b9cbe8f3069b3e0c547f448218f1fa51ebddb0a92ed2ff4",
+          "source": "planscape:authored/crafted_pantry"
+        }
+      ]
+    },
+    {
+      "id": "crafted_cane_shoe_cabinet",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_cane_shoe_cabinet",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_cane_shoe_cabinet/crafted_cane_shoe_cabinet.bin",
+          "bytes": 1297232,
+          "sha256": "702f19c022f488a5e050ad2bc62702c7ada889a3f2922e4cb93e17bab4bb0e6a",
+          "source": "planscape:authored/crafted_cane_shoe_cabinet"
+        },
+        {
+          "path": "crafted_cane_shoe_cabinet/crafted_cane_shoe_cabinet_1k.gltf",
+          "bytes": 27415,
+          "sha256": "f385813d64539289e9fe2d29d701657473186a3158a6fa31494365df766dc3e3",
+          "source": "planscape:authored/crafted_cane_shoe_cabinet"
+        }
+      ]
+    },
+    {
+      "id": "crafted_steamer_trunk",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_steamer_trunk",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_steamer_trunk/crafted_steamer_trunk.bin",
+          "bytes": 337808,
+          "sha256": "086ca3d3528b6c13979a48482af67d0602a3495905c75eebb8fbcaef76f83951",
+          "source": "planscape:authored/crafted_steamer_trunk"
+        },
+        {
+          "path": "crafted_steamer_trunk/crafted_steamer_trunk_1k.gltf",
+          "bytes": 13785,
+          "sha256": "f6222c650631a2236d9dfe10eda7b61f2424b90e40722430ba5693f94eb130b8",
+          "source": "planscape:authored/crafted_steamer_trunk"
+        }
+      ]
+    },
+    {
+      "id": "crafted_rotating_book_tower",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/crafted_rotating_book_tower",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "crafted_rotating_book_tower/crafted_rotating_book_tower.bin",
+          "bytes": 1498168,
+          "sha256": "648953d55b0ceffe1b4aab906037c7b338abc7f74fddd2e84d473a3d29aea677",
+          "source": "planscape:authored/crafted_rotating_book_tower"
+        },
+        {
+          "path": "crafted_rotating_book_tower/crafted_rotating_book_tower_1k.gltf",
+          "bytes": 44207,
+          "sha256": "ee125f589040b8d645c38b5b6c322c29f8327ec1b9393b37bbb6f9f577b2e496",
+          "source": "planscape:authored/crafted_rotating_book_tower"
+        }
+      ]
+    },
+    {
+      "id": "storage2_library_ladder",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_library_ladder",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_library_ladder/storage2_library_ladder.bin",
+          "bytes": 939952,
+          "sha256": "2a876ed9a865368da0aa64881b856e07eca06fe6ab605186e106fe5e1fd39c01",
+          "source": "planscape:authored/storage2_library_ladder"
+        },
+        {
+          "path": "storage2_library_ladder/storage2_library_ladder_1k.gltf",
+          "bytes": 31347,
+          "sha256": "c6cde88482d2d049a15885b13a2d9d9338f445efd4d6089f7fe6af1301dc8710",
+          "source": "planscape:authored/storage2_library_ladder"
+        }
+      ]
+    },
+    {
+      "id": "storage2_circular_etagere",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_circular_etagere",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_circular_etagere/storage2_circular_etagere.bin",
+          "bytes": 579712,
+          "sha256": "c855a6c6d51acb3390efbb42a2ba335c0ef17ff3158477202d3992a531dca60d",
+          "source": "planscape:authored/storage2_circular_etagere"
+        },
+        {
+          "path": "storage2_circular_etagere/storage2_circular_etagere_1k.gltf",
+          "bytes": 20960,
+          "sha256": "c2157961edd7cbf226e654ed9401767ea9874b73141348baccdfe2d99b59cf12",
+          "source": "planscape:authored/storage2_circular_etagere"
+        }
+      ]
+    },
+    {
+      "id": "storage2_corner_cabinet",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_corner_cabinet",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_corner_cabinet/storage2_corner_cabinet.bin",
+          "bytes": 1295584,
+          "sha256": "66107f6344e328b0e76ec5bda922a40d9b0e6190c96787a6860a3226f2320aa9",
+          "source": "planscape:authored/storage2_corner_cabinet"
+        },
+        {
+          "path": "storage2_corner_cabinet/storage2_corner_cabinet_1k.gltf",
+          "bytes": 19515,
+          "sha256": "069adfe8e74d499fd80747b03694dbf1646dd90b9c99dfcdf3b4cd8348e44f85",
+          "source": "planscape:authored/storage2_corner_cabinet"
+        }
+      ]
+    },
+    {
+      "id": "storage2_jewellery_armoire",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_jewellery_armoire",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_jewellery_armoire/storage2_jewellery_armoire.bin",
+          "bytes": 461072,
+          "sha256": "08ec9e6c517c69bc7bc001ccaa0bf997a6882f629a0b4b0ab8d3f484fab1df9b",
+          "source": "planscape:authored/storage2_jewellery_armoire"
+        },
+        {
+          "path": "storage2_jewellery_armoire/storage2_jewellery_armoire_1k.gltf",
+          "bytes": 15070,
+          "sha256": "45b884e0524c823c5e219430d87b4f3da8d71f13cf29d1fcee30961552763fca",
+          "source": "planscape:authored/storage2_jewellery_armoire"
+        }
+      ]
+    },
+    {
+      "id": "storage2_laundry_sorter",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_laundry_sorter",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_laundry_sorter/storage2_laundry_sorter.bin",
+          "bytes": 253472,
+          "sha256": "0e88d1b2087fafcfb969f334944b0dafe7f3e9bf432e8233232a4bdf3ee09efa",
+          "source": "planscape:authored/storage2_laundry_sorter"
+        },
+        {
+          "path": "storage2_laundry_sorter/storage2_laundry_sorter_1k.gltf",
+          "bytes": 14118,
+          "sha256": "9b2fe6740afae77700fd83851a8bf78399c73b2147d849218448bcba93fc9c9e",
+          "source": "planscape:authored/storage2_laundry_sorter"
+        }
+      ]
+    },
+    {
+      "id": "storage2_wine_credenza",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_wine_credenza",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_wine_credenza/storage2_wine_credenza.bin",
+          "bytes": 929608,
+          "sha256": "89d8f8396828092390271648cec13e2e0058a4a91e7f952de66b1fd64e144800",
+          "source": "planscape:authored/storage2_wine_credenza"
+        },
+        {
+          "path": "storage2_wine_credenza/storage2_wine_credenza_1k.gltf",
+          "bytes": 23787,
+          "sha256": "caaa4bd309f033fffec56c56b1bedbdaa53707a569529623f997198a8220d1d3",
+          "source": "planscape:authored/storage2_wine_credenza"
+        }
+      ]
+    },
+    {
+      "id": "storage2_cube_divider",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_cube_divider",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_cube_divider/storage2_cube_divider.bin",
+          "bytes": 1634624,
+          "sha256": "f48b293456de85c2ec066f6f1abddcc9df6bc9a0e7aa1e5283c923e34514c63b",
+          "source": "planscape:authored/storage2_cube_divider"
+        },
+        {
+          "path": "storage2_cube_divider/storage2_cube_divider_1k.gltf",
+          "bytes": 56087,
+          "sha256": "2ef285b4a9adb3627a78fee40dd4040abfaa717eadb6604bbdcfd380af629433",
+          "source": "planscape:authored/storage2_cube_divider"
+        }
+      ]
+    },
+    {
+      "id": "storage2_oval_bedside",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/storage2_oval_bedside",
+      "authors": {
+        "PlanScape": "Original storage furniture, construction, fitted hardware and details"
+      },
+      "files": [
+        {
+          "path": "storage2_oval_bedside/storage2_oval_bedside.bin",
+          "bytes": 1331120,
+          "sha256": "fc5a4ea9ab642bb0913a3c0c792d683fb01090ba59ab6e66a9bb52c219e05d98",
+          "source": "planscape:authored/storage2_oval_bedside"
+        },
+        {
+          "path": "storage2_oval_bedside/storage2_oval_bedside_1k.gltf",
+          "bytes": 19088,
+          "sha256": "d2b158fbe0acbad7ea3b493d38f9e332a90e99a1252a15cc6c8fb36caaa44b48",
+          "source": "planscape:authored/storage2_oval_bedside"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_side_by_side",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_side_by_side",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_side_by_side/kitchen_side_by_side.bin",
+          "bytes": 520240,
+          "sha256": "c1417377cd2087865dda1dee00367a8e0fa1240244b3c0d6b2b1ab6fb2151c9f",
+          "source": "planscape:authored/kitchen_side_by_side"
+        },
+        {
+          "path": "kitchen_side_by_side/kitchen_side_by_side_1k.gltf",
+          "bytes": 15295,
+          "sha256": "0d899a9ef63560a9903fc5407953fa448666c97abd4e481de5e9f88ca220a5ee",
+          "source": "planscape:authored/kitchen_side_by_side"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_upright_freezer",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_upright_freezer",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_upright_freezer/kitchen_upright_freezer.bin",
+          "bytes": 341552,
+          "sha256": "b364e7e843e1b57020380de87a921fa83438d1ffbeb936c554285dbf7c8a073f",
+          "source": "planscape:authored/kitchen_upright_freezer"
+        },
+        {
+          "path": "kitchen_upright_freezer/kitchen_upright_freezer_1k.gltf",
+          "bytes": 11355,
+          "sha256": "55bd9e7ad3882e01ec9ff7aa365a548602e443c4716e043725c04ee0733fbf2b",
+          "source": "planscape:authored/kitchen_upright_freezer"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_gas_range",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_gas_range",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_gas_range/kitchen_gas_range.bin",
+          "bytes": 919120,
+          "sha256": "5fc7dd5a041dc0cfc558ecd49637f1eeaa659f6c453e4b58d87fb0d8285f567b",
+          "source": "planscape:authored/kitchen_gas_range"
+        },
+        {
+          "path": "kitchen_gas_range/kitchen_gas_range_1k.gltf",
+          "bytes": 25254,
+          "sha256": "6862b65b5333d054949e895820add27bfe40fa759e16554f7be474d28999fc83",
+          "source": "planscape:authored/kitchen_gas_range"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_open_oven",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_open_oven",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_open_oven/kitchen_open_oven.bin",
+          "bytes": 539520,
+          "sha256": "a8049a50c8be931f489f83c987a5ac33d61222596fc2a5fcdcea8e39932fedf1",
+          "source": "planscape:authored/kitchen_open_oven"
+        },
+        {
+          "path": "kitchen_open_oven/kitchen_open_oven_1k.gltf",
+          "bytes": 19295,
+          "sha256": "3e86132e6b54e0974c070f2d23c0e55440e1b670c872394961071d1fece77bda",
+          "source": "planscape:authored/kitchen_open_oven"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_counter_microwave",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_counter_microwave",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_counter_microwave/kitchen_counter_microwave.bin",
+          "bytes": 374408,
+          "sha256": "0bb456ddd44fee70596b9e57407dcadb353fef873a8597ca4df5d7b4786320c2",
+          "source": "planscape:authored/kitchen_counter_microwave"
+        },
+        {
+          "path": "kitchen_counter_microwave/kitchen_counter_microwave_1k.gltf",
+          "bytes": 15382,
+          "sha256": "3adb858786ff01fa603dac2349db449597725a50b8e229ccb6c26275ff599ae1",
+          "source": "planscape:authored/kitchen_counter_microwave"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_open_dishwasher",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_open_dishwasher",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_open_dishwasher/kitchen_open_dishwasher.bin",
+          "bytes": 707608,
+          "sha256": "34f6b78f447a9da9c23aba424db84fb23a6137774c9ef23a3fe9d67e23ea14c3",
+          "source": "planscape:authored/kitchen_open_dishwasher"
+        },
+        {
+          "path": "kitchen_open_dishwasher/kitchen_open_dishwasher_1k.gltf",
+          "bytes": 24928,
+          "sha256": "5e3943b1e29ce4cf3f10a41a04482f0c87c8710d1408c814f44662d754ed659e",
+          "source": "planscape:authored/kitchen_open_dishwasher"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_induction_hob",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_induction_hob",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_induction_hob/kitchen_induction_hob.bin",
+          "bytes": 247176,
+          "sha256": "fd85b15377c0d4a63ced04e6405c17115db8a15855eec33024df451bf2b0a291",
+          "source": "planscape:authored/kitchen_induction_hob"
+        },
+        {
+          "path": "kitchen_induction_hob/kitchen_induction_hob_1k.gltf",
+          "bytes": 7441,
+          "sha256": "75c7a9c276159022086c9b1168ee88b1ebbde951c8a8d36c3315dfefc385b5ed",
+          "source": "planscape:authored/kitchen_induction_hob"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_chimney_hood",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_chimney_hood",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_chimney_hood/kitchen_chimney_hood.bin",
+          "bytes": 391072,
+          "sha256": "6afc4a9789306998bbab105a374180f5b8b09afe8551ca96cfa4f339fc0f9efb",
+          "source": "planscape:authored/kitchen_chimney_hood"
+        },
+        {
+          "path": "kitchen_chimney_hood/kitchen_chimney_hood_1k.gltf",
+          "bytes": 14074,
+          "sha256": "d5f59d7c448ba2972d894fbd300dc6e77ab8599848c3ce254cefdad65363ef0f",
+          "source": "planscape:authored/kitchen_chimney_hood"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_wine_cooler",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_wine_cooler",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_wine_cooler/kitchen_wine_cooler.bin",
+          "bytes": 1287256,
+          "sha256": "09b341fa90353ea7ccab64444bd4c9eff8beedb85527217c61909d5382c1a325",
+          "source": "planscape:authored/kitchen_wine_cooler"
+        },
+        {
+          "path": "kitchen_wine_cooler/kitchen_wine_cooler_1k.gltf",
+          "bytes": 33116,
+          "sha256": "7b7439b57186a94cd3145f84cefde0e4ee3908b93584e654275f53147fefb9d3",
+          "source": "planscape:authored/kitchen_wine_cooler"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_bean_espresso",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_bean_espresso",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_bean_espresso/kitchen_bean_espresso.bin",
+          "bytes": 719352,
+          "sha256": "b8cce34b85f90500a24db2714a1625ed0b3ce2282501a8300bf52f9208b02bf3",
+          "source": "planscape:authored/kitchen_bean_espresso"
+        },
+        {
+          "path": "kitchen_bean_espresso/kitchen_bean_espresso_1k.gltf",
+          "bytes": 18648,
+          "sha256": "a1cb1e40e50bbfbb49fe849bd834e53ee9a7d9cc2186ca73a64e919340427185",
+          "source": "planscape:authored/kitchen_bean_espresso"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_kettle",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_kettle",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_kettle/kitchen_kettle.bin",
+          "bytes": 93384,
+          "sha256": "fd5c269aafa1c6f80bb47aa9a0361b040278c382f2950dc37597b7fc6c5be23e",
+          "source": "planscape:authored/kitchen_kettle"
+        },
+        {
+          "path": "kitchen_kettle/kitchen_kettle_1k.gltf",
+          "bytes": 5852,
+          "sha256": "1f4513563caaf634e844d96b3fdf0221363329462f6bc61dd9ade98dfa9065b7",
+          "source": "planscape:authored/kitchen_kettle"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_toaster",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_toaster",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_toaster/kitchen_toaster.bin",
+          "bytes": 486872,
+          "sha256": "086cb362ef500e2bf6a4d2192c921e80e0dc0c35e5930175bc3cba42f575f762",
+          "source": "planscape:authored/kitchen_toaster"
+        },
+        {
+          "path": "kitchen_toaster/kitchen_toaster_1k.gltf",
+          "bytes": 17330,
+          "sha256": "6d8e001523c6becfaa2e3ba33e59a899bc56a0698671b78b17da0c3a4f3584b6",
+          "source": "planscape:authored/kitchen_toaster"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_blender",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_blender",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_blender/kitchen_blender.bin",
+          "bytes": 141064,
+          "sha256": "085cbc7e035fa8c5878054594f8a07a7023b778db3ea3e6fcfa60535554daad7",
+          "source": "planscape:authored/kitchen_blender"
+        },
+        {
+          "path": "kitchen_blender/kitchen_blender_1k.gltf",
+          "bytes": 7267,
+          "sha256": "5aafd1e9162fdee28db35d3370fd848334b6a96ec1f270a088d552b0f1a1604b",
+          "source": "planscape:authored/kitchen_blender"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_food_processor",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_food_processor",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_food_processor/kitchen_food_processor.bin",
+          "bytes": 125912,
+          "sha256": "63ce5dab57db8d1e8dbca20feaa28256d3cd0bea2d4b9e71d933453ea5f42cbb",
+          "source": "planscape:authored/kitchen_food_processor"
+        },
+        {
+          "path": "kitchen_food_processor/kitchen_food_processor_1k.gltf",
+          "bytes": 8247,
+          "sha256": "f3541fcf0ef5cda80939e7d99b113c57698f0cc3eee02de12b14d01962e30027",
+          "source": "planscape:authored/kitchen_food_processor"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_stand_mixer",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_stand_mixer",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_stand_mixer/kitchen_stand_mixer.bin",
+          "bytes": 161144,
+          "sha256": "977e744db9c1e83255f5f15bba09da9b03b7497ba83c4f0cba83352becfc62db",
+          "source": "planscape:authored/kitchen_stand_mixer"
+        },
+        {
+          "path": "kitchen_stand_mixer/kitchen_stand_mixer_1k.gltf",
+          "bytes": 7815,
+          "sha256": "d3afa64dbbad8f93d328248c5e442f449136a5fbad7619a1fdffe45891a335ed",
+          "source": "planscape:authored/kitchen_stand_mixer"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_rice_cooker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_rice_cooker",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_rice_cooker/kitchen_rice_cooker.bin",
+          "bytes": 187544,
+          "sha256": "f5cfb6de3cb0471e2ac76bcbac7689057ef46826ee038329048cf193fc65123e",
+          "source": "planscape:authored/kitchen_rice_cooker"
+        },
+        {
+          "path": "kitchen_rice_cooker/kitchen_rice_cooker_1k.gltf",
+          "bytes": 10698,
+          "sha256": "59d8209f4604f6513286ab9b9b0c66c7602018406c8fa261fcfeda0c4f4d6d7d",
+          "source": "planscape:authored/kitchen_rice_cooker"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_dual_air_fryer",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_dual_air_fryer",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_dual_air_fryer/kitchen_dual_air_fryer.bin",
+          "bytes": 516160,
+          "sha256": "88b7bfeae0aed843f91641423889fcf52643e75c6e76d91927d3f3b942e46858",
+          "source": "planscape:authored/kitchen_dual_air_fryer"
+        },
+        {
+          "path": "kitchen_dual_air_fryer/kitchen_dual_air_fryer_1k.gltf",
+          "bytes": 14829,
+          "sha256": "cfcc117930ab28df41e1416773ab931e8dd7930789d4ade0e8203b9713b59f95",
+          "source": "planscape:authored/kitchen_dual_air_fryer"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pressure_cooker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_pressure_cooker",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_pressure_cooker/kitchen_pressure_cooker.bin",
+          "bytes": 191768,
+          "sha256": "5763b535493527cb604068816e9e3c5a25877934474c8f20873686d8d6b1fe7c",
+          "source": "planscape:authored/kitchen_pressure_cooker"
+        },
+        {
+          "path": "kitchen_pressure_cooker/kitchen_pressure_cooker_1k.gltf",
+          "bytes": 9554,
+          "sha256": "3fcabd80055f57e406566703f80f7b755551b0427a9c9abb9700229fd7d7f047",
+          "source": "planscape:authored/kitchen_pressure_cooker"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_slow_juicer",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_slow_juicer",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_slow_juicer/kitchen_slow_juicer.bin",
+          "bytes": 242216,
+          "sha256": "c0b5042676ac166c0030cbce9e14482e7f6bedafca624cbeb91e041683fa9864",
+          "source": "planscape:authored/kitchen_slow_juicer"
+        },
+        {
+          "path": "kitchen_slow_juicer/kitchen_slow_juicer_1k.gltf",
+          "bytes": 8924,
+          "sha256": "c676dcbc57126832b5e5a9678a16812427b82f534e7de0f2c8bc6dca1c3b2eb4",
+          "source": "planscape:authored/kitchen_slow_juicer"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_ice_maker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_ice_maker",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_ice_maker/kitchen_ice_maker.bin",
+          "bytes": 374952,
+          "sha256": "240542c74b14bb7a56c6e054b5f9ddfe544a051d91788ae3824944bc656c7234",
+          "source": "planscape:authored/kitchen_ice_maker"
+        },
+        {
+          "path": "kitchen_ice_maker/kitchen_ice_maker_1k.gltf",
+          "bytes": 17170,
+          "sha256": "4ffe5e5f0891a700bdc2e495cf370ef410dbfff0e1996b41cc9c9167157c6fa7",
+          "source": "planscape:authored/kitchen_ice_maker"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_water_purifier",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_water_purifier",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_water_purifier/kitchen_water_purifier.bin",
+          "bytes": 265792,
+          "sha256": "c4812bf5838b418ec5c0434a426755acd222703fe986ed1ee614d864b4f94e0b",
+          "source": "planscape:authored/kitchen_water_purifier"
+        },
+        {
+          "path": "kitchen_water_purifier/kitchen_water_purifier_1k.gltf",
+          "bytes": 13469,
+          "sha256": "43c086262552fd5d33ecec5fef0b6788b935fcb7a4c3137c0f234f402f7d3c3f",
+          "source": "planscape:authored/kitchen_water_purifier"
+        }
+      ]
+    },
+    {
+      "id": "kitchen_bread_maker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/kitchen_bread_maker",
+      "authors": {
+        "PlanScape": "Original decorative kitchen appliance, hardware, cavity and surface authoring"
+      },
+      "files": [
+        {
+          "path": "kitchen_bread_maker/kitchen_bread_maker.bin",
+          "bytes": 279008,
+          "sha256": "81ed63f03b4ddf88cf70b7749cbed5319550d0e58f95c57b6cf8df1f915691cc",
+          "source": "planscape:authored/kitchen_bread_maker"
+        },
+        {
+          "path": "kitchen_bread_maker/kitchen_bread_maker_1k.gltf",
+          "bytes": 14761,
+          "sha256": "c202cc0a68784ef9fe6094dfeab50a34af26bb039c6dbb162b49f04893e3e405",
+          "source": "planscape:authored/kitchen_bread_maker"
+        }
+      ]
+    },
+    {
+      "id": "bath_floor_wc",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_floor_wc",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_floor_wc/bath_floor_wc.bin",
+          "bytes": 476824,
+          "sha256": "a85c63aa7a758658765c1b4e5715e9491e12aba1dfacdc61d15cc9629530b09c",
+          "source": "planscape:authored/bath_floor_wc"
+        },
+        {
+          "path": "bath_floor_wc/bath_floor_wc_1k.gltf",
+          "bytes": 4714,
+          "sha256": "2836d3a72612928c07f1be86965973445b45e0ac2b85a0b405728e234c03a9e8",
+          "source": "planscape:authored/bath_floor_wc"
+        }
+      ]
+    },
+    {
+      "id": "bath_wall_wc",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_wall_wc",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_wall_wc/bath_wall_wc.bin",
+          "bytes": 473512,
+          "sha256": "0e669489e18bfc61f35772cfa793a4107e040dcca472f3e3887db273dc30e9d1",
+          "source": "planscape:authored/bath_wall_wc"
+        },
+        {
+          "path": "bath_wall_wc/bath_wall_wc_1k.gltf",
+          "bytes": 7616,
+          "sha256": "1570862845f0bca84e5e18a661f96123633244ef914f8193f56c85effc43bbd6",
+          "source": "planscape:authored/bath_wall_wc"
+        }
+      ]
+    },
+    {
+      "id": "bath_bidet",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_bidet",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_bidet/bath_bidet.bin",
+          "bytes": 153688,
+          "sha256": "0f36200fd3b842b1cd5f6134fd2294b98c8dd79eb198a808039207407de2530c",
+          "source": "planscape:authored/bath_bidet"
+        },
+        {
+          "path": "bath_bidet/bath_bidet_1k.gltf",
+          "bytes": 7056,
+          "sha256": "7f642e9e4186b6304d8501cc3d5a55148221eb61005439651f6228efa612f347",
+          "source": "planscape:authored/bath_bidet"
+        }
+      ]
+    },
+    {
+      "id": "bath_single_vanity",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_single_vanity",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_single_vanity/bath_single_vanity.bin",
+          "bytes": 918824,
+          "sha256": "aaa54f0360c5a00f60bca3091ec75c1a3956e92db0e01f1ccdd1d63ca5543408",
+          "source": "planscape:authored/bath_single_vanity"
+        },
+        {
+          "path": "bath_single_vanity/bath_single_vanity_1k.gltf",
+          "bytes": 26821,
+          "sha256": "e350f2092b96a2a08980b2bfb26ff0edb70f34c4cee7e07db2d7c813a54e8248",
+          "source": "planscape:authored/bath_single_vanity"
+        }
+      ]
+    },
+    {
+      "id": "bath_double_vanity",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_double_vanity",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_double_vanity/bath_double_vanity.bin",
+          "bytes": 423144,
+          "sha256": "6c53407664670f7d939aa7fd8a48efce0bd2d53e8d8b0e2b51fddc2728aac133",
+          "source": "planscape:authored/bath_double_vanity"
+        },
+        {
+          "path": "bath_double_vanity/bath_double_vanity_1k.gltf",
+          "bytes": 17507,
+          "sha256": "ce5618a8a04349f6a5265a6db326a40b286ec8465d9a08184717233e4372d676",
+          "source": "planscape:authored/bath_double_vanity"
+        }
+      ]
+    },
+    {
+      "id": "bath_pedestal_basin",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_pedestal_basin",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_pedestal_basin/bath_pedestal_basin.bin",
+          "bytes": 443224,
+          "sha256": "5bf98301c6c07cce88e9eeaf64be0e5dee030221a727e45fd54f7a1c5324587c",
+          "source": "planscape:authored/bath_pedestal_basin"
+        },
+        {
+          "path": "bath_pedestal_basin/bath_pedestal_basin_1k.gltf",
+          "bytes": 14189,
+          "sha256": "384f02c532bd9cbd5573d578acf061c9f130e68f2d69a7bc9462a03e62bb8600",
+          "source": "planscape:authored/bath_pedestal_basin"
+        }
+      ]
+    },
+    {
+      "id": "bath_clawfoot_tub",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_clawfoot_tub",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_clawfoot_tub/bath_clawfoot_tub.bin",
+          "bytes": 282704,
+          "sha256": "18778a4c5444ccfa9b5a92742613cb23ba7b24cb3ffcce59fc2e9fa9ebb30f26",
+          "source": "planscape:authored/bath_clawfoot_tub"
+        },
+        {
+          "path": "bath_clawfoot_tub/bath_clawfoot_tub_1k.gltf",
+          "bytes": 7156,
+          "sha256": "2e1ac854d0e4ce3aadcb8d8f49df38e4c5ec77ef549c042efd06e80beb3c75b0",
+          "source": "planscape:authored/bath_clawfoot_tub"
+        }
+      ]
+    },
+    {
+      "id": "bath_fluted_tub",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_fluted_tub",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_fluted_tub/bath_fluted_tub.bin",
+          "bytes": 1888400,
+          "sha256": "f125583ecbab5810de0b268fe8adcbb496dff5eb48d42049a2e84536e185cb7f",
+          "source": "planscape:authored/bath_fluted_tub"
+        },
+        {
+          "path": "bath_fluted_tub/bath_fluted_tub_1k.gltf",
+          "bytes": 18413,
+          "sha256": "16cf0d509e42c788c34667e4b2b6d48a1105499900930b3bb00e954c1a2367a0",
+          "source": "planscape:authored/bath_fluted_tub"
+        }
+      ]
+    },
+    {
+      "id": "bath_shower_enclosure",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_shower_enclosure",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_shower_enclosure/bath_shower_enclosure.bin",
+          "bytes": 323328,
+          "sha256": "6127afa0312594acf94c03a9bbfb5a92ec6d0a314238ad61b340c5bde127f316",
+          "source": "planscape:authored/bath_shower_enclosure"
+        },
+        {
+          "path": "bath_shower_enclosure/bath_shower_enclosure_1k.gltf",
+          "bytes": 15142,
+          "sha256": "6af8bdf4cb4192a4c92c29ad002d821328efd43f9d67dfbc9abdec2aedee2edc",
+          "source": "planscape:authored/bath_shower_enclosure"
+        }
+      ]
+    },
+    {
+      "id": "bath_shower_column",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_shower_column",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_shower_column/bath_shower_column.bin",
+          "bytes": 656648,
+          "sha256": "53a4fdd1fc3757146e65ca8548dd7294721815660da4d13ada594ebd268773b0",
+          "source": "planscape:authored/bath_shower_column"
+        },
+        {
+          "path": "bath_shower_column/bath_shower_column_1k.gltf",
+          "bytes": 18302,
+          "sha256": "7423afc1853eca5e8a1f5ac115d502746d8f3020040ed162e6bae44c5529a932",
+          "source": "planscape:authored/bath_shower_column"
+        }
+      ]
+    },
+    {
+      "id": "bath_tub_filler",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_tub_filler",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_tub_filler/bath_tub_filler.bin",
+          "bytes": 191464,
+          "sha256": "eafc59fbe416a6f42cb19e5ad2ae5f5873ab8a8767079b9ec8ab6f8648965c19",
+          "source": "planscape:authored/bath_tub_filler"
+        },
+        {
+          "path": "bath_tub_filler/bath_tub_filler_1k.gltf",
+          "bytes": 7601,
+          "sha256": "3c350b7bce01f02b9a3a50b0e50db7a9a120ead614151a78c752f486317e6abe",
+          "source": "planscape:authored/bath_tub_filler"
+        }
+      ]
+    },
+    {
+      "id": "bath_round_mirror",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_round_mirror",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_round_mirror/bath_round_mirror.bin",
+          "bytes": 53040,
+          "sha256": "efc0e3b056318e830fca1fd7f367ae7b7b5db6e9e7090c9392b5c86d434b11a8",
+          "source": "planscape:authored/bath_round_mirror"
+        },
+        {
+          "path": "bath_round_mirror/bath_round_mirror_1k.gltf",
+          "bytes": 5032,
+          "sha256": "a7cc0b3da96cc8294daa3da67fe9dc558828e86d89aef6679561b08758ae4a68",
+          "source": "planscape:authored/bath_round_mirror"
+        }
+      ]
+    },
+    {
+      "id": "bath_mirror_storage",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_mirror_storage",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_mirror_storage/bath_mirror_storage.bin",
+          "bytes": 352616,
+          "sha256": "7180ec48cd3f582ee98dd4a8f52369c8981cc75e2a5c5832fdab95205c63cd79",
+          "source": "planscape:authored/bath_mirror_storage"
+        },
+        {
+          "path": "bath_mirror_storage/bath_mirror_storage_1k.gltf",
+          "bytes": 15552,
+          "sha256": "87a43039176107f9942bce393f460df9d244f6f39c6a377a93dcdaa44765439c",
+          "source": "planscape:authored/bath_mirror_storage"
+        }
+      ]
+    },
+    {
+      "id": "bath_storage_tower",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_storage_tower",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_storage_tower/bath_storage_tower.bin",
+          "bytes": 289408,
+          "sha256": "8f4c55a02352683b7053496e051d62144a6bb1dd7ca0ba4a098d378a37c64dc8",
+          "source": "planscape:authored/bath_storage_tower"
+        },
+        {
+          "path": "bath_storage_tower/bath_storage_tower_1k.gltf",
+          "bytes": 12160,
+          "sha256": "145f66793b2213f1f299ddec65e9829a2309f630817ff5294d1092572469543d",
+          "source": "planscape:authored/bath_storage_tower"
+        }
+      ]
+    },
+    {
+      "id": "bath_towel_warmer",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_towel_warmer",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_towel_warmer/bath_towel_warmer.bin",
+          "bytes": 239264,
+          "sha256": "d76f326a37821fac42abbd44042a0e1fa487165354c4331184e8ebe4f23ed5db",
+          "source": "planscape:authored/bath_towel_warmer"
+        },
+        {
+          "path": "bath_towel_warmer/bath_towel_warmer_1k.gltf",
+          "bytes": 9396,
+          "sha256": "3ffb6d04e1f92a320ce56d3281b669c8a9f4211fb746a6641f405d5474638c6a",
+          "source": "planscape:authored/bath_towel_warmer"
+        }
+      ]
+    },
+    {
+      "id": "bath_towel_shelf",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_towel_shelf",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_towel_shelf/bath_towel_shelf.bin",
+          "bytes": 203440,
+          "sha256": "89d2d93ecbcbd29cfdebb3f766ad9e5a9dd9f778064e57a58c714d40ff2f1beb",
+          "source": "planscape:authored/bath_towel_shelf"
+        },
+        {
+          "path": "bath_towel_shelf/bath_towel_shelf_1k.gltf",
+          "bytes": 7124,
+          "sha256": "ceac5bff95ee5c0aab5600e376e01890224c26a36067b8f50f3bbe59301834ff",
+          "source": "planscape:authored/bath_towel_shelf"
+        }
+      ]
+    },
+    {
+      "id": "bath_paper_holder",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_paper_holder",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_paper_holder/bath_paper_holder.bin",
+          "bytes": 41224,
+          "sha256": "184bda477b6e45cce3c3b98af093491f37b3af81f9efb8345eeaece48ab0af0b",
+          "source": "planscape:authored/bath_paper_holder"
+        },
+        {
+          "path": "bath_paper_holder/bath_paper_holder_1k.gltf",
+          "bytes": 5219,
+          "sha256": "21414089b5ad3dfe0f8e9321a6d2aa645a8e06eabfd671f5fa069778cb8d7799",
+          "source": "planscape:authored/bath_paper_holder"
+        }
+      ]
+    },
+    {
+      "id": "bath_brush_holder",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_brush_holder",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_brush_holder/bath_brush_holder.bin",
+          "bytes": 98112,
+          "sha256": "7c12e6eb31bdffd5dff1fdc705432db4dc2d036d7a0d80aea16bc343559084ec",
+          "source": "planscape:authored/bath_brush_holder"
+        },
+        {
+          "path": "bath_brush_holder/bath_brush_holder_1k.gltf",
+          "bytes": 5234,
+          "sha256": "ca953922dc3fcbcf3f37f11a8c3a5b1c5f59359e692eb6dd0e6e7dd8c269fe9c",
+          "source": "planscape:authored/bath_brush_holder"
+        }
+      ]
+    },
+    {
+      "id": "bath_countertop_set",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_countertop_set",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_countertop_set/bath_countertop_set.bin",
+          "bytes": 179448,
+          "sha256": "2cd4e9af38f0673e99750dfd2eecced11a10fe6181d5121295b43c9ed5533e5d",
+          "source": "planscape:authored/bath_countertop_set"
+        },
+        {
+          "path": "bath_countertop_set/bath_countertop_set_1k.gltf",
+          "bytes": 10577,
+          "sha256": "9740077569d7b5c0c6a528ae23435b7421c56cfcad890c28686308ba241030ae",
+          "source": "planscape:authored/bath_countertop_set"
+        }
+      ]
+    },
+    {
+      "id": "bath_woven_hamper",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_woven_hamper",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_woven_hamper/bath_woven_hamper.bin",
+          "bytes": 1710288,
+          "sha256": "1bba1612fc1458f5b6cc13c915e9e007f11213193d93eb3851678b05ca19279c",
+          "source": "planscape:authored/bath_woven_hamper"
+        },
+        {
+          "path": "bath_woven_hamper/bath_woven_hamper_1k.gltf",
+          "bytes": 32796,
+          "sha256": "ee031bdbc1a6b34960bd853acc63432be09f82253b507928c5dc01e8442f1a47",
+          "source": "planscape:authored/bath_woven_hamper"
+        }
+      ]
+    },
+    {
+      "id": "bath_cotton_mat",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_cotton_mat",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_cotton_mat/bath_cotton_mat.bin",
+          "bytes": 256096,
+          "sha256": "d4388684624bc064cb66f5bba9120cfd0e04e9d657a8d8a8e90d2643148e070f",
+          "source": "planscape:authored/bath_cotton_mat"
+        },
+        {
+          "path": "bath_cotton_mat/bath_cotton_mat_1k.gltf",
+          "bytes": 9082,
+          "sha256": "052b4e275b4b9efbee702f7c30dd0abfee55a2250a889176a33568377a3260f7",
+          "source": "planscape:authored/bath_cotton_mat"
+        }
+      ]
+    },
+    {
+      "id": "bath_bidet_spray",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/bath_bidet_spray",
+      "authors": {
+        "PlanScape": "Original decorative bathroom fixture, surface, cavity and hardware authoring"
+      },
+      "files": [
+        {
+          "path": "bath_bidet_spray/bath_bidet_spray.bin",
+          "bytes": 161280,
+          "sha256": "e3891465c0e9fe5ec693fd64fda7063540c5b4a09560e503462f16143e8ad1a8",
+          "source": "planscape:authored/bath_bidet_spray"
+        },
+        {
+          "path": "bath_bidet_spray/bath_bidet_spray_1k.gltf",
+          "bytes": 7254,
+          "sha256": "00cd9bc794c1ef17409648d9d2566aae3254502ef2d6cce6738dce7355802015",
+          "source": "planscape:authored/bath_bidet_spray"
+        }
+      ]
+    },
+    {
+      "id": "studio_walnut_stair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_walnut_stair",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_walnut_stair/studio_walnut_stair.bin",
+          "bytes": 302288,
+          "sha256": "92be03014893e59890d962d071a9c52df779b7c1537560b253c49f6a09bbfcff",
+          "source": "planscape:authored/studio_walnut_stair"
+        },
+        {
+          "path": "studio_walnut_stair/studio_walnut_stair_1k.gltf",
+          "bytes": 11928,
+          "sha256": "4f0d10510028f0b0c31f0c86e957dc1505f748e74e1e5ba1c016f0f501895b91",
+          "source": "planscape:authored/studio_walnut_stair"
+        }
+      ]
+    },
+    {
+      "id": "studio_stone_turn_stair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_stone_turn_stair",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_stone_turn_stair/studio_stone_turn_stair.bin",
+          "bytes": 252040,
+          "sha256": "7b529d01864e11fe808f8d024602a4d0809b1908f8eacd4aa69ef43acbb7cea4",
+          "source": "planscape:authored/studio_stone_turn_stair"
+        },
+        {
+          "path": "studio_stone_turn_stair/studio_stone_turn_stair_1k.gltf",
+          "bytes": 12160,
+          "sha256": "8f170a53733131204be5a9852b0f09e3e6291b18fac289b53d737fdcfda4d742",
+          "source": "planscape:authored/studio_stone_turn_stair"
+        }
+      ]
+    },
+    {
+      "id": "studio_spiral_stair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_spiral_stair",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_spiral_stair/studio_spiral_stair.bin",
+          "bytes": 440328,
+          "sha256": "3214dfff581dad6e462db5068f279067ccac2df25f2b25ebb4c61a1ea5332f78",
+          "source": "planscape:authored/studio_spiral_stair"
+        },
+        {
+          "path": "studio_spiral_stair/studio_spiral_stair_1k.gltf",
+          "bytes": 12323,
+          "sha256": "3d5866d2dbfb7a2a76bf30cee82b9da55218e52446ddea3129fa799bad7b6900",
+          "source": "planscape:authored/studio_spiral_stair"
+        }
+      ]
+    },
+    {
+      "id": "studio_glass_lift",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_glass_lift",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_glass_lift/studio_glass_lift.bin",
+          "bytes": 201648,
+          "sha256": "7c64eea9917e6adaee58e4d90b9e847a2bccdbc943bacea252c8cd04325f645f",
+          "source": "planscape:authored/studio_glass_lift"
+        },
+        {
+          "path": "studio_glass_lift/studio_glass_lift_1k.gltf",
+          "bytes": 12572,
+          "sha256": "7fba67020627dd71d6b4c9721d98189aa296fcb9e8c9f873302bb4593bf9fa93",
+          "source": "planscape:authored/studio_glass_lift"
+        }
+      ]
+    },
+    {
+      "id": "studio_open_lift",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_open_lift",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_open_lift/studio_open_lift.bin",
+          "bytes": 201648,
+          "sha256": "69a574895fa7417b983fce4b6a1177dd55727add12373d046269e1478e3329f2",
+          "source": "planscape:authored/studio_open_lift"
+        },
+        {
+          "path": "studio_open_lift/studio_open_lift_1k.gltf",
+          "bytes": 12955,
+          "sha256": "25c53498497836fda3b035ee0b663c5846865222be745e0dc5d37f174623ac75",
+          "source": "planscape:authored/studio_open_lift"
+        }
+      ]
+    },
+    {
+      "id": "studio_l_sofa_left",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_l_sofa_left",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_l_sofa_left/studio_l_sofa_left.bin",
+          "bytes": 869008,
+          "sha256": "258e6eca1b52cdd2fb19572f04ad7aa2863749cc93cd301907019e197fe455bc",
+          "source": "planscape:authored/studio_l_sofa_left"
+        },
+        {
+          "path": "studio_l_sofa_left/studio_l_sofa_left_1k.gltf",
+          "bytes": 9720,
+          "sha256": "e26f69e35d57710efa4cb9d6e8e27e4c237d98d3e28ce95463b3a2ea8a3a0f7a",
+          "source": "planscape:authored/studio_l_sofa_left"
+        }
+      ]
+    },
+    {
+      "id": "studio_l_sofa_right",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/studio_l_sofa_right",
+      "authors": {
+        "PlanScape": "Original decorative stair/lift and sculpted seating design"
+      },
+      "files": [
+        {
+          "path": "studio_l_sofa_right/studio_l_sofa_right.bin",
+          "bytes": 869008,
+          "sha256": "f66f965ce896817d6e43bbf7a2d9be1ca75839de3a2866b1c0691d14ee7144c4",
+          "source": "planscape:authored/studio_l_sofa_right"
+        },
+        {
+          "path": "studio_l_sofa_right/studio_l_sofa_right_1k.gltf",
+          "bytes": 9717,
+          "sha256": "fa57b7df971d0b95b6a1b293768e84f9db50979cb25ed1fd1dd5469e81467fe4",
+          "source": "planscape:authored/studio_l_sofa_right"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_walnut_shaker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_walnut_shaker",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_walnut_shaker/cabinet_walnut_shaker.bin",
+          "bytes": 161320,
+          "sha256": "11bcee05528c50f528caaf30f10805bcf40fe93f59cfa0a1fb23c4f952907eca",
+          "source": "planscape:authored/cabinet_walnut_shaker"
+        },
+        {
+          "path": "cabinet_walnut_shaker/cabinet_walnut_shaker_1k.gltf",
+          "bytes": 13237,
+          "sha256": "c390f4d40ff9ed7acb3b8969cefb7520cf5857bf88f36ebf144c6de40312c279",
+          "source": "planscape:authored/cabinet_walnut_shaker"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_sage_drawers",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_sage_drawers",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_sage_drawers/cabinet_sage_drawers.bin",
+          "bytes": 257976,
+          "sha256": "acb6a46eed47f7ba2e055c9d3f2d13a1aec16f70dc9c1576067389ba22ac2ba2",
+          "source": "planscape:authored/cabinet_sage_drawers"
+        },
+        {
+          "path": "cabinet_sage_drawers/cabinet_sage_drawers_1k.gltf",
+          "bytes": 17194,
+          "sha256": "35787e78ea8c1f02e4690b15d17b54dd21854919c46a92fd1b8306625ffac36a",
+          "source": "planscape:authored/cabinet_sage_drawers"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_open_drawer",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_open_drawer",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_open_drawer/cabinet_open_drawer.bin",
+          "bytes": 444424,
+          "sha256": "7294ea72fbf68bcd4fa7400dc2381187d3b3527745b7ddbb76b7780cdec97674",
+          "source": "planscape:authored/cabinet_open_drawer"
+        },
+        {
+          "path": "cabinet_open_drawer/cabinet_open_drawer_1k.gltf",
+          "bytes": 21550,
+          "sha256": "1beb965153d87727cbd303efc7d4228f610d17447e4b1d30c6cfbd57b2ea4fbd",
+          "source": "planscape:authored/cabinet_open_drawer"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_corner_base",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_corner_base",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_corner_base/cabinet_corner_base.bin",
+          "bytes": 228768,
+          "sha256": "ee0d698beb4f8c2bab09153a539c8bcd940ccdc4f436d3feb3e2a957a4c7d559",
+          "source": "planscape:authored/cabinet_corner_base"
+        },
+        {
+          "path": "cabinet_corner_base/cabinet_corner_base_1k.gltf",
+          "bytes": 13551,
+          "sha256": "91e984984c46af4be3aaef2e1443c158b981d97ca6663f86db1d35873d55415f",
+          "source": "planscape:authored/cabinet_corner_base"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_wall_shaker",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_wall_shaker",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_wall_shaker/cabinet_wall_shaker.bin",
+          "bytes": 141480,
+          "sha256": "90e56938caf5c401aa645406e5b80fb83eac6124a502a7c068e30231cfe6a88d",
+          "source": "planscape:authored/cabinet_wall_shaker"
+        },
+        {
+          "path": "cabinet_wall_shaker/cabinet_wall_shaker_1k.gltf",
+          "bytes": 10011,
+          "sha256": "731bcc8c2ffcf26527b683f3645a46ff9c176fcd0f9714f814e77277ef7a4093",
+          "source": "planscape:authored/cabinet_wall_shaker"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_wall_glass",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_wall_glass",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_wall_glass/cabinet_wall_glass.bin",
+          "bytes": 382192,
+          "sha256": "1c119b4fffe70fb301e3ca03d10592ded2a821415a45a250000ec18c12e3b617",
+          "source": "planscape:authored/cabinet_wall_glass"
+        },
+        {
+          "path": "cabinet_wall_glass/cabinet_wall_glass_1k.gltf",
+          "bytes": 16442,
+          "sha256": "928f3642359a4d598020f5afd2e55538de17868f71b6296faaa7e20af67a573c",
+          "source": "planscape:authored/cabinet_wall_glass"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_wall_open",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_wall_open",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_wall_open/cabinet_wall_open.bin",
+          "bytes": 300704,
+          "sha256": "2a659354840bdbb17c0d68932863ae126b2e054019f30a14bc846f730be1f3a7",
+          "source": "planscape:authored/cabinet_wall_open"
+        },
+        {
+          "path": "cabinet_wall_open/cabinet_wall_open_1k.gltf",
+          "bytes": 14230,
+          "sha256": "773a85a8c4320d383abfadf6ff208badff9aab8fd430638083d698616ebd1f12",
+          "source": "planscape:authored/cabinet_wall_open"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_pantry",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_pantry",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_pantry/cabinet_pantry.bin",
+          "bytes": 860040,
+          "sha256": "a1b3f4ac77298f6b70905582645e2b508cc65553a3ccdf9969ef813607cd3bf3",
+          "source": "planscape:authored/cabinet_pantry"
+        },
+        {
+          "path": "cabinet_pantry/cabinet_pantry_1k.gltf",
+          "bytes": 31049,
+          "sha256": "ef64eed3ed882d711de2290e0cdb3499edc17550d884242de8a203b9728575be",
+          "source": "planscape:authored/cabinet_pantry"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_oven_tower",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_oven_tower",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_oven_tower/cabinet_oven_tower.bin",
+          "bytes": 236312,
+          "sha256": "2656276c884ca412e3558e336276a52334e3cb8aeeca5cc8d2100c79af4871f4",
+          "source": "planscape:authored/cabinet_oven_tower"
+        },
+        {
+          "path": "cabinet_oven_tower/cabinet_oven_tower_1k.gltf",
+          "bytes": 15249,
+          "sha256": "a3105e6b6fd04ba61091d3627cbc17799b2a926eac87c5bda9706085bcd8bcd7",
+          "source": "planscape:authored/cabinet_oven_tower"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_pullout",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_pullout",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_pullout/cabinet_pullout.bin",
+          "bytes": 739808,
+          "sha256": "2b5777cfea53f53d32ee7060ffc2c2991ddbf70829cdfc9019c39fee877d818a",
+          "source": "planscape:authored/cabinet_pullout"
+        },
+        {
+          "path": "cabinet_pullout/cabinet_pullout_1k.gltf",
+          "bytes": 33685,
+          "sha256": "c2cfb1a410c9495fc623c08ba949e53d3942590f3c0b18076702369f69a0c8ff",
+          "source": "planscape:authored/cabinet_pullout"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_fluted_island",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_fluted_island",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_fluted_island/cabinet_fluted_island.bin",
+          "bytes": 669040,
+          "sha256": "57f58091a82edb26c9ad83dd4bef3fad0e9445ab7c610606445a1a2508f91268",
+          "source": "planscape:authored/cabinet_fluted_island"
+        },
+        {
+          "path": "cabinet_fluted_island/cabinet_fluted_island_1k.gltf",
+          "bytes": 26965,
+          "sha256": "1ceb368eaa507ecc21a5adcc182fb093c875124de10c793b22e2f73cdf99dbf5",
+          "source": "planscape:authored/cabinet_fluted_island"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_butcher_island",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_butcher_island",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_butcher_island/cabinet_butcher_island.bin",
+          "bytes": 899816,
+          "sha256": "f35603a50a5781fda3d0e9f6ee83b0e51844573317311a7545c24fea682f9f6b",
+          "source": "planscape:authored/cabinet_butcher_island"
+        },
+        {
+          "path": "cabinet_butcher_island/cabinet_butcher_island_1k.gltf",
+          "bytes": 32201,
+          "sha256": "c69cb1f4eaf0bd9baf002a5048b655f91c4304234c41dad11cccaf7fb5c30f17",
+          "source": "planscape:authored/cabinet_butcher_island"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_stone_worktop",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_stone_worktop",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_stone_worktop/cabinet_stone_worktop.bin",
+          "bytes": 6664,
+          "sha256": "ad2eed91c6826fd7dc7d3c9f8b34f4f76511057ca33d66a11d8fbaf21cd415cb",
+          "source": "planscape:authored/cabinet_stone_worktop"
+        },
+        {
+          "path": "cabinet_stone_worktop/cabinet_stone_worktop_1k.gltf",
+          "bytes": 2209,
+          "sha256": "ed8fcc5de4efe7670cc67110c6d6c796dab690053d1b93f7d810964e96fa9f5b",
+          "source": "planscape:authored/cabinet_stone_worktop"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_oak_worktop",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_oak_worktop",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_oak_worktop/cabinet_oak_worktop.bin",
+          "bytes": 399840,
+          "sha256": "d59ea2e2f54306316c71fed426760b763d856bf03fa0b35e0d3cf5c31959cfe3",
+          "source": "planscape:authored/cabinet_oak_worktop"
+        },
+        {
+          "path": "cabinet_oak_worktop/cabinet_oak_worktop_1k.gltf",
+          "bytes": 11746,
+          "sha256": "81ad0b2f4ee351916e8a5e48caf5133da33eb3fa7e57b74af1f88a60bc0718af",
+          "source": "planscape:authored/cabinet_oak_worktop"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_corner_worktop",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_corner_worktop",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_corner_worktop/cabinet_corner_worktop.bin",
+          "bytes": 6312,
+          "sha256": "4a70d45e73b72b4fc5802a4f6a6232f955f16e2bba374c5e7481777e1acee4fc",
+          "source": "planscape:authored/cabinet_corner_worktop"
+        },
+        {
+          "path": "cabinet_corner_worktop/cabinet_corner_worktop_1k.gltf",
+          "bytes": 2208,
+          "sha256": "81ef0c85b88c89b2f9a6cbd0fc0e5c5b387571432b9907eff92b74c7ac76f55b",
+          "source": "planscape:authored/cabinet_corner_worktop"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_steel_sink",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_steel_sink",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_steel_sink/cabinet_steel_sink.bin",
+          "bytes": 435952,
+          "sha256": "418681aae8a043a4a31f17db4e4829f6da1933c6d251024ef4e7e4d51d3675ab",
+          "source": "planscape:authored/cabinet_steel_sink"
+        },
+        {
+          "path": "cabinet_steel_sink/cabinet_steel_sink_1k.gltf",
+          "bytes": 6553,
+          "sha256": "442121e0f0375090fb44fe0c26255497c2544f29d3ef08dbc7d92c90cd0fcd77",
+          "source": "planscape:authored/cabinet_steel_sink"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_farmhouse_sink",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_farmhouse_sink",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_farmhouse_sink/cabinet_farmhouse_sink.bin",
+          "bytes": 471152,
+          "sha256": "b14c481300d10ed743ecbb9b4372640263179e80e1e377f5385af7cfdad2faf6",
+          "source": "planscape:authored/cabinet_farmhouse_sink"
+        },
+        {
+          "path": "cabinet_farmhouse_sink/cabinet_farmhouse_sink_1k.gltf",
+          "bytes": 9920,
+          "sha256": "84578a3c7a9381c7b9bfe67ca1ce808d33af10e5b7dd3676c6bb5b0c511822f8",
+          "source": "planscape:authored/cabinet_farmhouse_sink"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_double_sink",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_double_sink",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_double_sink/cabinet_double_sink.bin",
+          "bytes": 798584,
+          "sha256": "6347d5286770ad7a21fdfbff3a03159058f29d553723a1357fbaf242c5cf5e3e",
+          "source": "planscape:authored/cabinet_double_sink"
+        },
+        {
+          "path": "cabinet_double_sink/cabinet_double_sink_1k.gltf",
+          "bytes": 9677,
+          "sha256": "8ab27fc35692718d69e075e35baeae2df5db5dc51dca21c789b81ac563654f52",
+          "source": "planscape:authored/cabinet_double_sink"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_pull_down_tap",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_pull_down_tap",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_pull_down_tap/cabinet_pull_down_tap.bin",
+          "bytes": 67784,
+          "sha256": "3003f0c4368c8ffc6fb4a39ab885ce1e791bb9f9924859285b4dfdd7a3cd7b0c",
+          "source": "planscape:authored/cabinet_pull_down_tap"
+        },
+        {
+          "path": "cabinet_pull_down_tap/cabinet_pull_down_tap_1k.gltf",
+          "bytes": 4526,
+          "sha256": "e77e279962696b498124b9ababb29509878259dfe883aafc5e136ec7351285c6",
+          "source": "planscape:authored/cabinet_pull_down_tap"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_bridge_tap",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_bridge_tap",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_bridge_tap/cabinet_bridge_tap.bin",
+          "bytes": 93504,
+          "sha256": "724bf01ca8e09938ad7d0bc5e4b04d67522555b6ba2262086705e7f164509f6d",
+          "source": "planscape:authored/cabinet_bridge_tap"
+        },
+        {
+          "path": "cabinet_bridge_tap/cabinet_bridge_tap_1k.gltf",
+          "bytes": 4130,
+          "sha256": "3ee7673acce6cc6b5824c906e5774853c5be941f0f9d8e807fe46dd42120260b",
+          "source": "planscape:authored/cabinet_bridge_tap"
+        }
+      ]
+    },
+    {
+      "id": "cabinet_sink_base",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/cabinet_sink_base",
+      "authors": {
+        "PlanScape": "Original cabinet, worktop and hollow sink/tap design"
+      },
+      "files": [
+        {
+          "path": "cabinet_sink_base/cabinet_sink_base.bin",
+          "bytes": 777904,
+          "sha256": "2fe86141964c694b5e20273fbf8f6f3b525719ad31c232e1981258acb58a5b47",
+          "source": "planscape:authored/cabinet_sink_base"
+        },
+        {
+          "path": "cabinet_sink_base/cabinet_sink_base_1k.gltf",
+          "bytes": 19186,
+          "sha256": "ea45e848adfe975ea8b3b3605401a96d774923188de20d6bdf0800b1ea2598b2",
+          "source": "planscape:authored/cabinet_sink_base"
+        }
+      ]
+    },
+    {
+      "id": "dining_wrap_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_wrap_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_wrap_chair/dining_wrap_chair.bin",
+          "bytes": 298032,
+          "sha256": "12db4671381e9de85b11ba872c8da5c277817ad3e334c252f7b09d469e91206f",
+          "source": "planscape:authored/dining_wrap_chair"
+        },
+        {
+          "path": "dining_wrap_chair/dining_wrap_chair_1k.gltf",
+          "bytes": 8522,
+          "sha256": "d5dc88e1470b1e9cceb5b89aabe345a2c6492ac769226c2fa9c9aed6bf1c5966",
+          "source": "planscape:authored/dining_wrap_chair"
+        }
+      ]
+    },
+    {
+      "id": "dining_oak_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_oak_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_oak_chair/dining_oak_chair.bin",
+          "bytes": 193464,
+          "sha256": "006506da36f5e579966cf35271839e5a253fa71dc628fdf4846e09fca073d210",
+          "source": "planscape:authored/dining_oak_chair"
+        },
+        {
+          "path": "dining_oak_chair/dining_oak_chair_1k.gltf",
+          "bytes": 8934,
+          "sha256": "4940ddeba98e22c939f6eb52dfad21641a5eef2b7475541ef05776ba5fa2e676",
+          "source": "planscape:authored/dining_oak_chair"
+        }
+      ]
+    },
+    {
+      "id": "dining_channel_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_channel_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_channel_chair/dining_channel_chair.bin",
+          "bytes": 359616,
+          "sha256": "3788c78da33e75446764ac6dc74204f3634b85d832de671cb55888d5b96ae66a",
+          "source": "planscape:authored/dining_channel_chair"
+        },
+        {
+          "path": "dining_channel_chair/dining_channel_chair_1k.gltf",
+          "bytes": 9675,
+          "sha256": "bda152724229eb493428bb31cf67c85d9e3cc06432d3532ea70a7b9398b89d84",
+          "source": "planscape:authored/dining_channel_chair"
+        }
+      ]
+    },
+    {
+      "id": "dining_cane_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_cane_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_cane_chair/dining_cane_chair.bin",
+          "bytes": 574152,
+          "sha256": "854b67131bb5a1db8426a8c93a5c0bb14aa3875e0db79d5b01b17df1a6874be6",
+          "source": "planscape:authored/dining_cane_chair"
+        },
+        {
+          "path": "dining_cane_chair/dining_cane_chair_1k.gltf",
+          "bytes": 17959,
+          "sha256": "6f8f59b80f9f2486bb1ae7daebe12feb6f63638cfd612ca8db43b6dc28b0af72",
+          "source": "planscape:authored/dining_cane_chair"
+        }
+      ]
+    },
+    {
+      "id": "dining_counter_stool",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_counter_stool",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_counter_stool/dining_counter_stool.bin",
+          "bytes": 316656,
+          "sha256": "da7d74dbafc76c0e5cb3894d43db2673bab8632fc38629e05cb5994a55b24ddd",
+          "source": "planscape:authored/dining_counter_stool"
+        },
+        {
+          "path": "dining_counter_stool/dining_counter_stool_1k.gltf",
+          "bytes": 10381,
+          "sha256": "bae58dff0614fa906f62e6d013a0c380c5c99cd0ca6ea636fbd9cd52d0df09ad",
+          "source": "planscape:authored/dining_counter_stool"
+        }
+      ]
+    },
+    {
+      "id": "lounge_sling_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_sling_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_sling_chair/lounge_sling_chair.bin",
+          "bytes": 288272,
+          "sha256": "199405c70ef9c59cbf4e54a99ffb622b657cf0be71f7566fd2ce985cb5ee46f2",
+          "source": "planscape:authored/lounge_sling_chair"
+        },
+        {
+          "path": "lounge_sling_chair/lounge_sling_chair_1k.gltf",
+          "bytes": 8961,
+          "sha256": "1274bfb396fd821ee834a49b82cd6bf57913e97d069183407453b313a989bbca",
+          "source": "planscape:authored/lounge_sling_chair"
+        }
+      ]
+    },
+    {
+      "id": "lounge_barrel_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_barrel_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_barrel_chair/lounge_barrel_chair.bin",
+          "bytes": 238512,
+          "sha256": "c202e180f0155cc809b7a92999d935a6af54e08ead9a556c98695ef505c75328",
+          "source": "planscape:authored/lounge_barrel_chair"
+        },
+        {
+          "path": "lounge_barrel_chair/lounge_barrel_chair_1k.gltf",
+          "bytes": 7605,
+          "sha256": "8a1805b8f60e4f0c1ebf20be7e644058661a1b6035adbc1fcebcdd1a94a493e9",
+          "source": "planscape:authored/lounge_barrel_chair"
+        }
+      ]
+    },
+    {
+      "id": "lounge_wing_chair",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_wing_chair",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_wing_chair/lounge_wing_chair.bin",
+          "bytes": 412088,
+          "sha256": "fe308dde833edeb2fcb81404ce3585f45be15c646cfa019c4036de5c1fe41f41",
+          "source": "planscape:authored/lounge_wing_chair"
+        },
+        {
+          "path": "lounge_wing_chair/lounge_wing_chair_1k.gltf",
+          "bytes": 10726,
+          "sha256": "2b712017adbf058627048c51faea970a48040514707aef94b01989f65172d8b3",
+          "source": "planscape:authored/lounge_wing_chair"
+        }
+      ]
+    },
+    {
+      "id": "dining_oval_table",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_oval_table",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_oval_table/dining_oval_table.bin",
+          "bytes": 620544,
+          "sha256": "937eaa8adef7dde0105230d751a548ec3fcd533c01339c4c76d5838b50b67e78",
+          "source": "planscape:authored/dining_oval_table"
+        },
+        {
+          "path": "dining_oval_table/dining_oval_table_1k.gltf",
+          "bytes": 17598,
+          "sha256": "f584a7d5f2167158cb0f77ad50781009b8fa0557ff0bdee42a221ba93a1f810f",
+          "source": "planscape:authored/dining_oval_table"
+        }
+      ]
+    },
+    {
+      "id": "dining_round_table",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_round_table",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_round_table/dining_round_table.bin",
+          "bytes": 180328,
+          "sha256": "9ec9bf07e0e4594fb589ec948f30a8e69f93e5377643aaac7693747eb53b5325",
+          "source": "planscape:authored/dining_round_table"
+        },
+        {
+          "path": "dining_round_table/dining_round_table_1k.gltf",
+          "bytes": 3914,
+          "sha256": "a52099072938fa887dc2408e94cdf4ac1e6f42912e9166871112bb7cc78e9be4",
+          "source": "planscape:authored/dining_round_table"
+        }
+      ]
+    },
+    {
+      "id": "dining_trestle_table",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/dining_trestle_table",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "dining_trestle_table/dining_trestle_table.bin",
+          "bytes": 115248,
+          "sha256": "c3b5d2d46d9d2ab7bbd51e9254dc7e9805c6eada74850456fffbc4c2352a5acc",
+          "source": "planscape:authored/dining_trestle_table"
+        },
+        {
+          "path": "dining_trestle_table/dining_trestle_table_1k.gltf",
+          "bytes": 5239,
+          "sha256": "87961c9dbd357271fe4398cdf6a4b8bab2537e8637ca77929f21a807da550e1e",
+          "source": "planscape:authored/dining_trestle_table"
+        }
+      ]
+    },
+    {
+      "id": "lounge_nested_tables",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_nested_tables",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_nested_tables/lounge_nested_tables.bin",
+          "bytes": 323152,
+          "sha256": "9bb5659d8654eca36293af96c28828ea3280262c321755bf3ee7d1251efc0adc",
+          "source": "planscape:authored/lounge_nested_tables"
+        },
+        {
+          "path": "lounge_nested_tables/lounge_nested_tables_1k.gltf",
+          "bytes": 6542,
+          "sha256": "28c4cb33063d953ff903873705003cdccb6adbd58cf8aa7dd80f8c65981be392",
+          "source": "planscape:authored/lounge_nested_tables"
+        }
+      ]
+    },
+    {
+      "id": "lounge_travertine_table",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_travertine_table",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_travertine_table/lounge_travertine_table.bin",
+          "bytes": 582496,
+          "sha256": "9cc388b297896eaf53d577daa9e96ea7a403e69688dc9debe939e7087dcd1a18",
+          "source": "planscape:authored/lounge_travertine_table"
+        },
+        {
+          "path": "lounge_travertine_table/lounge_travertine_table_1k.gltf",
+          "bytes": 2808,
+          "sha256": "9a97e3b8a0a64149d67a32406c5da7d6b13925086cbd4f99ad287b66b4cca338",
+          "source": "planscape:authored/lounge_travertine_table"
+        }
+      ]
+    },
+    {
+      "id": "lounge_cloud_sofa",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_cloud_sofa",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_cloud_sofa/lounge_cloud_sofa.bin",
+          "bytes": 601512,
+          "sha256": "03e82a90e975a28fdd6204b762d8d9f9cd1b29970ea53420c414bbfa4a6df758",
+          "source": "planscape:authored/lounge_cloud_sofa"
+        },
+        {
+          "path": "lounge_cloud_sofa/lounge_cloud_sofa_1k.gltf",
+          "bytes": 7200,
+          "sha256": "ea711e6ebd410c48d07e4faaf6d91447ba030d582df62ce69f7b274931345992",
+          "source": "planscape:authored/lounge_cloud_sofa"
+        }
+      ]
+    },
+    {
+      "id": "lounge_daybed",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_daybed",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_daybed/lounge_daybed.bin",
+          "bytes": 390976,
+          "sha256": "e954c8f7cea49267756269b9dc0e2f60c7b5020c5ce3c69299088167151a904f",
+          "source": "planscape:authored/lounge_daybed"
+        },
+        {
+          "path": "lounge_daybed/lounge_daybed_1k.gltf",
+          "bytes": 11597,
+          "sha256": "8bcfeb56e889c38151d0f29304db010d141b8f452d6940bc5200dfbd18d25dd2",
+          "source": "planscape:authored/lounge_daybed"
+        }
+      ]
+    },
+    {
+      "id": "lounge_ottoman",
+      "license": "CC0-1.0",
+      "source": "planscape:authored/lounge_ottoman",
+      "authors": {
+        "PlanScape": "Original dining and lounge furniture design"
+      },
+      "files": [
+        {
+          "path": "lounge_ottoman/lounge_ottoman.bin",
+          "bytes": 161000,
+          "sha256": "3ed1457ddcf3ddbb6aad756d77703d2d16f2365fd12564816a0577f1f735e1dd",
+          "source": "planscape:authored/lounge_ottoman"
+        },
+        {
+          "path": "lounge_ottoman/lounge_ottoman_1k.gltf",
+          "bytes": 7286,
+          "sha256": "dd2a4c4f972f1dfcfc8633db339e8034501f9e8be1705564fe169fdfd7f47afe",
+          "source": "planscape:authored/lounge_ottoman"
         }
       ]
     }

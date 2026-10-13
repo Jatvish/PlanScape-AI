@@ -1,0 +1,34 @@
+# Reviewed non-rectangular room outlines
+
+Implemented 7 October 2026 after the user explicitly resumed the previously deferred task. This is a focused first pass for simple **right-angle** outlines, including L-shaped and T-shaped rooms and exterior spaces. It does not automatically recover missing geometry from observations. User acceptance is pending as MC-43 through MC-47 in `MANUAL_CHECKS.md`.
+
+## Using the editor
+
+1. In Upload Plan, create or reopen the review, attach the drawing and confirm a known printed length. The drawing corner is the tracing origin; the separate alignment panel was removed on 9 October.
+2. Choose the existing room, then **Room shape → Custom shape — straight or curved lines → Draw custom room shape**. To add a missing space, enter its label and choose **Draw missing space** with the same shape mode.
+3. Click corners in order around the room. Choose **Straight line** or **Curved line**. A curved edge takes a bend point followed by its endpoint and becomes up to 16 short straight segments. **Undo corner**, **Close shape & apply room** and **Cancel draw** sit above the drawing. Clicking the first corner also closes a valid outline. Invalid outlines remain drafts for correction; a draft does not become saved geometry.
+4. Drag the accepted room shape on the drawing. Bounding width/depth scale the whole shape; X/Y move it. **Edit corner coordinates** accepts mm or feet/inches. Editing a corner also moves adjoining horizontal/vertical edges where present; angled adjacent edges follow that corner. **Redraw** retains the reviewed addition ID. A source-room replacement retains the original room ID and label in the canonical candidate; it does not add a duplicate room.
+5. Finish the room layout before adding doors, windows, custom walls and railings. As in the existing rectangle workflow, changing room geometry clears those reviewed drawing edits. The editor explains this before drawing. Prepare walls again, then mark required openings against the new wall spans. Stale source wall indices cannot silently satisfy required openings when an outline is present.
+6. Check building issues, explicitly accept the reviewed proposal/default wall estimates and build. Save/reopen the project as usual. Saved outlines retain corners, IDs and source-room links; reattach the source image and recalibrate after reopening.
+
+The 9 October extension adds free straight/curved drawing while preserving the same canonical polygon contract. MC-101/104 cover the replacement UI; the earlier L/T geometry checks remain open.
+
+## Boundaries and geometry
+
+- `ReviewedRoomAddition` has optional `polygonMm` and `sourceRoomCandidateId`. Legacy rectangle additions stay valid. Outline bounds must match `xMm`, `yMm`, `widthMm` and `depthMm`; foreign, rejected or duplicate source-room replacements block promotion.
+- Polygon validation accepts 3–64 distinct corners, finite non-negative mm coordinates, straight edges at least 50 mm long, including angled segments and positive area. Repeated corners, straight-edge extra points, crossings and non-adjacent touches are rejected. Holes and multiple contours are unsupported.
+- An ephemeral reviewed-room subtype carries the polygon only within review/promotion. Automatically created proposals continue to be rectangles. Evidence, proposal objects, model providers and the interpretation/reconstruction pipeline are preserved.
+- Existing deterministic wall generation receives the actual reviewed boundary spans (including diagonal span splitting), including inward turns. Exact coincident outline edges share one wall; no 250 mm approximate alignment is applied to a traced polygon. Review checks actual polygon interiors and shared boundary spans, allowing a room in an L's empty notch while blocking actual overlap. Separate nearly aligned traced edges remain separate and require correction; drawing coordinates use only the confirmed scale.
+- Preview and promotion produce the same room/wall geometry through the same review service. The existing canonical `FloorPlan 1.0` already carries polygons. Its floor/ceiling triangulation, structural aperture segmentation and shared visual/physics descriptors remain in use. Existing floor seam supports remain; they are construction supports, not additional room area.
+- Room labels and legacy centred fixtures use an interior point when the bounding centre falls outside a concave footprint. Non-rectangular labels explicitly describe dimensions as **Bounds**. Free fans/chandeliers still use real footprint containment. Rectangular fitted false ceilings are disabled for irregular rooms and skipped by their renderer to prevent filling the notch with decorative geometry; ordinary structural ceilings follow the polygon.
+- Sample and Golden fixtures, saved furniture IDs and project version remain unchanged. Malformed/foreign outline data is rejected on workspace restoration instead of being interpreted as a rectangle. This does not introduce automatic exterior-edge, railing or balcony classification.
+
+## Files and validation
+
+- Backend: `app/domain/room_polygons.py`, `app/domain/reconstruction.py`, `app/services/reconstruction.py`, `tests/test_room_polygons.py`.
+- Frontend: `reconstruction/SpatialRoomPlacementEditor.tsx`, `reviewedRoomPolygons.ts` and its tests, `reconstructionTypes.ts`, `reconstructionWorkspace.ts`; `geometry/roomInteriorPoint.ts`, `scene/RoomLabels.tsx`; `interiors/ceilingEditing.ts`, `CeilingStudio.tsx`, `CeilingLayer.tsx`; `styles.css`.
+- Documentation: this note, `ARCHITECTURE.md`, `FLOOR_PLAN_SCHEMA.md`, `TESTING_STRATEGY.md`, `MANUAL_CHECKS.md`, `NEXT_TASKS.md`, `NEW_CHAT_HANDOFF.md`.
+
+Validation: frontend `npm run typecheck`, `npm run lint`, `npm test` (**659 tests / 72 files**) and `npm run build` pass. Backend `.\.venv\Scripts\ruff.exe check app tests`, `.\.venv\Scripts\mypy.exe app tests` (**51 source files**) and `.\.venv\Scripts\python.exe -m pytest` (**287 tests**) pass. Added 18 frontend and 17 backend regressions. Existing large-bundle and Starlette/httpx advisories remain. Tests use explicitly authored synthetic outlines, not real-plan accuracy claims. Frontend temporary files are scoped to the ignored `.tmp/reconstruction-evaluation/room-outline-tests` directory; the sandbox's default temporary directory refused Vite cache renames. Full backend Pytest runs outside the sandbox because its in-memory FastAPI test client stalls inside it. No frontend/backend server was started for this task. Normal-browser drawing gestures and first-person traversal remain manual acceptance.
+
+The next user-selected backlog task is **Interior realism visual acceptance**. Broader structural/source review is still pending separately. Angled polygons, holes and polygon-fitted decorative ceilings need a separate future extension.

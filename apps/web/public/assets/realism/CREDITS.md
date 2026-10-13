@@ -1,5 +1,32 @@
 # Bundled interior assets
 
+## Bathroom collection — 9 October 2026
+
+The 22 `bath_*` glTF/bin packages in `src/interiors/bathroomCollection.ts` are
+original PlanScape decorative designs, released as CC0-1.0. Hollow fixtures,
+counter aperture, framed glass, furniture casework, flutes, joined hardware,
+supported contents, cotton drapes/ribs and open hamper weave are original
+geometry authored by the scoped `scripts/build-bathroom-models.mjs` builder.
+Existing credited fine_grained_wood, denim_fabric_05, PlanScape brushed-metal and
+ambientCG Marble021 maps are reused unchanged; no texture copies/downloads.
+Ceramic, sage, paper, glass/mirror and other solid materials are authored here.
+The fixtures and mechanisms remain static/decorative. Measured bounds describe
+complete meshes, not sourced manufacturer or blueprint specifications. Sources,
+license, SHA-256 hashes and package bytes are recorded in `asset-lock.json`.
+
+## Kitchen appliance collection — 8 October 2026
+
+The 22 `kitchen_*` packages listed in `src/interiors/kitchenCollection.ts` are
+original PlanScape decorative appliance designs, released as CC0-1.0. Authoring
+includes shaped shells, connected controls/handles, hollow containers, true
+oven/dishwasher/toaster/dispensing cavities, supported racks and static doors.
+Existing credited PlanScape brushed-metal and Poly Haven fine_grained_wood
+normal/roughness/colour maps are reused unchanged. No manufacturer mesh,
+external download, new texture, paid service or operational simulation is added.
+Complete-pose geometry measurements and hashes are recorded in asset-lock.json;
+starting mounting heights are editable decorative settings, not installation
+specifications. All earlier asset packages remain available and byte-identical.
+
 ## Premium dining and bedside tables
 
 Five original PlanScape meshes (CC0): Grigio marble dining, Crema walnut dining,
@@ -168,3 +195,99 @@ timber finish. These models use the credited Poly Haven `denim_fabric_05`
 normal/roughness surface with fixed neutral dye colours and fabric sheen.
 The dark beige and midnight navy L finishes retain the original grey L mesh,
 sharing its local binary while adding their own coherent fixed dye/pillow colours.
+
+## Residential furniture — 8 October 2026
+
+26 original PlanScape furniture designs, `residential_*`, CC0 1.0. Frames,
+mechanisms, storage, upholstery, open cane weave and detailed fittings are authored
+offline by `build-residential-models.mjs`; measured dimensions are design bounds.
+All six beds reuse complete folded linen geometry, original UVs and maps from
+[GothicBed_01](https://polyhaven.com/a/GothicBed_01), Kirill Sannikov, CC0 1.0.
+
+Timber surfaces reuse unchanged local 2K ambientCG
+[Wood048](https://ambientcg.com/a/Wood048) and
+[Wood049](https://ambientcg.com/a/Wood049), CC0 1.0. Their provenance and exact
+file hashes remain in `../flooring/asset-lock.json`; new glTF dependencies refer
+to those existing files instead of duplicating them. Stone/fabric/leather relief
+uses the existing credited marble_01, denim_fabric_05 and leather_white maps.
+Original periodic 512 px brushed-metal normal/roughness maps are PlanScape CC0,
+reproduced by the generator and locked as `planscape_brushed_metal`.
+No manufacturer identity, scanned-product status, photograph-derived dimensions,
+photorealistic quality approval or functional mechanism/climbing is claimed.
+
+## Additional Atelier furniture — 8 October 2026
+
+The eight new model packages named in `apps/web/src/interiors/atelierCollection.ts`
+are original PlanScape decorative designs, released as CC0-1.0. They retain every
+earlier model. Original authored geometry includes curved padded headboards,
+surface-fitted seams, bowed drawers, capsule reeding, glass cabinet hardware,
+arched panels, supported gallery shelves and closed-bottom hollow ceramics.
+The three beds retain five complete connected folded-linen components and their
+UVs from [GothicBed_01 by Kirill Sannikov](https://polyhaven.com/a/GothicBed_01),
+CC0-1.0. Timber, fabric and leather PBR samples and PlanScape metal maps reuse
+the previously bundled materials credited above. Continuous stone maps reuse
+the existing [ambientCG Marble021](https://ambientcg.com/a/Marble021) table
+surface package, CC0-1.0. Dependencies and package hashes are in asset-lock.json;
+no new external download or runtime service is required.
+
+## Additional crafted storage — 8 October 2026
+
+The eight `crafted_*` packages listed in `apps/web/src/interiors/craftedStorage.ts`
+are original PlanScape decorative designs released as CC0-1.0. Geometry includes
+open lined storage, fitted lid/flap/door hardware, shaped bottles and hollow
+stemware, twenty-four separate labelled drawers, interlaced cane doors, leather
+trunk straps/guards and four-sided open book storage. Static poses do not imply
+functional mechanisms, measured products or installation suitability.
+They reuse the previously credited fine_grained_wood, denim_fabric_05,
+leather_white and PlanScape brushed-metal samples, plus the existing ambientCG
+Marble021 table surface package. All model/package hashes are in asset-lock.json.
+No new map download, duplicate texture package or runtime service is introduced;
+every earlier model and texture remains unchanged.
+
+## Additional storage collection II — 8 October 2026
+
+The eight `storage2_*` model packages in `apps/web/src/interiors/storageCollectionII.ts`
+are original PlanScape decorative designs, released as CC0-1.0. Authored details
+include connected library ladder/track, circular shelving, curved cabinet glass,
+hooked jewellery, lined tilted hamper, horizontal wine cradles, open cubbies,
+four-sided woven baskets and an elliptical fluted drawer cabinet. All mechanisms
+and the ladder remain static decorative furniture, not functional installations.
+The existing credited fine_grained_wood, denim_fabric_05, leather_white,
+PlanScape brushed-metal and ambientCG Marble021 maps are reused unchanged.
+Package hashes/provenance are in asset-lock.json. No earlier model is regenerated,
+no texture is duplicated and no new external download/service is required.
+
+## Apartment access and seating — 9 October 2026
+
+Seven original PlanScape CC0 designs: `studio_walnut_stair`, `studio_stone_turn_stair`, `studio_spiral_stair`, `studio_glass_lift`, `studio_open_lift`, `studio_l_sofa_left`, `studio_l_sofa_right`. Authored treads, supports, handrails, cabin glazing/hardware and tailored cushions; shared previously credited/locked wood, fabric, brushed-metal and marble maps. No new external asset dependency. Complete static-pose bounds and component metadata are in each glTF; SHA-256 packages are in `asset-lock.json`. Decorative stairs/lifts do not replace structural building stairs or add lift simulation. Runtime bedding contrast derives immutable vertex-colour copies from the existing credited source cloth; it does not alter any earlier asset package.
+
+## Kitchen cabinetry, worktops and sinks — 9 October 2026
+
+Twenty-one separate original PlanScape designs (`cabinet_*`), released CC0-1.0:
+shaker/drawer/corner/sink bases; three wall-storage designs; open-door pantry,
+oven housing and pull-out larder; waterfall and butcher-block islands; three
+separate worktops; three open sinks with fitted mixers; two separate taps.
+The sink base has an authored counter opening. Complete static-pose dimensions
+include handles/open doors/rails/taps and do not certify retail or installation
+specifications. Earlier models and saved kind IDs are retained.
+
+They reuse the existing credited Poly Haven fine_grained_wood normal/roughness/
+colour maps, PlanScape brushed-metal maps and ambientCG Marble021 stone maps.
+These dependencies remain locked, locally bundled and unchanged; no new texture
+download, duplicate map, runtime external service or paid dependency.
+Authoring: `apps/web/scripts/build-kitchen-cabinetry.mjs`. Hashes and measured
+bounds/components are in the asset lock, glTF extras and geometry audit.
+
+## Dining and lounge collection — 10 October 2026
+
+Sixteen original PlanScape CC0-1.0 models in `diningLoungeCollection.ts`:
+eight dining/lounge chairs and counter stool, five dining/coffee tables,
+one curved lounge sofa, one walnut/leather daybed and one upholstered ottoman.
+They reuse the unchanged credited fine_grained_wood, denim_fabric_05,
+leather_white, PlanScape brushed-metal and ambientCG Marble021 surface maps.
+No new external download or texture dependency. Complete mesh bounds and
+component metadata are in the glTF extras; packages/hashes are in the lock.
+Authoring: `apps/web/scripts/build-dining-lounge.mjs`. Static decorative poses.
+The accompanying front images are rendered adaptations using these same models,
+and all older image sources retain their original credits/licenses (see the
+separate catalogue image credits). Earlier model packages remain byte-identical.

@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-11",
+  "checks": {
+    "frontendTypecheck": "passed",
+    "frontendLint": "passed",
+    "frontendTests": {
+      "passed": 1259,
+      "files": 100
+    },
+    "productionBuild": "passed",
+    "backendTests": {
+      "passed": 420
+    },
+    "ruff": "passed",
+    "mypy": {
+      "passedFiles": 57
+    },
+    "loadingTests": {
+      "passed": 6
+    },
+    "startupImportAudit": "passed",
+    "diffCheck": "passed using repository line-ending settings",
+    "humanRegeneration": "same SHA-256 on repeated generation",
+    "originalAvatar": "retained with original locked SHA-256",
+    "priorDirtyPaths": 363,
+    "missingPriorDirtyPaths": [],
+    "manualIdsUnique": true
+  },
+  "humanSha256": "a587a92648cb6c3086b0851d5f59d1f5b86483d1a6e7b509c9b73b6de0aad8a2",
+  "humanBytes": 3423112,
+  "initialJavaScriptBytes": 1663306,
+  "initialJavaScriptGzip": 462524,
+  "browserChecks": [
+    "actual Sample Third person human/ground cue",
+    "First/Third person position retained",
+    "offline real avatar idle/walk/run and 1200/1778/2200 height presentation",
+    "synthetic furnished shadow-policy comparison"
+  ],
+  "pendingManualChecks": [
+    "MC-136",
+    "MC-137",
+    "MC-138",
+    "MC-139"
+  ],
+  "limitations": [
+    "Embedded browser cannot capture cursor for actual walking/mouse-look",
+    "Rendering comparison emulates old shadow policy with same asset; no intended-device FPS guarantee",
+    "One stylised adult appearance; ground contact shadow is approximate"
+  ],
+  "sourceNote": "hi chatgpt my limits are over so couldnt give you this task in the chatgpt next i want yoi to do this task. the person need not be sujper muscular and also for some reason the movement is not so smooth in first person view and third person view and its more glitchy/laggy in third person view need good quality m=smoothness dont need much detail in the person/human if that is affecting something.",
+  "commitOrPush": false
+}

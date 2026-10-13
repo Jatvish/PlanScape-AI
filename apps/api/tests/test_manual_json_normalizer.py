@@ -276,3 +276,20 @@ def test_reconstruction_proposal_works_after_normalized_import() -> None:
 
     assert proposal.version == "1.0"
     assert proposal.metadata.source_filename == "sanitized-customer-plan.png"
+
+
+@pytest.mark.parametrize("measurement, expected", [
+    ("6' 0 1/2\" x 8'-4\"", "6′ 0 1/2″ x 8′-4″"),
+    ("17' 6.5\" x 13' 0\"", "17′ 6.5″ x 13′ 0″"),
+    ('36" x 48"', '36″ x 48″'),
+])
+def test_spaced_fractional_and_standalone_inch_marks(measurement: str, expected: str) -> None:
+    raw = '{"measurement":"' + measurement + '"}'
+    result = normalize_manual_json_syntax(raw)
+    assert json.loads(result.normalized_json) == {"measurement": expected}
+    assert ASCII_ARCHITECTURAL_MEASUREMENT_PRIMES_NORMALIZED in result.applied_rules
+
+
+def test_quoted_numeric_string_is_not_an_inch_measurement() -> None:
+    raw = '{"value":"36","code":"D1","text":"plain text"}'
+    assert normalize_manual_json_syntax(raw).normalized_json == raw

@@ -4,10 +4,28 @@ import { REFINED_SEATING_BEDS } from './refinedSeatingBeds';
 import { REFERENCE_SOFAS } from './referenceSofas';
 import { PREMIUM_TABLES } from './premiumTables';
 import { PREMIUM_RECLINERS } from './premiumRecliners';
+import { RESIDENTIAL_COLLECTION } from './residentialCollection';
+import { ATELIER_COLLECTION } from './atelierCollection';
+import { CRAFTED_STORAGE } from './craftedStorage';
+import { STORAGE_COLLECTION_II } from './storageCollectionII';
+import { KITCHEN_COLLECTION } from './kitchenCollection';
+import { BATHROOM_COLLECTION } from './bathroomCollection';
+import { STUDIO_ACCESS_COLLECTION } from './studioAccessCollection';
+import { DINING_LOUNGE_COLLECTION } from './diningLoungeCollection';
+import { KITCHEN_CABINETRY_COLLECTION } from './kitchenCabinetryCollection';
 
 /** Curated, locally bundled licensed models. Dimensions describe the asset, not a
  * verified retail product or a measurement inferred from a user's blueprint. */
 export const DETAILED_ASSETS = [
+  ...ATELIER_COLLECTION,
+  ...STORAGE_COLLECTION_II,
+  ...CRAFTED_STORAGE,
+  ...RESIDENTIAL_COLLECTION,
+  ...KITCHEN_COLLECTION,
+  ...BATHROOM_COLLECTION,
+  ...STUDIO_ACCESS_COLLECTION,
+  ...KITCHEN_CABINETRY_COLLECTION,
+  ...DINING_LOUNGE_COLLECTION,
   ...PREMIUM_TABLES,
   ...PREMIUM_RECLINERS,
   ...REFERENCE_SOFAS,
@@ -36,9 +54,14 @@ export function detailedAssetUrl(asset: DetailedAsset): string {
     ['luxury_wing_bed', 'luxury_cane_bed', 'luxury_arch_bed', 'luxury_canopy_bed'].includes(asset.kind);
   const tableRevision = ['premium_grey_marble_dining', 'premium_cream_marble_dining'].includes(asset.kind);
   const reclinerRevision = asset.kind === 'premium_espresso_recliner';
-  return `${REALISM_ASSET_ROOT}${asset.assetId}/${asset.assetId}_1k.gltf${beddingRevision ? '?v=bedding2' : tableRevision ? '?v=rectangle4legs' : reclinerRevision ? '?v=cinema2' : ''}`;
+  const drapedTextileRevision = ['refined_upholstered_divan_bed', 'refined_low_walnut_bed'].includes(asset.kind);
+  const sleighRevision = asset.kind === 'luxury_arch_bed';
+  return `${REALISM_ASSET_ROOT}${asset.assetId}/${asset.assetId}_1k.gltf${sleighRevision ? '?v=sleigh3' : drapedTextileRevision ? '?v=draped3' : beddingRevision ? '?v=bedding2' : tableRevision ? '?v=rectangle4legs' : reclinerRevision ? '?v=cinema2' : ''}`;
 }
 export function detailedAssetCredit(asset: DetailedAsset): { label: string; url?: string } {
+  if ((asset.kind.startsWith('residential_') || asset.kind.startsWith('atelier_')) && asset.family === 'Beds') {
+    return { label: 'PlanScape frame · CC0 linen by Kirill Sannikov', url: 'https://polyhaven.com/a/GothicBed_01' };
+  }
   if ('provider' in asset && asset.provider === 'khronos') {
     return { label: 'Wayfair / Eric Chadwick · CC BY 4.0', url: 'https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/GlamVelvetSofa/README.md' };
   }

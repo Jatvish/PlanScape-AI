@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Box3, Mesh, MeshPhysicalMaterial, Texture, Vector3 } from 'three';
+import { Box3, InstancedMesh, Matrix4, Mesh, MeshPhysicalMaterial, Raycaster, Texture, Vector3 } from 'three';
 import { CEILING_FEATURES, EMPTY_CEILING_STATE, setCeilingFeatureForRoom, validateCeilingState } from './ceilingTypes';
 import { buildPremiumCeiling, DETAILED_CHANDELIERS, DETAILED_FALSE_CEILINGS, DETAILED_FANS, disposePremiumCeiling } from './premiumCeilingGeometry';
 
@@ -13,7 +13,7 @@ describe('detailed ceiling models', () => {
       const positions = object.geometry.getAttribute('position');
       expect(Array.from(positions.array).every(Number.isFinite)).toBe(true);
       expect(object.geometry.getAttribute('normal')).toBeDefined();
-      triangles += (object.geometry.index?.count ?? positions.count) / 3;
+      triangles += (object.geometry.index?.count ?? positions.count) / 3 * (object instanceof InstancedMesh ? object.count : 1);
     });
     const bounds = new Box3().setFromObject(model);
     expect(bounds.max.y).toBeLessThanOrEqual(0.001);
@@ -40,7 +40,9 @@ describe('detailed ceiling models', () => {
       expect(assembly.children.filter((part) => part.name === 'blade-mount-screw')).toHaveLength(2);
     });
     expect(model.getObjectByName('bell-canopy')).toBeDefined();
-    expect(model.children.filter((part) => part.name === 'motor-vent')).toHaveLength(24);
+    const vents = model.getObjectByName('motor-vents') as InstancedMesh;
+    expect(vents).toBeInstanceOf(InstancedMesh); expect(vents.count).toBe(24);
+    expect(vents.castShadow).toBe(true); expect(vents.receiveShadow).toBe(true);
     disposePremiumCeiling(model);
   });
 
@@ -72,8 +74,12 @@ describe('detailed ceiling models', () => {
   it('retains every fandelier glass prism between both bronze drum rings', () => {
     const model = buildPremiumCeiling('fandelier', 6, 6, 0.762);
     const rings = model.children.filter((part) => part.name === 'drum-ring').map((part) => new Box3().setFromObject(part));
-    for (const prism of model.children.filter((part) => part.name === 'crystal-prism')) {
-      const glass = new Box3().setFromObject(prism);
+    const prisms = model.getObjectByName('crystal-prisms') as InstancedMesh;
+    expect(prisms.count).toBe(44);
+    prisms.geometry.computeBoundingBox();
+    for (let i = 0; i < prisms.count; i++) {
+      const matrix = new Matrix4(); prisms.getMatrixAt(i, matrix);
+      const glass = prisms.geometry.boundingBox!.clone().applyMatrix4(matrix);
       for (const ring of rings) expect(glass.intersectsBox(ring)).toBe(true);
     }
     disposePremiumCeiling(model);
@@ -109,10 +115,41 @@ describe('detailed ceiling models', () => {
     let disposed = false; color.addEventListener('dispose', () => { disposed = true; });
     disposePremiumCeiling(model); expect(disposed).toBe(false);
     const fandelier = buildPremiumCeiling('fandelier', 3, 3, 0.45);
-    const prisms = fandelier.children.filter((child) => child.name === 'crystal-prism');
-    expect(prisms).toHaveLength(44);
-    expect(((prisms[0] as Mesh).material as MeshPhysicalMaterial).transmission).toBeGreaterThan(0.8);
+    const prisms = fandelier.getObjectByName('crystal-prisms') as InstancedMesh;
+    expect(prisms.count).toBe(44);
+    expect((prisms.material as MeshPhysicalMaterial).transmission).toBeGreaterThan(0.8);
     disposePremiumCeiling(fandelier);
+  });
+
+  it('batches repeated fandelier parts with bounded draw submissions and releases instance resources', () => {
+    const model = buildPremiumCeiling('fandelier', 6, 6, 0.45);
+    let meshes = 0; let triangles = 0;
+    model.traverse(object => {
+      if (!(object instanceof Mesh)) return;
+      meshes++;
+      triangles += (object.geometry.index?.count ?? object.geometry.getAttribute('position').count) / 3
+        * (object instanceof InstancedMesh ? object.count : 1);
+    });
+    // Preserve all 28,768 rendered triangles while reducing renderer submissions.
+    expect(meshes).toBeLessThanOrEqual(48); expect(triangles).toBe(28768);
+    const prisms = model.getObjectByName('crystal-prisms') as InstancedMesh;
+    const vents = model.getObjectByName('motor-vents') as InstancedMesh;
+    let disposedInstances = 0;
+    for (const part of [prisms, vents]) part.addEventListener('dispose', () => { disposedInstances++; });
+    const bounds = new Box3().setFromObject(prisms);
+    expect(bounds.min.x).toBeCloseTo(-0.45232, 3); expect(bounds.max.x).toBeCloseTo(0.45232, 3);
+    const positions = new Set<string>();
+    const matrix = new Matrix4(); const position = new Vector3();
+    for (let i = 0; i < prisms.count; i++) {
+      prisms.getMatrixAt(i, matrix); position.setFromMatrixPosition(matrix);
+      expect(Math.hypot(position.x, position.z)).toBeCloseTo(0.435, 5);
+      positions.add(position.toArray().join(','));
+    }
+    expect(positions.size).toBe(44);
+    model.updateMatrixWorld(true);
+    const hits = new Raycaster(new Vector3(0, -0.339, 2), new Vector3(0, 0, -1)).intersectObject(prisms);
+    expect(hits.length).toBeGreaterThan(0); expect(hits[0].instanceId).toBeDefined();
+    disposePremiumCeiling(model); expect(disposedInstances).toBe(2);
   });
 
   it('round-trips new ceilings and retained fan IDs through the existing state boundary', () => {

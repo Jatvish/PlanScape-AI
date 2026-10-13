@@ -1,0 +1,117 @@
+{
+  "version": "1.0",
+  "source": "docs/references/public-plans/usda-7213.pdf",
+  "primaryUnit": "ft_in",
+  "rooms": [
+    {
+      "id": "patio",
+      "rawLabel": "PATIO",
+      "normalizedLabel": "patio",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "storage",
+      "rawLabel": "STORAGE",
+      "normalizedLabel": "storage",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "carport",
+      "rawLabel": "CARPORT",
+      "normalizedLabel": "carport",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "kitchen",
+      "rawLabel": "KITCHEN",
+      "normalizedLabel": "kitchen",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "utility",
+      "rawLabel": "UTILITY",
+      "normalizedLabel": "utility",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "bath",
+      "rawLabel": "BATH",
+      "normalizedLabel": "bath",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "bedroom-top",
+      "rawLabel": "BEDROOM",
+      "normalizedLabel": "bedroom",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "bedroom-bottom",
+      "rawLabel": "BEDROOM",
+      "normalizedLabel": "bedroom",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "dining",
+      "rawLabel": "DINING",
+      "normalizedLabel": "dining",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "living",
+      "rawLabel": "LIVING",
+      "normalizedLabel": "living",
+      "width": null,
+      "depth": null
+    },
+    {
+      "id": "entry",
+      "rawLabel": "ENTRY",
+      "normalizedLabel": "entry",
+      "width": null,
+      "depth": null
+    }
+  ],
+  "openingCodeCounts": {},
+  "windowCodeCounts": {},
+  "ventCodeCounts": {},
+  "importantAdjacencies": [],
+  "excludedReconstructionData": [
+    "Global coordinates",
+    "Interior room sizes not printed",
+    "Opening inventory and sizes",
+    "Wall thickness and height",
+    "Exterior-edge and floor coverage survey"
+  ],
+  "printedLengths": [
+    {
+      "id": "outer-width",
+      "pageIndex": 2,
+      "rawText": "41′-3″",
+      "valueMm": 12573.0,
+      "orientation": "horizontal",
+      "description": "Explicit overall exterior length; not an interior dimension."
+    },
+    {
+      "id": "outer-depth",
+      "pageIndex": 2,
+      "rawText": "23′-11″",
+      "valueMm": 7289.8,
+      "orientation": "vertical",
+      "description": "Explicit overall exterior length; not an interior dimension."
+    }
+  ],
+  "scopeNotes": [
+    "Opening-code and adjacency reference inventories are absent, so those metrics are not scored. A missing reference is not a perfect result.",
+    "The bundled capture checks conservative reconciliation and conversion, not model extraction accuracy. Bundled observations and accepted facts share visual transcription; independently captured model results require a separate experiment."
+  ]
+}

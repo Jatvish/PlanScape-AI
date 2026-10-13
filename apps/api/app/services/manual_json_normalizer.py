@@ -17,7 +17,13 @@ TRAILING_COMMAS_REMOVED = "TRAILING_COMMAS_REMOVED"
 MAX_COMMENTARY_CHARS = 500
 _FENCE_PATTERN = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.IGNORECASE | re.DOTALL)
 _ASCII_FEET_INCHES_PATTERN = re.compile(
-    r"(?<![\w′])(?P<feet>\d{1,3})['′](?P<separator>-?)(?P<inches>1[01]|\d)\""
+    r"(?<![\w′])(?P<feet>\d{1,3})['′](?P<separator>\s*-?\s*)"
+    r"(?P<inches>\d{1,2}(?:\.\d+)?(?:\s+\d+/\d+)?|\d+/\d+|[½¼¾⅛⅜⅝⅞])\""
+)
+_ASCII_INCHES_PATTERN = re.compile(
+    r"(?<![\w.])(?P<inches>\d{1,3}(?:\.\d+)?(?:\s+\d+/\d+)?|\d+/\d+)\""
+    r'(?=\s*(?:[x×*]|WIDE\b|LONG\b|HIGH\b|DEEP\b|BY\b|"))',
+    re.IGNORECASE,
 )
 _ASCII_FEET_ONLY_PATTERN = re.compile(
     r"(?<![\w′])(?P<feet>\d{1,3})'(?=\s*(?:[x×*]|WIDE\b|LONG\b|HIGH\b|DEEP\b|BY\b))",
@@ -120,7 +126,10 @@ def _normalize_architectural_measurement_primes(value: str) -> tuple[str, bool]:
         lambda match: f"{match.group('feet')}′",
         value,
     )
-    return value, bool(pair_count or feet_count)
+    value, inch_count = _ASCII_INCHES_PATTERN.subn(
+        lambda match: f"{match.group('inches')}″", value,
+    )
+    return value, bool(pair_count or feet_count or inch_count)
 
 
 def _repair_unescaped_quotes(value: str) -> tuple[str, tuple[str, ...]]:

@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-10",
+  "startupJavaScriptRequests": [
+    "/assets/index-DGQ0CGiw.js",
+    "/assets/EventDispatcher-DMSN2oyA.js",
+    "/assets/FurnitureLayer-CXlp3mHY.js"
+  ],
+  "observedCurrentJavaScriptRequests": [
+    "/assets/BuildingWorkspace-DPQfcVrc.js",
+    "/assets/EventDispatcher-DMSN2oyA.js",
+    "/assets/EvidenceWorkspace-D7AwYX6u.js",
+    "/assets/FurnitureLayer-CXlp3mHY.js",
+    "/assets/InteriorsPanel-D8t2Colk.js",
+    "/assets/PlanWalkthrough-hmOtPSvx.js",
+    "/assets/index-DGQ0CGiw.js",
+    "/assets/react-three-rapier.esm-BwYaJF7E.js"
+  ],
+  "checks": {
+    "frontendTests": 1167,
+    "frontendFiles": 89,
+    "buildAuditTests": 6,
+    "backendTests": 417,
+    "typecheck": "pass",
+    "lint": "pass",
+    "productionBuild": "pass",
+    "ruff": "pass",
+    "mypy": "pass",
+    "assetHashFiles": 548
+  },
+  "browserChecks": [
+    "local missing-chunk notice and safe return; restored chunk loads after refresh",
+    "unsent JSON and operator note retained after return to 3D",
+    "ten-item actual import, download, unchanged furniture/candidate and refresh recovery",
+    "front chair cards and large preview; two canvases",
+    "sample walkthrough loading, settled spawn and repeated entry",
+    "Beta workspace and shared studio loaded; return retained apartment"
+  ],
+  "projectRoundtrip": {
+    "items": 10,
+    "onlyChangedField": "savedAt",
+    "interiorsAndCandidateIdentical": true
+  },
+  "manualChecksPending": [
+    "MC-113",
+    "MC-114",
+    "MC-115",
+    "MC-116"
+  ],
+  "limits": [
+    "Initial byte reduction does not assert device FPS or page-load time.",
+    "Failed module imports require save/refresh recovery.",
+    "API-backed extraction was not exercised in browser; no paid/external model calls.",
+    "Large full-feature vendor chunks remain."
+  ]
+}

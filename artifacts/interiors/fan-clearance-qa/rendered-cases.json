@@ -1,0 +1,111 @@
+[
+  {
+    "fan": "three-blade-fan",
+    "ceiling": "atelier-cove",
+    "dropMm": 500,
+    "proof": "Rendered three-blade-fan / atelier-cove / 500 mm / X 3 m / after / 1 copies / Below",
+    "model": {
+      "meshes": 26,
+      "triangles": 18544,
+      "bounds": {
+        "min": [
+          -0.43220783637908894,
+          -0.49850000013411044,
+          -0.6537204620874925
+        ],
+        "max": [
+          0.7092777490615845,
+          1.862645142292063e-10,
+          0.6590370100302503
+        ]
+      }
+    }
+  },
+  {
+    "fan": "four-blade-fan",
+    "ceiling": "atelier-cove",
+    "dropMm": 500,
+    "proof": "Rendered four-blade-fan / atelier-cove / 500 mm / X 3 m / after / 1 copies / Below",
+    "model": {
+      "meshes": 33,
+      "triangles": 19072,
+      "bounds": {
+        "min": [
+          -0.6590009927749634,
+          -0.49849999985843896,
+          -0.6590009927749634
+        ],
+        "max": [
+          0.6590009927749634,
+          1.862645142292063e-10,
+          0.6590009927749634
+        ]
+      }
+    }
+  },
+  {
+    "fan": "palm-leaf-fan",
+    "ceiling": "atelier-cove",
+    "dropMm": 500,
+    "proof": "Rendered palm-leaf-fan / atelier-cove / 500 mm / X 3 m / after / 1 copies / Below",
+    "model": {
+      "meshes": 38,
+      "triangles": 21840,
+      "bounds": {
+        "min": [
+          -0.6149841109553367,
+          -0.49850000013411044,
+          -0.6823081903218562
+        ],
+        "max": [
+          0.6840007305145264,
+          1.862645142292063e-10,
+          0.6829167453318477
+        ]
+      }
+    }
+  },
+  {
+    "fan": "fandelier",
+    "ceiling": "atelier-cove",
+    "dropMm": 500,
+    "proof": "Rendered fandelier / atelier-cove / 500 mm / X 3 m / after / 1 copies / Below",
+    "model": {
+      "meshes": 46,
+      "triangles": 28768,
+      "bounds": {
+        "min": [
+          -0.4523205105215311,
+          -0.49849999985843896,
+          -0.45500000193715096
+        ],
+        "max": [
+          0.4523205105215311,
+          1.862645142292063e-10,
+          0.45500000193715096
+        ]
+      }
+    }
+  },
+  {
+    "fan": "fandelier",
+    "ceiling": "heritage-coffers",
+    "dropMm": 500,
+    "proof": "Rendered fandelier / heritage-coffers / 500 mm / X 3 m / after / 1 copies / Below",
+    "advisory": "Clearance advisory: {\"gapMm\":223.99999685585493,\"suggestedDropMm\":500}"
+  },
+  {
+    "fan": "fandelier",
+    "ceiling": "walnut-slat-island",
+    "dropMm": 500,
+    "proof": "Rendered fandelier / walnut-slat-island / 500 mm / X 3 m / after / 1 copies / Below",
+    "advisory": "Clearance advisory: {\"gapMm\":68.49999465048306,\"suggestedDropMm\":500}"
+  },
+  {
+    "fan": "fandelier",
+    "ceiling": "oval-cove",
+    "dropMm": 500,
+    "proof": "Rendered fandelier / oval-cove / 500 mm / X 3 m / after / 1 copies / Below",
+    "advisory": "Clearance advisory: {\"gapMm\":262.9999995231628,\"suggestedDropMm\":500}"
+  }
+]

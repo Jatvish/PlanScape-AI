@@ -1,6 +1,24 @@
 from __future__ import annotations
 
 import re
+from math import isfinite
+
+from app.domain.evidence import UnitCandidate
+
+
+def dimension_value_mm(value: float, unit: UnitCandidate) -> float | None:
+    """Convert an explicitly unit-labelled value; unknown units stay unknown."""
+    factor = {
+        UnitCandidate.MM: 1.0,
+        UnitCandidate.CM: 10.0,
+        UnitCandidate.M: 1000.0,
+        UnitCandidate.FT_IN: 304.8,
+    }.get(unit)
+    if factor is None or not isfinite(value) or value <= 0:
+        return None
+    converted = value * factor
+    return converted if isfinite(converted) else None
+
 
 _UNICODE_FRACTIONS = {
     "¼": 0.25,

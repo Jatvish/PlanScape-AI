@@ -62,4 +62,25 @@ describe('drawing opening suggestions', () => {
     expect(markup).not.toContain('Ignore incorrect suggestion');
     expect(markup).toContain('disabled');
   });
+  it('shows compatible source suggestions without filling or applying them automatically', () => {
+    const markup = renderToStaticMarkup(createElement(OpeningSuggestionReview, {
+      openings: [suggestion], rooms, additions: [], selectedId: suggestion.id, rejectedIds: new Set<string>(), floorPlan: sampleApartment, calibrated: true, preparingWalls: false,
+      openingEvidence: [{ ...evidence[0], kind: 'door', normalizedCode: 'D1', rawArchitecturalCode: 'D1' }],
+      textEvidence: { dimensions: [], annotations: [{ id: 'schedule', pageIndex: 0, evidenceBasis: ['VISIBLE_TEXT'], rawText: 'Door D1: width 900 mm; height 2100 mm' }] },
+      onSelect: vi.fn(), onBegin: vi.fn(), onChange: vi.fn(), onToggleRejected: vi.fn(), onPrepareWalls: vi.fn(), pageIndex: 0,
+    }));
+    expect(markup).toContain('900 mm');
+    expect(markup).toContain('Unknown');
+    expect(markup).toContain('Copy available sizes');
+    expect(markup.match(/value=""/gu)).toHaveLength(3);
+  });
+  it('requires the opening’s source page for its calibrated drawing placement', () => {
+    const markup = renderToStaticMarkup(createElement(OpeningSuggestionReview, {
+      openings: [suggestion], rooms, additions: [], selectedId: suggestion.id, rejectedIds: new Set<string>(), floorPlan: sampleApartment, calibrated: true, preparingWalls: false,
+      openingEvidence: evidence, pageIndex: 1,
+      onSelect: vi.fn(), onBegin: vi.fn(), onChange: vi.fn(), onToggleRejected: vi.fn(), onPrepareWalls: vi.fn(),
+    }));
+    expect(markup).toContain('another source page');
+    expect(markup).toMatch(/<button disabled=""[^>]*>Mark its two edges/u);
+  });
 });

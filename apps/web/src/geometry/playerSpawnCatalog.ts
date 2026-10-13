@@ -11,6 +11,7 @@ import {
 import { mmToWorld } from './scale';
 import { segmentFloorPlanWalls } from './wallSegmentation';
 import type { WallTransform } from './wallTransform';
+import { playerDimensions } from '../controls/walkthroughSettings';
 
 export interface PlayerSpawnCatalogEntry extends PlayerSpawn {
   readonly id: string;
@@ -86,6 +87,7 @@ export function validatePlayerSpawnAgainstSceneGeometry(
   floorPlan: FloorPlan,
   spawn: PlayerSpawn,
   minimumWallClearance: number,
+  heightMm?: number,
 ): ValidatedPlayerSpawn {
   const validated = validatePlayerSpawn(
     floorPlan,
@@ -93,6 +95,9 @@ export function validatePlayerSpawnAgainstSceneGeometry(
     minimumWallClearance,
   );
   const room = floorPlan.rooms.find((candidate) => candidate.id === spawn.roomId)!;
+  if (heightMm !== undefined && !hasPlayerHeadroom(floorPlan, spawn, heightMm)) {
+    throw new RangeError('Not enough headroom for this person height. Choose a taller room or reduce person height.');
+  }
   const floorCollider = createRoomFloorColliderMesh(room);
   if (floorCollider.indices.length < 3 || floorCollider.vertices.length < 9) {
     throw new RangeError(
@@ -113,6 +118,18 @@ export function validatePlayerSpawnAgainstSceneGeometry(
   }
 
   return validated;
+}
+
+export function hasPlayerHeadroom(floorPlan: FloorPlan, spawn: PlayerSpawn, heightMm: number): boolean {
+  const dimensions = playerDimensions(heightMm);
+  const room = floorPlan.rooms.find(candidate => candidate.id === spawn.roomId);
+  if (!room) return false;
+  const top = (room.floorElevation / 1000) + dimensions.height + 0.04;
+  if (top > (room.floorElevation + (room.ceilingHeight ?? floorPlan.building.defaultCeilingHeight)) / 1000) return false;
+  return !segmentFloorPlanWalls(floorPlan).solids.some(solid => solid.kind === 'header'
+    && solid.position[1] - solid.dimensions[1] / 2 < top
+    && solid.position[1] + solid.dimensions[1] / 2 > room.floorElevation / 1000
+    && pointIntersectsTransformFootprint(spawn.point[0] / 1000, spawn.point[1] / 1000, solid, dimensions.radius));
 }
 
 /**

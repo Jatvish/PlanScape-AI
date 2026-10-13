@@ -3,9 +3,10 @@ import { Object3D } from 'three';
 import type { FixtureRoomLight } from './fixtureLighting';
 
 function FixtureLight({ light }: { readonly light: FixtureRoomLight }) {
+  const [x, y, z] = light.target;
   const target = useMemo(() => {
-    const object = new Object3D(); object.position.set(...light.target); return object;
-  }, [light.target]);
+    const object = new Object3D(); object.position.set(x, y, z); return object;
+  }, [x, y, z]);
   return <>
     <primitive object={target} />
     <spotLight name={`ceiling-illumination:${light.id}`} position={light.position} target={target}

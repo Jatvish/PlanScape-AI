@@ -1,0 +1,265 @@
+{
+  "date": "2026-10-08",
+  "models": [
+    {
+      "kind": "residential_trundle_daybed",
+      "boundsMm": {
+        "width": 2170,
+        "depth": 1164,
+        "height": 1012
+      },
+      "triangles": 17655,
+      "materialDraws": 5
+    },
+    {
+      "kind": "residential_loft_study_bed",
+      "boundsMm": {
+        "width": 1277,
+        "depth": 2140,
+        "height": 2113
+      },
+      "triangles": 26659,
+      "materialDraws": 6
+    },
+    {
+      "kind": "residential_family_bunk",
+      "boundsMm": {
+        "width": 1746,
+        "depth": 2140,
+        "height": 1916
+      },
+      "triangles": 34242,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_drawer_bed",
+      "boundsMm": {
+        "width": 1989,
+        "depth": 2225,
+        "height": 1250
+      },
+      "triangles": 60055,
+      "materialDraws": 5
+    },
+    {
+      "kind": "residential_woven_bed",
+      "boundsMm": {
+        "width": 1920,
+        "depth": 2203,
+        "height": 1300
+      },
+      "triangles": 75967,
+      "materialDraws": 4
+    },
+    {
+      "kind": "residential_wall_bed",
+      "boundsMm": {
+        "width": 2660,
+        "depth": 2515,
+        "height": 2280
+      },
+      "triangles": 40715,
+      "materialDraws": 7
+    },
+    {
+      "kind": "residential_entry_locker",
+      "boundsMm": {
+        "width": 1620,
+        "depth": 563,
+        "height": 2200
+      },
+      "triangles": 16260,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_dressing_island",
+      "boundsMm": {
+        "width": 1450,
+        "depth": 917,
+        "height": 891
+      },
+      "triangles": 10308,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_linen_tower",
+      "boundsMm": {
+        "width": 760,
+        "depth": 509,
+        "height": 2090
+      },
+      "triangles": 47032,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_tambour_console",
+      "boundsMm": {
+        "width": 1860,
+        "depth": 520,
+        "height": 651
+      },
+      "triangles": 19144,
+      "materialDraws": 4
+    },
+    {
+      "kind": "residential_tilt_shoe_cabinet",
+      "boundsMm": {
+        "width": 900,
+        "depth": 352,
+        "height": 1280
+      },
+      "triangles": 4192,
+      "materialDraws": 2
+    },
+    {
+      "kind": "residential_record_console",
+      "boundsMm": {
+        "width": 1500,
+        "depth": 522,
+        "height": 865
+      },
+      "triangles": 9388,
+      "materialDraws": 6
+    },
+    {
+      "kind": "residential_dressing_rack",
+      "boundsMm": {
+        "width": 1820,
+        "depth": 611,
+        "height": 2177
+      },
+      "triangles": 23876,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_file_pedestal",
+      "boundsMm": {
+        "width": 460,
+        "depth": 613,
+        "height": 629
+      },
+      "triangles": 5632,
+      "materialDraws": 4
+    },
+    {
+      "kind": "residential_standing_desk",
+      "boundsMm": {
+        "width": 1600,
+        "depth": 759,
+        "height": 1052
+      },
+      "triangles": 4820,
+      "materialDraws": 5
+    },
+    {
+      "kind": "residential_vanity_desk",
+      "boundsMm": {
+        "width": 1320,
+        "depth": 553,
+        "height": 1578
+      },
+      "triangles": 6748,
+      "materialDraws": 4
+    },
+    {
+      "kind": "residential_lift_coffee_table",
+      "boundsMm": {
+        "width": 1220,
+        "depth": 910,
+        "height": 695
+      },
+      "triangles": 4920,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_cantilever_chair",
+      "boundsMm": {
+        "width": 525,
+        "depth": 652,
+        "height": 938
+      },
+      "triangles": 12548,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_dining_bench",
+      "boundsMm": {
+        "width": 1590,
+        "depth": 560,
+        "height": 833
+      },
+      "triangles": 31620,
+      "materialDraws": 2
+    },
+    {
+      "kind": "residential_dining_banquette",
+      "boundsMm": {
+        "width": 2000,
+        "depth": 720,
+        "height": 1152
+      },
+      "triangles": 75748,
+      "materialDraws": 2
+    },
+    {
+      "kind": "residential_laundry_stack",
+      "boundsMm": {
+        "width": 635,
+        "depth": 704,
+        "height": 1756
+      },
+      "triangles": 25780,
+      "materialDraws": 7
+    },
+    {
+      "kind": "residential_dishwasher",
+      "boundsMm": {
+        "width": 600,
+        "depth": 680,
+        "height": 850
+      },
+      "triangles": 3004,
+      "materialDraws": 5
+    },
+    {
+      "kind": "residential_wall_hung_wc",
+      "boundsMm": {
+        "width": 620,
+        "depth": 740,
+        "height": 1200
+      },
+      "triangles": 5644,
+      "materialDraws": 4
+    },
+    {
+      "kind": "residential_powder_vanity",
+      "boundsMm": {
+        "width": 890,
+        "depth": 593,
+        "height": 1467
+      },
+      "triangles": 6732,
+      "materialDraws": 6
+    },
+    {
+      "kind": "residential_woven_screen",
+      "boundsMm": {
+        "width": 1623,
+        "depth": 351,
+        "height": 1800
+      },
+      "triangles": 58456,
+      "materialDraws": 3
+    },
+    {
+      "kind": "residential_luggage_rack",
+      "boundsMm": {
+        "width": 760,
+        "depth": 457,
+        "height": 568
+      },
+      "triangles": 5820,
+      "materialDraws": 3
+    }
+  ]
+}

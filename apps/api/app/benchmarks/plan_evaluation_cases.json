@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "missingCoverage": [
+    "Recorded live model results (no paid calls performed)",
+    "Additional independent contemporary plans and architectural styles",
+    "Real mixed-unit plans and poorly calibrated scans",
+    "Non-orthogonal structure",
+    "Surveyed opening dimensions and global wall coordinates",
+    "Independent exterior-edge and floor-coverage ground truth"
+  ],
+  "cases": [
+    {
+      "id": "vue-3735",
+      "title": "Vue 3735 apartment - accepted visible-evidence scope",
+      "sourcePath": "docs/references/vue_exact_measurements.pdf",
+      "sourceSha256": "5283dcf3a7d6c3b75bc0263335ca3cb64b6443e57a12561f5caf2de0417d3efc",
+      "sourceType": "pdf",
+      "pageCount": 1,
+      "visibleFactsPath": "apps/api/app/benchmarks/golden_visible_evidence.json",
+      "derivedReferencePath": "apps/api/app/benchmarks/golden_reconstruction_subset.json",
+      "mockPayloadPath": "apps/api/app/fixtures/golden_mock_page.json",
+      "basis": "Printed room dimensions, visible opening codes and selected adjacency facts already accepted in GOLDEN_PLAN_SPEC.md; global coordinates are a derived fixture reference, not surveyed PDF truth.",
+      "limits": [
+        "One source plan cannot establish general reconstruction accuracy.",
+        "Room facts exclude common lobby, staircase, shafts and external site geometry. Visible code coverage includes out-of-scope W7 and ambiguous EXHAUST ABOVE observations; these are not accepted apartment apertures.",
+        "The PDF provides no complete door/window schedule, wall thickness/height or closed global dimension chain.",
+        "Repeated DRESS and BALCONY labels require occurrence-level review; label/code counts do not verify location."
+      ]
+    },
+    {
+      "id": "usda-7137",
+      "title": "USDA 7137 Farm Cottage (1959)",
+      "sourcePath": "docs/references/public-plans/usda-7137.pdf",
+      "sourceSha256": "722f2e0e1563936c856d07115a49bc3830b56d0a2c7473de54babd88e95356c1",
+      "sourceType": "pdf",
+      "pageCount": 6,
+      "visibleFactsPath": "apps/api/app/benchmarks/public/usda-7137-visible.json",
+      "recordedCapturePath": "apps/api/app/fixtures/recorded_plans/usda-7137.json",
+      "sourceUrl": "https://www.nal.usda.gov/exhibits/ipd/ruralusa/files/original/1fd9f0975f07237be6cbcd5108214bae.pdf",
+      "sourceRecordUrl": "https://www.nal.usda.gov/exhibits/ipd/ruralusa/items/show/52",
+      "sourceRights": "USDA NAL identifies this work as public domain; full original PDF retained.",
+      "basis": "Printed imperial dimensions and visible labels on PDF page 3. Reference dimensions are exact conversions to mm; no surveyed geometry is supplied.",
+      "limits": [
+        "Historic public example, not a contemporary construction specification.",
+        "Most interior room dimensions are not printed; no complete opening schedule or survey.",
+        "A scale bar and outer lengths do not establish room footprints, aperture sizes or thickness."
+      ]
+    },
+    {
+      "id": "usda-7213",
+      "title": "USDA 7213 Two-Bedroom Farmhouse (1978)",
+      "sourcePath": "docs/references/public-plans/usda-7213.pdf",
+      "sourceSha256": "0870bf25e63e20a224320347498d0356976e620ba0a30a93bb73aeb98712793d",
+      "sourceType": "pdf",
+      "pageCount": 6,
+      "visibleFactsPath": "apps/api/app/benchmarks/public/usda-7213-visible.json",
+      "recordedCapturePath": "apps/api/app/fixtures/recorded_plans/usda-7213.json",
+      "sourceUrl": "https://www.nal.usda.gov/exhibits/ipd/ruralusa/files/original/29074b7f7812efe19e69bee63bfb7e2f.pdf",
+      "sourceRecordUrl": "https://www.nal.usda.gov/exhibits/ipd/ruralusa/items/show/50",
+      "sourceRights": "USDA NAL identifies this work as public domain; full original PDF retained.",
+      "basis": "Printed imperial dimensions and visible labels on PDF page 3. Reference dimensions are exact conversions to mm; no surveyed geometry is supplied.",
+      "limits": [
+        "Historic public example, not a contemporary construction specification.",
+        "Most interior room dimensions are not printed; no complete opening schedule or survey.",
+        "A scale bar and outer lengths do not establish room footprints, aperture sizes or thickness."
+      ]
+    }
+  ]
+}

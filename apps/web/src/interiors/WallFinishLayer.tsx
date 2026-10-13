@@ -1,7 +1,7 @@
 import type { ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import {
-  DoubleSide,
+  DoubleSide, Matrix4, Ray,
   Plane,
   Vector3,
 } from 'three';
@@ -38,6 +38,7 @@ interface WallCoordinateEvent {
 }
 
 interface WallFinishLayerProps {
+  readonly worldToLocalMatrix?: Matrix4;
   readonly shadows?: boolean;
   readonly editing: boolean;
   readonly onArea: (
@@ -237,7 +238,7 @@ function WallRelief({
 }
 
 function rayPointOnWall(
-  event: ThreeEvent<PointerEvent>,
+  ray: Ray,
   wall: Wall,
   side: WallSurfaceSide,
 ): readonly [number, number, number] | null {
@@ -247,7 +248,7 @@ function rayPointOnWall(
   const length = Math.hypot(deltaX, deltaY);
   const sign = side === 'left' ? 1 : -1;
   const normal = new Vector3(sign * -deltaY / length, 0, sign * deltaX / length);
-  const intersection = event.ray.intersectPlane(
+  const intersection = ray.intersectPlane(
     new Plane().setFromNormalAndCoplanarPoint(normal, new Vector3(...surface.position)),
     new Vector3(),
   );
@@ -255,10 +256,12 @@ function rayPointOnWall(
 }
 
 function DividerGuide({
+  toLocalRay,
   divider,
   onMove,
   wall,
 }: {
+  readonly toLocalRay: (ray: Ray) => Ray;
   readonly divider: WallDivider;
   readonly onMove: (wall: Wall, dividerId: string, offsetMm: number) => void;
   readonly wall: Wall;
@@ -288,7 +291,7 @@ function DividerGuide({
         onPointerMove={(event) => {
           if (!dragging) return;
           stopInteraction(event);
-          const point = rayPointOnWall(event, wall, divider.side);
+          const point = rayPointOnWall(toLocalRay(event.ray), wall, divider.side);
           if (!point) return;
           const coordinate = worldPointToWallSurfaceCoordinates(wall, point);
           onMove(wall, divider.id, vertical ? coordinate.uMm : coordinate.vMm);
@@ -309,6 +312,7 @@ function DividerGuide({
 }
 
 export function WallFinishLayer({
+  worldToLocalMatrix,
   shadows = false,
   editing,
   onArea,
@@ -333,7 +337,8 @@ export function WallFinishLayer({
     side: WallSurfaceSide,
     solid: WallSolid,
   ): WallCoordinateEvent => {
-    const coordinates = worldPointToWallSurfaceCoordinates(wall, [event.point.x, event.point.y, event.point.z]);
+    const local = event.point.clone().applyMatrix4(worldToLocalMatrix ?? new Matrix4());
+    const coordinates = worldPointToWallSurfaceCoordinates(wall, [local.x, local.y, local.z]);
     const surface = getWallSolidSurfaceTransform(wall, solid, side);
     return {
       wall,
@@ -350,7 +355,7 @@ export function WallFinishLayer({
 
       {editing && state.dividers.map((divider) => {
         const wall = wallsById.get(divider.wallId);
-        return wall ? <DividerGuide divider={divider} key={divider.id} onMove={onDividerMove} wall={wall} /> : null;
+        return wall ? <DividerGuide toLocalRay={ray => ray.clone().applyMatrix4(worldToLocalMatrix ?? new Matrix4())} divider={divider} key={divider.id} onMove={onDividerMove} wall={wall} /> : null;
       })}
 
       {editing && tool !== 'navigate' && wallSolids.flatMap((solid) => {

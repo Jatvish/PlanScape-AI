@@ -1,5 +1,61 @@
 # Interior realism: curated and luxury collections
 
+## Kitchen cabinetry, worktops and sinks — 9 October 2026
+
+Furniture → **Kitchen** adds 21 separate original fixed-material designs, keeping
+all previous choices and the shared placement/editor. Recessed casework, open
+storage mechanisms, joined islands, shaped tops and real hollow sink/tap
+geometry include a complete sink cabinet with its own fitted counter opening.
+All 474 earlier locked files are unchanged; new packages add 8.29 MiB.
+See [KITCHEN_CABINETRY.md](KITCHEN_CABINETRY.md) for complete bounds, mounting,
+checks, screenshots and limits. MC-105–108 remain pending. Independent sinks
+require an opening beneath them; automatic cutouts, wall/appliance fitting,
+animation and working plumbing are future behavior. Next: detailed dining/lounge.
+
+## Bathroom section and collection — 9 October 2026
+
+The existing Bathroom fixtures group now displays **Bathroom**, with 38 choices:
+all earlier fixtures, the water heater and 22 separate new original designs.
+Real hollow basins/baths/WC bowls, an inset-counter aperture, framed glass,
+joined fittings, supported linens, woven hamper and cotton mat reuse local maps.
+Measured complete-pose bounds and editable starting elevations use the shared
+preview/placement/editor. All 416 earlier asset files stay byte-identical.
+1041 frontend / 411 backend tests and lint/type/build/Ruff/mypy pass; actual
+catalogue/vanity placement/edit/history and downloaded save/reopen were checked.
+See [BATHROOM_COLLECTION.md](BATHROOM_COLLECTION.md). User appearance/mount/save,
+first-person and device acceptance stays MC-91–94. Plumbing/heat/door operation,
+automatic mounting and live room mirrors are not implemented. The recommended
+next collection remains kitchen cabinetry, worktops and sinks.
+
+## Kitchen appliance collection — 8 October 2026
+
+Added 22 separate fixed-material `kitchen_*` types under Furniture → Appliances,
+retaining all earlier choices and packages. Original shapes include real open
+oven/dishwasher cavities, supported racks, recessed dispensing, four toaster
+slots, hollow containers, fitted controls and connected hardware. The shared
+preview/placement/editor and reconstruction are unchanged. Editable starting
+elevations cover countertops, chimney mounting and an under-counter oven;
+automatic counter snapping/cutouts and operational appliances are not added.
+All 986 frontend / 411 backend tests and lint/type/build/Ruff/mypy pass. Agent
+model views and actual placement/edit/history/downloaded reopening are recorded
+in [KITCHEN_APPLIANCES.md](KITCHEN_APPLIANCES.md). User visual, first-person,
+mounting/save and intended-device acceptance remains MC-87–90. Recommended next
+collection: kitchen cabinetry, worktops and sinks.
+
+## Sofa and bed appearance follow-up — 7 October 2026
+
+The focused agent check inspected six reference sofas and eight source-linen
+beds. Repaired the storage bed quilt and walnut bed runner to drape over the
+actual source folds, and attached sleigh-bed piping to its leaning end panels.
+Saved IDs and native dimensions remain unchanged. Explicit percentage shadows
+also remove repeated Three.js deprecation messages. Actual furnished bed/sofa
+exports reopened successfully. All 662 frontend and 287 backend tests, frontend
+lint/type/build, Ruff and strict mypy pass. The temporary preview was stopped.
+See [INTERIOR_VISUAL_QA.md](INTERIOR_VISUAL_QA.md) for changed files, evidence and
+limits. User appearance, first-person and intended-device acceptance remains
+pending in MC-15, MC-48 and MC-49. Next focused check: door appearance/alignment
+and resized-opening traversal.
+
 ## Room-lighting and wall-surface follow-up
 
 The first room-realism pass adds physically scaled PBR walls, deterministic paint
@@ -427,3 +483,19 @@ fixture illumination; false-ceiling lenses remain visual. No structural/schema
 or reconstruction changes. 506 frontend and 199 backend tests and type/lint/build
 checks pass. See `FIXTURE_LIGHTING.md`; user manual approval and device performance
 remain pending. Next implementation is scoped interior undo/redo.
+
+## Residential furniture expansion — 8 October 2026
+
+Added 26 detailed fixed-finish types across the existing eight furniture families, with six beds and eight storage pieces receiving priority. Separate offline authoring, measured mesh bounds, retained complete source linen, 2K timber reuse, actual open cane/storage/drums, connected fittings and per-material batching preserve the existing preview/placement/save pipeline. See `RESIDENTIAL_FURNITURE.md` for the catalogue, licensing, resource measures and validation. MC-70–74 remain pending. Ultra-realistic appearance is the user's target and requires visual acceptance; mechanisms are static and reflections use the existing environment. Next recommended development: catalogue/preview loading and code splitting.
+
+## Additional Atelier types — 8 October 2026
+
+The user continued the furniture priority and explicitly requested retaining the previous models. Eight new IDs add three curved upholstered/leather beds and five crafted storage designs. No previous package was regenerated or deleted: 324 existing locked files retain their hashes. New geometry includes sampled fitted seams/throws, scalloped crowns, bowed drawers, continuous reeding, glass shelving/hardware and stone gallery shelves supported within their bays. Continuous Marble021 veining reuses the existing table surfaces. New packages total 9.68 MiB; the complete locked library is now 144.64 MiB, with per-model 4–7 draws and <80k triangles. See `ATELIER_FURNITURE.md` for files, verification and limits. MC-75–78 remain pending. The recommended furniture continuation is new detailed dining/lounge chairs and matching tables; production code splitting stays in the backlog.
+
+## Additional crafted storage — 8 October 2026
+
+After approving the preceding shown Atelier appearance, the user requested other storage designs. Eight separate new Storage IDs add a leather lift-top bench, outward-opening drinks cabinet, drop-front secretary, apothecary drawer chest, sage pantry, woven-cane shoe armoire, steamer trunk and four-sided swivel book tower. True open storage, fitted hardware, hollow vessels, open cane strands and connected shelf/divider construction reuse the existing local PBR maps. All 340 preceding locked files are unchanged; sixteen new files add 6.92 MiB, with full library 151.56 MiB and 3–8 draws/<80k triangles per model. 906 frontend/411 backend tests, lint/type/build/Ruff/mypy and served hash checks pass. Agent product placement, edited dimensions/position/rotation/history and actual downloaded reopening pass; all eight front/rear renders were inspected. See `CRAFTED_STORAGE.md`. MC-79–82 and broader earlier manual checks stay pending; the shown Atelier approval is recorded separately. Furniture poses remain static and room reflections/device appearance still need human acceptance. Next recommended furniture phase is detailed dining/lounge chairs with matching tables.
+
+## Additional storage collection II — 8 October 2026
+
+The user requested another batch. Eight separate `storage2_*` types add a ladder library, circular display tower, cream curved corner cabinet, mirror jewellery armoire, tilted laundry sorter, wine credenza, cube divider and oval fluted bedside. Complete pose bounds, connected supports/hardware, curved glazing, interlaced basket sides, open cubbies and coordinated local PBR materials use the existing adapter and retain all previous kinds. All 356 earlier locked files are byte-identical; sixteen new files add 7.27 MiB, bringing the full library to 158.83 MiB. 4–8 material draws and <80k triangles per model. 932 frontend/411 backend tests, lint/type/build/Ruff/mypy and served hash checks pass. Actual library catalogue placement/edit/elevation/history and mixed old/new downloaded save/reopen pass. See `STORAGE_COLLECTION_II.md`; MC-83–86 remain open and no further user acceptance is inferred. Furniture poses remain static, the ladder is not climbable, mirrors/glass use existing environment rendering, and device checks/code splitting remain separate. Next recommended furniture phase: detailed dining/lounge chairs and matching tables.

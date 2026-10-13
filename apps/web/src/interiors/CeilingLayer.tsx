@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Shape, Plane, Vector2, Vector3 } from 'three';
+import { Shape, Group, Plane, Vector2, Vector3 } from 'three';
 import { useThree } from '@react-three/fiber';
 
 import type { FloorPlan } from '../domain/floorPlan';
@@ -15,6 +15,7 @@ import { worldToMm } from '../geometry/scale';
 import { DEFAULT_FIXTURE_LIGHT, fixtureEmission, hasCeilingLamp, type FixtureLightSettings } from './fixtureLightSettings';
 import { CeilingPlacementSurface } from './CeilingPlacementSurface';
 import type { CeilingScenePlacement } from './ceilingScenePlacement';
+import { isRectangularRoom } from '../geometry/roomInteriorPoint';
 
 export interface CeilingInteraction {
   readonly enabled: boolean; readonly selectedId: string | null;
@@ -146,6 +147,7 @@ export function CeilingFeatureModel({ depth = 2.4, drop, featureId, width = 3.2,
 }
 
 export function CeilingLayer({ floorPlan, state, interaction }: { readonly floorPlan: FloorPlan; readonly state: CeilingState; readonly interaction?: CeilingInteraction }) {
+  const root = useRef<Group>(null);
   const { camera, gl, raycaster } = useThree();
   const activeDrag = useRef<{ id: string; pointer: number; offset: [number, number] } | null>(null);
   const plane = useMemo(() => new Plane(new Vector3(0, 1, 0)), []);
@@ -160,8 +162,10 @@ export function CeilingLayer({ floorPlan, state, interaction }: { readonly floor
       const bounds = gl.domElement.getBoundingClientRect();
       pointer.set((event.clientX - bounds.left) / bounds.width * 2 - 1, -(event.clientY - bounds.top) / bounds.height * 2 + 1);
       raycaster.setFromCamera(pointer, camera);
-      if (raycaster.ray.intersectPlane(plane, hit)) interactionRef.current.onMove(active.id,
-        [Math.round(worldToMm(hit.x) + active.offset[0]), Math.round(worldToMm(hit.z) + active.offset[1])]);
+      if (raycaster.ray.intersectPlane(plane, hit)) {
+        root.current?.worldToLocal(hit);
+        interactionRef.current.onMove(active.id, [Math.round(worldToMm(hit.x) + active.offset[0]), Math.round(worldToMm(hit.z) + active.offset[1])]);
+      }
     };
     const cancel = () => {
       const active = activeDrag.current;
@@ -188,12 +192,13 @@ export function CeilingLayer({ floorPlan, state, interaction }: { readonly floor
   const rooms = useMemo(() => new Map(floorPlan.rooms.map((room) => [room.id, room])), [floorPlan.rooms]);
   const fittedRooms = useMemo(() => new Map(floorPlan.rooms.map(room => [room.id,
     fitRoomCeilingToWalls(room, floorPlan.walls, floorPlan.building.defaultCeilingHeight)])), [floorPlan]);
-  return <group name="ceiling-feature-layer">
+  return <group ref={root} name="ceiling-feature-layer">
     {interaction?.enabled && interaction.placement && interaction.onPlace && <CeilingPlacementSurface plan={floorPlan}
       surface={interaction.placementSurface ?? 'floor'} onPlace={interaction.onPlace} />}
     {state.features.map((feature) => {
     const originalRoom = rooms.get(feature.roomId);
     if (!originalRoom) return null;
+    if (getCeilingFeatureDesign(feature.featureId).family === 'false_ceiling' && !isRectangularRoom(originalRoom)) return null;
     const room = getCeilingFeatureDesign(feature.featureId).family === 'false_ceiling'
       ? fittedRooms.get(originalRoom.id)! : originalRoom;
     const bounds = room.polygon.reduce(([minX, minY, maxX, maxY], [x, y]) => [Math.min(minX, x), Math.min(minY, y), Math.max(maxX, x), Math.max(maxY, y)], [Infinity, Infinity, -Infinity, -Infinity]);
@@ -210,6 +215,7 @@ export function CeilingLayer({ floorPlan, state, interaction }: { readonly floor
         plane.constant = -event.point.y;
         const initial = event.ray.intersectPlane(plane, hit);
         if (!initial) return;
+        root.current?.worldToLocal(hit);
         activeDrag.current = { id: feature.id, pointer: event.pointerId,
           offset: [point[0] - worldToMm(hit.x), point[1] - worldToMm(hit.z)] };
         gl.domElement.setPointerCapture(event.pointerId); interaction.onDragStart(feature.id);

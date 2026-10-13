@@ -312,7 +312,7 @@ def test_mapper_populates_canonical_defaults_metadata_and_empty_arrays() -> None
     assert validated.adjacency_candidates == []
     assert validated.annotations == []
     assert validated.extraction_metadata.provider == "manual_json"
-    assert validated.extraction_metadata.prompt_version == "simple-architectural-evidence-v1"
+    assert validated.extraction_metadata.prompt_version == "simple-architectural-evidence-v2"
     assert validated.extraction_metadata.extraction_timestamp == fixed_clock()
     assert validated.source.pages[0].page_index == 0
     assert "manual_simple_evidence_source_geometry_unavailable" in (
@@ -461,7 +461,9 @@ def test_chatgpt_prompt_is_compact_and_contains_no_internal_schema_export() -> N
     assert '"confidence"' not in prompt
     assert '"ids"' not in prompt
     assert "feet = ′ and inches = ″" in prompt
-    assert prompt.count("raw ASCII") == 2
+    assert "Never use a raw ASCII double quote" in prompt
+    assert "decimal inches and fractions" in prompt
+    assert "complete response parses as JSON" in prompt
     assert "17′6″ x 13′0″" in prompt
     assert "4′4″ WIDE UTILITY" in prompt
     assert "8′-4″" in prompt

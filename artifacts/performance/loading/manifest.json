@@ -1,0 +1,91 @@
+{
+  "_EventDispatcher-DMSN2oyA.js": {
+    "file": "assets/EventDispatcher-DMSN2oyA.js",
+    "name": "EventDispatcher"
+  },
+  "_FurnitureLayer-CXlp3mHY.js": {
+    "file": "assets/FurnitureLayer-CXlp3mHY.js",
+    "name": "FurnitureLayer",
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js"
+    ]
+  },
+  "_react-three-rapier.esm-BwYaJF7E.js": {
+    "file": "assets/react-three-rapier.esm-BwYaJF7E.js",
+    "name": "react-three-rapier.esm",
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js",
+      "index.html"
+    ],
+    "dynamicImports": [
+      "_react-three-rapier.esm-BwYaJF7E.js"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-DGQ0CGiw.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js",
+      "_FurnitureLayer-CXlp3mHY.js"
+    ],
+    "dynamicImports": [
+      "src/physics/PlanWalkthrough.tsx",
+      "src/interiors/InteriorsPanel.tsx",
+      "src/building/BuildingWorkspace.tsx",
+      "src/app/EvidenceWorkspace.tsx"
+    ],
+    "css": [
+      "assets/index-lfSXDU1h.css"
+    ]
+  },
+  "src/app/EvidenceWorkspace.tsx": {
+    "file": "assets/EvidenceWorkspace-D7AwYX6u.js",
+    "name": "EvidenceWorkspace",
+    "src": "src/app/EvidenceWorkspace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js",
+      "_FurnitureLayer-CXlp3mHY.js",
+      "index.html"
+    ]
+  },
+  "src/building/BuildingWorkspace.tsx": {
+    "file": "assets/BuildingWorkspace-DPQfcVrc.js",
+    "name": "BuildingWorkspace",
+    "src": "src/building/BuildingWorkspace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js",
+      "_FurnitureLayer-CXlp3mHY.js",
+      "_react-three-rapier.esm-BwYaJF7E.js",
+      "index.html"
+    ],
+    "css": [
+      "assets/BuildingWorkspace-DYLOx7UU.css"
+    ]
+  },
+  "src/interiors/InteriorsPanel.tsx": {
+    "file": "assets/InteriorsPanel-D8t2Colk.js",
+    "name": "InteriorsPanel",
+    "src": "src/interiors/InteriorsPanel.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js",
+      "_FurnitureLayer-CXlp3mHY.js",
+      "index.html"
+    ]
+  },
+  "src/physics/PlanWalkthrough.tsx": {
+    "file": "assets/PlanWalkthrough-hmOtPSvx.js",
+    "name": "PlanWalkthrough",
+    "src": "src/physics/PlanWalkthrough.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_EventDispatcher-DMSN2oyA.js",
+      "_react-three-rapier.esm-BwYaJF7E.js",
+      "index.html"
+    ]
+  }
+}

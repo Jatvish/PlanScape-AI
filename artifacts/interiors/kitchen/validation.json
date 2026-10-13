@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-08",
+  "newTypes": 22,
+  "newFiles": 44,
+  "newMiB": 8.996795654296875,
+  "totalFiles": 416,
+  "totalMiB": 167.82925701141357,
+  "previousFilesUnchanged": 372,
+  "rebuildHashes": "44 identical",
+  "frontend": {
+    "files": 84,
+    "tests": 986,
+    "lint": "pass",
+    "typecheck": "pass",
+    "build": "pass",
+    "mainMinifiedKb": 4125.55,
+    "mainGzipKb": 1368.37
+  },
+  "backend": {
+    "tests": 411,
+    "ruff": "pass",
+    "mypyFiles": 55,
+    "actualDownloadedItemsValidated": 6
+  },
+  "servedHashes": "416 matching",
+  "browser": {
+    "frontRearModels": 22,
+    "detailViews": 7,
+    "consoleErrors": 0,
+    "placed": "kitchen_bean_espresso",
+    "startingElevation": 900,
+    "edited": {
+      "width": 400,
+      "depth": 410,
+      "height": 580,
+      "position": [
+        2050,
+        3200
+      ],
+      "elevation": 900,
+      "rotationDegrees": 90
+    },
+    "undoRotation": 0,
+    "redoRotation": 90,
+    "downloadedReopenedItems": 6,
+    "retainedEarlierKinds": [
+      "cabinet",
+      "microwave"
+    ]
+  },
+  "manualAcceptancePending": [
+    "MC-87",
+    "MC-88",
+    "MC-89",
+    "MC-90"
+  ],
+  "nextPhase": "Kitchen cabinetry, worktops and sinks",
+  "temporaryPreviewStopped": true
+}

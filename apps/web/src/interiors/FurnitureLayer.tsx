@@ -1,7 +1,7 @@
 import { Edges, RoundedBox } from '@react-three/drei';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
-import { Group, Mesh, MeshStandardMaterial, Plane, Vector2, Vector3 } from 'three';
+import { Color, Group, Mesh, MeshStandardMaterial, Plane, Vector2, Vector3 } from 'three';
 
 import type { Room } from '../domain/floorPlan';
 import type { PlanBounds } from '../geometry/planBounds';
@@ -30,7 +30,7 @@ interface FurnitureLayerProps {
 
 interface PartProps {
   readonly colour: string;
-  readonly finishRole?: 'accent' | 'body';
+  readonly finishRole?: 'accent' | 'body' | 'pillow';
   readonly position: readonly [number, number, number];
   readonly rotation?: readonly [number, number, number];
   readonly scale: readonly [number, number, number];
@@ -187,6 +187,12 @@ export function FurnitureShape({ kind, shadowsEnabled, designId = 'walnut-ribbed
       if (!(child instanceof Mesh) || Array.isArray(child.material)) return;
       const material = child.material as MeshStandardMaterial;
       material.color.set(child.userData.finishRole === 'accent' ? design.secondary : design.primary);
+      if(getFurnitureCatalogEntry(kind).family==='Beds'){
+        const pillow=child.userData.finishRole==='pillow' || child.position.y>=.5&&child.scale.y<=.2&&child.scale.z<=.3;
+        const bedding=child.position.y>=.3&&child.scale.x>.8&&child.scale.z>.75&&child.scale.y<=.36;
+        if(pillow)material.color.set(design.primary).lerp(new Color('#fff'),.16);
+        else if(bedding)material.color.multiplyScalar(.86);
+      }
     });
   }, [design, kind]);
   const shape = (() => {
@@ -213,6 +219,8 @@ export function FurnitureShape({ kind, shadowsEnabled, designId = 'walnut-ribbed
           <Part colour="#b9cfda" position={[0, 0.34, 0]} scale={[0.86, 0.14, 0.82]} shadowsEnabled={shadowsEnabled} />
           <Part colour="#76513a" position={[0, 0.75, 0]} scale={[0.92, 0.12, 0.9]} shadowsEnabled={shadowsEnabled} />
           <Part colour="#d8c6ad" position={[0, 0.84, 0]} scale={[0.86, 0.14, 0.82]} shadowsEnabled={shadowsEnabled} />
+          <Part colour="#ece7df" finishRole="pillow" position={[0, 0.44, 0.29]} scale={[0.56, 0.10, 0.22]} shadowsEnabled={shadowsEnabled} />
+          <Part colour="#ece7df" finishRole="pillow" position={[0, 0.94, 0.29]} scale={[0.56, 0.10, 0.22]} shadowsEnabled={shadowsEnabled} />
           <Part colour="#61432f" position={[-0.44, 0.5, 0.42]} scale={[0.07, 1, 0.07]} shadowsEnabled={shadowsEnabled} />
           <Part colour="#61432f" position={[0.44, 0.5, 0.42]} scale={[0.07, 1, 0.07]} shadowsEnabled={shadowsEnabled} />
         </>
@@ -222,6 +230,8 @@ export function FurnitureShape({ kind, shadowsEnabled, designId = 'walnut-ribbed
         <>
           <Part colour="#6a4937" position={[0, 0.16, 0]} scale={[1, 0.28, 1]} shadowsEnabled={shadowsEnabled} />
           <Part colour="#e5d8c4" position={[0, 0.48, 0]} scale={[0.9, 0.34, 0.88]} shadowsEnabled={shadowsEnabled} />
+          <Part colour="#ece7df" finishRole="pillow" position={[-0.23, 0.70, 0.29]} scale={[0.38, 0.10, 0.22]} shadowsEnabled={shadowsEnabled} />
+          <Part colour="#ece7df" finishRole="pillow" position={[0.23, 0.70, 0.29]} scale={[0.38, 0.10, 0.22]} shadowsEnabled={shadowsEnabled} />
           {([-0.46, 0.46] as const).flatMap((x) => ([-0.44, 0.44] as const).map((z) => <Part colour="#6a4937" key={`${x}:${z}`} position={[x, 1.1, z]} scale={[0.06, 2.2, 0.06]} shadowsEnabled={shadowsEnabled} />))}
           <Part colour="#6a4937" position={[0, 2.15, 0]} scale={[1, 0.06, 0.94]} shadowsEnabled={shadowsEnabled} />
         </>
@@ -1446,6 +1456,7 @@ export function FurnitureLayer({
   selectedId,
   shadowsEnabled,
 }: FurnitureLayerProps) {
+  const root = useRef<Group>(null);
   const camera = useThree((state) => state.camera);
   const gl = useThree((state) => state.gl);
   const raycaster = useThree((state) => state.raycaster);
@@ -1470,6 +1481,7 @@ export function FurnitureLayer({
       );
       raycaster.setFromCamera(dragPointer, camera);
       if (raycaster.ray.intersectPlane(dragPlane, intersection)) {
+        root.current?.worldToLocal(intersection);
         const nextPosition = [
           worldToMm(intersection.x),
           worldToMm(intersection.z),
@@ -1521,14 +1533,14 @@ export function FurnitureLayer({
   );
 
   return (
-    <group>
+    <group ref={root}>
       {items.map((item) => (
         <group
           key={item.id}
           onPointerDown={(event) => {
             if (!editable || event.button !== 0 || !isRoomFocusedPlacementAllowed(item.position, focusedRoom)) return;
             stopFurnitureInteraction(event);
-            dragPlane.constant = -(0.025 + mmToWorld(item.elevation));
+            dragPlane.constant = -(root.current?.localToWorld(new Vector3(0, 0.025 + mmToWorld(item.elevation), 0)).y ?? 0.025 + mmToWorld(item.elevation));
             gl.domElement.setPointerCapture(event.pointerId);
             activeDrag.current = { id: item.id, pointerId: event.pointerId };
             onSelect(item.id);
@@ -1548,7 +1560,8 @@ export function FurnitureLayer({
         <mesh
           onPointerDown={(event) => {
             event.stopPropagation();
-            const point = [worldToMm(event.point.x), worldToMm(event.point.z)] as const;
+            const local = root.current?.worldToLocal(event.point.clone()) ?? event.point;
+            const point = [worldToMm(local.x), worldToMm(local.z)] as const;
             if (isRoomFocusedPlacementAllowed(point, focusedRoom)) {
               onAdd(pendingKind, pendingDesignId, point);
             }
@@ -1564,7 +1577,8 @@ export function FurnitureLayer({
         <mesh
           onPointerDown={(event) => {
             event.stopPropagation();
-            onAdd(pendingKind, pendingDesignId, [worldToMm(event.point.x), worldToMm(event.point.z)]);
+            const local = root.current?.worldToLocal(event.point.clone()) ?? event.point;
+            onAdd(pendingKind, pendingDesignId, [worldToMm(local.x), worldToMm(local.z)]);
           }}
           position={[centreX, 0.02, centreZ]}
           rotation={[-Math.PI / 2, 0, 0]}

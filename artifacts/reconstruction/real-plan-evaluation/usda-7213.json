@@ -1,0 +1,167 @@
+{
+  "caseId": "usda-7213",
+  "datasetCaseCount": 3,
+  "derivedFixtureComparison": null,
+  "dimensionIssues": [],
+  "evidenceAssociation": "The capture declares a matching source SHA-256 and case ID. This checks the recorded association, not independent extraction accuracy.",
+  "evidenceSha256": "abe07ca752e780d8cb8e3663a25a67bd754b1b17ed1b2c6c7f0294e2f05cbb4d",
+  "limits": [
+    "Historic public example, not a contemporary construction specification.",
+    "Most interior room dimensions are not printed; no complete opening schedule or survey.",
+    "A scale bar and outer lengths do not establish room footprints, aperture sizes or thickness.",
+    "Opening-code and adjacency reference inventories are absent, so those metrics are not scored. A missing reference is not a perfect result.",
+    "The bundled capture checks conservative reconciliation and conversion, not model extraction accuracy. Bundled observations and accepted facts share visual transcription; independently captured model results require a separate experiment.",
+    "No aggregate accuracy score. A mock is a contract check, not a vision result.",
+    "Label/code counts do not prove instance locations; repeated labels use best dimension-pair matching in the legacy visible-evidence evaluator.",
+    "Derived fixture placement errors are reference disagreement, not surveyed source error."
+  ],
+  "missingDatasetCoverage": [
+    "Recorded live model results (no paid calls performed)",
+    "Additional independent contemporary plans and architectural styles",
+    "Real mixed-unit plans and poorly calibrated scans",
+    "Non-orthogonal structure",
+    "Surveyed opening dimensions and global wall coordinates",
+    "Independent exterior-edge and floor-coverage ground truth"
+  ],
+  "modelIdentifier": "manual-source-transcription-2026-10-06",
+  "observationMethod": "manual-source-transcription",
+  "observationMode": "recorded-observation",
+  "observationNotes": [
+    "Manual transcription of the actual archived PDF page 3 (zero-based page 2), not a live detector, OCR evaluation or independently measured survey.",
+    "Room labels and only explicitly printed dimensions are recorded. Overall lengths are not converted into room footprints. Anonymous entry-symbol coverage is partial."
+  ],
+  "openingCodeGaps": [],
+  "pipeline": {
+    "blockingDiagnosticCodes": {
+      "NO_RECONSTRUCTABLE_ROOMS": 1
+    },
+    "checksWithoutSourceTruth": [
+      "Surveyed global room/wall coordinates and wall thickness/height",
+      "Opening offset, width, height and sill",
+      "Independent exterior-edge and architectural-floor coverage"
+    ],
+    "openingCandidateCount": 1,
+    "resolvedRoomCount": 0,
+    "roomCandidateCount": 11,
+    "unmeasuredOpeningIds": [
+      "opening-front-entry-symbol"
+    ],
+    "unresolvedRoomIds": [
+      "room-p2-bath",
+      "room-p2-bedroom-bottom",
+      "room-p2-bedroom-top",
+      "room-p2-carport",
+      "room-p2-dining",
+      "room-p2-entry",
+      "room-p2-kitchen",
+      "room-p2-living",
+      "room-p2-patio",
+      "room-p2-storage",
+      "room-p2-utility"
+    ]
+  },
+  "printedLengths": [
+    {
+      "errorMm": 0.0,
+      "evidenceIds": [
+        "outer-width"
+      ],
+      "expectedMm": 12573.0,
+      "id": "outer-width",
+      "observedMm": 12573.0,
+      "status": "matched"
+    },
+    {
+      "errorMm": 0.0,
+      "evidenceIds": [
+        "outer-depth"
+      ],
+      "expectedMm": 7289.8,
+      "id": "outer-depth",
+      "observedMm": 7289.8,
+      "status": "matched"
+    }
+  ],
+  "provider": "manual_json",
+  "roomIdsWithoutDimensionTruth": [
+    "patio",
+    "storage",
+    "carport",
+    "kitchen",
+    "utility",
+    "bath",
+    "bedroom-top",
+    "bedroom-bottom",
+    "dining",
+    "living",
+    "entry"
+  ],
+  "sourcePageCount": 6,
+  "sourcePath": "docs/references/public-plans/usda-7213.pdf",
+  "sourceRecordUrl": "https://www.nal.usda.gov/exhibits/ipd/ruralusa/items/show/50",
+  "sourceRights": "USDA NAL identifies this work as public domain; full original PDF retained.",
+  "sourceSha256": "0870bf25e63e20a224320347498d0356976e620ba0a30a93bb73aeb98712793d",
+  "sourceUrl": "https://www.nal.usda.gov/exhibits/ipd/ruralusa/files/original/29074b7f7812efe19e69bee63bfb7e2f.pdf",
+  "sourceVerified": true,
+  "title": "USDA 7213 Two-Bedroom Farmhouse (1978)",
+  "version": "1.0",
+  "visibleEvidence": {
+    "adjacency": {
+      "detectedExpectedCount": 0,
+      "detectedTotalCount": 0,
+      "expectedCount": 0,
+      "falsePositiveCount": null,
+      "recall": null
+    },
+    "benchmarkVersion": "1.0",
+    "dimensions": {
+      "exactMatchCount": 0,
+      "expectedCount": 0,
+      "medianAbsoluteErrorMm": null,
+      "mismatchCount": 0,
+      "orderedMatchCount": 0,
+      "parsedCandidateCount": 0,
+      "results": [],
+      "rotatedMatchCount": 0
+    },
+    "notes": [
+      "Metrics evaluate visible evidence only; no single aggregate accuracy is reported.",
+      "Dimension pairs accept ordered or rotated exact matches without inferring plan orientation.",
+      "Golden reconstruction estimates are deliberately excluded from this benchmark."
+    ],
+    "openingCodes": {
+      "detectedExpectedCount": 0,
+      "detectedTotalCount": 0,
+      "expectedCount": 0,
+      "falsePositiveCount": null,
+      "recall": null
+    },
+    "primaryUnitDetected": "ft_in",
+    "primaryUnitExpected": "ft_in",
+    "primaryUnitMatch": true,
+    "rooms": {
+      "detectedExpectedCount": 11,
+      "detectedTotalCount": 11,
+      "expectedCount": 11,
+      "falsePositiveCount": 0,
+      "recall": 1.0,
+      "unexpectedRoomCandidates": []
+    },
+    "sourceMatchesGoldenFilename": false,
+    "vents": {
+      "detectedExpectedCount": 0,
+      "detectedTotalCount": 0,
+      "expectedCount": 0,
+      "falsePositiveCount": null,
+      "recall": null
+    },
+    "windows": {
+      "detectedExpectedCount": 0,
+      "detectedTotalCount": 0,
+      "expectedCount": 0,
+      "falsePositiveCount": null,
+      "recall": null
+    }
+  },
+  "visibleFactsSha256": "48bd5dde1acf33e43e0621cb92c5a8ebd461cb47f7123ce28b61e3a974b3ca63"
+}

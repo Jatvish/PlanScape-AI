@@ -166,3 +166,11 @@ Deliverables:
 - undo/redo and design variants
 
 AI proposes. The engine validates and renders.
+
+## User-selected extension — Multi-storey structure (7 October 2026)
+
+First version delivered: accepted local plans composed at explicit storey elevations, strict building/stair models, floor add/import/edit/view/remove, adjacent straight-stair authoring, deterministic actual step/guard geometry and shared upper-floor/lower-ceiling voids, continuous capsule ascent/descent, safe selected-level starts, local/portable building saves and session Undo/Redo. A labelled synthetic two-floor fixture exercises the workflow without supplying source measurements. Existing reconstruction and apartment interiors remain unchanged. See `docs/MULTI_STOREY_STAIRS.md`; MC-54 through MC-59 remain pending user acceptance.
+
+Second phase delivered (8 October): explicit source-preserving floor offsets/quarter-turn rotation, accepted-coordinate top-view overlay, L/U flight/landing authoring, mirrored/cardinal route union openings, protected landing/upper exits and matching actual step physics. Legacy files retain straight/identity behavior. Dimensions remain explicit; guarded room/wall/stair conflicts reject invalid changes. New user acceptance remains MC-60 through MC-64. Next recommended development phase: per-floor interior editing and persistence in the building workspace.
+
+Third phase delivered (8 October): independent per-floor furniture, wall/floor finishes and ceiling features saved in optional building metadata, with reused studio controls, transformed local interaction, stair-aware validation/cutouts, grouped history, current-floor lighting and walkthrough editing after Esc. MC-65–69 remain open. Next recommended development: production loading/code splitting for the studio previews and building workspace. See `docs/PER_FLOOR_INTERIORS.md`.

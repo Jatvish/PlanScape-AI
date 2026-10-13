@@ -1,0 +1,20 @@
+{
+  "earlierFilesUnchanged": 474,
+  "newFiles": 42,
+  "newMiB": 8.292288780212402,
+  "allFiles": 516,
+  "totalMiB": 188.80280303955078,
+  "frontendTests": 1127,
+  "frontendTestFiles": 87,
+  "backendTests": 417,
+  "allChecksPassed": true,
+  "deterministicNewFiles": 42,
+  "actualDownloadedItemCount": 9,
+  "actualDownloadBackendValidation": true,
+  "manualChecksPending": [
+    "MC-105",
+    "MC-106",
+    "MC-107",
+    "MC-108"
+  ]
+}

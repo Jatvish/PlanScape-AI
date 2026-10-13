@@ -1,0 +1,365 @@
+{
+  "format": "PlanScapeBuilding",
+  "version": "1.0",
+  "units": "mm",
+  "name": "Two-floor U-stair concept · example dimensions",
+  "storeys": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "elevationMm": 0,
+      "plan": {
+        "version": "1.0",
+        "units": "mm",
+        "building": {
+          "name": "Ground floor",
+          "defaultCeilingHeight": 3000
+        },
+        "source": {
+          "kind": "fixture",
+          "scaleStatus": "estimated",
+          "scaleEvidence": "Synthetic concept dimensions, not measured from a source plan."
+        },
+        "walls": [
+          {
+            "id": "wall-0",
+            "start": [
+              0,
+              0
+            ],
+            "end": [
+              8000,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-1",
+            "start": [
+              8000,
+              0
+            ],
+            "end": [
+              8000,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-2",
+            "start": [
+              8000,
+              9000
+            ],
+            "end": [
+              0,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-3",
+            "start": [
+              0,
+              9000
+            ],
+            "end": [
+              0,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "name": "Ground floor",
+            "polygon": [
+              [
+                0,
+                0
+              ],
+              [
+                8000,
+                0
+              ],
+              [
+                8000,
+                9000
+              ],
+              [
+                0,
+                9000
+              ]
+            ],
+            "floorElevation": 0,
+            "ceilingHeight": 3000
+          }
+        ],
+        "doors": [],
+        "wallOpenings": [],
+        "windows": [],
+        "vents": [],
+        "diagnostics": []
+      },
+      "interiors": {
+        "furnitureItems": [
+          {
+            "id": "furniture-001",
+            "kind": "single_bed",
+            "designId": "ivory-boucle",
+            "bounds": {
+              "width": 1000,
+              "depth": 2000,
+              "height": 650
+            },
+            "elevation": 0,
+            "position": [
+              7127.206020029663,
+              7080.627415530726
+            ],
+            "rotationDegrees": 0,
+            "playerCollision": false
+          }
+        ],
+        "wallFinishes": {
+          "regions": [],
+          "dividers": []
+        },
+        "floorFinishes": {
+          "assignments": []
+        },
+        "ceilings": {
+          "features": []
+        }
+      }
+    },
+    {
+      "id": "upper",
+      "name": "First floor",
+      "elevationMm": 3000,
+      "plan": {
+        "version": "1.0",
+        "units": "mm",
+        "building": {
+          "name": "First floor",
+          "defaultCeilingHeight": 3000
+        },
+        "source": {
+          "kind": "fixture",
+          "scaleStatus": "estimated",
+          "scaleEvidence": "Synthetic concept dimensions, not measured from a source plan."
+        },
+        "walls": [
+          {
+            "id": "wall-0",
+            "start": [
+              0,
+              0
+            ],
+            "end": [
+              8000,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-1",
+            "start": [
+              8000,
+              0
+            ],
+            "end": [
+              8000,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-2",
+            "start": [
+              8000,
+              9000
+            ],
+            "end": [
+              0,
+              9000
+            ],
+            "thickness": 150,
+            "height": 3000
+          },
+          {
+            "id": "wall-3",
+            "start": [
+              0,
+              9000
+            ],
+            "end": [
+              0,
+              0
+            ],
+            "thickness": 150,
+            "height": 3000
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "name": "First floor",
+            "polygon": [
+              [
+                0,
+                0
+              ],
+              [
+                8000,
+                0
+              ],
+              [
+                8000,
+                9000
+              ],
+              [
+                0,
+                9000
+              ]
+            ],
+            "floorElevation": 0,
+            "ceilingHeight": 3000
+          }
+        ],
+        "doors": [],
+        "wallOpenings": [],
+        "windows": [],
+        "vents": [],
+        "diagnostics": []
+      },
+      "alignment": {
+        "offsetMm": [
+          8000,
+          9000
+        ],
+        "rotationDegrees": 180
+      },
+      "interiors": {
+        "furnitureItems": [
+          {
+            "id": "furniture-001",
+            "kind": "single_bed",
+            "designId": "ivory-boucle",
+            "bounds": {
+              "width": 1000,
+              "depth": 2000,
+              "height": 650
+            },
+            "elevation": 0,
+            "position": [
+              1158.6470100027136,
+              3323.3098453654134
+            ],
+            "rotationDegrees": 0,
+            "playerCollision": false
+          },
+          {
+            "id": "furniture-002",
+            "kind": "single_bed",
+            "designId": "ivory-boucle",
+            "bounds": {
+              "width": 1000,
+              "depth": 2000,
+              "height": 650
+            },
+            "elevation": 0,
+            "position": [
+              1408.6470100027136,
+              3573.3098453654134
+            ],
+            "rotationDegrees": 0,
+            "playerCollision": false
+          }
+        ],
+        "wallFinishes": {
+          "regions": [
+            {
+              "id": "wall-finish-001",
+              "wallId": "wall-0",
+              "side": "left",
+              "finishId": "soft_sage_paint",
+              "uStartMm": 0,
+              "uEndMm": 8000,
+              "vStartMm": 0,
+              "vEndMm": 3000
+            }
+          ],
+          "dividers": []
+        },
+        "floorFinishes": {
+          "assignments": [
+            {
+              "roomId": "room",
+              "finishId": "wood-natural-oak",
+              "config": {
+                "widthMm": 180,
+                "lengthMm": 1200,
+                "units": "mm",
+                "rotation": 0,
+                "groutMm": 1,
+                "groutColor": "#665644",
+                "layout": "offset",
+                "finish": "satin"
+              }
+            }
+          ]
+        },
+        "ceilings": {
+          "features": [
+            {
+              "id": "ceiling-room-fixture-1",
+              "roomId": "room",
+              "featureId": "ring-chandelier",
+              "dropMm": 650,
+              "position": [
+                972,
+                6881
+              ],
+              "rotationDegrees": 0,
+              "light": {
+                "enabled": true,
+                "brightnessPercent": 100,
+                "temperatureKelvin": 3000
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "stairs": [
+    {
+      "id": "stair-1",
+      "name": "U-shaped stairs",
+      "lowerStoreyId": "ground",
+      "upperStoreyId": "upper",
+      "origin": [
+        3200,
+        2000
+      ],
+      "direction": 0,
+      "widthMm": 1200,
+      "runMm": 2400,
+      "risers": 18,
+      "layout": "U",
+      "turn": "right",
+      "firstFlightRisers": 9,
+      "landingDepthMm": 1200,
+      "secondRunMm": 2400,
+      "flightGapMm": 300
+    }
+  ]
+}

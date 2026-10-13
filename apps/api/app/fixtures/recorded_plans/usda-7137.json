@@ -1,0 +1,374 @@
+{
+  "version": "1.0",
+  "caseId": "usda-7137",
+  "sourceSha256": "722f2e0e1563936c856d07115a49bc3830b56d0a2c7473de54babd88e95356c1",
+  "method": "manual-source-transcription",
+  "notes": [
+    "Manual transcription of the actual archived PDF page 3 (zero-based page 2), not a live detector, OCR evaluation or independently measured survey.",
+    "Room labels and only explicitly printed dimensions are recorded. Overall lengths are not converted into room footprints. Anonymous entry-symbol coverage is partial."
+  ],
+  "evidence": {
+    "version": "1.0",
+    "source": {
+      "filename": "usda-7137.pdf",
+      "sourceType": "pdf",
+      "pages": [
+        {
+          "pageIndex": 0,
+          "imageWidth": 1114,
+          "imageHeight": 1624,
+          "sourceType": "pdf",
+          "preprocessing": {
+            "originalWidth": 1114,
+            "originalHeight": 1624,
+            "processedWidth": 1114,
+            "processedHeight": 1624,
+            "scaleFactor": 1.0,
+            "appliedTransformations": [
+              "format_normalized_to_png"
+            ]
+          }
+        },
+        {
+          "pageIndex": 1,
+          "imageWidth": 1090,
+          "imageHeight": 1460,
+          "sourceType": "pdf",
+          "preprocessing": {
+            "originalWidth": 1090,
+            "originalHeight": 1460,
+            "processedWidth": 1090,
+            "processedHeight": 1460,
+            "scaleFactor": 1.0,
+            "appliedTransformations": [
+              "format_normalized_to_png"
+            ]
+          }
+        },
+        {
+          "pageIndex": 2,
+          "imageWidth": 1090,
+          "imageHeight": 1460,
+          "sourceType": "pdf",
+          "preprocessing": {
+            "originalWidth": 1090,
+            "originalHeight": 1460,
+            "processedWidth": 1090,
+            "processedHeight": 1460,
+            "scaleFactor": 1.0,
+            "appliedTransformations": [
+              "format_normalized_to_png"
+            ]
+          }
+        },
+        {
+          "pageIndex": 3,
+          "imageWidth": 1042,
+          "imageHeight": 1420,
+          "sourceType": "pdf",
+          "preprocessing": {
+            "originalWidth": 1042,
+            "originalHeight": 1420,
+            "processedWidth": 1042,
+            "processedHeight": 1420,
+            "scaleFactor": 1.0,
+            "appliedTransformations": [
+              "format_normalized_to_png"
+            ]
+          }
+        },
+        {
+          "pageIndex": 4,
+          "imageWidth": 1090,
+          "imageHeight": 1460,
+          "sourceType": "pdf",
+          "preprocessing": {
+            "originalWidth": 1090,
+            "originalHeight": 1460,
+            "processedWidth": 1090,
+            "processedHeight": 1460,
+            "scaleFactor": 1.0,
+            "appliedTransformations": [
+              "format_normalized_to_png"
+            ]
+          }
+        },
+        {
+          "pageIndex": 5,
+          "imageWidth": 1090,
+          "imageHeight": 1460,
+          "sourceType": "pdf",
+          "preprocessing": {
+            "originalWidth": 1090,
+            "originalHeight": 1460,
+            "processedWidth": 1090,
+            "processedHeight": 1460,
+            "scaleFactor": 1.0,
+            "appliedTransformations": [
+              "format_normalized_to_png"
+            ]
+          }
+        }
+      ]
+    },
+    "drawing": {
+      "title": "USDA 7137 Farm Cottage (1959)",
+      "orientationEvidence": null,
+      "scaleAnnotations": [
+        "Feet-and-inches dimensions and a graphic scale are printed on page 3."
+      ],
+      "confidence": 0.95,
+      "uncertaintyReasons": [
+        "No pixel scale, room orientation or global placement is confirmed."
+      ]
+    },
+    "units": {
+      "detectedUnit": "ft_in",
+      "confidence": 0.99,
+      "sourceEvidenceDescription": "Explicit feet-and-inch marks on page 3.",
+      "alternativeCandidates": [],
+      "uncertaintyReasons": []
+    },
+    "rooms": [
+      {
+        "id": "workporch",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "WORKPORCH",
+        "normalizedLabel": "workporch",
+        "approximateRegion": null,
+        "printedDimensions": {
+          "raw": "8′-0″ x 14′-0″",
+          "width": 8.0,
+          "depth": 14.0,
+          "units": "ft_in",
+          "parseConfidence": 0.99
+        },
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "porch",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "PORCH",
+        "normalizedLabel": "porch",
+        "approximateRegion": null,
+        "printedDimensions": {
+          "raw": "6′-0″ x 21′-6″",
+          "width": 6.0,
+          "depth": 21.5,
+          "units": "ft_in",
+          "parseConfidence": 0.99
+        },
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "bath",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "BATH",
+        "normalizedLabel": "bath",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "laundry",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "LAUNDRY",
+        "normalizedLabel": "laundry",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "storage",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "STORAGE",
+        "normalizedLabel": "storage",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "sleeping",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "SLEEPING AREA",
+        "normalizedLabel": "sleeping_area",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "kitchen",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "KITCHEN AREA",
+        "normalizedLabel": "kitchen_area",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "dining",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "DINING AREA",
+        "normalizedLabel": "dining_area",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      },
+      {
+        "id": "living",
+        "pageIndex": 2,
+        "confidence": 0.95,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [
+          "No printed room dimension pair in this flyer."
+        ],
+        "notes": "Manually transcribed from PDF page 3. No room footprint coordinates inferred.",
+        "rawLabel": "LIVING AREA",
+        "normalizedLabel": "living_area",
+        "approximateRegion": null,
+        "printedDimensions": null,
+        "possibleDuplicateOf": []
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "outer-width",
+        "pageIndex": 2,
+        "confidence": 0.99,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [],
+        "notes": "Overall exterior dimension; not an interior room size or placement constraint.",
+        "rawText": "26′-0″",
+        "parsedValue": 26.0,
+        "units": "ft_in",
+        "approximateRegion": null,
+        "likelyOrientation": "horizontal",
+        "associatedRoomIds": [],
+        "parseConfidence": 0.99
+      },
+      {
+        "id": "outer-depth",
+        "pageIndex": 2,
+        "confidence": 0.99,
+        "evidenceBasis": [
+          "VISIBLE_TEXT"
+        ],
+        "uncertaintyReasons": [],
+        "notes": "Overall exterior dimension; not an interior room size or placement constraint.",
+        "rawText": "18′-0″",
+        "parsedValue": 18.0,
+        "units": "ft_in",
+        "approximateRegion": null,
+        "likelyOrientation": "vertical",
+        "associatedRoomIds": [],
+        "parseConfidence": 0.99
+      }
+    ],
+    "openings": [
+      {
+        "id": "front-entry-symbol",
+        "pageIndex": 2,
+        "confidence": 0.9,
+        "evidenceBasis": [
+          "VISIBLE_SYMBOL"
+        ],
+        "uncertaintyReasons": [
+          "No opening size, height, offset or parent wall is measured."
+        ],
+        "notes": "One clear front-entry symbol only; this is not a complete opening inventory.",
+        "rawArchitecturalCode": null,
+        "normalizedCode": null,
+        "kind": "door",
+        "approximateRegion": null,
+        "associatedRoomIds": [
+          "living",
+          "porch"
+        ],
+        "probableAdjacencyCandidates": [],
+        "visibleSwingEvidence": "Visible swing arc at the front entry."
+      }
+    ],
+    "adjacencyCandidates": [],
+    "annotations": [],
+    "warnings": [
+      {
+        "code": "PARTIAL_SOURCE_TRANSCRIPTION",
+        "message": "Only page 3 labels, explicit lengths and one entry symbol are transcribed. Other opening symbols are not counted or claimed absent.",
+        "pageIndex": 2
+      }
+    ],
+    "extractionMetadata": {
+      "provider": "manual_json",
+      "modelIdentifier": "manual-source-transcription-2026-10-06",
+      "evidenceSchemaVersion": "1.0",
+      "promptVersion": "offline-source-transcription-1",
+      "extractionTimestamp": "2026-10-06T13:42:34.672558Z",
+      "pagesExtracted": 1,
+      "mergeStrategy": "Single reviewed drawing page; no semantic page merge."
+    }
+  }
+}

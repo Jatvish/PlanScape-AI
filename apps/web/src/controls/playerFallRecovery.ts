@@ -18,6 +18,7 @@ export interface PlayerFallRecoveryState {
 export function resolvePlayerFallRecovery(
   currentWorldY: number,
   spawn: ValidatedPlayerSpawn,
+  bodyCentreHeight = PLAYER_BODY_CENTRE_HEIGHT,
 ): PlayerFallRecoveryState | null {
   if (!Number.isFinite(currentWorldY)) {
     throw new TypeError('Player world Y must be finite.');
@@ -32,7 +33,7 @@ export function resolvePlayerFallRecovery(
     linearVelocity: [0, 0, 0],
     position: [
       spawn.worldFloorPosition[0],
-      spawn.worldFloorPosition[1] + PLAYER_BODY_CENTRE_HEIGHT,
+      spawn.worldFloorPosition[1] + bodyCentreHeight,
       spawn.worldFloorPosition[2],
     ],
   };

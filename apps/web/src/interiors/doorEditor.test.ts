@@ -47,6 +47,25 @@ describe('door editor finish and persistence', () => {
 });
 
 describe('shared door detail and jamb geometry', () => {
+  it('keeps both handle sets connected to the leaf at ordinary and small sizes', () => {
+    const overlaps = (a: { position: readonly number[]; dimensions: readonly number[] }, b: { position: readonly number[]; dimensions: readonly number[] }) =>
+      a.position.every((centre, axis) => Math.abs(centre - b.position[axis]) <= (a.dimensions[axis] + b.dimensions[axis]) / 2 + 1e-9);
+    for (const dimensions of [[.83, 2.05, .04], [1.13, 2.35, .04], [.04, .038, .04]] as const) {
+      for (const design of [null, ...DOOR_DESIGNS.map(design => design.id)]) {
+        const parts = createDoorLeafDetails(dimensions, design);
+        for (const side of [-1, 1]) {
+          const rose = parts.find(part => part.id === `rose:${side}`)!;
+          const neck = parts.find(part => part.id === `handle-neck:${side}`)!;
+          const lever = parts.find(part => part.id === `lever:${side}`)!;
+          expect(overlaps(rose, { position: [0, 0, 0], dimensions })).toBe(true);
+          expect(overlaps(rose, neck)).toBe(true);
+          expect(overlaps(neck, lever)).toBe(true);
+          expect(parts.filter(part => part.id.startsWith('handle-neck:'))).toHaveLength(2);
+        }
+      }
+    }
+  });
+
   it('batches decorative parts into three material meshes with finite geometry and UVs', () => {
     const parts = createDoorLeafDetails([0.83, 2.05, 0.04], 'walnut-panel');
     for (const kind of ['leaf', 'hardware', 'recess'] as const) {

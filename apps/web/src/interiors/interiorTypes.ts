@@ -256,6 +256,7 @@ export interface FurnitureItem {
 }
 
 export interface FurnitureCatalogEntry {
+  readonly defaultElevation?: number;
   readonly category: 'decor' | 'furniture';
   readonly defaultBounds: FurnitureBoundsMm;
   readonly family: string;
@@ -269,6 +270,7 @@ export const FURNITURE_CATALOG: readonly FurnitureCatalogEntry[] = [
     category: asset.category, family: asset.family, kind: asset.kind,
     label: asset.label, finishMode: 'fixed' as const,
     defaultBounds: { width: asset.width, depth: asset.depth, height: asset.height },
+    ...('elevation' in asset ? { defaultElevation: asset.elevation } : {}),
   })),
   {
     category: 'furniture',
@@ -424,7 +426,7 @@ export const FURNITURE_CATALOG: readonly FurnitureCatalogEntry[] = [
   { category: 'furniture', family: 'Appliances', kind: 'vacuum_cleaner', label: 'Detailed upright vacuum', finishMode: 'fixed', defaultBounds: { width: 350, depth: 400, height: 1150 } },
   { category: 'furniture', family: 'Appliances', kind: 'robot_vacuum', label: 'Detailed robot vacuum', finishMode: 'fixed', defaultBounds: { width: 360, depth: 360, height: 100 } },
   { category: 'furniture', family: 'Appliances', kind: 'dehumidifier', label: 'Detailed air dehumidifier', finishMode: 'fixed', defaultBounds: { width: 400, depth: 300, height: 650 } },
-  { category: 'furniture', family: 'Appliances', kind: 'water_heater', label: 'Detailed water heater', finishMode: 'fixed', defaultBounds: { width: 500, depth: 500, height: 850 } },
+  { category: 'furniture', family: 'Bathroom fixtures', kind: 'water_heater', label: 'Detailed water heater', finishMode: 'fixed', defaultBounds: { width: 500, depth: 500, height: 850 } },
   { category: 'furniture', family: 'Appliances', kind: 'steam_iron', label: 'Detailed steam iron', finishMode: 'fixed', defaultBounds: { width: 300, depth: 140, height: 170 } },
   { category: 'furniture', family: 'Appliances', kind: 'wine_cooler', label: 'Detailed wine cooler', finishMode: 'fixed', defaultBounds: { width: 600, depth: 600, height: 850 } },
   { category: 'furniture', family: 'Bathroom fixtures', kind: 'smart_wc', label: 'Premium smart WC', finishMode: 'fixed', defaultBounds: { width: 420, depth: 700, height: 520 } },
@@ -484,6 +486,11 @@ const RETIRED_SOFA_KINDS: readonly string[] = [
 export const AVAILABLE_FURNITURE_CATALOG = FURNITURE_CATALOG.filter(entry =>
   !RETIRED_SOFA_KINDS.includes(entry.kind));
 
+/** Keep catalogue grouping keys stable while using short visible room names. */
+export function furnitureFamilyLabel(family: string): string {
+  return family === 'Bathroom fixtures' ? 'Bathroom' : family;
+}
+
 export function getFurnitureCatalogEntry(
   kind: FurnitureKind,
 ): FurnitureCatalogEntry {
@@ -522,7 +529,7 @@ export function createFurnitureItem(
     bounds: isTelevisionKind(kind)
       ? getTelevisionBounds(kind, 65)
       : { ...entry.defaultBounds },
-    elevation: 0,
+    elevation: entry.defaultElevation ?? 0,
     position: [x, y],
     rotationDegrees: 0,
     playerCollision: false,

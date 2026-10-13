@@ -290,7 +290,7 @@ def test_prompt_package_contains_compact_simple_contract_and_correction_prompt(
 
     assert response.status_code == 200
     body = response.json()
-    assert body["promptVersion"] == "simple-architectural-evidence-v1"
+    assert body["promptVersion"] == "simple-architectural-evidence-v2"
     assert "SimpleArchitecturalEvidence" in body["promptText"]
     assert "Do not generate walls" in body["promptText"]
     assert "architecturalEvidenceJsonSchema" not in body

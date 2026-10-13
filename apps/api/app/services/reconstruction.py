@@ -69,6 +69,8 @@ from app.domain.reconstruction import (
     WallCandidate,
     WallClassification,
 )
+from app.domain.reviewed_wall_spans import diagonal_wall_spans
+from app.domain.room_polygons import polygons_overlap
 
 ALGORITHM_VERSION = "phase-4b-deterministic-1"
 DEFAULT_WALL_THICKNESS_MM = 150.0
@@ -196,8 +198,24 @@ def _dimension_proposal(
             raw_evidence=[] if printed is None else [printed.raw],
         )
 
-    side_a = printed.width * unit_factor
-    side_b = printed.depth * unit_factor
+    # Each printed pair carries its own unit. A plan-wide unit cannot turn an
+    # unknown or differently labelled room pair into millimetres.
+    pair_factor = _unit_factor(printed.units)
+    if pair_factor is None:
+        missing = _unresolved_numeric(
+            "The printed dimension pair has unknown units; confirm them before placement.",
+            source_ids,
+        )
+        return RoomDimensionProposal(
+            side_a_mm=missing,
+            side_b_mm=missing.model_copy(deep=True),
+            selected_width_mm=missing.model_copy(deep=True),
+            selected_depth_mm=missing.model_copy(deep=True),
+            orientation_resolved=False,
+            raw_evidence=[printed.raw],
+        )
+    side_a = printed.width * pair_factor
+    side_b = printed.depth * pair_factor
     direct = _provenance(
         DerivationKind.DIRECT_EVIDENCE,
         printed.parse_confidence,
@@ -530,6 +548,12 @@ def place_rooms(
     return placed, coordinate_system
 
 
+class _ReviewedPolygonRoom(RoomCandidate):
+    """Ephemeral review geometry; never added to extracted evidence or proposals."""
+
+    reviewed_polygon_mm: list[tuple[float, float]]
+
+
 def _rect(room: RoomCandidate) -> tuple[float, float, float, float] | None:
     x = room.placement.x_mm.value
     y = room.placement.y_mm.value
@@ -539,6 +563,27 @@ def _rect(room: RoomCandidate) -> tuple[float, float, float, float] | None:
         return None
     assert x is not None and y is not None and width is not None and depth is not None
     return x, y, x + width, y + depth
+
+
+def _room_polygon(room: RoomCandidate) -> list[tuple[float, float]]:
+    if isinstance(room, _ReviewedPolygonRoom):
+        return room.reviewed_polygon_mm
+    rect = _rect(room)
+    if rect is None:
+        return []
+    x1, y1, x2, y2 = rect
+    return [(x1, y1), (x2, y1), (x2, y2), (x1, y2)]
+
+
+def _rooms_adjacent(left: RoomCandidate, right: RoomCandidate) -> bool:
+    if not isinstance(left, _ReviewedPolygonRoom) and not isinstance(right, _ReviewedPolygonRoom):
+        a, b = _rect(left), _rect(right)
+        return a is not None and b is not None and _rectangles_adjacent(a, b)
+    return any(
+        a.orientation == b.orientation and abs(a.constant - b.constant) <= 1e-6
+        and min(a.end, b.end) - max(a.start, b.start) >= MINIMUM_WALL_LENGTH_MM
+        for a in _room_edges(left) for b in _room_edges(right)
+    )
 
 
 def _rectangles_overlap(
@@ -696,9 +741,21 @@ class _Edge:
     constant: float
     start: float
     end: float
+    reviewed_polygon: bool = False
 
 
 def _room_edges(room: RoomCandidate) -> list[_Edge]:
+    if isinstance(room, _ReviewedPolygonRoom):
+        points = room.reviewed_polygon_mm
+        return [
+            _Edge(f"{room.id}-edge-{index}", room.id,
+                  "H" if a[1] == b[1] else "V",
+                  a[1] if a[1] == b[1] else a[0],
+                  min(a[0], b[0]) if a[1] == b[1] else min(a[1], b[1]),
+                  max(a[0], b[0]) if a[1] == b[1] else max(a[1], b[1]), True)
+            for index, (a, b) in enumerate(zip(points, points[1:] + points[:1], strict=True))
+            if a[0] == b[0] or a[1] == b[1]
+        ]
     rect = _rect(room)
     if rect is None:
         return []
@@ -739,7 +796,11 @@ def generate_wall_candidates(rooms: list[RoomCandidate]) -> list[WallCandidate]:
         for other in edges[index + 1 :]:
             if edge.room_id == other.room_id or edge.orientation != other.orientation:
                 continue
-            if abs(edge.constant - other.constant) > SHARED_WALL_TOLERANCE_MM:
+            tolerance = (
+                1e-6 if edge.reviewed_polygon or other.reviewed_polygon
+                else SHARED_WALL_TOLERANCE_MM
+            )
+            if abs(edge.constant - other.constant) > tolerance:
                 continue
             overlap_start = max(edge.start, other.start)
             overlap_end = min(edge.end, other.end)
@@ -806,7 +867,7 @@ def generate_wall_candidates(rooms: list[RoomCandidate]) -> list[WallCandidate]:
         provenance = _provenance(
             DerivationKind.DERIVED_FROM_ALIGNMENT,
             0.72 if classification == WallClassification.SHARED else 0.65,
-            "Canonicalized rectangular room boundaries; shared physical spans are emitted once.",
+            "Canonicalized room boundaries; shared physical spans are emitted once.",
             [
                 source
                 for room_id in room_ids
@@ -839,6 +900,33 @@ def generate_wall_candidates(rooms: list[RoomCandidate]) -> list[WallCandidate]:
                 warnings=list(provenance.warnings),
             )
         )
+    for a, b, room_ids in diagonal_wall_spans([
+        (room.id, room.reviewed_polygon_mm) for room in rooms
+        if room.required_for_promotion and isinstance(room, _ReviewedPolygonRoom)
+    ]):
+        assumptions = ["wall-default-thickness-mm", "wall-default-height-mm"]
+        provenance = _provenance(
+            DerivationKind.HUMAN_OVERRIDDEN, 1.0,
+            "Wall follows the user's traced polygon; curves use reviewed straight chords.",
+            [source for room in rooms if room.id in room_ids
+             for source in room.source_evidence_ids], assumptions=assumptions,
+        )
+        estimate = _provenance(
+            DerivationKind.ESTIMATED, .35,
+            "Wall thickness/height defaults require explicit reviewer acceptance.",
+            assumptions=assumptions,
+        )
+        result.append(WallCandidate(
+            id=f"wall-{len(result)+1:03d}",
+            start=PointMm(x=a[0], y=a[1]), end=PointMm(x=b[0], y=b[1]),
+            thickness_mm=_numeric(DEFAULT_WALL_THICKNESS_MM, estimate),
+            height_mm=_numeric(DEFAULT_WALL_HEIGHT_MM, estimate),
+            classification=(WallClassification.SHARED if len(room_ids)>1
+                            else WallClassification.EXTERIOR),
+            source_room_candidate_ids=room_ids, confidence=1.0,
+            status=CandidateStatus.RESOLVED, provenance=provenance,
+            warnings=["Traced boundary; wall thickness/height remain estimates."],
+        ))
     return result
 
 
@@ -1632,6 +1720,10 @@ def _reviewed_room_addition_candidates(
                 required_for_promotion=True,
             )
         )
+        if addition.polygon_mm is not None:
+            rooms[-1] = _ReviewedPolygonRoom.model_validate({
+                **rooms[-1].model_dump(), "reviewed_polygon_mm": addition.polygon_mm,
+            })
     return rooms, diagnostics
 
 
@@ -1642,6 +1734,23 @@ def _effective_reviewed_rooms(
     rejected: set[str | None],
 ) -> tuple[list[RoomCandidate], list[ProposalDiagnostic]]:
     rooms, diagnostics = _reviewed_room_candidates(proposal, overrides, rejected)
+    by_id = {room.id: room for room in proposal.rooms}
+    replacements: set[str] = set()
+    valid_additions: list[ReviewedRoomAddition] = []
+    for addition in review.room_additions:
+        target = addition.source_room_candidate_id
+        if target is not None and (
+            target not in by_id or target in rejected or target in replacements
+        ):
+            diagnostics.append(ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING, code="INVALID_ROOM_OUTLINE_TARGET",
+                message="An outline must replace one existing, unrejected room exactly once.",
+                entity_id=addition.id,
+            ))
+            continue
+        if target is not None:
+            replacements.add(target)
+        valid_additions.append(addition)
     reserved_ids = {
         *(item.id for item in proposal.rooms),
         *(item.id for item in proposal.walls),
@@ -1651,10 +1760,33 @@ def _effective_reviewed_rooms(
         *(item.id for item in proposal.circulation_candidates),
     }
     additions, addition_diagnostics = _reviewed_room_addition_candidates(
-        review.room_additions,
+        valid_additions,
         reserved_ids,
     )
-    rooms.extend(additions)
+    addition_candidates = {room.id: room for room in additions}
+    for addition in valid_additions:
+        candidate = addition_candidates.get(addition.id)
+        if candidate is None:
+            continue
+        target = addition.source_room_candidate_id
+        if target is None:
+            rooms.append(candidate)
+        else:
+            source = by_id[target]
+            candidate = candidate.model_copy(update={
+                "id": target, "source_evidence_ids": list(source.source_evidence_ids),
+                "raw_labels": list(source.raw_labels),
+                "normalized_label": source.normalized_label.model_copy(deep=True),
+                "identity_warnings": ["Human-reviewed outline replaces the proposed rectangle."],
+            }, deep=True)
+            rooms = [candidate if room.id == target else room for room in rooms]
+    valid_replacements = {room.id for room in rooms if isinstance(room, _ReviewedPolygonRoom)}
+    diagnostics = [item for item in diagnostics if not (
+        item.entity_id in valid_replacements and item.code in {
+            "ROOM_PLACEMENT_REVIEW_REQUIRED", "INVALID_ROOM_ROTATION",
+            "ROOM_FOOTPRINT_SIZE_REVIEW_REQUIRED", "ROOM_FOOTPRINT_SIZE_INVALID",
+        }
+    )]
     diagnostics.extend(addition_diagnostics)
     return rooms, diagnostics
 
@@ -1674,19 +1806,14 @@ def _reviewed_room_geometry_diagnostics(
         )
         return diagnostics
     for index, left in enumerate(resolved):
-        left_rect = _rect(left)
-        assert left_rect is not None
         for right in resolved[index + 1 :]:
-            right_rect = _rect(right)
-            assert right_rect is not None
-            overlap_x, overlap_y = _rectangles_overlap(left_rect, right_rect)
-            if overlap_x > 0 and overlap_y > 0:
+            if polygons_overlap(_room_polygon(left), _room_polygon(right)):
                 diagnostics.append(
                     ProposalDiagnostic(
                         severity=DiagnosticSeverity.BLOCKING,
                         code="REVIEWED_ROOM_OVERLAP",
                         message=(
-                            f"Reviewed rooms overlap by {overlap_x:.1f} × {overlap_y:.1f} mm."
+                            "Reviewed room interiors overlap. Check their outlines and placement."
                         ),
                         entity_id=f"{left.id}|{right.id}",
                     )
@@ -2064,7 +2191,8 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
         if constraint.kind == ConstraintKind.NO_OVERLAP:
             # All reviewed room overlaps, including newly introduced ones, are checked above.
             continue
-        if not _rectangles_adjacent(left, right):
+        assert left_room is not None and right_room is not None
+        if not _rooms_adjacent(left_room, right_room):
             diagnostics.append(ProposalDiagnostic(
                 severity=DiagnosticSeverity.BLOCKING, code="REVIEWED_ADJACENCY_VIOLATION",
                 message=("Reviewed rooms no longer share the required boundary. "
@@ -2095,6 +2223,18 @@ def review_proposal(proposal: ReconstructionProposal, review: ReconstructionRevi
         )
     )
     linked_opening_ids, link_diagnostics = _reviewed_opening_link_diagnostics(proposal, review)
+    if any(isinstance(room, _ReviewedPolygonRoom) for room in effective_rooms):
+        diagnostics.extend(
+            ProposalDiagnostic(
+                severity=DiagnosticSeverity.BLOCKING,
+                code="ROOM_OUTLINE_OPENING_REVIEW_REQUIRED",
+                message=("Room outlines changed wall spans. Mark this required opening "
+                         "on the reviewed drawing before building."),
+                entity_id=opening.id,
+            )
+            for opening in proposal.openings
+            if opening.required_for_promotion and opening.id not in linked_opening_ids
+        )
     diagnostics = [
         item for item in diagnostics
         if not (item.code == "OPENING_PARENT_UNRESOLVED"
@@ -2295,12 +2435,11 @@ def promote_proposal(
         rect = _rect(room)
         if rect is None:
             raise ValueError(f"Required room {room.id} is unresolved.")
-        x1, y1, x2, y2 = rect
         rooms.append(
             CandidateRoom(
                 id=room.id,
                 name=room.normalized_label.value or room.raw_labels[0],
-                polygon=[(x1, y1), (x2, y1), (x2, y2), (x1, y2)],
+                polygon=_room_polygon(room),
                 floor_elevation=0,
                 ceiling_height=DEFAULT_WALL_HEIGHT_MM,
             )

@@ -1,14 +1,15 @@
 import { Box3 } from 'three';
-import type { Point2D, Room } from '../domain/floorPlan';
+import type { Point2D, Room, Wall } from '../domain/floorPlan';
 import { distanceToRoomEdgeMm, isCeilingMountInsideRoom } from './ceilingFootprint';
-import { getRoomFocusBounds } from './roomFocus';
+import { isRectangularRoom, roomInteriorPoint } from '../geometry/roomInteriorPoint';
 import { getCeilingFeatureDesign, setCeilingFeatureForRoom, type CeilingFeature, type CeilingFeatureId, type CeilingState } from './ceilingTypes';
 import { buildPremiumCeiling, disposePremiumCeiling, isDetailedCeiling } from './premiumCeilingGeometry';
 import { DEFAULT_FIXTURE_LIGHT, hasCeilingLamp, parseFixtureLight } from './fixtureLightSettings';
+import { fitRoomCeilingToWalls } from '../geometry/surfaceSeams';
+import { FAN_INSPECTION_GAP_MM, fanFalseCeilingClearance } from './fanClearance';
 
 export function getCeilingFeaturePlanPosition(feature: CeilingFeature, room: Room): Point2D {
-  const bounds = getRoomFocusBounds(room);
-  return feature.position ?? [bounds.centreX, bounds.centreY];
+  return feature.position ?? roomInteriorPoint(room);
 }
 
 /** Assign only from actual room footprints; never guess a room from its bounding box. */
@@ -56,6 +57,7 @@ export function assertCeilingFixture(feature: CeilingFeature, room: Room): void 
 
 export function addCeilingFixture(state: CeilingState, room: Room, featureId: CeilingFeatureId, dropMm: number, position: Point2D): CeilingState {
   if (getCeilingFeatureDesign(featureId).family === 'false_ceiling') {
+    if (!isRectangularRoom(room)) throw new RangeError('Fitted false ceilings currently need a rectangular room. Fans and chandeliers can be placed inside this outline.');
     return setCeilingFeatureForRoom(state, room.id, featureId, dropMm);
   }
   let suffix = 1;
@@ -102,7 +104,8 @@ export function ceilingFixtureRadiusMm(id: CeilingFeatureId): number {
   return radiusCache.get(id)!;
 }
 
-export function ceilingFixtureWarnings(feature: CeilingFeature, state: CeilingState, room: Room, defaultHeightMm: number): string[] {
+export function ceilingFixtureWarnings(feature: CeilingFeature, state: CeilingState, room: Room, defaultHeightMm: number,
+  walls: readonly Wall[] = []): string[] {
   const warnings: string[] = []; const point = getCeilingFeaturePlanPosition(feature, room);
   const radius = ceilingFixtureRadiusMm(feature.featureId);
   const nearestEdge = distanceToRoomEdgeMm(point, room);
@@ -112,7 +115,11 @@ export function ceilingFixtureWarnings(feature: CeilingFeature, state: CeilingSt
   if ((room.ceilingHeight ?? defaultHeightMm) - physicalDrop < 2100) warnings.push('Fixture bottom is below 2100 mm above the floor. Check head clearance, especially outside table areas.');
   for (const other of state.features.filter(item => item.id !== feature.id && item.roomId === room.id)) {
     if (getCeilingFeatureDesign(other.featureId).family === 'false_ceiling') {
-      warnings.push('A false ceiling occupies this room. Check its relief against the fixture body and suspension in 3D.');
+      const clearance = fanFalseCeilingClearance(feature, point, other, fitRoomCeilingToWalls(room, walls, defaultHeightMm));
+      if (!clearance) warnings.push('A false ceiling occupies this room. Check its relief against the fixture body and suspension in 3D.');
+      else if (clearance.gapMm < FAN_INSPECTION_GAP_MM) {
+        warnings.push(`Fan blade/body envelope may reach the false ceiling. Increase Fixture drop to at least ${clearance.suggestedDropMm} mm or move it away from the relief, then inspect in 3D. This includes a ${FAN_INSPECTION_GAP_MM} mm visual allowance; mounting and suspension need separate review.`);
+      }
     } else {
       const otherPoint = getCeilingFeaturePlanPosition(other, room);
       if (Math.hypot(point[0] - otherPoint[0], point[1] - otherPoint[1]) < radius + ceilingFixtureRadiusMm(other.featureId)) {

@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-08",
+  "newTypes": 8,
+  "newFiles": 16,
+  "newMiB": 7.271877288818359,
+  "totalFiles": 372,
+  "totalMiB": 158.8324613571167,
+  "previousFilesUnchanged": 356,
+  "rebuildHashes": "identical",
+  "frontend": {
+    "files": 83,
+    "tests": 932,
+    "lint": "pass",
+    "typecheck": "pass",
+    "build": "pass"
+  },
+  "backend": {
+    "tests": 411,
+    "ruff": "pass",
+    "mypyFiles": 55
+  },
+  "servedHashes": "372 matching",
+  "browser": {
+    "frontRearModels": 8,
+    "overheadModels": 3,
+    "consoleErrors": 0,
+    "placed": "storage2_library_ladder",
+    "edited": {
+      "width": 1720,
+      "position": [
+        3500,
+        2800
+      ],
+      "elevation": 60,
+      "rotationDegrees": 90
+    },
+    "undoRotation": 0,
+    "redoRotation": 90,
+    "downloadedReopenedItems": 5,
+    "retainedEarlierKind": "crafted_lift_bench"
+  },
+  "manualAcceptancePending": [
+    "MC-83",
+    "MC-84",
+    "MC-85",
+    "MC-86"
+  ],
+  "nextPhase": "Detailed dining/lounge chairs and matching tables"
+}

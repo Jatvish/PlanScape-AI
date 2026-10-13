@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-10",
+  "frontend": {
+    "tests": 1208,
+    "testFiles": 94,
+    "lint": "pass",
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "loadingAuditTests": 6,
+    "loadingAudit": "pass",
+    "startupBytes": 1656373,
+    "startupGzipBytes": 459912
+  },
+  "backend": {
+    "tests": 417,
+    "ruff": "pass",
+    "mypy": "pass",
+    "mypyFiles": 56,
+    "sourceChanged": false
+  },
+  "browser": {
+    "scope": "Existing synthetic ten-item fixture; UI/navigation only",
+    "checkCount": 18,
+    "categoryCount": 7,
+    "cleanReloadErrors": []
+  },
+  "manualAcceptance": {
+    "ids": [
+      "MC-126",
+      "MC-127",
+      "MC-128",
+      "MC-129",
+      "MC-130"
+    ],
+    "status": "pending user confirmation"
+  },
+  "limitations": [
+    "Pointer-based scene placement retained",
+    "Full normal-browser walking and screen-reader/device acceptance remain pending",
+    "Broader production hardening remains"
+  ],
+  "commitOrPush": false
+}

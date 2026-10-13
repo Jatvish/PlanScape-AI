@@ -216,6 +216,10 @@ export interface ReconstructionReview {
 }
 
 export interface ReviewedRoomAddition {
+  /** Human-reviewed right-angle outline; omitted for legacy rectangular additions. */
+  readonly polygonMm?: readonly (readonly [number, number])[];
+  /** An explicit replacement of this proposed room, preserving its canonical ID. */
+  readonly sourceRoomCandidateId?: string;
   readonly depthMm: number;
   readonly id: string;
   readonly name: string;

@@ -1,0 +1,44 @@
+{
+  "oldItemsPreserved": 9,
+  "addedItem": {
+    "id": "furniture-007",
+    "kind": "dining_wrap_chair",
+    "designId": "ivory-boucle",
+    "bounds": {
+      "width": 650,
+      "depth": 538,
+      "height": 810
+    },
+    "elevation": 0,
+    "position": [
+      1800,
+      4500
+    ],
+    "rotationDegrees": 90,
+    "playerCollision": false
+  },
+  "candidateAndOtherFieldsPreserved": true,
+  "date": "2026-10-10",
+  "frontendTests": 1167,
+  "frontendTestFiles": 89,
+  "backendTests": 417,
+  "olderLockedFilesPreserved": 516,
+  "newModels": 16,
+  "newPackagesBytes": 5800995,
+  "thumbnailCount": 344,
+  "thumbnailBytes": 764790,
+  "gridHasNoCanvases": true,
+  "apartmentAndPreviewCanvases": 2,
+  "narrowViewport": {
+    "width": 900,
+    "height": 800,
+    "catalogueClientWidth": 810,
+    "catalogueScrollWidth": 810
+  },
+  "manualAcceptancePending": [
+    "MC-109",
+    "MC-110",
+    "MC-111",
+    "MC-112"
+  ]
+}

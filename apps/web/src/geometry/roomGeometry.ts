@@ -1,4 +1,4 @@
-import { Shape } from 'three';
+import { Path, Shape } from 'three';
 
 import type { Point2D, Room } from '../domain/floorPlan';
 import { mmToWorld } from './scale';
@@ -170,4 +170,12 @@ export function getRoomSurfacePositionY(
 
 export function getRoomSurfaceRotationX(surface: RoomSurface): number {
   return surface === 'floor' ? -Math.PI / 2 : Math.PI / 2;
+}
+
+export function finishedFloorShape(room: Room, holes: readonly (readonly Point2D[])[] = []) {
+  const shape = createRoomShape(room, 'floor');
+  for (const polygon of holes) {
+    const path = new Path(); polygon.forEach(([x, y], i) => { if (!i) path.moveTo(x / 1000, -y / 1000); else path.lineTo(x / 1000, -y / 1000); }); path.closePath(); shape.holes.push(path);
+  }
+  return shape;
 }

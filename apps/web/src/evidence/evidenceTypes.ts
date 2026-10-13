@@ -116,8 +116,8 @@ export interface RecallMetric {
   readonly detectedExpectedCount: number;
   readonly detectedTotalCount: number;
   readonly expectedCount: number;
-  readonly falsePositiveCount: number;
-  readonly recall: number;
+  readonly falsePositiveCount: number | null;
+  readonly recall: number | null;
 }
 
 export interface GoldenEvaluationReport {

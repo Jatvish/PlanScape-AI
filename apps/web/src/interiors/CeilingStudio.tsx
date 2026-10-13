@@ -9,6 +9,7 @@ import { isCeilingMountInsideRoom } from './ceilingFootprint';
 import { getRoomFocusBounds } from './roomFocus';
 import { FixtureLightControls } from './FixtureLightControls';
 import type { CeilingScenePlacement } from './ceilingScenePlacement';
+import { isRectangularRoom } from '../geometry/roomInteriorPoint';
 
 const GROUPS = { 'False ceilings': 'false_ceiling', Fans: 'fan', Chandeliers: 'chandelier' } as const;
 export interface CeilingMeasurementProps {
@@ -84,7 +85,7 @@ export function CeilingStudio({ plan, state, items, firstPerson, unit, onUnitCha
       onBeginEdit={() => onBeginObjectEdit('Adjust fixture lighting')} onEndEdit={onEndObjectEdit} />
     <div className="interior-item-actions"><button onClick={() => setError(onDuplicate(selected.id))} type="button">Duplicate fixture</button>
       <button onClick={() => { onDelete(selected.id); onSelect(null); }} type="button">Delete fixture</button></div>
-    <ul className="ceiling-clearance-warnings">{ceilingFixtureWarnings(selected, state, room, plan.building.defaultCeilingHeight).map(warning => <li key={warning}>{warning}</li>)}</ul>
+    <ul className="ceiling-clearance-warnings">{ceilingFixtureWarnings(selected, state, room, plan.building.defaultCeilingHeight, plan.walls).map(warning => <li key={warning}>{warning}</li>)}</ul>
   </section>;
 
   if (view !== 'designs' && room) return <section className="ceiling-placement-panel" aria-label={view === 'overhead' ? 'Ceiling fixture placement' : 'Ceiling fixture measurements'}>
@@ -129,7 +130,8 @@ export function CeilingStudio({ plan, state, items, firstPerson, unit, onUnitCha
 
   return <div className="planned-interiors-preview">
     <div className="ceiling-workspace-actions ceiling-catalogue-actions" role="group" aria-label="Ceiling placement actions">
-      {group === 'False ceilings' ? <button disabled={!room || !designId} type="button" onClick={() => {
+      {group === 'False ceilings' && room && !isRectangularRoom(room) && <p role="status">Fitted false ceilings currently need a rectangular room. Fans and chandeliers can be placed inside this room outline.</p>}
+      {group === 'False ceilings' ? <button disabled={!room || !designId || !isRectangularRoom(room)} type="button" onClick={() => {
         if (!room) return; const bounds = getRoomFocusBounds(room); place([bounds.centreX, bounds.centreY]);
       }}>Apply false ceiling to room</button> : <>
         <button disabled={!designId} type="button" onClick={() => { if (designId) onPlaceInScene({ featureId: designId, dropMm: drop }); }}>Place in main scene</button>

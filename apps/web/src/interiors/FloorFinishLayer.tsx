@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { DoubleSide } from "three";
 
-import type { FloorPlan } from "../domain/floorPlan";
+import type { FloorPlan, Point2D } from "../domain/floorPlan";
 import {
-  createRoomShape,
+  finishedFloorShape,
   getRoomSurfacePositionY,
   getRoomSurfaceRotationX,
 } from "../geometry/roomGeometry";
@@ -19,9 +19,11 @@ import { FlooringMaterial } from "./FlooringMaterial";
 export function FloorFinishLayer({
   floorPlan,
   state,
+  holesByRoom,
 }: {
   readonly floorPlan: FloorPlan;
   readonly state: FloorFinishState;
+  readonly holesByRoom?: ReadonlyMap<string, readonly (readonly Point2D[])[]>;
 }) {
   const assignments = useMemo(
     () => new Map(state.assignments.map((entry) => [entry.roomId, entry])),
@@ -34,6 +36,7 @@ export function FloorFinishLayer({
         if (!assignment || assignment.finishId === "default") return null;
         return (
           <FinishedRoomFloor
+            holes={holesByRoom?.get(room.id)}
             assignment={assignment}
             floorPlan={floorPlan}
             key={room.id}
@@ -46,16 +49,18 @@ export function FloorFinishLayer({
 }
 
 function FinishedRoomFloor({
+  holes,
   assignment,
   floorPlan,
   room,
 }: {
+  readonly holes?: readonly (readonly Point2D[])[];
   readonly assignment: FloorFinishAssignment;
   readonly floorPlan: FloorPlan;
   readonly room: FloorPlan["rooms"][number];
 }) {
   const { finishId } = assignment;
-  const shape = useMemo(() => createRoomShape(room, "floor"), [room]);
+  const shape = useMemo(() => finishedFloorShape(room, holes), [room, holes]);
   const origin = useMemo(
     () =>
       [

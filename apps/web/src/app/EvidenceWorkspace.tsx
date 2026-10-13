@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   createEvaluationMetricRows,
@@ -13,10 +13,8 @@ import {
 import { ProposalReviewPanel } from '../reconstruction/ProposalReviewPanel';
 import type { PromotionResult } from '../reconstruction/reconstructionTypes';
 import {
-  formatProviderError,
   formatProviderName,
   parseProviderHealth,
-  parseSafeProviderError,
   type ProviderHealth,
 } from '../evidence/providerDiagnostics';
 import {
@@ -27,6 +25,12 @@ import { ManualEvidenceImportPanel } from './ManualEvidenceImportPanel';
 import { SimpleEvidenceImportPanel } from './SimpleEvidenceImportPanel';
 import type { UploadWorkspaceState } from './uploadWorkspace';
 import type { ReconstructionWorkspaceState } from '../reconstruction/reconstructionWorkspace';
+
+import { usePanelFocus } from '../ui/usePanelFocus';
+import { FailureNotice } from '../ui/FailureNotice';
+import type { AppFailure } from '../ui/failures';
+import { requestJson, RequestFailure, RequestCancelled } from '../ui/jsonRequest';
+import { restoreActionFocus } from '../ui/restoreActionFocus';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
 
@@ -40,27 +44,6 @@ interface EvidenceWorkspaceProps {
 
 type RequestStatus = 'idle' | 'processing' | 'success';
 
-async function readErrorMessage(response: Response): Promise<string> {
-  try {
-    const body: unknown = await response.json();
-    const providerError = parseSafeProviderError(body);
-    if (providerError) {
-      return formatProviderError(providerError);
-    }
-    if (
-      typeof body === 'object' &&
-      body !== null &&
-      'detail' in body &&
-      typeof body.detail === 'string'
-    ) {
-      return body.detail;
-    }
-  } catch {
-    // A non-JSON upstream failure still gets a useful status message below.
-  }
-  return `Evidence extraction failed with HTTP ${response.status}.`;
-}
-
 export function EvidenceWorkspace({
   active,
   initialWorkspace = null,
@@ -68,12 +51,21 @@ export function EvidenceWorkspace({
   onReturnToViewer,
   onWorkspaceChange,
 }: EvidenceWorkspaceProps) {
+  const workspaceRef = useRef<HTMLElement>(null);
+  usePanelFocus(workspaceRef, active);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [evaluateGolden, setEvaluateGolden] = useState(false);
   const [saveResult, setSaveResult] = useState(false);
   const [status, setStatus] = useState<RequestStatus>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [requestFailure, setRequestFailure] = useState<AppFailure | null>(null);
+  const [importProcessing, setImportProcessing] = useState(false);
+  const extractionRequest = useRef<AbortController | null>(null);
+  const extractButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => () => extractionRequest.current?.abort(), []);
   const [response, setResponse] = useState<EvidenceExtractionResponse | null>(initialWorkspace?.evidenceResponse ?? null);
+  const [responseSourceImage, setResponseSourceImage] = useState<File | null>(null);
+  const [resultRevision, setResultRevision] = useState(0);
   const [reconstruction, setReconstruction] = useState<ReconstructionWorkspaceState | null>(initialWorkspace?.reconstruction ?? null);
   const [manualImport, setManualImport] = useState<ManualImportResponse | null>(
     null,
@@ -115,8 +107,8 @@ export function EvidenceWorkspace({
     };
   }, []);
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const extract = async () => {
+    if (extractionRequest.current || importProcessing) return;
     if (selectedFile === null) {
       setError('Choose a PDF, PNG, JPG, or JPEG plan first.');
       return;
@@ -124,39 +116,51 @@ export function EvidenceWorkspace({
 
     setStatus('processing');
     setError(null);
-    setResponse(null);
-    setReconstruction(null);
-    setManualImport(null);
+    setRequestFailure(null);
+    const controller = new AbortController();
+    extractionRequest.current = controller;
     const form = new FormData();
     form.append('file', selectedFile);
     form.append('evaluate_golden', String(evaluateGolden));
     form.append('save_result', String(saveResult));
 
     try {
-      const result = await fetch(`${API_BASE_URL}/api/plans/evidence`, {
-        body: form,
-        method: 'POST',
+      const parsed = await requestJson(`${API_BASE_URL}/api/plans/evidence`, {
+        operation: 'extraction', timeoutMs: 30 * 60_000,
+        init: { body: form, method: 'POST', signal: controller.signal },
+        parse: parseEvidenceExtractionResponse,
       });
-      if (!result.ok) {
-        throw new Error(await readErrorMessage(result));
-      }
-      const parsed = parseEvidenceExtractionResponse(
-        await result.json() as unknown,
-      );
+      if (controller.signal.aborted) return;
+      // Replace the reviewed workspace only after the new result validates.
       setResponse(parsed);
+      setResponseSourceImage(selectedFile.type.startsWith('image/') ? selectedFile : null);
+      setResultRevision(value => value + 1);
+      setReconstruction(null);
+      setManualImport(null);
       setStatus('success');
     } catch (caught) {
-      setError(
-        caught instanceof Error
-          ? caught.message
-          : 'Evidence extraction failed unexpectedly.',
-      );
+      if (caught instanceof RequestCancelled) return;
+      if (caught instanceof RequestFailure) setRequestFailure(caught.failure);
       setStatus('idle');
+    } finally {
+      if (extractionRequest.current === controller) extractionRequest.current = null;
+      if (!controller.signal.aborted) restoreActionFocus(extractButton.current);
     }
+  };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void extract(); };
+  const cancelExtraction = () => {
+    extractionRequest.current?.abort();
+    extractionRequest.current = null;
+    setStatus('idle');
+    setError('Extraction cancelled here. Your previous review is retained; the server may still finish the earlier request.');
+    restoreActionFocus(extractButton.current);
   };
 
   return (
     <main
+      ref={workspaceRef}
+      tabIndex={-1}
+      aria-label="Plan editing"
       aria-hidden={!active}
       className="evidence-workspace"
       hidden={!active}
@@ -240,6 +244,7 @@ export function EvidenceWorkspace({
           <label className="file-picker">
             <span>Architectural plan</span>
             <input
+              disabled={status === 'processing' || importProcessing}
               accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
               onChange={(event) =>
                 setSelectedFile(event.target.files?.item(0) ?? null)
@@ -254,6 +259,7 @@ export function EvidenceWorkspace({
           <div className="evidence-options">
             <label>
               <input
+                disabled={status === 'processing' || importProcessing}
                 checked={evaluateGolden}
                 onChange={(event) => setEvaluateGolden(event.target.checked)}
                 type="checkbox"
@@ -262,6 +268,7 @@ export function EvidenceWorkspace({
             </label>
             <label>
               <input
+                disabled={status === 'processing' || importProcessing}
                 checked={saveResult}
                 onChange={(event) => setSaveResult(event.target.checked)}
                 type="checkbox"
@@ -269,11 +276,13 @@ export function EvidenceWorkspace({
               Save development JSON explicitly
             </label>
           </div>
-          <button disabled={status === 'processing'} type="submit">
+          <button ref={extractButton} disabled={status === 'processing' || importProcessing} type="submit">
             {status === 'processing' ? 'Extracting page evidence…' : 'Extract evidence'}
           </button>
         </form>
-        {error && <p className="evidence-message evidence-message--error">{error}</p>}
+        {status === 'processing' && <button type="button" onClick={cancelExtraction}>Cancel extraction</button>}
+        {error && <p className="evidence-message" role="status">{error}</p>}
+        {requestFailure && <FailureNotice failure={requestFailure} onRetry={importProcessing ? undefined : () => void extract()} retryLabel="Retry extraction" />}
         {status === 'success' && (
           <p className="evidence-message evidence-message--success">
             Evidence extracted. Review uncertainty before using it downstream.
@@ -282,6 +291,8 @@ export function EvidenceWorkspace({
       </section>
 
       <SimpleEvidenceImportPanel
+        disabled={status === 'processing' || importProcessing}
+        onProcessingChange={setImportProcessing}
         apiBaseUrl={API_BASE_URL}
         onClear={() => {
           if (manualImport) {
@@ -292,6 +303,10 @@ export function EvidenceWorkspace({
         }}
         onImported={(imported) => {
           setError(null);
+          setRequestFailure(null);
+          setReconstruction(null);
+          setResponseSourceImage(null);
+          setResultRevision(value => value + 1);
           setManualImport(imported);
           setResponse(manualImportToEvidenceResponse(imported));
           setStatus('success');
@@ -301,6 +316,8 @@ export function EvidenceWorkspace({
       <details className="advanced-import-disclosure">
         <summary>Import Internal ArchitecturalEvidence (Advanced)</summary>
         <ManualEvidenceImportPanel
+          disabled={status === 'processing' || importProcessing}
+          onProcessingChange={setImportProcessing}
           apiBaseUrl={API_BASE_URL}
           onClear={() => {
             if (manualImport) {
@@ -311,6 +328,10 @@ export function EvidenceWorkspace({
           }}
           onImported={(imported) => {
             setError(null);
+            setRequestFailure(null);
+            setReconstruction(null);
+            setResponseSourceImage(null);
+            setResultRevision(value => value + 1);
             setManualImport(imported);
             setResponse(manualImportToEvidenceResponse(imported));
             setStatus('success');
@@ -322,8 +343,8 @@ export function EvidenceWorkspace({
         <div className="evidence-results">
           <ProposalReviewPanel
             evidence={response.evidence}
-            sourceImage={selectedFile && selectedFile.name === response.evidence.source.filename && selectedFile.type.startsWith('image/') ? selectedFile : null}
-            key={`${response.evidence.source.filename}-${response.evidence.extractionMetadata.modelIdentifier}`}
+            sourceImage={responseSourceImage}
+            key={`${response.evidence.source.filename}-${response.evidence.extractionMetadata.modelIdentifier}-${resultRevision}`}
             initialWorkspace={reconstruction}
             onCandidatePromoted={onCandidatePromoted}
             onWorkspaceChange={setReconstruction}
@@ -494,9 +515,17 @@ export function EvidenceWorkspace({
                 {createEvaluationMetricRows(response.evaluation).map((metric) => (
                   <div className="metric-row" key={metric.label} role="row">
                     <strong role="cell">{metric.label}</strong>
-                    <span role="cell">{metric.detected}/{metric.expected}</span>
-                    <span role="cell">Recall {metric.recallPercent}</span>
-                    <span role="cell">Unexpected {metric.falsePositives}</span>
+                    <span role="cell">
+                      {metric.expected > 0
+                        ? `${metric.detected}/${metric.expected}`
+                        : 'No reference count'}
+                    </span>
+                    <span role="cell">
+                      {metric.recallPercent === 'Not scored'
+                        ? 'Not scored'
+                        : `Recall ${metric.recallPercent}`}
+                    </span>
+                    <span role="cell">Unexpected {metric.falsePositives ?? 'n/a'}</span>
                   </div>
                 ))}
               </div>

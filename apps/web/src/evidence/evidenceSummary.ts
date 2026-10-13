@@ -23,7 +23,7 @@ export interface EvidenceSummary {
 export interface EvaluationMetricRow {
   readonly detected: number;
   readonly expected: number;
-  readonly falsePositives: number;
+  readonly falsePositives: number | null;
   readonly label: string;
   readonly recallPercent: string;
 }
@@ -69,9 +69,13 @@ function toMetricRow(label: string, metric: RecallMetric): EvaluationMetricRow {
   return {
     detected: metric.detectedExpectedCount,
     expected: metric.expectedCount,
-    falsePositives: metric.falsePositiveCount,
+    falsePositives: metric.recall === null || metric.expectedCount === 0
+      ? null
+      : metric.falsePositiveCount,
     label,
-    recallPercent: `${(metric.recall * 100).toFixed(1)}%`,
+    recallPercent: metric.recall === null || metric.expectedCount === 0
+      ? 'Not scored'
+      : `${(metric.recall * 100).toFixed(1)}%`,
   };
 }
 

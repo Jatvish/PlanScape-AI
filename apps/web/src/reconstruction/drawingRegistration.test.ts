@@ -90,7 +90,9 @@ describe('drawing registration accuracy cases', () => {
       rooms: [], placements: {}, roomAdditions: [], openingEvidence: [], openingSuggestions: [], openingAdditions: [], openingPlacement: null, sourcePages: [], rejectedIds: new Set<string>(), reviewedFloorPlan: null, preparingWalls: false,
       onToggleRejected: vi.fn(), onOpeningsChange: vi.fn(), onBeginOpeningPlacement: vi.fn(), onPrepareWalls: vi.fn(), onOpeningPlacementCancel: vi.fn(), onOpeningPlacementComplete: vi.fn(), onPlacementsChange: vi.fn(), onRoomAdditionsChange: vi.fn(),
     }));
-    expect(markup).toContain('Align your drawing');
+    expect(markup).toContain('Custom shape — straight or curved lines');
+    expect(markup).toContain('Mark a known printed length');
+    expect(markup).not.toContain('Align using selected room');
     expect(markup).toContain('fully placed list does not confirm');
     expect(markup).not.toContain('Drawing aligned');
     expect(markup).not.toContain('mm/source pixel');

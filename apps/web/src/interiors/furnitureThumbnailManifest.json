@@ -1,0 +1,1036 @@
+{
+  "items": {
+    "atelier_wrap_bed": {
+      "file": "atelier_wrap_bed.7b5cc2930bfb.webp"
+    },
+    "atelier_petalled_bed": {
+      "file": "atelier_petalled_bed.dcad3551d2b1.webp"
+    },
+    "atelier_saddle_bed": {
+      "file": "atelier_saddle_bed.f51e0dcc871c.webp"
+    },
+    "atelier_bow_dresser": {
+      "file": "atelier_bow_dresser.dfb16a3ca019.webp"
+    },
+    "atelier_radius_sideboard": {
+      "file": "atelier_radius_sideboard.286ccad2c0e5.webp"
+    },
+    "atelier_glass_vitrine": {
+      "file": "atelier_glass_vitrine.00bb85c0f5fd.webp"
+    },
+    "atelier_arch_wardrobe": {
+      "file": "atelier_arch_wardrobe.d9cab6f2445b.webp"
+    },
+    "atelier_step_bookcase": {
+      "file": "atelier_step_bookcase.03c960889525.webp"
+    },
+    "storage2_library_ladder": {
+      "file": "storage2_library_ladder.52cd3edf3971.webp"
+    },
+    "storage2_circular_etagere": {
+      "file": "storage2_circular_etagere.974badb6c02e.webp"
+    },
+    "storage2_corner_cabinet": {
+      "file": "storage2_corner_cabinet.86fc7b9af1e3.webp"
+    },
+    "storage2_jewellery_armoire": {
+      "file": "storage2_jewellery_armoire.f41d44acdaf3.webp"
+    },
+    "storage2_laundry_sorter": {
+      "file": "storage2_laundry_sorter.8606b0ecc6b6.webp"
+    },
+    "storage2_wine_credenza": {
+      "file": "storage2_wine_credenza.d321e057d5c8.webp"
+    },
+    "storage2_cube_divider": {
+      "file": "storage2_cube_divider.879b63bdc5f8.webp"
+    },
+    "storage2_oval_bedside": {
+      "file": "storage2_oval_bedside.6f41661ef2b7.webp"
+    },
+    "crafted_lift_bench": {
+      "file": "crafted_lift_bench.a8a8b6f66325.webp"
+    },
+    "crafted_drinks_cabinet": {
+      "file": "crafted_drinks_cabinet.edffafc7410b.webp"
+    },
+    "crafted_secretary_bureau": {
+      "file": "crafted_secretary_bureau.e5b402eea5da.webp"
+    },
+    "crafted_apothecary_chest": {
+      "file": "crafted_apothecary_chest.697a91e2706f.webp"
+    },
+    "crafted_pantry": {
+      "file": "crafted_pantry.b0b55f0b2fff.webp"
+    },
+    "crafted_cane_shoe_cabinet": {
+      "file": "crafted_cane_shoe_cabinet.50e3301826c5.webp"
+    },
+    "crafted_steamer_trunk": {
+      "file": "crafted_steamer_trunk.048d0a8d8d03.webp"
+    },
+    "crafted_rotating_book_tower": {
+      "file": "crafted_rotating_book_tower.02e942a8e1c0.webp"
+    },
+    "residential_trundle_daybed": {
+      "file": "residential_trundle_daybed.542154491b93.webp"
+    },
+    "residential_loft_study_bed": {
+      "file": "residential_loft_study_bed.19c31744a08f.webp"
+    },
+    "residential_family_bunk": {
+      "file": "residential_family_bunk.bd880e119c0f.webp"
+    },
+    "residential_drawer_bed": {
+      "file": "residential_drawer_bed.fd675b24fe17.webp"
+    },
+    "residential_woven_bed": {
+      "file": "residential_woven_bed.d9603f926892.webp"
+    },
+    "residential_wall_bed": {
+      "file": "residential_wall_bed.43398ac6ea49.webp"
+    },
+    "residential_entry_locker": {
+      "file": "residential_entry_locker.b9780e5e6eee.webp"
+    },
+    "residential_dressing_island": {
+      "file": "residential_dressing_island.3cef7bf2ca64.webp"
+    },
+    "residential_linen_tower": {
+      "file": "residential_linen_tower.f5c3a02893ad.webp"
+    },
+    "residential_tambour_console": {
+      "file": "residential_tambour_console.6b28e4d64b54.webp"
+    },
+    "residential_tilt_shoe_cabinet": {
+      "file": "residential_tilt_shoe_cabinet.85af4e9bb7f3.webp"
+    },
+    "residential_record_console": {
+      "file": "residential_record_console.9012c03e756b.webp"
+    },
+    "residential_dressing_rack": {
+      "file": "residential_dressing_rack.58eca68d4b35.webp"
+    },
+    "residential_file_pedestal": {
+      "file": "residential_file_pedestal.e1a00e467adf.webp"
+    },
+    "residential_standing_desk": {
+      "file": "residential_standing_desk.588346661265.webp"
+    },
+    "residential_vanity_desk": {
+      "file": "residential_vanity_desk.b47334d44b3b.webp"
+    },
+    "residential_lift_coffee_table": {
+      "file": "residential_lift_coffee_table.8e02761536bb.webp"
+    },
+    "residential_cantilever_chair": {
+      "file": "residential_cantilever_chair.952145b909a6.webp"
+    },
+    "residential_dining_bench": {
+      "file": "residential_dining_bench.c580f99f50af.webp"
+    },
+    "residential_dining_banquette": {
+      "file": "residential_dining_banquette.2bc1520f4834.webp"
+    },
+    "residential_laundry_stack": {
+      "file": "residential_laundry_stack.19f62f80e7fe.webp"
+    },
+    "residential_dishwasher": {
+      "file": "residential_dishwasher.377efa8989ef.webp"
+    },
+    "residential_wall_hung_wc": {
+      "file": "residential_wall_hung_wc.ffaed0114ef1.webp"
+    },
+    "residential_powder_vanity": {
+      "file": "residential_powder_vanity.84c4bc7c503a.webp"
+    },
+    "residential_woven_screen": {
+      "file": "residential_woven_screen.3257032ecd7d.webp"
+    },
+    "residential_luggage_rack": {
+      "file": "residential_luggage_rack.a9aca6cc35c3.webp"
+    },
+    "kitchen_side_by_side": {
+      "file": "kitchen_side_by_side.d1a68fd6d919.webp"
+    },
+    "kitchen_upright_freezer": {
+      "file": "kitchen_upright_freezer.e6d9902b8a7a.webp"
+    },
+    "kitchen_gas_range": {
+      "file": "kitchen_gas_range.cf2206bbb2c8.webp"
+    },
+    "kitchen_open_oven": {
+      "file": "kitchen_open_oven.9df57ec1acd8.webp"
+    },
+    "kitchen_counter_microwave": {
+      "file": "kitchen_counter_microwave.313da0e06d63.webp"
+    },
+    "kitchen_open_dishwasher": {
+      "file": "kitchen_open_dishwasher.693190512247.webp"
+    },
+    "kitchen_induction_hob": {
+      "file": "kitchen_induction_hob.e43ef51ecd12.webp"
+    },
+    "kitchen_chimney_hood": {
+      "file": "kitchen_chimney_hood.506b25392b13.webp"
+    },
+    "kitchen_wine_cooler": {
+      "file": "kitchen_wine_cooler.fbe376fdc73d.webp"
+    },
+    "kitchen_bean_espresso": {
+      "file": "kitchen_bean_espresso.9d7b14a922b1.webp"
+    },
+    "kitchen_kettle": {
+      "file": "kitchen_kettle.74baa2861bb8.webp"
+    },
+    "kitchen_toaster": {
+      "file": "kitchen_toaster.258e480cea38.webp"
+    },
+    "kitchen_blender": {
+      "file": "kitchen_blender.3cde2eb6e6d7.webp"
+    },
+    "kitchen_food_processor": {
+      "file": "kitchen_food_processor.4785e03859f8.webp"
+    },
+    "kitchen_stand_mixer": {
+      "file": "kitchen_stand_mixer.d2ec60ba9f8b.webp"
+    },
+    "kitchen_rice_cooker": {
+      "file": "kitchen_rice_cooker.10acd9cba04b.webp"
+    },
+    "kitchen_dual_air_fryer": {
+      "file": "kitchen_dual_air_fryer.728340af5bbb.webp"
+    },
+    "kitchen_pressure_cooker": {
+      "file": "kitchen_pressure_cooker.fa00fa4c68bb.webp"
+    },
+    "kitchen_slow_juicer": {
+      "file": "kitchen_slow_juicer.bedcee517a20.webp"
+    },
+    "kitchen_ice_maker": {
+      "file": "kitchen_ice_maker.3f73748835f5.webp"
+    },
+    "kitchen_water_purifier": {
+      "file": "kitchen_water_purifier.e5d185011bbd.webp"
+    },
+    "kitchen_bread_maker": {
+      "file": "kitchen_bread_maker.ef7ce88fae6c.webp"
+    },
+    "bath_floor_wc": {
+      "file": "bath_floor_wc.47b91a444330.webp"
+    },
+    "bath_wall_wc": {
+      "file": "bath_wall_wc.e32ed43b0657.webp"
+    },
+    "bath_bidet": {
+      "file": "bath_bidet.4e368f30507e.webp"
+    },
+    "bath_single_vanity": {
+      "file": "bath_single_vanity.9aed2c58868e.webp"
+    },
+    "bath_double_vanity": {
+      "file": "bath_double_vanity.5907c31bb37c.webp"
+    },
+    "bath_pedestal_basin": {
+      "file": "bath_pedestal_basin.3482f5ea4a5b.webp"
+    },
+    "bath_clawfoot_tub": {
+      "file": "bath_clawfoot_tub.4b4760a1adaf.webp"
+    },
+    "bath_fluted_tub": {
+      "file": "bath_fluted_tub.e1a7256e737f.webp"
+    },
+    "bath_shower_enclosure": {
+      "file": "bath_shower_enclosure.ef5d4a6916bf.webp"
+    },
+    "bath_shower_column": {
+      "file": "bath_shower_column.0fa159c30b22.webp"
+    },
+    "bath_tub_filler": {
+      "file": "bath_tub_filler.516107084838.webp"
+    },
+    "bath_round_mirror": {
+      "file": "bath_round_mirror.91d22840aef8.webp"
+    },
+    "bath_mirror_storage": {
+      "file": "bath_mirror_storage.a425830676fa.webp"
+    },
+    "bath_storage_tower": {
+      "file": "bath_storage_tower.f1f94a2d3b89.webp"
+    },
+    "bath_towel_warmer": {
+      "file": "bath_towel_warmer.121cedfb3026.webp"
+    },
+    "bath_towel_shelf": {
+      "file": "bath_towel_shelf.27bceb79dbe8.webp"
+    },
+    "bath_paper_holder": {
+      "file": "bath_paper_holder.bd0a69ef5b46.webp"
+    },
+    "bath_brush_holder": {
+      "file": "bath_brush_holder.538b2c6e6958.webp"
+    },
+    "bath_countertop_set": {
+      "file": "bath_countertop_set.d46ce4f0583b.webp"
+    },
+    "bath_woven_hamper": {
+      "file": "bath_woven_hamper.10b1e63d301a.webp"
+    },
+    "bath_cotton_mat": {
+      "file": "bath_cotton_mat.a4f5500b0c03.webp"
+    },
+    "bath_bidet_spray": {
+      "file": "bath_bidet_spray.fb9afe72f154.webp"
+    },
+    "studio_walnut_stair": {
+      "file": "studio_walnut_stair.82d58c59fb0a.webp"
+    },
+    "studio_stone_turn_stair": {
+      "file": "studio_stone_turn_stair.73752b537ef1.webp"
+    },
+    "studio_spiral_stair": {
+      "file": "studio_spiral_stair.aa1ea9bb695b.webp"
+    },
+    "studio_glass_lift": {
+      "file": "studio_glass_lift.197cb71c5514.webp"
+    },
+    "studio_open_lift": {
+      "file": "studio_open_lift.7fef6c36178b.webp"
+    },
+    "studio_l_sofa_left": {
+      "file": "studio_l_sofa_left.6bc4a03d9502.webp"
+    },
+    "studio_l_sofa_right": {
+      "file": "studio_l_sofa_right.6ef0d1dfb434.webp"
+    },
+    "cabinet_walnut_shaker": {
+      "file": "cabinet_walnut_shaker.f27ac1d1219a.webp"
+    },
+    "cabinet_sage_drawers": {
+      "file": "cabinet_sage_drawers.0f5d96721692.webp"
+    },
+    "cabinet_sink_base": {
+      "file": "cabinet_sink_base.f09d023f4dc0.webp"
+    },
+    "cabinet_open_drawer": {
+      "file": "cabinet_open_drawer.1499b412bdff.webp"
+    },
+    "cabinet_corner_base": {
+      "file": "cabinet_corner_base.56c4986e912f.webp"
+    },
+    "cabinet_wall_shaker": {
+      "file": "cabinet_wall_shaker.eeb06a9438c6.webp"
+    },
+    "cabinet_wall_glass": {
+      "file": "cabinet_wall_glass.b6ddb342384d.webp"
+    },
+    "cabinet_wall_open": {
+      "file": "cabinet_wall_open.2b27fa1f44ac.webp"
+    },
+    "cabinet_pantry": {
+      "file": "cabinet_pantry.37d0eddf713a.webp"
+    },
+    "cabinet_oven_tower": {
+      "file": "cabinet_oven_tower.fc01692c6df1.webp"
+    },
+    "cabinet_pullout": {
+      "file": "cabinet_pullout.5539deeff4c2.webp"
+    },
+    "cabinet_fluted_island": {
+      "file": "cabinet_fluted_island.909a87db403b.webp"
+    },
+    "cabinet_butcher_island": {
+      "file": "cabinet_butcher_island.074f7789d70e.webp"
+    },
+    "cabinet_stone_worktop": {
+      "file": "cabinet_stone_worktop.f7a570abaea2.webp"
+    },
+    "cabinet_oak_worktop": {
+      "file": "cabinet_oak_worktop.f6c89b89e939.webp"
+    },
+    "cabinet_corner_worktop": {
+      "file": "cabinet_corner_worktop.79645cd5e55b.webp"
+    },
+    "cabinet_steel_sink": {
+      "file": "cabinet_steel_sink.138ff956d900.webp"
+    },
+    "cabinet_farmhouse_sink": {
+      "file": "cabinet_farmhouse_sink.3fc112bfae62.webp"
+    },
+    "cabinet_double_sink": {
+      "file": "cabinet_double_sink.b124dd566c61.webp"
+    },
+    "cabinet_pull_down_tap": {
+      "file": "cabinet_pull_down_tap.0f34870f7c8b.webp"
+    },
+    "cabinet_bridge_tap": {
+      "file": "cabinet_bridge_tap.82636d26dbd7.webp"
+    },
+    "dining_wrap_chair": {
+      "file": "dining_wrap_chair.784773782a87.webp"
+    },
+    "dining_oak_chair": {
+      "file": "dining_oak_chair.4f223c7468cb.webp"
+    },
+    "dining_channel_chair": {
+      "file": "dining_channel_chair.6f8dc3a33835.webp"
+    },
+    "dining_cane_chair": {
+      "file": "dining_cane_chair.bb5d4912af0a.webp"
+    },
+    "dining_counter_stool": {
+      "file": "dining_counter_stool.8c44cf19a7f4.webp"
+    },
+    "lounge_sling_chair": {
+      "file": "lounge_sling_chair.84b1f7d8701c.webp"
+    },
+    "lounge_barrel_chair": {
+      "file": "lounge_barrel_chair.3c3939a3db60.webp"
+    },
+    "lounge_wing_chair": {
+      "file": "lounge_wing_chair.f4d722ef5a2b.webp"
+    },
+    "dining_oval_table": {
+      "file": "dining_oval_table.904647474992.webp"
+    },
+    "dining_round_table": {
+      "file": "dining_round_table.e8a8c69dbff0.webp"
+    },
+    "dining_trestle_table": {
+      "file": "dining_trestle_table.e755311eebe0.webp"
+    },
+    "lounge_nested_tables": {
+      "file": "lounge_nested_tables.085f359da053.webp"
+    },
+    "lounge_travertine_table": {
+      "file": "lounge_travertine_table.d58dd6e48f83.webp"
+    },
+    "lounge_cloud_sofa": {
+      "file": "lounge_cloud_sofa.485be5ea9a5a.webp"
+    },
+    "lounge_daybed": {
+      "file": "lounge_daybed.c38cdf853b28.webp"
+    },
+    "lounge_ottoman": {
+      "file": "lounge_ottoman.723a80fab56f.webp"
+    },
+    "premium_grey_marble_dining": {
+      "file": "premium_grey_marble_dining.0146fc4bfcff.webp"
+    },
+    "premium_cream_marble_dining": {
+      "file": "premium_cream_marble_dining.7f7cf6bfbd3d.webp"
+    },
+    "premium_clear_glass_dining": {
+      "file": "premium_clear_glass_dining.120c00185232.webp"
+    },
+    "premium_walnut_bedside": {
+      "file": "premium_walnut_bedside.a0be11a98e83.webp"
+    },
+    "premium_stone_bedside": {
+      "file": "premium_stone_bedside.8219c8eea328.webp"
+    },
+    "premium_espresso_recliner": {
+      "file": "premium_espresso_recliner.6054c339aac4.webp"
+    },
+    "atelier_ivory_corner": {
+      "file": "atelier_ivory_corner.fe6183dd9113.webp"
+    },
+    "atelier_grey_corner": {
+      "file": "atelier_grey_corner.0a23a4e40ade.webp"
+    },
+    "atelier_grey_two_seat": {
+      "file": "atelier_grey_two_seat.78416ea3ab00.webp"
+    },
+    "atelier_grey_three_seat": {
+      "file": "atelier_grey_three_seat.13808819bbf7.webp"
+    },
+    "atelier_brown_corner": {
+      "file": "atelier_brown_corner.5aa8b51d4ad4.webp"
+    },
+    "atelier_navy_corner": {
+      "file": "atelier_navy_corner.d8571022309b.webp"
+    },
+    "asset_glam_velvet_sofa": {
+      "file": "asset_glam_velvet_sofa.027a4b155758.webp"
+    },
+    "asset_carved_salon_sofa": {
+      "file": "asset_carved_salon_sofa.43cc0751746c.webp"
+    },
+    "refined_oak_platform_bed": {
+      "file": "refined_oak_platform_bed.c231a754efe5.webp"
+    },
+    "refined_upholstered_divan_bed": {
+      "file": "refined_upholstered_divan_bed.3335289b1dcc.webp"
+    },
+    "refined_low_walnut_bed": {
+      "file": "refined_low_walnut_bed.52d396a84717.webp"
+    },
+    "refined_low_channel_bed": {
+      "file": "refined_low_channel_bed.ae828bbae476.webp"
+    },
+    "luxury_ergonomic_office": {
+      "file": "luxury_ergonomic_office.adbeccfd02e3.webp"
+    },
+    "luxury_white_study_desk": {
+      "file": "luxury_white_study_desk.bbbaa4bb5251.webp"
+    },
+    "luxury_cloud_bed": {
+      "file": "luxury_cloud_bed.27d760b84e75.webp"
+    },
+    "luxury_wing_bed": {
+      "file": "luxury_wing_bed.b0e146ebb3a3.webp"
+    },
+    "luxury_cane_bed": {
+      "file": "luxury_cane_bed.ce3e6479add0.webp"
+    },
+    "luxury_arch_bed": {
+      "file": "luxury_arch_bed.be2e4a10545e.webp"
+    },
+    "luxury_canopy_bed": {
+      "file": "luxury_canopy_bed.d733a62e725f.webp"
+    },
+    "luxury_swivel_lounge": {
+      "file": "luxury_swivel_lounge.aa8c26c3a4eb.webp"
+    },
+    "luxury_salon_armchair": {
+      "file": "luxury_salon_armchair.6f596412cf6f.webp"
+    },
+    "luxury_tufted_dining": {
+      "file": "luxury_tufted_dining.70c4889b4dad.webp"
+    },
+    "luxury_round_barstool": {
+      "file": "luxury_round_barstool.94fc2da4edc5.webp"
+    },
+    "luxury_boucle_swivel": {
+      "file": "luxury_boucle_swivel.d8dbf011c94b.webp"
+    },
+    "luxury_geometric_table": {
+      "file": "luxury_geometric_table.5e5642453aed.webp"
+    },
+    "luxury_stone_loop_table": {
+      "file": "luxury_stone_loop_table.833adacaa702.webp"
+    },
+    "luxury_pedestal_table": {
+      "file": "luxury_pedestal_table.a343bfa2e2bc.webp"
+    },
+    "luxury_carved_console": {
+      "file": "luxury_carved_console.985f3f6727e2.webp"
+    },
+    "luxury_tea_table": {
+      "file": "luxury_tea_table.94121a357fd6.webp"
+    },
+    "luxury_display_hutch": {
+      "file": "luxury_display_hutch.00fb60435a9d.webp"
+    },
+    "luxury_drawer_chest": {
+      "file": "luxury_drawer_chest.3384517a3aa1.webp"
+    },
+    "luxury_carved_nightstand": {
+      "file": "luxury_carved_nightstand.9b93a503b6ba.webp"
+    },
+    "luxury_smoked_wardrobe": {
+      "file": "luxury_smoked_wardrobe.1e5469e7cdf8.webp"
+    },
+    "luxury_reeded_credenza": {
+      "file": "luxury_reeded_credenza.ec2f4acc6875.webp"
+    },
+    "luxury_induction_range": {
+      "file": "luxury_induction_range.0341833e6976.webp"
+    },
+    "luxury_column_fridge": {
+      "file": "luxury_column_fridge.504de0bf602e.webp"
+    },
+    "luxury_coffee_station": {
+      "file": "luxury_coffee_station.39cb9d173c7a.webp"
+    },
+    "luxury_combination_oven": {
+      "file": "luxury_combination_oven.17ac18cc975e.webp"
+    },
+    "luxury_downdraft_island": {
+      "file": "luxury_downdraft_island.eeb00230d362.webp"
+    },
+    "luxury_oval_bath": {
+      "file": "luxury_oval_bath.94a4b0a6358c.webp"
+    },
+    "luxury_fluted_vanity": {
+      "file": "luxury_fluted_vanity.440b179f809e.webp"
+    },
+    "luxury_walkin_shower": {
+      "file": "luxury_walkin_shower.1e010b371d12.webp"
+    },
+    "luxury_smart_toilet": {
+      "file": "luxury_smart_toilet.5071f8c94b5f.webp"
+    },
+    "luxury_pedestal_bowl": {
+      "file": "luxury_pedestal_bowl.2c7e1a74e6b7.webp"
+    },
+    "luxury_end_bench": {
+      "file": "luxury_end_bench.9079b59754ac.webp"
+    },
+    "luxury_round_pouf": {
+      "file": "luxury_round_pouf.98d546511129.webp"
+    },
+    "luxury_bar_trolley": {
+      "file": "luxury_bar_trolley.51b86fcbfa8b.webp"
+    },
+    "luxury_dressing_mirror": {
+      "file": "luxury_dressing_mirror.1eda90611f7f.webp"
+    },
+    "luxury_coat_tree": {
+      "file": "luxury_coat_tree.24460b7a1eea.webp"
+    },
+    "luxury_ornate_mirror": {
+      "file": "luxury_ornate_mirror.41c5f76028d9.webp"
+    },
+    "luxury_brass_vessel": {
+      "file": "luxury_brass_vessel.dc37b9554beb.webp"
+    },
+    "luxury_ceramic_vessel": {
+      "file": "luxury_ceramic_vessel.e5bc0e0ea560.webp"
+    },
+    "luxury_succulent": {
+      "file": "luxury_succulent.a66029b1a9c8.webp"
+    },
+    "luxury_arc_lamp": {
+      "file": "luxury_arc_lamp.25ca674528ee.webp"
+    },
+    "asset_carved_bed": {
+      "file": "asset_carved_bed.4c0d1ca732b6.webp"
+    },
+    "asset_leather_sofa": {
+      "file": "asset_leather_sofa.1727b1618e95.webp"
+    },
+    "asset_heritage_sofa": {
+      "file": "asset_heritage_sofa.0c4093905a7e.webp"
+    },
+    "asset_leather_armchair": {
+      "file": "asset_leather_armchair.640cdcb96bc5.webp"
+    },
+    "asset_inlay_coffee_table": {
+      "file": "asset_inlay_coffee_table.4a4cc9c23434.webp"
+    },
+    "asset_sculpted_sideboard": {
+      "file": "asset_sculpted_sideboard.7104c485fd4c.webp"
+    },
+    "asset_leather_ottoman": {
+      "file": "asset_leather_ottoman.d89e2dd32524.webp"
+    },
+    "asset_woven_basket": {
+      "file": "asset_woven_basket.2e17f1cd5c9b.webp"
+    },
+    "asset_leafy_planter": {
+      "file": "asset_leafy_planter.271985e319d6.webp"
+    },
+    "single_bed": {
+      "file": "single_bed.052ff0b7b620.webp"
+    },
+    "double_bed": {
+      "file": "double_bed.4cbcb5b652e5.webp"
+    },
+    "platform_bed": {
+      "file": "platform_bed.58dbdc28d059.webp"
+    },
+    "bunk_bed": {
+      "file": "bunk_bed.62f9d1ecb376.webp"
+    },
+    "canopy_bed": {
+      "file": "canopy_bed.65580d054116.webp"
+    },
+    "upholstered_bed": {
+      "file": "upholstered_bed.56786044b3f8.webp"
+    },
+    "floating_luxury_bed": {
+      "file": "floating_luxury_bed.1a10d928cf96.webp"
+    },
+    "sleigh_bed": {
+      "file": "sleigh_bed.647816fcb542.webp"
+    },
+    "winged_tufted_bed": {
+      "file": "winged_tufted_bed.8527b585467f.webp"
+    },
+    "rattan_bed": {
+      "file": "rattan_bed.d7dd2c05ea8f.webp"
+    },
+    "japanese_luxury_bed": {
+      "file": "japanese_luxury_bed.e963233881f7.webp"
+    },
+    "storage_lift_bed": {
+      "file": "storage_lift_bed.fff48943c4ad.webp"
+    },
+    "four_poster_luxury_bed": {
+      "file": "four_poster_luxury_bed.3aa398a418bc.webp"
+    },
+    "sofa": {
+      "file": "sofa.b35c59a784fd.webp"
+    },
+    "sectional_sofa": {
+      "file": "sectional_sofa.5bd766fb6b55.webp"
+    },
+    "loveseat": {
+      "file": "loveseat.39fe2e430169.webp"
+    },
+    "sleeper_sofa": {
+      "file": "sleeper_sofa.e34b7e0ebf26.webp"
+    },
+    "curved_sofa": {
+      "file": "curved_sofa.9086d1bba49b.webp"
+    },
+    "chesterfield_sofa": {
+      "file": "chesterfield_sofa.cbaabe55ec24.webp"
+    },
+    "tuxedo_sofa": {
+      "file": "tuxedo_sofa.e12a182111b4.webp"
+    },
+    "chaise_sofa": {
+      "file": "chaise_sofa.afc0b131b1a2.webp"
+    },
+    "cloud_sofa": {
+      "file": "cloud_sofa.de69e6a8861f.webp"
+    },
+    "camelback_sofa": {
+      "file": "camelback_sofa.0032daf43ba4.webp"
+    },
+    "lawson_sofa": {
+      "file": "lawson_sofa.7945c92586f1.webp"
+    },
+    "cabriole_sofa": {
+      "file": "cabriole_sofa.988ce7204127.webp"
+    },
+    "modular_island_sofa": {
+      "file": "modular_island_sofa.ce051fe51f82.webp"
+    },
+    "dual_power_recliner_sofa": {
+      "file": "dual_power_recliner_sofa.3aab40749af6.webp"
+    },
+    "theatre_recliner_sofa": {
+      "file": "theatre_recliner_sofa.7ab4d1c6776c.webp"
+    },
+    "chair": {
+      "file": "chair.0e707c6b54ce.webp"
+    },
+    "armchair": {
+      "file": "armchair.eac2367eb755.webp"
+    },
+    "dining_chair": {
+      "file": "dining_chair.1fd4df5143c8.webp"
+    },
+    "lounge_chair": {
+      "file": "lounge_chair.c8d83b2bd912.webp"
+    },
+    "recliner": {
+      "file": "recliner.bf6314cfa9f7.webp"
+    },
+    "wingback_chair": {
+      "file": "wingback_chair.0af23d3e2c72.webp"
+    },
+    "lounge_ottoman_chair": {
+      "file": "lounge_ottoman_chair.bc1787d9797a.webp"
+    },
+    "executive_chair": {
+      "file": "executive_chair.cc3771730259.webp"
+    },
+    "barrel_chair": {
+      "file": "barrel_chair.9e53dcc610e5.webp"
+    },
+    "swivel_boucle_chair": {
+      "file": "swivel_boucle_chair.9382baeab27f.webp"
+    },
+    "rocking_lounge_chair": {
+      "file": "rocking_lounge_chair.6218a5420455.webp"
+    },
+    "accent_shell_chair": {
+      "file": "accent_shell_chair.58eb148a8136.webp"
+    },
+    "chaise_lounge_chair": {
+      "file": "chaise_lounge_chair.4f50a0f888bf.webp"
+    },
+    "leather_power_recliner": {
+      "file": "leather_power_recliner.ace220eb1a79.webp"
+    },
+    "zero_gravity_recliner": {
+      "file": "zero_gravity_recliner.cc2e99a690a9.webp"
+    },
+    "swivel_recliner_chair": {
+      "file": "swivel_recliner_chair.88c9744f7b67.webp"
+    },
+    "table": {
+      "file": "table.5b0ce8eb9924.webp"
+    },
+    "dining_table": {
+      "file": "dining_table.3b817ee30cd5.webp"
+    },
+    "coffee_table": {
+      "file": "coffee_table.0ab37a5b09eb.webp"
+    },
+    "side_table": {
+      "file": "side_table.06ab2021c2b7.webp"
+    },
+    "desk": {
+      "file": "desk.4ce84cf6825d.webp"
+    },
+    "marble_dining_table": {
+      "file": "marble_dining_table.4fda2ac5040f.webp"
+    },
+    "glass_coffee_table": {
+      "file": "glass_coffee_table.13bf8ca970ab.webp"
+    },
+    "pedestal_table": {
+      "file": "pedestal_table.e67cb095a669.webp"
+    },
+    "sculptural_stone_table": {
+      "file": "sculptural_stone_table.f516883b08eb.webp"
+    },
+    "live_edge_table": {
+      "file": "live_edge_table.330ed7d0e582.webp"
+    },
+    "nesting_coffee_table": {
+      "file": "nesting_coffee_table.34e0a0debd02.webp"
+    },
+    "luxury_console_table": {
+      "file": "luxury_console_table.ad0c1e71388f.webp"
+    },
+    "oval_dining_table": {
+      "file": "oval_dining_table.d514944c3e62.webp"
+    },
+    "wardrobe": {
+      "file": "wardrobe.cf26bd0f9bec.webp"
+    },
+    "cabinet": {
+      "file": "cabinet.e4cd7a1a4ce8.webp"
+    },
+    "cupboard": {
+      "file": "cupboard.fd3fb8b136e3.webp"
+    },
+    "bookshelf": {
+      "file": "bookshelf.0643e2ddb0fa.webp"
+    },
+    "dresser": {
+      "file": "dresser.af736dd7b358.webp"
+    },
+    "nightstand": {
+      "file": "nightstand.d864db7c5c99.webp"
+    },
+    "glass_wardrobe": {
+      "file": "glass_wardrobe.137ae6e8c148.webp"
+    },
+    "fluted_sideboard": {
+      "file": "fluted_sideboard.457d9914bd86.webp"
+    },
+    "display_cabinet": {
+      "file": "display_cabinet.20bf5ef7fd4c.webp"
+    },
+    "mirrored_wardrobe": {
+      "file": "mirrored_wardrobe.ef9835857abc.webp"
+    },
+    "arched_cabinet": {
+      "file": "arched_cabinet.e073c6106232.webp"
+    },
+    "media_console": {
+      "file": "media_console.d44e2e32b634.webp"
+    },
+    "open_display_shelf": {
+      "file": "open_display_shelf.d806628f8655.webp"
+    },
+    "luxury_bookcase": {
+      "file": "luxury_bookcase.0a8fed782407.webp"
+    },
+    "sliding_panel_wardrobe": {
+      "file": "sliding_panel_wardrobe.93bca2e711f3.webp"
+    },
+    "cane_credenza": {
+      "file": "cane_credenza.76e7e7c05a44.webp"
+    },
+    "leather_bar_cabinet": {
+      "file": "leather_bar_cabinet.9b4aa3512659.webp"
+    },
+    "sculptural_sideboard": {
+      "file": "sculptural_sideboard.4e733e783155.webp"
+    },
+    "shoe_storage_bench": {
+      "file": "shoe_storage_bench.a5027676cbaf.webp"
+    },
+    "corner_display_cabinet": {
+      "file": "corner_display_cabinet.e03256ed9200.webp"
+    },
+    "fluted_oak_wardrobe": {
+      "file": "fluted_oak_wardrobe.e2d45cd44c48.webp"
+    },
+    "reeded_glass_wardrobe": {
+      "file": "reeded_glass_wardrobe.ea5bf173a098.webp"
+    },
+    "walnut_panel_wardrobe": {
+      "file": "walnut_panel_wardrobe.57b14ec4e909.webp"
+    },
+    "carved_heritage_wardrobe": {
+      "file": "carved_heritage_wardrobe.abb5fd1a56e6.webp"
+    },
+    "lacquer_pocket_wardrobe": {
+      "file": "lacquer_pocket_wardrobe.2f8e9cd2569e.webp"
+    },
+    "open_dressing_wardrobe": {
+      "file": "open_dressing_wardrobe.7c6b89282870.webp"
+    },
+    "television": {
+      "file": "television.49ca778c7190.webp"
+    },
+    "wall_tv": {
+      "file": "wall_tv.fa8bc4725220.webp"
+    },
+    "premium_wall_tv": {
+      "file": "premium_wall_tv.9ed1e95e56d3.webp"
+    },
+    "frameless_wall_tv": {
+      "file": "frameless_wall_tv.3c6d6c5e87ac.webp"
+    },
+    "curved_tv": {
+      "file": "curved_tv.1e73afe3d11b.webp"
+    },
+    "console_tv": {
+      "file": "console_tv.10240a1d145d.webp"
+    },
+    "cinema_tv": {
+      "file": "cinema_tv.a04706dcf51f.webp"
+    },
+    "refrigerator": {
+      "file": "refrigerator.214edc09072c.webp"
+    },
+    "microwave": {
+      "file": "microwave.63aa562a6851.webp"
+    },
+    "oven": {
+      "file": "oven.d69edbfbebe6.webp"
+    },
+    "dishwasher": {
+      "file": "dishwasher.bb99b86f27d9.webp"
+    },
+    "kitchen_sink": {
+      "file": "kitchen_sink.973e3bdfd5c9.webp"
+    },
+    "washing_machine": {
+      "file": "washing_machine.1eb78c33ee71.webp"
+    },
+    "tumble_dryer": {
+      "file": "tumble_dryer.c665a6b89a04.webp"
+    },
+    "cooktop": {
+      "file": "cooktop.e62f10e21af8.webp"
+    },
+    "range_hood": {
+      "file": "range_hood.253df9e394bc.webp"
+    },
+    "espresso_machine": {
+      "file": "espresso_machine.da4973a756a5.webp"
+    },
+    "toaster": {
+      "file": "toaster.9afc4740179c.webp"
+    },
+    "air_fryer": {
+      "file": "air_fryer.88404bbc4ca2.webp"
+    },
+    "water_purifier": {
+      "file": "water_purifier.a07672fa32f5.webp"
+    },
+    "kitchen_chimney": {
+      "file": "kitchen_chimney.e401c91b60b1.webp"
+    },
+    "gas_range": {
+      "file": "gas_range.7917b9454efc.webp"
+    },
+    "electric_kettle": {
+      "file": "electric_kettle.a639e5a2db7e.webp"
+    },
+    "blender": {
+      "file": "blender.0adf916974c6.webp"
+    },
+    "stand_mixer": {
+      "file": "stand_mixer.a01ab2d63f4d.webp"
+    },
+    "rice_cooker": {
+      "file": "rice_cooker.9e353b184e6b.webp"
+    },
+    "vacuum_cleaner": {
+      "file": "vacuum_cleaner.5f3a2bfb5fb7.webp"
+    },
+    "robot_vacuum": {
+      "file": "robot_vacuum.fd7d783fb173.webp"
+    },
+    "dehumidifier": {
+      "file": "dehumidifier.92506fe61ee5.webp"
+    },
+    "water_heater": {
+      "file": "water_heater.ed9047e4fd2c.webp"
+    },
+    "steam_iron": {
+      "file": "steam_iron.dd758e7defbb.webp"
+    },
+    "wine_cooler": {
+      "file": "wine_cooler.689c627fca61.webp"
+    },
+    "smart_wc": {
+      "file": "smart_wc.2e601ee422a0.webp"
+    },
+    "wall_hung_wc": {
+      "file": "wall_hung_wc.40754866b304.webp"
+    },
+    "pedestal_basin": {
+      "file": "pedestal_basin.91553ae4c43d.webp"
+    },
+    "vanity_basin": {
+      "file": "vanity_basin.4afdfff0b784.webp"
+    },
+    "rainfall_shower": {
+      "file": "rainfall_shower.23ab38b0fd8d.webp"
+    },
+    "glass_shower_enclosure": {
+      "file": "glass_shower_enclosure.026cbf5d54a6.webp"
+    },
+    "freestanding_bathtub": {
+      "file": "freestanding_bathtub.d32b8f64c3f2.webp"
+    },
+    "bathroom_mirror_cabinet": {
+      "file": "bathroom_mirror_cabinet.57ff0aaa1ff8.webp"
+    },
+    "flower_pot": {
+      "file": "flower_pot.64fe5b441b90.webp"
+    },
+    "indoor_plant": {
+      "file": "indoor_plant.a45bc994b001.webp"
+    },
+    "miniature_statue": {
+      "file": "miniature_statue.3cc500904582.webp"
+    },
+    "floor_lamp": {
+      "file": "floor_lamp.0ea1eb784017.webp"
+    },
+    "rug": {
+      "file": "rug.3d44829e7b47.webp"
+    },
+    "ceramic_vase": {
+      "file": "ceramic_vase.d8c34472682a.webp"
+    },
+    "glass_vase": {
+      "file": "glass_vase.286b0c595e2e.webp"
+    },
+    "wall_art": {
+      "file": "wall_art.fa1be1163a1d.webp"
+    },
+    "round_mirror": {
+      "file": "round_mirror.05a404ce84dd.webp"
+    },
+    "candle_holder": {
+      "file": "candle_holder.89f9e9e2c3f5.webp"
+    },
+    "decorative_bowl": {
+      "file": "decorative_bowl.fbf1b125cb6a.webp"
+    },
+    "bonsai": {
+      "file": "bonsai.f994322b73c0.webp"
+    },
+    "table_lamp": {
+      "file": "table_lamp.c4ff778aa1c4.webp"
+    },
+    "floor_sculpture": {
+      "file": "floor_sculpture.399be08b1b87.webp"
+    }
+  }
+}

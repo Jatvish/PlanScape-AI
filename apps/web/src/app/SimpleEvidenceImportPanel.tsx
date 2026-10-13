@@ -10,8 +10,6 @@ import {
   createChatGptPromptExport,
   createChatGptPromptText,
   createRepairChatGptPromptText,
-  parseManualImportFailure,
-  parseManualImportResponse,
   parseManualPromptPackage,
   type ManualImportFailure,
   type ManualImportResponse,
@@ -23,17 +21,26 @@ import {
   ManualValidationErrors,
 } from './ManualEvidenceImportPanel';
 import { downloadText } from './textDownload';
+import { requestEvidenceImport } from './evidenceImportRequest';
+import { FailureNotice } from '../ui/FailureNotice';
+import { createFailure, type AppFailure } from '../ui/failures';
+import { requestJson, RequestFailure, RequestCancelled } from '../ui/jsonRequest';
+import { restoreActionFocus } from '../ui/restoreActionFocus';
 
 interface SimpleEvidenceImportPanelProps {
   readonly apiBaseUrl: string;
   readonly onClear: () => void;
   readonly onImported: (response: ManualImportResponse) => void;
+  readonly disabled?: boolean;
+  readonly onProcessingChange?: (processing: boolean) => void;
 }
 
 export function SimpleEvidenceImportPanel({
   apiBaseUrl,
   onClear,
   onImported,
+  disabled = false,
+  onProcessingChange,
 }: SimpleEvidenceImportPanelProps) {
   const fileInput = useRef<HTMLInputElement>(null);
   const manualCopyInput = useRef<HTMLTextAreaElement>(null);
@@ -43,6 +50,14 @@ export function SimpleEvidenceImportPanel({
   const [sourceFilename, setSourceFilename] = useState('');
   const [processing, setProcessing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [requestFailure, setRequestFailure] = useState<AppFailure | null>(null);
+  const [promptFailure, setPromptFailure] = useState<AppFailure | null>(null);
+  const [promptAttempt, setPromptAttempt] = useState(0);
+  const [promptLoading, setPromptLoading] = useState(true);
+  const importRequest = useRef<AbortController | null>(null);
+  const importButton = useRef<HTMLButtonElement>(null);
+  const promptButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => () => importRequest.current?.abort(), []);
   const [failure, setFailure] = useState<ManualImportFailure | null>(null);
   const [result, setResult] = useState<ManualImportResponse | null>(null);
   const [promptPackage, setPromptPackage] = useState<ManualPromptPackage | null>(null);
@@ -56,25 +71,21 @@ export function SimpleEvidenceImportPanel({
     const controller = new AbortController();
     const loadPromptPackage = async () => {
       try {
-        const response = await fetch(
+        const prompt = await requestJson(
           `${apiBaseUrl}/api/plans/evidence/manual-prompt-package`,
-          { signal: controller.signal },
+          { operation: 'prompt', init: { signal: controller.signal }, parse: parseManualPromptPackage },
         );
-        if (!response.ok) {
-          throw new Error(`ChatGPT prompt could not be loaded (HTTP ${response.status}).`);
-        }
-        setPromptPackage(parseManualPromptPackage(await response.json() as unknown));
+        if (!controller.signal.aborted) { setPromptPackage(prompt); setPromptFailure(null); }
       } catch (error) {
-        if (!controller.signal.aborted) {
-          setMessage(
-            error instanceof Error ? error.message : 'ChatGPT prompt could not be loaded.',
-          );
-        }
+        if (!controller.signal.aborted && error instanceof RequestFailure) setPromptFailure(error.failure);
+      } finally {
+        if (!controller.signal.aborted) { setPromptLoading(false); if (promptAttempt > 0) restoreActionFocus(promptButton.current); }
       }
     };
     void loadPromptPackage();
     return () => controller.abort();
-  }, [apiBaseUrl]);
+  }, [apiBaseUrl, promptAttempt]);
+  const retryPrompt = () => { setPromptFailure(null); setPromptLoading(true); setPromptAttempt(value => value + 1); };
 
   const clear = () => {
     setSelectedFile(null);
@@ -82,6 +93,7 @@ export function SimpleEvidenceImportPanel({
     setOperatorNote('');
     setSourceFilename('');
     setMessage(null);
+    setRequestFailure(null);
     setFailure(null);
     setResult(null);
     setCopiedTarget(null);
@@ -96,6 +108,7 @@ export function SimpleEvidenceImportPanel({
     if (file) setPastedJson('');
     setFailure(null);
     setMessage(null);
+    setRequestFailure(null);
   };
 
   const updatePastedJson = (value: string) => {
@@ -106,10 +119,11 @@ export function SimpleEvidenceImportPanel({
     }
     setFailure(null);
     setMessage(null);
+    setRequestFailure(null);
   };
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const importEvidence = async () => {
+    if (disabled || importRequest.current) return;
     if (!selectedFile && !pastedJson.trim()) {
       setMessage('Choose one ChatGPT .json file or paste its JSON response.');
       return;
@@ -119,13 +133,17 @@ export function SimpleEvidenceImportPanel({
       return;
     }
     setProcessing(true);
+    onProcessingChange?.(true);
+    const controller = new AbortController();
+    importRequest.current = controller;
     setFailure(null);
-    setResult(null);
     setMessage(null);
+    setRequestFailure(null);
     try {
       const rawJson = selectedFile ? await selectedFile.text() : pastedJson;
-      if (!rawJson.trim()) throw new Error('The selected ChatGPT JSON is empty.');
-      const response = await fetch(`${apiBaseUrl}/api/plans/evidence/import-simple`, {
+      if (!rawJson.trim()) { setMessage('The selected ChatGPT JSON is empty.'); return; }
+      if (controller.signal.aborted) return;
+      const outcome = await requestEvidenceImport(`${apiBaseUrl}/api/plans/evidence/import-simple`, {
         body: JSON.stringify({
           rawJson,
           importedFilename: selectedFile?.name ?? 'pasted-chatgpt-evidence.json',
@@ -134,30 +152,25 @@ export function SimpleEvidenceImportPanel({
         }),
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
-      });
-      const body: unknown = await response.json();
-      if (!response.ok) {
-        const parsedFailure = parseManualImportFailure(body);
-        if (parsedFailure) {
-          setFailure(parsedFailure);
-          return;
-        }
-        throw new Error(`ChatGPT evidence import failed with HTTP ${response.status}.`);
-      }
-      const imported = parseManualImportResponse(body);
+        signal: controller.signal,
+      }, 'simple-import');
+      if (controller.signal.aborted) return;
+      if (outcome.kind === 'invalid') { setFailure(outcome.value); return; }
+      const imported = outcome.value;
       setResult(imported);
       setMessage(
         'ChatGPT JSON mapped to ArchitecturalEvidence 1.0. Review it before reconstruction.',
       );
       onImported(imported);
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : 'ChatGPT evidence import failed unexpectedly.',
-      );
+      if (error instanceof RequestCancelled || controller.signal.aborted) return;
+      setRequestFailure(error instanceof RequestFailure ? error.failure : createFailure('simple-import', 'REQUEST_REJECTED', { message: 'The selected JSON file could not be read. Choose it again.' }));
     } finally {
-      setProcessing(false);
+      importRequest.current = null;
+      if (!controller.signal.aborted) { setProcessing(false); onProcessingChange?.(false); restoreActionFocus(importButton.current); }
     }
   };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void importEvidence(); };
 
   const copyContent = async (
     content: string,
@@ -247,7 +260,7 @@ export function SimpleEvidenceImportPanel({
         <p>Evidence must still be reviewed before reconstruction.</p>
       </aside>
       <div className="manual-import-actions">
-        <button disabled={!promptPackage} onClick={() => void copyChatGptPrompt()} type="button">
+        <button ref={promptButton} disabled={!promptPackage} onClick={() => void copyChatGptPrompt()} type="button">
           {copiedTarget === 'chatgpt' ? 'ChatGPT Prompt Copied' : 'Copy ChatGPT Prompt'}
         </button>
         <button
@@ -260,11 +273,14 @@ export function SimpleEvidenceImportPanel({
           Download ChatGPT Prompt
         </button>
       </div>
+      {promptLoading && <p role="status">Loading ChatGPT prompt…</p>}
+      {promptFailure && <FailureNotice failure={promptFailure} onRetry={retryPrompt} retryLabel="Retry loading prompt" />}
       <p className="manual-import-format-note">
         The prompt is compact and requests architectural observations only. It does not
         expose PlanScape’s internal ArchitecturalEvidence schema.
       </p>
-      <form onSubmit={(event) => void submit(event)}>
+      <form onSubmit={submit}>
+        <fieldset className="request-fields" disabled={processing || disabled}>
         <label className="file-picker">
           <span>Choose ChatGPT JSON</span>
           <input
@@ -305,13 +321,15 @@ export function SimpleEvidenceImportPanel({
           </label>
         </div>
         <div className="manual-import-actions">
-          <button disabled={processing} type="submit">
+          <button ref={importButton} disabled={processing} type="submit">
             {processing ? 'Validating and mapping…' : 'Validate and import'}
           </button>
           <button onClick={clear} type="button">Clear</button>
         </div>
+        </fieldset>
       </form>
       {message && <p className="evidence-message" role="status">{message}</p>}
+      {requestFailure && <FailureNotice failure={requestFailure} onRetry={disabled ? undefined : () => void importEvidence()} retryLabel="Retry import" />}
       {manualCopy && (
         <section className="manual-copy-fallback" aria-label="Manual clipboard fallback">
           <h3>{manualCopy.title}</h3>

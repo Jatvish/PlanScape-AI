@@ -3,6 +3,9 @@ dist/
 .vite/
 coverage/
 .tmp/asset-review/
+.tmp/reconstruction-evaluation/
+# Local preparation downloads, extracted source packs, and test caches.
+.tmp/
 *.log
 .env
 .env.*

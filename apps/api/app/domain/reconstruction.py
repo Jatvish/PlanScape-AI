@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.domain.evidence import ArchitecturalEvidence, OpeningKind, UnitCandidate, to_camel
+from app.domain.room_polygons import polygon_bounds, validate_room_polygon
 
 
 class ProposalModel(BaseModel):
@@ -383,6 +384,22 @@ class ReviewedRoomAddition(ProposalModel):
     y_mm: Annotated[float, Field(ge=0)]
     width_mm: PositiveMillimetres
     depth_mm: PositiveMillimetres
+    polygon_mm: list[tuple[float, float]] | None = Field(default=None, min_length=3, max_length=64)
+    source_room_candidate_id: str | None = Field(default=None, min_length=1)
+
+    @model_validator(mode="after")
+    def consistent_outline(self) -> ReviewedRoomAddition:
+        if self.source_room_candidate_id and self.polygon_mm is None:
+            raise ValueError("Replacing a source room requires an explicit reviewed outline.")
+        if self.polygon_mm is not None:
+            validate_room_polygon(self.polygon_mm)
+            x1, y1, x2, y2 = polygon_bounds(self.polygon_mm)
+            if any(abs(actual - expected) > 1e-6 for actual, expected in zip(
+                (self.x_mm, self.y_mm, self.width_mm, self.depth_mm),
+                (x1, y1, x2 - x1, y2 - y1), strict=True,
+            )):
+                raise ValueError("Outline bounds must match xMm, yMm, widthMm and depthMm.")
+        return self
 
 
 class ReviewedOpeningAddition(ProposalModel):

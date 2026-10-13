@@ -1,0 +1,183 @@
+{
+  "scope": "Production static JavaScript import closure; gzip estimates, not a time-to-load/device benchmark.",
+  "initialJavaScript": {
+    "bytes": 1646904,
+    "gzipBytes": 454024,
+    "assets": [
+      {
+        "file": "assets/EventDispatcher-DMSN2oyA.js",
+        "bytes": 894320,
+        "gzipBytes": 237516
+      },
+      {
+        "file": "assets/FurnitureLayer-CXlp3mHY.js",
+        "bytes": 600942,
+        "gzipBytes": 171948
+      },
+      {
+        "file": "assets/index-DGQ0CGiw.js",
+        "bytes": 151642,
+        "gzipBytes": 44560
+      }
+    ]
+  },
+  "initialCss": {
+    "bytes": 70522,
+    "gzipBytes": 14000,
+    "assets": [
+      {
+        "file": "assets/index-lfSXDU1h.css",
+        "bytes": 70522,
+        "gzipBytes": 14000
+      }
+    ]
+  },
+  "allJavaScript": {
+    "bytes": 4178291,
+    "gzipBytes": 1370782,
+    "assets": [
+      {
+        "file": "assets/BuildingWorkspace-DPQfcVrc.js",
+        "bytes": 54002,
+        "gzipBytes": 17749
+      },
+      {
+        "file": "assets/EventDispatcher-DMSN2oyA.js",
+        "bytes": 894320,
+        "gzipBytes": 237516
+      },
+      {
+        "file": "assets/EvidenceWorkspace-D7AwYX6u.js",
+        "bytes": 128687,
+        "gzipBytes": 34764
+      },
+      {
+        "file": "assets/FurnitureLayer-CXlp3mHY.js",
+        "bytes": 600942,
+        "gzipBytes": 171948
+      },
+      {
+        "file": "assets/InteriorsPanel-D8t2Colk.js",
+        "bytes": 81687,
+        "gzipBytes": 23899
+      },
+      {
+        "file": "assets/PlanWalkthrough-hmOtPSvx.js",
+        "bytes": 4526,
+        "gzipBytes": 1741
+      },
+      {
+        "file": "assets/index-DGQ0CGiw.js",
+        "bytes": 151642,
+        "gzipBytes": 44560
+      },
+      {
+        "file": "assets/react-three-rapier.esm-BwYaJF7E.js",
+        "bytes": 2262485,
+        "gzipBytes": 838605
+      }
+    ]
+  },
+  "features": [
+    {
+      "entry": "src/app/EvidenceWorkspace.tsx",
+      "additionalJavaScript": {
+        "bytes": 128687,
+        "gzipBytes": 34764,
+        "assets": [
+          {
+            "file": "assets/EvidenceWorkspace-D7AwYX6u.js",
+            "bytes": 128687,
+            "gzipBytes": 34764
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    },
+    {
+      "entry": "src/building/BuildingWorkspace.tsx",
+      "additionalJavaScript": {
+        "bytes": 2316487,
+        "gzipBytes": 856354,
+        "assets": [
+          {
+            "file": "assets/BuildingWorkspace-DPQfcVrc.js",
+            "bytes": 54002,
+            "gzipBytes": 17749
+          },
+          {
+            "file": "assets/react-three-rapier.esm-BwYaJF7E.js",
+            "bytes": 2262485,
+            "gzipBytes": 838605
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 4287,
+        "gzipBytes": 1297,
+        "assets": [
+          {
+            "file": "assets/BuildingWorkspace-DYLOx7UU.css",
+            "bytes": 4287,
+            "gzipBytes": 1297
+          }
+        ]
+      }
+    },
+    {
+      "entry": "src/interiors/InteriorsPanel.tsx",
+      "additionalJavaScript": {
+        "bytes": 81687,
+        "gzipBytes": 23899,
+        "assets": [
+          {
+            "file": "assets/InteriorsPanel-D8t2Colk.js",
+            "bytes": 81687,
+            "gzipBytes": 23899
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    },
+    {
+      "entry": "src/physics/PlanWalkthrough.tsx",
+      "additionalJavaScript": {
+        "bytes": 2267011,
+        "gzipBytes": 840346,
+        "assets": [
+          {
+            "file": "assets/PlanWalkthrough-hmOtPSvx.js",
+            "bytes": 4526,
+            "gzipBytes": 1741
+          },
+          {
+            "file": "assets/react-three-rapier.esm-BwYaJF7E.js",
+            "bytes": 2262485,
+            "gzipBytes": 838605
+          }
+        ]
+      },
+      "additionalCss": {
+        "bytes": 0,
+        "gzipBytes": 0,
+        "assets": []
+      }
+    }
+  ],
+  "baselineJavaScript": {
+    "bytes": 4172236,
+    "gzipBytes": 1363575
+  },
+  "reductionPercent": {
+    "bytes": 60.52706510369978,
+    "gzipBytes": 66.70340832004106
+  }
+}

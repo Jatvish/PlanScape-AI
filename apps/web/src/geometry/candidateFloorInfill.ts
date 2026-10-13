@@ -3,8 +3,8 @@ import { isPointStrictlyInsideRoom } from './playerSpawn';
 import type { TraversalSupportSurface } from './traversalSupport';
 
 export const CANDIDATE_FLOOR_SEAM_OFFSET_MM = -1;
-export const CANDIDATE_FLOOR_SEAM_OVERHANG_MM = 300;
-export const CANDIDATE_FLOOR_SEAM_END_OVERHANG_MM = 150;
+export const CANDIDATE_FLOOR_SEAM_OVERHANG_MM = 0;
+export const CANDIDATE_FLOOR_SEAM_END_OVERHANG_MM = 0;
 
 interface CellRun {
   readonly endX: number;
@@ -28,8 +28,12 @@ function cellCentre(xs: readonly number[], ys: readonly number[], x: number, y: 
 export function createCandidateInteriorFloorInfill(
   floorPlan: FloorPlan,
 ): readonly TraversalSupportSurface[] {
-  const xs = uniqueSorted(floorPlan.rooms.flatMap((room) => room.polygon.map(([x]) => x)));
-  const ys = uniqueSorted(floorPlan.rooms.flatMap((room) => room.polygon.map(([, y]) => y)));
+  // Rectangular grid cells are exact only for orthogonal boundaries. Curved
+  // traced outlines use their actual polygon floor plus exact wall footprints.
+  const boundaries = [...floorPlan.rooms.map(room => room.polygon), ...wallFootprints(floorPlan)];
+  if (boundaries.some(p => p.some((a,i) => { const b=p[(i+1)%p.length];return a[0]!==b[0]&&a[1]!==b[1]; }))) return [];
+  const xs = uniqueSorted(boundaries.flatMap(p => p.map(([x]) => x)));
+  const ys = uniqueSorted(boundaries.flatMap(p => p.map(([, y]) => y)));
   if (xs.length < 2 || ys.length < 2) return [];
 
   const width = xs.length - 1;
@@ -40,7 +44,7 @@ export function createCandidateInteriorFloorInfill(
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const point = cellCentre(xs, ys, x, y);
-      occupied[y][x] = floorPlan.rooms.some((room) => isPointStrictlyInsideRoom(point, room));
+      occupied[y][x] = boundaries.some((polygon) => isPointStrictlyInsideRoom(point, { polygon } as FloorPlan['rooms'][number]));
     }
   }
 
@@ -100,9 +104,9 @@ export function createCandidateInteriorFloorInfill(
 
 /**
  * Covers room-to-wall alignment seams under each reviewed candidate wall. The
- * support overlaps each wall face by 300 mm and each endpoint by 150 mm, which
- * covers reviewed-footprint/wall-centreline offsets without changing either
- * source. It is lowered by one millimetre to avoid coplanar z-fighting and is
+ * support ends at the actual wall faces and endpoints. Enclosed interior gaps
+ * are filled separately, so exterior padding is never needed. It is lowered
+ * by one millimetre to avoid coplanar z-fighting and is
  * shared by the visual and physics scenes, including beneath every aperture.
  */
 export function createCandidateWallFloorSeamSupports(
@@ -138,6 +142,10 @@ export function createCandidateWallFloorSeamSupports(
       ],
     };
   });
+}
+
+function wallFootprints(plan: FloorPlan): readonly (readonly Point2D[])[] {
+  return createCandidateWallFloorSeamSupports(plan).map(support => support.polygon);
 }
 
 export function createCandidateFloorSupports(

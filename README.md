@@ -1,5 +1,7 @@
 # PlanScape AI
 
+The **Floors & stairs** button opens the [multi-storey structural workspace](docs/MULTI_STOREY_STAIRS.md). Add/import floor structures at explicit elevations, align them with X/Y offsets and quarter-turn rotation, and connect adjacent levels with straight, L-shaped or U-shaped stairs. A top-view overlay helps check alignment; inspect one/all floors and walk between them. Save/Open building uses portable `.building.json` files. Labelled concept examples are included. The existing apartment and its interior editor remain available through Back to apartment; each floor now has its own furniture, wall/floor finishes and ceiling fixtures through the visible Edit floor interiors control. Top view helps place and drag objects. See [per-floor interiors](docs/PER_FLOOR_INTERIORS.md).
+
 PlanScape AI converts normalized, measurement-aware floor-plan data into deterministic 3D building geometry. Phase 4A adds source-plan ingestion and architectural-evidence extraction. Phase 4B adds deterministic, reviewable reconstruction proposals and guarded creation of a new normalized candidate; authoritative geometry still comes only from validated `FloorPlan` data.
 
 ## Current status
@@ -74,10 +76,16 @@ npm test
 npm run lint
 npm audit --audit-level=high
 npm run build
+npm run audit:loading
+node --test scripts/build-load-report.test.mjs
 npm run preview
 ```
 
 `npm run build` writes the production application to `apps/web/dist`.
+
+The loading audit requires that build and measures the complete static JavaScript import graph, including shared chunks. Optional studio/review/Beta/walkthrough code loads on request. Measured results, loading recovery and pending MC-113–116 are in [PERFORMANCE_LOADING.md](docs/PERFORMANCE_LOADING.md).
+
+Apartment overviews/previews also render on demand, and static shadow maps are reused during camera movement. The furnished rendering benchmark, refresh rules and pending MC-117–120 are in [PERFORMANCE_RENDERING.md](docs/PERFORMANCE_RENDERING.md).
 
 Run backend checks from `apps/api` with the Python 3.12 virtual environment:
 
@@ -412,6 +420,10 @@ The Golden plan's scale is confirmed by explicit millimetre annotations in the a
 
 Read `AGENTS.md`, `PROJECT_SPEC.md`, `ARCHITECTURE.md`, `FLOOR_PLAN_SCHEMA.md`, `IMPLEMENTATION_PLAN.md`, and `TESTING_STRATEGY.md` before architectural changes.
 
+## Offline source-plan evaluation
+
+From `apps/api`, run `.\.venv\Scripts\python.exe -m app.evaluation.plan_suite --suite --output ../../artifacts/reconstruction/real-plan-evaluation`. This verifies the actual source PDFs and writes a suite index plus per-case reports. Vue uses an explicit mock; public USDA 7137/7213 use source-bound manual transcriptions. Printed exterior/porch measurements are checked separately from unknown room geometry. Missing reference inventories show Not scored, and no live/general accuracy score is claimed. Single cases support `--mock`, `--recorded` or a plain canonical `--evidence` capture; see [the evaluation workflow](docs/REAL_PLAN_EVALUATION.md) for input requirements, provenance and limits. No server/provider call is needed.
+
 ## Manual AI evidence import
 
 The Upload Plan workspace offers deterministic mock extraction, the configured automated provider, and a recommended ChatGPT concierge path. The concierge path accepts compact `SimpleArchitecturalEvidence` JSON containing architectural observations only. It validates that external contract first, maps it deterministically into unchanged `ArchitecturalEvidence 1.0`, and then enters the existing review/reconstruction flow. The former direct canonical import remains under **Import Internal ArchitecturalEvidence (Advanced)**.
@@ -429,3 +441,7 @@ The UI's **Copy ChatGPT Prompt** and **Download ChatGPT Prompt** actions produce
 The prompt requires Unicode architectural primes (`′` feet, `″` inches). If a model still emits malformed raw ASCII inch quotes, the importer repairs only recognized measurement patterns, records that normalization, and leaves ambiguous/prose quotation malformed rather than guessing.
 
 The Simple evidence mapper also parses unambiguous printed feet/inches pairs, including `x`/`X`/`×` separators and `¼`/`½`/`¾` inch fractions, then uses the exact conversion `1 ft = 304.8 mm`. This preserves the original printed text and resolves room size only. Manual imports do not contain image regions, so room orientation and global placement remain unresolved until spatial evidence or human-reviewed coordinates are supplied.
+
+Drawing opening review also supports [dedicated door/window schedule rows](docs/OPENING_SCHEDULE_REVIEW.md): retain printed units/uncertainty, explicitly link one row to one compatible opening, confirm scope/aperture meaning, then copy supported sizes into a reviewed jamb-placement draft. Schedule notes/links save beside the structural review; optional source images stay local/session-only. Nominal/product dimensions and conflicting values never silently become apertures. The unchanged public-domain Missouri S&T 2017 PDF and seven visually transcribed rows provide an offline schedule example, without a model/reconstruction accuracy claim. Manual checks MC-38 through MC-42 remain pending. The next backlog task is manual structural review.
+
+The apartment now has [Third person and adjustable person height](docs/THIRD_PERSON_WALKTHROUGH.md) alongside First person: a local licensed animated human mannequin, wall-aware follow camera and 1200–2200 mm height in mm/feet. Height changes require Overview and a new safe start. View/height preferences save with projects; furniture and decorative stairs retain their existing non-colliding behaviour. MC-121–125 remain pending normal-browser/device acceptance.

@@ -3,10 +3,11 @@ from __future__ import annotations
 import json
 from collections import Counter
 from enum import StrEnum
+from math import isclose
 from pathlib import Path
 from statistics import median
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from app.domain.evidence import (
     ArchitecturalEvidence,
@@ -15,6 +16,7 @@ from app.domain.evidence import (
     UnitCandidate,
 )
 from app.domain.labels import normalize_label as normalize_label
+from app.services.architectural_dimensions import dimension_value_mm
 
 
 def normalize_code(code: str | None) -> str | None:
@@ -31,11 +33,19 @@ class DimensionComparison(StrEnum):
 
 
 class ExpectedRoom(EvidenceModel):
+    """Accepted room label; width/depth, when known, are canonical millimetres."""
+
     id: str
     raw_label: str
     normalized_label: str
-    width: float = Field(gt=0)
-    depth: float = Field(gt=0)
+    width: float | None = Field(default=None, gt=0)
+    depth: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def paired_dimensions(self) -> ExpectedRoom:
+        if (self.width is None) != (self.depth is None):
+            raise ValueError("Reference dimensions require a complete pair or neither value.")
+        return self
 
 
 class GoldenBenchmarkManifest(EvidenceModel):
@@ -54,8 +64,8 @@ class RecallMetric(EvidenceModel):
     expected_count: int = Field(ge=0)
     detected_expected_count: int = Field(ge=0)
     detected_total_count: int = Field(ge=0)
-    recall: float = Field(ge=0, le=1)
-    false_positive_count: int = Field(ge=0)
+    recall: float | None = Field(ge=0, le=1)
+    false_positive_count: int | None = Field(ge=0)
 
 
 class RoomMetric(RecallMetric):
@@ -106,9 +116,14 @@ def compare_dimensions(
     actual_width: float,
     actual_depth: float,
 ) -> tuple[DimensionComparison, float, float]:
-    if actual_width == expected_width and actual_depth == expected_depth:
+    # Decimal feet can introduce binary floating-point residue. This tolerance
+    # covers only numerical representation (one millionth of a millimetre).
+    def same(first: float, second: float) -> bool:
+        return isclose(first, second, rel_tol=0, abs_tol=1e-6)
+
+    if same(actual_width, expected_width) and same(actual_depth, expected_depth):
         return DimensionComparison.ORDERED_MATCH, 0, 0
-    if actual_width == expected_depth and actual_depth == expected_width:
+    if same(actual_width, expected_depth) and same(actual_depth, expected_width):
         return DimensionComparison.ROTATED_MATCH, 0, 0
     ordered = (abs(actual_width - expected_width), abs(actual_depth - expected_depth))
     rotated = (abs(actual_depth - expected_width), abs(actual_width - expected_depth))
@@ -124,8 +139,8 @@ def _recall_metric(expected: Counter[str], detected: Counter[str]) -> RecallMetr
         expected_count=expected_total,
         detected_expected_count=matched,
         detected_total_count=detected_total,
-        recall=matched / expected_total if expected_total else 1.0,
-        false_positive_count=max(0, detected_total - matched),
+        recall=matched / expected_total if expected_total else None,
+        false_positive_count=max(0, detected_total - matched) if expected_total else None,
     )
 
 
@@ -151,6 +166,8 @@ def evaluate_golden_evidence(
     used_room_indices: set[int] = set()
     absolute_errors: list[float] = []
     for expected_room in benchmark.rooms:
+        if expected_room.width is None or expected_room.depth is None:
+            continue
         candidates = [
             (index, room)
             for index, room in enumerate(evidence.rooms)
@@ -160,6 +177,10 @@ def evaluate_golden_evidence(
             and room.printed_dimensions is not None
             and room.printed_dimensions.width is not None
             and room.printed_dimensions.depth is not None
+            and dimension_value_mm(room.printed_dimensions.width, room.printed_dimensions.units)
+            is not None
+            and dimension_value_mm(room.printed_dimensions.depth, room.printed_dimensions.units)
+            is not None
         ]
         if not candidates:
             dimension_results.append(
@@ -174,11 +195,14 @@ def evaluate_golden_evidence(
             dimensions = room.printed_dimensions
             assert dimensions is not None
             assert dimensions.width is not None and dimensions.depth is not None
+            width_mm = dimension_value_mm(dimensions.width, dimensions.units)
+            depth_mm = dimension_value_mm(dimensions.depth, dimensions.units)
+            assert width_mm is not None and depth_mm is not None
             comparison, width_error, depth_error = compare_dimensions(
                 expected_room.width,
                 expected_room.depth,
-                dimensions.width,
-                dimensions.depth,
+                width_mm,
+                depth_mm,
             )
             priority = 0 if comparison is not DimensionComparison.MISMATCH else 1
             ranked.append(
@@ -252,6 +276,10 @@ def evaluate_golden_evidence(
         room.printed_dimensions is not None
         and room.printed_dimensions.width is not None
         and room.printed_dimensions.depth is not None
+        and dimension_value_mm(room.printed_dimensions.width, room.printed_dimensions.units)
+        is not None
+        and dimension_value_mm(room.printed_dimensions.depth, room.printed_dimensions.units)
+        is not None
         for room in evidence.rooms
     )
 
@@ -265,12 +293,12 @@ def evaluate_golden_evidence(
             expected_count=sum(expected_labels.values()),
             detected_expected_count=room_matches,
             detected_total_count=len(evidence.rooms),
-            recall=room_matches / sum(expected_labels.values()),
-            false_positive_count=len(unexpected),
+            recall=room_matches / sum(expected_labels.values()) if expected_labels else None,
+            false_positive_count=len(unexpected) if expected_labels else None,
             unexpected_room_candidates=unexpected,
         ),
         dimensions=DimensionMetric(
-            expected_count=len(benchmark.rooms),
+            expected_count=len(dimension_results),
             parsed_candidate_count=parsed_candidate_count,
             exact_match_count=ordered_count + rotated_count,
             ordered_match_count=ordered_count,
@@ -286,8 +314,14 @@ def evaluate_golden_evidence(
             expected_count=len(expected_adjacencies),
             detected_expected_count=adjacency_matches,
             detected_total_count=len(detected_adjacencies),
-            recall=(adjacency_matches / len(expected_adjacencies) if expected_adjacencies else 1.0),
-            false_positive_count=max(0, len(detected_adjacencies) - adjacency_matches),
+            recall=(
+                adjacency_matches / len(expected_adjacencies) if expected_adjacencies else None
+            ),
+            false_positive_count=(
+                max(0, len(detected_adjacencies) - adjacency_matches)
+                if expected_adjacencies
+                else None
+            ),
         ),
         notes=[
             "Metrics evaluate visible evidence only; no single aggregate accuracy is reported.",

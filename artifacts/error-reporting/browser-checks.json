@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-10",
+  "scope": "Existing ten-item synthetic project; isolated loopback mock API; deliberately induced failures",
+  "checks": [
+    {
+      "check": "invalid project preserves ten items",
+      "result": true
+    },
+    {
+      "check": "prompt retry preserves JSON and enables prompt",
+      "result": true
+    },
+    {
+      "check": "import retry succeeds without clearing JSON",
+      "result": true
+    },
+    {
+      "check": "final service failures retain drawing draft and safe report",
+      "result": {
+        "draft": "Keep this drawing draft",
+        "focus": "Copy report details",
+        "report": "{\n  \"format\": \"PlanScapeErrorReport\",\n  \"version\": \"1.0\",\n  \"reportId\": \"49819fa6-f515-4664-842e-e20f9a420cc3\",\n  \"occurredAt\": \"2026-10-10T18:12:03.422Z\",\n  \"operation\": \"extraction\",\n  \"code\": \"SERVICE_ERROR\",\n  \"httpStatus\": 500,\n  \"requestId\": \"qa-service-123\",\n  \"providerCode\": null,\n  \"resource\": null\n}"
+      }
+    },
+    {
+      "check": "copied report excludes source/data and preserves server ID",
+      "result": true
+    },
+    {
+      "check": "cancel extraction restores controls and retains review",
+      "result": {
+        "cancelled": true,
+        "draft": "Keep this drawing draft",
+        "focus": "Extract evidence"
+      }
+    },
+    {
+      "check": "validation response retains reviewed data and promotion gate",
+      "result": {
+        "buildDisabled": true,
+        "draft": "Keep this drawing draft",
+        "focus": "\n    Phase 4A · source evidenceUpload PlanExtract reviewable evidence only. This does not create walls, coordinates, room polygons, or a normalized FloorPlan.Return to 3D viewerMock extractionDeterministic development evidence without an external AI call.Configured automated provider extractionSend the uploaded plan to the provider shown by the development indicator.ChatGPT concierge importImport compact SimpleArchitecturalEvidence, map it deterministically, then use the same review flow.MOCKmock-architectural-evidence-v1Automated provider pathUpload a plan for extractionThis path uses the configured backend provider. Mock mode remains deterministic and does not inspect the uploaded plan.Architectural planSelected: synthetic-plan.pngPDF, PNG, JPG, or JPEG · maximum size is set by the APIEvaluate against the Golden visible-evidence benchmarkSave development JSON explicitlyExtract evidenceExtraction cancelled here. Your previous review is retained; the server may still finish the earlier request.Recommended concierge workflowCreate evidence with ChatGPTChatGPT returns a compact observation document. PlanScape supplies all internal IDs, confidence defaults, and provenance deterministically after validation.How to analyze your floor planStep 1Upload your floor plan PDF.Step 2If your AI tool cannot understand PDFs well, convert each page into a high-resolution PNG or JPEG.Step 3Open ChatGPT (or another supported AI).Step 4Upload the plan images.Step 5Click “Copy ChatGPT Prompt” and paste it into the chat.Step 6Wait for the AI to return SimpleArchitecturalEvidence JSON.Step 7Paste or upload the JSON below.Step 8Validate and map it.Step 9Review evidence.Step 10Generate the reconstruction proposal.AI output is always checkedPlanScape does not trust AI output automatically.Simple JSON is validated before deterministic canonical mapping.Evidence must still be reviewed before reconstruction.Copy ChatGPT PromptDownload ChatGPT PromptThe prompt is compact and requests architectural observations only. It does not expose PlanScape’s internal ArchitecturalEvidence schema.Choose ChatGPT JSONNo JSON file selectedPaste ChatGPT JSON{\"source\":{}}Original source plan filename (optional)Operator note (optional)Validate and importClearValidation failedChatGPT JSON failed SimpleArchitecturalEvidence validation.source.filenameREQUIRED_FIELD_MISSINGRequired SimpleArchitecturalEvidence field is missing.object(fields=0)source.typeREQUIRED_FIELD_MISSINGRequired SimpleArchitecturalEvidence field is missing.object(fields=0)unitsREQUIRED_FIELD_MISSINGRequired SimpleArchitecturalEvidence field is missing.object(fields=1)Copy repair promptExport errors JSONExport errors textImport Internal ArchitecturalEvidence (Advanced)AdvancedImport Internal ArchitecturalEvidence (Advanced)Import an existing canonical ArchitecturalEvidence 1.0 document. This format is intended for PlanScape integrations and technical operators, not for ChatGPT.Strict canonical validation remains unchanged. Unknown fields, incomplete metadata, and non-manual provenance are rejected.Choose ArchitecturalEvidence JSONNo JSON file selectedOr paste ArchitecturalEvidence 1.0 JSONOriginal source plan filename (optional)Operator note (optional)Validate and importClearBuild from your planReview the plan before buildingCheck the suggested layout on your drawing, correct anything missing, then preview and build your reviewed 3D model.Start a new layout reviewqa-source.pngNeeds reviewResolved rooms0Unresolved rooms1Walls0Openings0Required openings0Checks to resolve1Preview reviewed model in 3DReview drawing & openingsCheck your planWork on the drawing below. Your corrections are saved with the project.1. Rooms & spaces2. Doors, windows & vents3. Walls & balcony edgesReview your drawingCheck rooms, doors & windows on the plan1. Confirm a printed scale length. 2. Select a room and draw its rectangle or custom shape. 3. Select a suggested opening and mark its edges. Preview in 3D when ready.Blueprint image for placementUse a high-resolution PNG, JPEG, or WebP. Convert a PDF page first. Reattaching an image keeps your saved measurements; confirm its scale again.Calibration unitsFeet and inchesMillimetresKnown printed length (mm)Reset calibration pointsClick 2 calibration point(s)Existing room to placeQA room #1Dimension orientationWidth along XDepth along XWidth along X (180°)Depth along X (270°)Room shapeRectangle — drag opposite cornersCustom shape — straight or curved linesDraw selected room rectangleSelect the room, then trace its boundary on the image. Custom shapes can use straight lines or curves. Close the shape to apply it; crossed or incomplete shapes cannot be used.Curves become short straight wall segments. Dimensions use your confirmed image scale. Finish room shapes before adding openings; changed boundaries require their openings to be reviewed again.Mark a known printed length above to enable drawing.Check a second printed lengthUse a different known length, preferably in the other direction, to check for a wrong scale or a stretched scan. This check does not resize the model.Second known length (mm or feet/inches)Mark check length on drawingClear length checkMissing space labelDraw missing spaceA traced Balcony is recorded as a reviewed space. Exposed edges, balcony railings, and exterior traversal are not inferred by this tool.Doors & windows on your drawing0 of 0 suggestions placed. Select a suggestion or a marker on the drawing.Prepare drawing wallsOpening coverage — check for missing itemsWhole review: 0 placed · 0 pending · 0 ignored · 0 added by you.This page: 0 suggestions, 0 without a usable marker. 0 on other pages.These counts cover suggestions returned by extraction. Compare every door, window and vent on your drawing; a fully placed list does not confirm that extraction found them all.Dashed markers locate symbols. Review any source sizes, mark both edges on a blue wall, then confirm the placement. Heights you enter yourself are reused for the same type; copied source sizes stay with their opening.Door / window schedule on another pageSource: qa-source.png. Copy a labelled row from a schedule in this drawing set. Choose its page and retain the printed units. Then link it to one selected plan opening; repeated marks need separate links.Add a schedule rowNo opening suggestions were returned. Use “Add a missing opening” below the drawing.Select an opening to see its measurements and place or edit it here.Choose the blueprint image to begin calibration.First click both endpoints of the known length. Click to place a room with two dimensions, or choose Draw footprint and drag from one corner to the opposite corner. Use Room shape for a custom outline. Drag any saved room to reposition it.QA room #1≈ 9′10⅛″ × ≈ 13′1½″3000.0 × 4000.0 mmsource: 3000 x 4000 mmSelect for placement0 existing room(s) placed · 0 missing space(s) tracedAdvanced walls & balcony edgesHuman structural layout reviewCorrect walls and classify balcony edgesAdd a measured divider or exterior wall only when the generated room boundaries are insufficient. Then explicitly classify balcony or terrace edges. A railing is created only for a reviewed exposed edge.Add measured structural wallAll values are reviewed measurements. They are stored in millimetres and are not AI evidence.Start XStart YEnd XEnd YThicknessHeightWall roleInternal partitionExterior wallAdd reviewed wallGenerate reviewed walls in 3DAdd a missing opening or balcony railingHuman structural opening reviewAdd doors, wall openings, windows, vents, and balcony railingsGenerated walls appear directly over the calibrated blueprint. Choose an opening type, then click its two endpoints on one highlighted wall. The saved wall-relative measurements remain editable below.WallsNo current reviewed walls are prepared.Generate walls nowDraw missing rooms, Utilities, and Balcony footprints in “Rooms & spaces” above. Add balcony railings here by selecting the railing type and clicking two endpoints on the highlighted exterior wall.Click “Generate walls now”. The graphical placement controls will then appear here and the wall overlay will appear on the blueprint.Advanced opening measurementsAccept estimated 150 mm wall thickness and 3000 mm heightI have checked this layout against my drawingCheck for building issuesExport review JSONBuild reviewed 3D modelREVIEW_REQUIRED4 issue(s) still need attention.ROOM_PLACEMENT_REVIEW_REQUIRED: Human-reviewed room placement requires xMm, yMm, and rotationDegrees; missing rotationDegrees, xMm, yMm.NO_RECONSTRUCTABLE_ROOMS: At least one dimensioned room requires human-reviewed placement.EXPLICIT_ACCEPTANCE_REQUIRED: Review must be ACCEPTED and include ACCEPT_PROPOSAL.ESTIMATED_WALL_DEFAULTS_NOT_ACCEPTED: Estimated wall thickness and height require explicit acceptance.Technical details & exportsUnresolved: no reconstructable anchor room.Run Golden proposal evaluationExport proposal JSONRoomsqa_roomUNRESOLVED · 50%Dimensions ? × ? mm · placement ?, ? mmProvenance: UNRESOLVED · UNRESOLVEDCanonical wall candidatesPhysical shared spans are emitted once. Thickness and height are documented estimates requiring review acceptance.Opening candidatesConstraints and diagnostics0 satisfied · 0 violated · 1 unresolvedBLOCKING · NO_RECONSTRUCTABLE_ROOMSRoom dimensions were resolved, but no defensible placement is available; normalized image regions or human-reviewed coordinates are required.WARNING · UNRESOLVED_ROOM_CANDIDATES1 room candidates remain explicitly unresolved.Extraction details & source evidenceExtraction summaryqa-source.pngmanual_json · external-ai-operator-supplied · schema 1.0Pages1Rooms1Dimensions0Doors0Sliding openings0Windows0Vents0All openings0Adjacency candidates0Warnings1Detected unit: mm at 50% confidenceNo visible unit evidence was supplied.Room label evidenceQA roomPage 1 · 50%Normalized candidate: unknown3000 × 4000 mmUncertainty: Confidence was assigned by the deterministic SimpleArchitecturalEvidence mapper; the external format does not claim confidence.Opening code evidenceNo opening codes or symbols were returned.Adjacency candidatesNo adjacency candidates were returned.Warnings and uncertaintySIMPLE_MAPPER_DEFAULTS — Entity confidence and source-page geometry are mapper-owned defaults; review all imported observations against the original plan.\n    \n  \n\n",
+        "invalid": true
+      }
+    },
+    {
+      "check": "phone recovery layout",
+      "result": {
+        "documentWidth": 390,
+        "focus": "Report details",
+        "noticeWidth": 320.66668701171875,
+        "reportWidth": 291.3333435058594,
+        "width": 390
+      }
+    },
+    {
+      "check": "bounded phone workspace after scroll fix",
+      "result": {
+        "noticeWidth": 305.3333435058594,
+        "scrollTop": 979.3333129882812,
+        "viewportHeight": 844,
+        "width": 390,
+        "workspaceHeight": 844,
+        "workspaceWidth": 384
+      }
+    },
+    {
+      "check": "validated extraction replaces previous review only on success",
+      "result": true
+    },
+    {
+      "check": "failed studio module returns to ten-item project",
+      "result": true
+    }
+  ]
+}
