@@ -8,6 +8,8 @@ Door interaction, animation and physical blocking were removed from planned deve
 
 ## Next up
 
+- [ ] **Public portfolio demo on GitHub Pages — merge, enable and accept** — A workflow builds `apps/web` with the repository base path and publishes it from `main`; pull requests build only. The walking person's model now loads under that base path. Merge, set Settings > Pages > Source to GitHub Actions, then check MC-140–142. The upload/extraction API is not hosted; a later optional step can host it in mock mode and set `VITE_API_BASE_URL`.
+
 - [ ] **Human appearance and smooth walking — manual acceptance** — The user-authored movement note is implemented: a slimmer clothed human, shared interpolated first/third-person movement, bounded acceleration/braking, eased turns/camera extension and continuous gait blending. Third person reuses apartment shadow maps with a soft ground cue. Check **MC-136–139**; see `HUMAN_AVATAR_AND_MOVEMENT.md`. Exact next phase: normal-browser movement and intended-device acceptance, then address any reported issues.
 
 - [ ] **Production error recovery — manual acceptance** — Readable request/storage/project/model errors, explicit retries, cancel extraction, local reports and unexpected-service request IDs are implemented. Failed/cancelled extraction and new-layout requests retain prior review/drafts; valid replacements reset on success. Upload review has bounded scrolling. Check MC-131–135; see `PRODUCTION_ERROR_RECOVERY.md`. Backup/recovery/deployment and the proposed security review are set aside; current player improvements await MC-136–139.

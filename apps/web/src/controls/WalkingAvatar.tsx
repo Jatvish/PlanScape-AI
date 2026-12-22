@@ -18,7 +18,7 @@ interface Props {
 
 /** A separately cloned skeleton; no animation can mutate the loader's cached asset. */
 export function WalkingAvatar({ height, pose }: Props) {
-  const gltf = useGLTF('/assets/walkthrough/human.glb');
+  const gltf = useGLTF(`${import.meta.env.BASE_URL}assets/walkthrough/human.glb`);
   const group = useRef<Group>(null);
   const contactShadow = useMemo(() => createAvatarContactShadow(), []);
   const instance = useMemo(() => {
