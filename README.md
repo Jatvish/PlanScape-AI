@@ -1,5 +1,33 @@
 # PlanScape AI
 
+**Turn a floor plan into a 3D home you can walk through and furnish, in the browser.**
+
+**[Open the live demo](https://jatvish.github.io/PlanScape-AI/)** · runs in a desktop browser, no sign-up
+
+![Furnished room in the PlanScape AI overview](artifacts/interiors/atelier-collection/product-room.png)
+
+| Walk through in first or third person | Multi-storey buildings with stairs |
+| --- | --- |
+| ![Third-person walkthrough of a sample apartment](artifacts/human-avatar/apartment-third-person.jpg) | ![Top view of an upper floor with a U-shaped stair](artifacts/building/per-floor-interiors/upper-floor.png) |
+
+### What it does
+
+- **Plan to 3D:** upload a PDF, PNG or JPEG plan. An AI vision model (OpenAI, Gemini or a local Qwen model) reads rooms, printed dimensions, doors and windows as structured evidence. A person reviews it, and only then does the app build the 3D model.
+- **Measurement first:** geometry is generated deterministically from a validated floor-plan schema in millimetres (1000 mm = 1 metre in the scene). The AI never draws the building itself, and unknown dimensions stay marked as unknown instead of being guessed.
+- **Walk through it:** first- and third-person modes with WASD, mouse look, gravity and wall collisions (Rapier physics), plus an adjustable person height.
+- **Furnish it:** an interior studio with 300+ furniture, kitchen, bathroom and lighting models, wall and floor finishes, false ceilings, undo/redo and portable project saves.
+- **Go multi-storey:** stack floors at real elevations and connect them with straight, L- or U-shaped stairs you can climb.
+
+### Built with
+
+React 19 · TypeScript · Three.js / React Three Fiber · Rapier physics · Vite · FastAPI · Pydantic · Python 3.12 · Vitest and pytest (1,200+ frontend and 400+ backend tests)
+
+### About the live demo
+
+The demo is the web app on GitHub Pages, published automatically from `main`. The sample and Golden apartments, the interior studio and the walkthrough all work there. Plan upload and AI extraction need the FastAPI service, which isn't hosted for the demo; see [Install and run](#install-and-run) to try them locally.
+
+---
+
 The **Floors & stairs** button opens the [multi-storey structural workspace](docs/MULTI_STOREY_STAIRS.md). Add/import floor structures at explicit elevations, align them with X/Y offsets and quarter-turn rotation, and connect adjacent levels with straight, L-shaped or U-shaped stairs. A top-view overlay helps check alignment; inspect one/all floors and walk between them. Save/Open building uses portable `.building.json` files. Labelled concept examples are included. The existing apartment and its interior editor remain available through Back to apartment; each floor now has its own furniture, wall/floor finishes and ceiling fixtures through the visible Edit floor interiors control. Top view helps place and drag objects. See [per-floor interiors](docs/PER_FLOOR_INTERIORS.md).
 
 PlanScape AI converts normalized, measurement-aware floor-plan data into deterministic 3D building geometry. Phase 4A adds source-plan ingestion and architectural-evidence extraction. Phase 4B adds deterministic, reviewable reconstruction proposals and guarded creation of a new normalized candidate; authoritative geometry still comes only from validated `FloorPlan` data.
